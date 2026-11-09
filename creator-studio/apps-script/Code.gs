@@ -117,6 +117,26 @@ function doGet() {
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
+/**
+ * The same app can also run on its own web page (GitHub Pages), outside Google's frame,
+ * so the microphone works. That page calls these functions through doPost.
+ */
+var API_ = { tsStart: tsStart, tsSaveFile: tsSaveFile, tsSavePiece: tsSavePiece,
+  tsFinishFile: tsFinishFile, tsSaveSheet: tsSaveSheet, tsLog: tsLog };
+
+function doPost(e) {
+  var out;
+  try {
+    var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    var fn = API_[req.fn];
+    if (!fn) throw new Error('Unknown action: ' + req.fn);
+    out = { ok: true, result: fn.apply(null, req.args || []) };
+  } catch (err) {
+    out = { ok: false, error: String((err && err.message) || err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
 /** Sends the sample pictures to the page. */
 function tsAssets() {
   return splitApp_().assets;

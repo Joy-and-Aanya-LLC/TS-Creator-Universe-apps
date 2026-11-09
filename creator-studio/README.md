@@ -44,3 +44,16 @@ The scanner (TS-Scan-Submit-Save-app) is not changed and keeps its own link and 
   **choose a recording** (a voice memo or video). If the microphone is ever allowed, it records directly.
 - Keep the screen on while the animation book is being made.
 - Videos over 40 MB are not sent to Drive (the student can still save them to the device).
+
+## Web version (records with the microphone)
+
+Google's Apps Script frame blocks the microphone, and iPhones cannot record sound-only through a file picker.
+So the same app is also published as a normal web page from `docs/creator-studio/index.html` (GitHub Pages),
+where the microphone works and the student sees the page while recording.
+
+- The web page saves to Drive by calling the Apps Script web app (`doPost` in `apps-script/Code.gs`,
+  only these actions: tsStart, tsSaveFile, tsSavePiece, tsFinishFile, tsSaveSheet, tsLog).
+- The address of the Apps Script web app is `window.TS_API` near the top of `docs/creator-studio/index.html`.
+- Turn on GitHub Pages: repo Settings › Pages › Deploy from a branch › `main` / `/docs`.
+- Books saved in one version (Google link or web page) are not visible in the other, because each web address
+  keeps its own storage on the device. Students should use one link for a whole book.
