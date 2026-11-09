@@ -1,5 +1,9 @@
 # Tiny Star Creator Studio
 
+**Live link for students:**
+https://script.google.com/macros/s/AKfycbz-e5nYTUxwmUMlufNmFEyDCV3ONTisI2Y6hBP4RkLBG9g7x2wVrVkm75tHeO6QUfF9/exec
+(Apps Script project "Tiny Star Creator Studio", deployment version 3. Update it with Manage deployments, never New deployment, so this link and its QR code keep working.)
+
 A copy of **Tiny Star Publishing** (the Tiny Star Book Scanner, version 1.0) with three new things:
 
 - **Read aloud:** on the **Publish** tab, the student taps **Read aloud** and records each page in their own voice
