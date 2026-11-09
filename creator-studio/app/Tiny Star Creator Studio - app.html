@@ -268,7 +268,7 @@ function home(){
     <div class="field" id="schOtherWrap" hidden><label for="schOther">School name</label><input id="schOther" maxlength="60" autocomplete="off" placeholder="Type the school"></div>
     <div class="field"><label for="cty">Country</label><input id="cty" maxlength="40" autocomplete="off" value="USA" required></div>
     <button class="btn btn-gold">${I('star')} Start my book</button>
-    <p class="sub">${I('lock')} The app shows only the first name. The full name goes on the book and the publishing sheet.</p>${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost btn-sm" data-go="books">${I('left')} Back to all authors</button>`:''}</form>`
+${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost btn-sm" data-go="books">${I('left')} Back to all authors</button>`:''}</form>`
   :`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
   <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="books">${I('home')} All authors</button><button class="btn btn-gold btn-sm" style="flex:1" data-act="newbook">${I('plus')} New author</button></div>`}
   <div class="featured"><div class="bob">${cover?planet(cover,220):`<div class="planet" style="--s:220px"><div class="pl-empty">Scan your front cover to make your planet!</div></div>`}</div>
