@@ -1,8 +1,11 @@
 # Tiny Star Creator Studio
 
-**Live link for students:**
+**Live link for students (web version, records with the microphone):**
+https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio/
+
+**Google Apps Script link (backup; saves for the web version too):**
 https://script.google.com/macros/s/AKfycbz-e5nYTUxwmUMlufNmFEyDCV3ONTisI2Y6hBP4RkLBG9g7x2wVrVkm75tHeO6QUfF9/exec
-(Apps Script project "Tiny Star Creator Studio", deployment version 3. Update it with Manage deployments, never New deployment, so this link and its QR code keep working.)
+(Apps Script project "Tiny Star Creator Studio", deployment "Tiny Star Creator Studio v2", version 4 has the doPost API. Update it with Manage deployments, never New deployment, so this link and its QR code keep working.)
 
 A copy of **Tiny Star Publishing** (the Tiny Star Book Scanner, version 1.0) with three new things:
 
