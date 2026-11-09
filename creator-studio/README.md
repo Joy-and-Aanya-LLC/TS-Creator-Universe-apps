@@ -1,4 +1,6 @@
-# Tiny Star Creator Studio
+# Tiny Star Creator Studio (version 2, frozen)
+
+> Version 2 is frozen for parent testing. New work happens in **Tiny Star Creator Studio app version 3** (`creator-studio-v3/`, link: https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v3/).
 
 **Live link for students (web version, records with the microphone):**
 https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio/
