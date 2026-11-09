@@ -7,7 +7,7 @@ def rep(o,n,cnt=1):
     if c!=cnt: sys.exit(f'COUNT {c}: {o[:80]}')
     s=s.replace(o,n)
 # names
-rep('<title>Tiny Star Book Scanner</title>','<title>Tiny Star Creator Studio</title>')
+rep('<title>Tiny Star Book Scanner</title>','<title>Tiny Star Creator Studio v3</title>')
 # icons
 rep("const P={home:",
  "const P={mic:'<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>',play:'<path d=\"M7 5l12 7-12 7z\"/>',film:'<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4\"/>',home:")
@@ -37,10 +37,20 @@ css='''.recbody{display:flex;flex-direction:column;gap:12px;max-width:520px;widt
 .recfile{text-align:center;font-size:13px;color:var(--muted);cursor:pointer}
 .recfile span{text-decoration:underline}
 .recfile input{position:absolute;width:1px;height:1px;opacity:0}
-.animstage canvas{width:min(100%,50vh);aspect-ratio:1;display:block;margin:0 auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.animstage canvas{height:min(52vh,160vw);width:auto;max-width:100%;aspect-ratio:9/16;display:block;margin:0 auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .anbar{height:14px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
 .anbar span{display:block;height:100%;background:var(--gold);transition:width .3s}
-.animvid{width:min(100%,50vh);aspect-ratio:1;display:block;margin:0 auto;border-radius:10px;background:#000}
+.sharebox{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 10px 10px;text-align:center}
+.sharettl{margin:0 0 8px;font-weight:700}
+.sharerow{display:flex;justify-content:center;gap:10px}
+.sharebtn{flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 8px;border-radius:14px;background:#fff;color:#1b2559;font-weight:700;font-size:14px;border:0;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.sharebtn svg{width:38px;height:38px}
+.sharebtn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.sharebtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sharetip{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.paper .sharebox{background:rgba(13,24,86,.06)}
+.paper .sharetip{color:#4a5070}
+.animvid{height:min(52vh,160vw);width:auto;max-width:100%;aspect-ratio:9/16;display:block;margin:0 auto;border-radius:10px;background:#000}
 .btn-ghost{background:transparent;color:var(--ink);box-shadow:none;text-decoration:underline}
 '''
 rep('.kdpbody{display:flex;',css+'.kdpbody{display:flex;')
@@ -50,7 +60,8 @@ rep('''  <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'
   <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish</button>''')
 # Save Animation Book button under Save PDF; remove the note under the buttons
 rep('''${I('download')} Save PDF to my device</button>`:''}''','''${I('download')} Save PDF to my device</button>`:''}
-  <button class="btn btn-white" data-act="animsavebook" style="font-size:16px;white-space:nowrap" ${count()?'':'disabled'}>${I('download')} Save Animation Book to my device</button>''')
+  <button class="btn btn-white" data-act="animsavebook" style="font-size:16px;white-space:nowrap" ${count()?'':'disabled'}>${I('download')} Save Animation Book to my device</button>
+  ${ANIM&&ANIM.video?shareRow():''}''')
 rep('''  <p class="note">Tiny Star adds the copyright page and ${BOOK.includes('b2')?'two blank pages':'a blank page'} so your book prints correctly.${count()<CH.length?' Pages not scanned yet show as gaps.':''}</p>
 ''','')
 # load recordings + last animation per book

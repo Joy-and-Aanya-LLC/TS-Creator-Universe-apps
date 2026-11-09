@@ -174,26 +174,47 @@ function loadBunnies(){if(BUNNY)return Promise.resolve(BUNNY);const o={};
 function drawSprite(g,img,x,y,h,rot,sy,alpha){if(!img)return;const w=h*img.width/img.height;g.save();g.globalAlpha=alpha==null?1:alpha;g.translate(x,y);g.rotate(rot||0);g.scale(1,sy||1);
   g.fillStyle='rgba(0,0,0,.14)';g.beginPath();g.ellipse(0,1,w*.32,h*.045,0,0,7);g.fill();g.drawImage(img,-w/2,-h,w,h);g.restore()}
 /* ---------- animation maker ---------- */
-const AW=720,AH=720,TURN=.75;
+const AW=720,AH=720,TURN=.75,VW=720,VH=1280,PX=36,PY=286,PS=648;
 function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
 async function decodeAll(ctx,P){const out={};for(const k of P){const b=recOf(k);if(!b)continue;try{const ab=await b.arrayBuffer();out[k]=await new Promise((res,rej)=>{const p=ctx.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)})}catch(_){out[k]=null}}return out}
 function swooshBuf(ctx){const L=Math.floor(ctx.sampleRate*.55),b=ctx.createBuffer(1,L,ctx.sampleRate),d=b.getChannelData(0);let last=0;for(let i=0;i<L;i++){const w=Math.random()*2-1;last=last*.86+w*.14;d[i]=last*Math.pow(Math.sin(Math.PI*i/L),2)*1.6}return b}
 function drawCover(g,img,x,y,s,z,px,py){const w=s*z;g.drawImage(img,x+(s-w)/2+px*(w-s),y+(s-w)/2+py*(w-s),w,w)}
-function endCard(g,t){const BN=BUNNY||{};const gr=g.createRadialGradient(AW/2,0,40,AW/2,AH*.4,AW);gr.addColorStop(0,'#2a3fb0');gr.addColorStop(.55,'#18287f');gr.addColorStop(1,'#0d1856');g.fillStyle=gr;g.fillRect(0,0,AW,AH);
+function endCard(g,t,AW,AH){const BN=BUNNY||{};const gr=g.createRadialGradient(AW/2,0,40,AW/2,AH*.4,AW);gr.addColorStop(0,'#2a3fb0');gr.addColorStop(.55,'#18287f');gr.addColorStop(1,'#0d1856');g.fillStyle=gr;g.fillRect(0,0,AW,AH);
   g.globalAlpha=Math.min(1,t/.8);g.textAlign='center';g.fillStyle='#ffc93c';g.font='72px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.fillText('The End',AW/2,AH*.2);
   g.fillStyle='#fff';g.font='34px "Patrick Hand","Comic Sans MS",cursive';wrapText(g,titleText(),AW/2,AH*.34,AW-120,40);
   if(S.name){g.font='30px "Patrick Hand","Comic Sans MS",cursive';g.fillStyle='#dce4ff';g.fillText('by '+((kdpField('author')||S.name)),AW/2,AH*.48)}
   g.fillStyle='#ffc93c';g.font='22px "Baloo 2",Arial,sans-serif';g.fillText('Made with Tiny Star Creator Studio',AW/2,AH*.94);g.globalAlpha=1;
-  if(BN.sign){const h=170,bob=Math.abs(Math.sin(t*2.6))*8,x=AW/2,y=AH*.89-bob;drawSprite(g,BN.sign,x,y,h,.03*Math.sin(t*2.2),1,Math.min(1,t/.6));
-    const w=h*BN.sign.width/BN.sign.height;g.save();g.translate(x,y);g.rotate(.03*Math.sin(t*2.2));g.globalAlpha=Math.min(1,t/.6);g.fillStyle='#5a3d2b';g.font='bold 26px "Patrick Hand","Comic Sans MS",cursive';g.textAlign='center';g.textBaseline='middle';g.fillText('Tiny Star',(.51-.5)*w,-h*(1-.83));g.restore()}
+  if(BN.sign){const h=AH>AW?250:170,bob=Math.abs(Math.sin(t*2.6))*8,x=AW/2,y=AH*.89-bob;drawSprite(g,BN.sign,x,y,h,.03*Math.sin(t*2.2),1,Math.min(1,t/.6));
+    const w=h*BN.sign.width/BN.sign.height;g.save();g.translate(x,y);g.rotate(.03*Math.sin(t*2.2));g.globalAlpha=Math.min(1,t/.6);g.fillStyle='#5a3d2b';g.font='bold '+Math.round(h*.153)+'px "Patrick Hand","Comic Sans MS",cursive';g.textAlign='center';g.textBaseline='middle';g.fillText('Tiny Star',(.51-.5)*w,-h*(1-.83));g.restore()}
   for(let i=0;i<14;i++){const a=i*2.4+t*.6,r=AW*.42;g.fillStyle='rgba(255,201,60,'+(.35+.35*Math.sin(t*3+i))+')';g.beginPath();g.arc(AW/2+Math.cos(a)*r,AH*.45+Math.sin(a)*r*.75,3+i%3,0,7);g.fill()}}
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function star5(g,x,y,r){g.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,rr=k%2?r*.45:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()}
+function fitFont(g,txt,max,size,face){let z=size;do{g.font=face.replace('#',z);z-=2}while(z>24&&g.measureText(txt).width>max);return z+2}
+function phoneBg(){const c=document.createElement('canvas');c.width=VW;c.height=VH;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(VW/2,-80,40,VW/2,VH*.45,VH*.9);gr.addColorStop(0,'#2b44b8');gr.addColorStop(.5,'#16247a');gr.addColorStop(1,'#0d1856');g.fillStyle=gr;g.fillRect(0,0,VW,VH);
+  g.fillStyle='#ffc93c';[[56,80,20],[656,114,12],[662,1056,20],[90,1220,9],[630,1236,7]].forEach(a=>star5(g,...a));
+  g.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<26;i++){const x=(i*263)%VW,y=(i*157)%VH;if(y>PY-20&&y<PY+PS+20)continue;g.beginPath();g.arc(x,y,1.2+(i%3)*.6,0,7);g.fill()}
+  const title=titleText();g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#ffc93c';g.shadowColor='rgba(255,201,60,.35)';g.shadowBlur=14;
+  const face='bold #px "Baloo 2","Arial Rounded MT Bold",Arial,sans-serif';g.font=face.replace('#',58);
+  if(g.measureText(title).width<=VW-80)g.fillText(title,VW/2,150);
+  else{const z=fitFont(g,title,(VW-80)*2,52,face);g.font=face.replace('#',Math.min(z,46));wrapText(g,title,VW/2,120,VW-80,50)}
+  g.shadowBlur=0;
+  const who=(kdpField('author')||((S.name||'')+' '+(S.last||'')).trim()),age=(S.kdp&&S.kdp.age)||S.age||'';
+  if(who){g.fillStyle='#dce4ff';g.font='30px "Baloo 2",Arial,sans-serif';g.fillText('by '+who+(age?'  ·  age '+age:''),VW/2,222)}
+  g.fillStyle='rgba(0,0,0,.35)';rrect(g,PX-12,PY-12+8,PS+24,PS+24,30);g.fill();
+  g.fillStyle='#9b7e45';rrect(g,PX-12,PY-12,PS+24,PS+24,30);g.fill();
+  g.textAlign='left';g.fillStyle='#ffc93c';g.font='bold 40px "Baloo 2",Arial,sans-serif';g.fillText('Tiny Star',236,1090);
+  g.fillStyle='#fff';g.font='34px "Baloo 2",Arial,sans-serif';g.fillText('Made by a young author ✨',236,1136);
+  return c}
+function phoneFrame(g,bg,pc,t,BN){g.drawImage(bg,0,0);g.save();rrect(g,PX,PY,PS,PS,20);g.clip();g.drawImage(pc,PX,PY,PS,PS);g.restore();
+  if(BN&&BN.read)drawSprite(g,BN.read,130,1180-Math.abs(Math.sin(t*2.2))*6,150,.03*Math.sin(t*1.7),1,1)}
 function wrapText(g,s,x,y,maxW,lh){const words=String(s).split(' ');let line='',yy=y;for(const w of words){const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){g.fillText(line,x,yy);line=w;yy+=lh}else line=t}g.fillText(line,x,yy)}
 async function makeAnim(){
   if(RS)closeRec();
   const P=recPages();if(!P.length)return;
   const AC=window.AudioContext||window.webkitAudioContext;
   const vmime=pickMime(VIDEO_TYPES),amime=pickMime(AUDIO_TYPES);
-  const cv=document.createElement('canvas');cv.width=AW;cv.height=AH;
+  const cv=document.createElement('canvas');cv.width=VW;cv.height=VH;const pc=document.createElement('canvas');pc.width=AW;pc.height=AH;
   if(!AC||!vmime||!cv.captureStream){showAnim({err:'This browser cannot make videos. Please use the latest Safari (iPhone/iPad) or Chrome.'});return}
   AN={stage:'prep',pct:0,cv};showAnim();
   const ctx=new AC();try{await ctx.resume()}catch(_){}
@@ -208,13 +229,13 @@ async function makeAnim(){
   const dest=ctx.createMediaStreamDestination();const sw=swooshBuf(ctx);
   const vs=cv.captureStream(30);
   const stream=new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()]);
-  let vr,ar;try{vr=new MediaRecorder(stream,{mimeType:vmime,videoBitsPerSecond:1400000,audioBitsPerSecond:96000})}catch(e){showAnim({err:'The video recorder could not start on this phone.'});ctx.close();return}
+  let vr,ar;try{vr=new MediaRecorder(stream,{mimeType:vmime,videoBitsPerSecond:2500000,audioBitsPerSecond:96000})}catch(e){showAnim({err:'The video recorder could not start on this phone.'});ctx.close();return}
   try{ar=amime?new MediaRecorder(dest.stream,{mimeType:amime,audioBitsPerSecond:96000}):null}catch(_){ar=null}
   const vc=[],acks=[];vr.ondataavailable=e=>{if(e.data&&e.data.size)vc.push(e.data)};if(ar)ar.ondataavailable=e=>{if(e.data&&e.data.size)acks.push(e.data)};
   const vDone=new Promise(r=>vr.onstop=r),aDone=ar?new Promise(r=>ar.onstop=r):Promise.resolve();
-  const g=cv.getContext('2d');
+  const G=cv.getContext('2d'),g=pc.getContext('2d'),BG=phoneBg();
   // first frame before recording starts
-  if(imgs[P[0]]){g.fillStyle='#fff';g.fillRect(0,0,AW,AH);drawCover(g,imgs[P[0]],0,0,AW,1,0,0)}
+  g.fillStyle='#fff';g.fillRect(0,0,AW,AH);if(imgs[P[0]])drawCover(g,imgs[P[0]],0,0,AW,1,0,0);phoneFrame(G,BG,pc,0,BN);
   vr.start(1000);if(ar)ar.start(1000);
   const t0=ctx.currentTime+.15;
   T.forEach((s,i)=>{const b=bufs[s.k];if(b){const src=ctx.createBufferSource();src.buffer=b;const gn=ctx.createGain();gn.gain.value=1.15;src.connect(gn).connect(dest);src.start(t0+s.voice)}
@@ -225,7 +246,7 @@ async function makeAnim(){
       const now=ctx.currentTime-t0;
       if(now>=TOTAL){done();return}
       g.fillStyle='#ffffff';g.fillRect(0,0,AW,AH);
-      if(now>=endStart){endCard(g,now-endStart)}
+      if(now>=endStart){endCard(G,now-endStart,VW,VH)}
       else{let i=T.findIndex(s=>now<s.end);if(i<0)i=T.length-1;const s=T[i],loc=Math.max(0,now-s.start),dur=s.end-s.start;
         const dir=i%2?1:-1,z=1+.07*Math.min(1,loc/dur);
         if(imgs[s.k])drawCover(g,imgs[s.k],0,0,AW,z,dir*.25,(i%3-1)*.2);
@@ -246,7 +267,8 @@ async function makeAnim(){
         if(i>0&&loc<TURN&&imgs[T[i-1].k]){const x=ease(loc/TURN),w=Math.max(0,AW*Math.cos(x*Math.PI/2));const pv=T[i-1],pz=1.07;
           const sh=g.createLinearGradient(w,0,w+60,0);sh.addColorStop(0,'rgba(0,0,0,'+(.35*(1-x))+')');sh.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=sh;g.fillRect(w,0,60,AH);
           if(w>1){g.save();g.beginPath();g.rect(0,0,w,AH);g.clip();g.setTransform(w/AW,0,0,1,0,0);drawCover(g,imgs[pv.k],0,0,AW,pz,((i-1)%2?1:-1)*.25,((i-1)%3-1)*.2);g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(0,0,0,'+(.3*x)+')';g.fillRect(0,0,w,AH);g.restore()}}
-        if(i==0&&loc<.6){g.fillStyle='rgba(13,24,86,'+(1-loc/.6)+')';g.fillRect(0,0,AW,AH)}}
+        if(i==0&&loc<.6){g.fillStyle='rgba(13,24,86,'+(1-loc/.6)+')';g.fillRect(0,0,AW,AH)}
+        phoneFrame(G,BG,pc,now,BN)}
       if(AN){const p=Math.min(99,Math.round(100*now/TOTAL));if(p!=AN.pct){AN.pct=p;const b=layer.querySelector('#anBar');if(b){b.style.width=p+'%';b.parentElement.setAttribute('aria-valuenow',p)}const l=layer.querySelector('#anPct');if(l)l.textContent=p+'%'}}
       requestAnimationFrame(frame)}
     requestAnimationFrame(frame)});
@@ -290,6 +312,7 @@ function showAnim(o){if(o)AN=Object.assign(AN||{},o);
     <video class="animvid" src="${AN.url}" controls playsinline></video>
     <div class="paper stack" style="gap:10px">
       <p style="margin:0;font-weight:700">${I('check')} Your animation book is ready!</p>
+      ${shareRow()}
       <button class="btn btn-gold" data-act="animsave">${I('download')} Save animation book to my device</button>
       ${AN.audio?`<button class="btn btn-white" data-act="animsaveaudio">${I('download')} Save audiobook to my device</button>`:''}
       <p class="sub" id="anDrive" style="margin:0" aria-live="polite">${driveLine(AN.drive)}</p>
@@ -306,6 +329,20 @@ async function saveBlob(b,name){
   // Phone/tablet: the share sheet lets the user choose Save Video, Files, AirDrop, Messages...
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:titleText()});return}}catch(e){if(e&&e.name=='AbortError')return}
   const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Saved to your device')}
+/* ---------- share to YouTube / Instagram / Facebook ---------- */
+const SOCIAL={youtube:{n:'YouTube',url:'https://www.youtube.com/upload',svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 8.8v6.4l5.6-3.2z" fill="#fff"/></svg>'},
+  instagram:{n:'Instagram',url:'https://www.instagram.com/',svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tsig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#tsig)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="15.9" cy="8.1" r=".95" fill="#fff"/></svg>'},
+  facebook:{n:'Facebook',url:'https://www.facebook.com/',svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.3 23v-9.2h2.6l.4-3h-3V8.9c0-.9.3-1.5 1.5-1.5h1.6V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.7v3h2.6V23z" fill="#fff"/></svg>'}};
+function isPhone(){return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))}
+function shareRow(){return `<div class="sharebox"><p class="sharettl">Share my animation book</p><div class="sharerow">${Object.keys(SOCIAL).map(k=>`<button class="sharebtn" data-act="animshare" data-to="${k}" aria-label="Share on ${SOCIAL[k].n}">${SOCIAL[k].svg}<span>${SOCIAL[k].n}</span></button>`).join('')}</div>
+  <p class="sharetip">${isPhone()?'Tap an icon, then choose the app in the list. Don’t see it? Choose <b>Save Video</b>, then post it from your Photos.':'Your video is saved first, then the site opens so you can upload it.'}</p></div>`}
+async function shareAnim(b,to){if(!b)return;const so=SOCIAL[to]||{},name=animName('animation book',b),file=new File([b],name,{type:b.type});
+  if(isPhone()){try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name=='AbortError')return}
+    saveBlob(b,name);return}
+  // computer: download the video, then open the site in a new tab to upload it
+  const w=so.url?window.open(so.url,'_blank','noopener'):null;
+  const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  toast(`Saved "${name}" to Downloads.${so.n?` Upload it on ${so.n}.`:''}`)}
 function watchAnim(){if(!ANIM||!ANIM.video)return;AN={stage:'done',video:ANIM.video,audio:ANIM.audio,url:URL.createObjectURL(ANIM.video),drive:''};showAnim()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if(act=='rec'){if(AN)closeAnim();if(!AN)openRec()}
@@ -318,6 +355,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(act=='animclose')closeAnim();
   if(act=='animwatch')watchAnim();
   if(act=='animsavebook'){if(ANIM&&ANIM.video)saveBlob(ANIM.video,animName('animation book',ANIM.video));else{toast('First read your book aloud, then tap Make my animation book.');openRec()}}
+  if(act=='animshare'){const v=(AN&&AN.video)||(ANIM&&ANIM.video);if(v)shareAnim(v,a.dataset.to);else{toast('First read your book aloud, then tap Make my animation book.');openRec()}}
   if(act=='animsave'&&AN&&AN.video)saveBlob(AN.video,animName('animation book',AN.video));
   if(act=='animsaveaudio'&&AN&&AN.audio)saveBlob(AN.audio,animName('audiobook',AN.audio));
   if(act=='animresend'&&AN&&AN.video){AN.drive='sending';showAnim();sendAnim(AN.video,AN.audio)}});
