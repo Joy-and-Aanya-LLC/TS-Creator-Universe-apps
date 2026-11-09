@@ -146,6 +146,9 @@ p{margin:0}
 .recctl{display:flex;align-items:center;justify-content:center;gap:22px}
 .recbtn{width:84px;height:84px;border-radius:50%;background:#ff5a5f;color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #c9393e}
 .recbtn .ico{width:38px;height:38px}
+.recbtn{position:relative;cursor:pointer}
+.recbtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.recbtn:focus-within{outline:3px solid var(--gold);outline-offset:4px}
 .recbtn.stop{animation:recpulse 1.2s ease-in-out infinite}
 .recbtn .sq{width:28px;height:28px;border-radius:6px;background:#fff}
 @keyframes recpulse{50%{box-shadow:0 5px 0 #c9393e,0 0 0 14px rgba(255,90,95,.25)}}
@@ -1021,6 +1024,10 @@ const AUDIO_TYPES=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;
 const VIDEO_TYPES=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
 const extOf=m=>/mp4/.test(m)?(/^audio/.test(m)?'m4a':'mp4'):/ogg/.test(m)?'ogg':'webm';
 let RS=null;   // read-aloud studio state
+// Google's web app frame blocks the microphone (Permissions Policy). When that happens,
+// recording falls back to the device's own camera/recorder through a file input.
+let MIC_BLOCKED=!!(document.featurePolicy&&document.featurePolicy.allowsFeature&&!document.featurePolicy.allowsFeature('microphone'));
+const TOUCH=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
 let AN=null;   // animation maker state
 let ANIM=null; // last finished animation book {video,audio} (blobs)
 
@@ -1044,12 +1051,13 @@ function drawRec(){
     <div class="recctl">
       <button class="navarrow" data-act="recgo" data-d="-1" aria-label="Previous page" ${RS.i==0||busy?'disabled':''}>${I('left')}</button>
       ${busy?`<button class="recbtn stop" data-act="recstop" aria-label="Stop recording"><span class="sq"></span></button>`
+            :MIC_BLOCKED?`<label class="recbtn" aria-label="${has?'Record this page again':'Record this page'}">${I(TOUCH?'camera':'upload')}<input type="file" id="recCam" data-k="${k}" accept="${TOUCH?'video/*':'audio/*,video/*'}" ${TOUCH?'capture="user"':''}></label>`
             :`<button class="recbtn" data-act="recstart" aria-label="${has?'Record this page again':'Record this page'}">${I('mic')}</button>`}
       <button class="navarrow" data-act="recgo" data-d="1" aria-label="Next page" ${RS.i>=P.length-1||busy?'disabled':''}>${I('right')}</button>
     </div>
-    <p class="rechint">${busy?`Recording ${mm(RS.sec)} · tap the square when you finish the page`:has?'Tap the microphone to read this page again.':'Tap the microphone, then read this page out loud.'}</p>
+    <p class="rechint">${RS.busyFile?'Getting your voice ready...':busy?`Recording ${mm(RS.sec)} · tap the square when you finish the page`:MIC_BLOCKED?(TOUCH?(has?'Tap the red button to read this page again.':'Tap the red button. The camera opens: press record, read this page out loud, then stop and tap Use Video.'):'Choose a recording of this page (a voice memo or a video).'):has?'Tap the microphone to read this page again.':'Tap the microphone, then read this page out loud.'}</p>
     ${has&&!busy?`<div class="row" style="justify-content:center"><button class="btn btn-white btn-sm" data-act="recplay">${I('play')} Listen</button>${RS.i<P.length-1?`<button class="btn btn-green btn-sm" data-act="recgo" data-d="1">Next page ${I('right')}</button>`:''}</div>`:''}
-    <label class="recfile">Microphone not working? <span>Choose a recording for this page</span><input type="file" accept="audio/*" data-k="${k}" id="recFile"></label>
+    ${MIC_BLOCKED&&!TOUCH?'':`<label class="recfile">${MIC_BLOCKED?'Have a voice memo instead?':'Microphone not working?'} <span>Choose a recording for this page</span><input type="file" accept="audio/*,video/*" data-k="${k}" id="recFile"></label>`}
     <div class="paper stack" style="gap:10px">
       <p style="margin:0;font-weight:700">${n} of ${P.length} pages read</p>
       <button class="btn btn-gold" data-act="animmake" ${n&&!busy?'':'disabled'}>${I('film')} Make my animation book</button>
@@ -1061,7 +1069,8 @@ async function recStart(){
   const mime=pickMime(AUDIO_TYPES);
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){RS.err='This browser cannot record. Use "Choose a recording" below, or open the app in Safari or Chrome.';drawRec();return}
   try{if(!RS.stream||!RS.stream.active)RS.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
-  catch(e){RS.err=e&&e.name=='NotAllowedError'?'The microphone is blocked. Allow the microphone for this page in the browser settings, then try again.':'The microphone could not start. Try again, or use "Choose a recording" below.';drawRec();return}
+  catch(e){if(e&&(e.name=='NotAllowedError'||e.name=='SecurityError')){MIC_BLOCKED=true;RS.err='';toast(TOUCH?'Tap the red button again to record with the camera.':'Choose a recording for this page.');drawRec();return}
+    RS.err='The microphone could not start. Try again, or use "Choose a recording" below.';drawRec();return}
   if(!RS)return;
   const chunks=[];const k=recPages()[RS.i];
   let r;try{r=mime?new MediaRecorder(RS.stream,{mimeType:mime,audioBitsPerSecond:96000}):new MediaRecorder(RS.stream)}catch(_){r=new MediaRecorder(RS.stream)}
@@ -1075,9 +1084,28 @@ async function recStart(){
   drawRec()}
 function recStop(){if(RS&&RS.rec&&RS.rec.state!='inactive')RS.rec.stop()}
 function recPlay(){const b=recOf(recPages()[RS.i]);if(!b)return;stopPlayer();const a=new Audio(URL.createObjectURL(b));RS.player=a;a.play().catch(()=>toast('Tap Listen again to play'))}
-async function recFromFile(input){const f=input.files&&input.files[0];if(!f||!RS)return;const k=input.dataset.k;
-  if(!/^audio\//.test(f.type)&&!/\.(m4a|mp3|wav|aac|webm|ogg|caf)$/i.test(f.name)){toast('Choose a sound recording');return}
-  S.rec=S.rec||{};S.rec[k]=f;await put('rec:'+k,f);RS.err='';toast(`${NAME[k]||'Page'} saved`);drawRec()}
+function wavFrom(buf){const sr=buf.sampleRate,n=buf.length,ch=buf.numberOfChannels,d=new DataView(new ArrayBuffer(44+n*2));
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);
+  d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+  const cs=[];for(let c=0;c<ch;c++)cs.push(buf.getChannelData(c));
+  for(let i=0;i<n;i++){let v=0;for(let c=0;c<ch;c++)v+=cs[c][i];v=Math.max(-1,Math.min(1,v/ch));d.setInt16(44+i*2,v<0?v*32768:v*32767,true)}
+  return new Blob([d],{type:'audio/wav'})}
+async function toVoice(f){ // any recording (audio or video) -> small mono WAV with only the voice
+  const AC=window.AudioContext||window.webkitAudioContext,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC)return f;
+  const ctx=new AC();let buf;try{const ab=await f.arrayBuffer();buf=await new Promise((res,rej)=>{const p=ctx.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)})}finally{try{ctx.close()}catch(_){}}
+  if(!buf||!buf.duration)throw new Error('no audio');
+  const SR=22050,len=Math.ceil(buf.duration*SR);
+  if(OC){try{const oc=new OC(1,len,SR);const s=oc.createBufferSource();s.buffer=buf;s.connect(oc.destination);s.start();const r=await oc.startRendering();return wavFrom(r)}catch(_){}}
+  return wavFrom(buf)}
+async function recFromFile(input){const f=input.files&&input.files[0];input.value='';if(!f||!RS)return;const k=input.dataset.k;
+  if(!/^(audio|video)\//.test(f.type)&&!/\.(m4a|mp3|wav|aac|webm|ogg|caf|mov|mp4|3gp)$/i.test(f.name)){toast('Choose a sound or video recording');return}
+  RS.busyFile=true;RS.err='';drawRec();
+  let blob;try{blob=await toVoice(f)}catch(_){blob=/^audio\//.test(f.type)?f:null}
+  if(!RS)return;RS.busyFile=false;
+  if(!blob){RS.err='That recording could not be read. Try again, or record a voice memo and choose it.';drawRec();return}
+  S.rec=S.rec||{};S.rec[k]=blob;await put('rec:'+k,blob);
+  const P=recPages();toast(recCount()>=P.length?'Every page is read! Make your animation book.':`${NAME[k]||'Page'} saved`);drawRec()}
 
 /* ---------- animation maker ---------- */
 const AW=720,AH=720,TURN=.75;
@@ -1209,7 +1237,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(act=='animsave'&&AN&&AN.video)saveBlob(AN.video,animName('animation book',AN.video));
   if(act=='animsaveaudio'&&AN&&AN.audio)saveBlob(AN.audio,animName('audiobook',AN.audio));
   if(act=='animresend'&&AN&&AN.video){AN.drive='sending';showAnim();sendAnim(AN.video,AN.audio)}});
-document.addEventListener('change',e=>{if(e.target.id=='recFile')recFromFile(e.target)});
+document.addEventListener('change',e=>{if(e.target.id=='recFile'||e.target.id=='recCam')recFromFile(e.target)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(RS)closeRec();else if(AN&&AN.stage=='done')closeAnim()}});
 
 })();

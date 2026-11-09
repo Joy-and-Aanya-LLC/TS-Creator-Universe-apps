@@ -34,7 +34,9 @@ The scanner (TS-Scan-Submit-Save-app) is not changed and keeps its own link and 
 
 ## Notes
 
-- Works best in Safari (iPhone/iPad) and Chrome. The first recording asks for microphone permission.
-  If the microphone is blocked, each page also has "Choose a recording for this page".
+- Google's web app frame blocks the microphone (Permissions Policy; Google Issue Tracker 486623612 / 489159857).
+  The app detects this and turns the red button into **record with the camera** on phones and tablets
+  (the student films themselves reading; only the voice is kept, as a small WAV). On computers it becomes
+  **choose a recording** (a voice memo or video). If the microphone is ever allowed, it records directly.
 - Keep the screen on while the animation book is being made.
 - Videos over 40 MB are not sent to Drive (the student can still save them to the device).
