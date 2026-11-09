@@ -25,7 +25,8 @@ var PARENT_ID = '1_z6b5usX1yeUbKU58rCFppv7jVqSYnCu';
 // app can be updated by replacing that one file (no need to edit this script).
 var APP_FILE_NAME = 'Tiny Star Creator Studio - app.html';
 
-var ADMIN_NAME = 'administration sheets'; // app file, Publishing Log and temporary pieces live here
+var ADMIN_NAME = 'administration sheets'; // Publishing Log and temporary pieces live here
+var APP_FOLDER_NAME = 'Tiny Star Creator Studio app'; // the app file lives in this folder inside "administration sheets"
 var LOG_NAME = 'Tiny Star Publishing Log';
 var TEMP_NAME = '_upload pieces (temporary)';
 
@@ -35,10 +36,13 @@ function admin_() {
   return childFolder_(parent_(), ADMIN_NAME);
 }
 
-/** Newest file with this name, in "administration sheets" first, then the main folder. */
+/** Newest file with this name: in "Tiny Star Creator Studio app", then "administration sheets", then the main folder. */
 function findFile_(name) {
   var best = null;
-  [admin_(), parent_()].forEach(function (folder) {
+  var folders = [admin_(), parent_()];
+  var sub = admin_().getFoldersByName(APP_FOLDER_NAME);
+  if (sub.hasNext()) folders.unshift(sub.next());
+  folders.forEach(function (folder) {
     var it = folder.getFilesByName(name);
     while (it.hasNext()) {
       var f = it.next();
@@ -50,7 +54,7 @@ function findFile_(name) {
 
 function appFile_() {
   var f = findFile_(APP_FILE_NAME);
-  if (!f) throw new Error('Put "' + APP_FILE_NAME + '" in the "' + ADMIN_NAME + '" folder first.');
+  if (!f) throw new Error('Put "' + APP_FILE_NAME + '" in the "' + APP_FOLDER_NAME + '" folder (inside "' + ADMIN_NAME + '") first.');
   return f;
 }
 

@@ -17,14 +17,15 @@ Students and parents only see "Sent to Tiny Star!" (no Drive folders or links).
 
 | File | What it is |
 |---|---|
-| `app/Tiny Star Creator Studio - app.html` | The whole app (one page). Upload it to the "administration sheets" Drive folder with exactly this name. |
-| `apps-script/Code.gs` | Same as the scanner's Code.gs, except it loads `Tiny Star Creator Studio - app.html` and its title is "Tiny Star Creator Studio". |
+| `app/Tiny Star Creator Studio - app.html` | The whole app (one page). Upload it to **administration sheets › Tiny Star Creator Studio app** in Drive, with exactly this name. |
+| `apps-script/Code.gs` | Same as the scanner's Code.gs, except it loads `Tiny Star Creator Studio - app.html` (from the "Tiny Star Creator Studio app" folder) and its title is "Tiny Star Creator Studio". |
 
 The scanner (TS-Scan-Submit-Save-app) is not changed and keeps its own link and QR code.
 
 ## One-time setup (signed in as drmeng4u@gmail.com)
 
-1. Upload `app/Tiny Star Creator Studio - app.html` into **Tiny Star Scanner App - Saved PDF and Publishing Sheets › administration sheets**.
+1. Upload `app/Tiny Star Creator Studio - app.html` into **Tiny Star Scanner App - Saved PDF and Publishing Sheets › administration sheets › Tiny Star Creator Studio app**.
+   (Keep **Tiny Star Publishing Log** and **Tiny Star Scanner - app.html** directly in "administration sheets": the apps look for them there.)
 2. script.google.com › **New project**, name it **Tiny Star Creator Studio**.
 3. Delete everything in `Code.gs`, paste in `apps-script/Code.gs`, click **Save**.
 4. Choose `setupCheck` in the function menu, click **Run**, and allow the permissions.
