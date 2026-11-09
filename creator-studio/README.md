@@ -1,0 +1,39 @@
+# Tiny Star Creator Studio
+
+A copy of **Tiny Star Publishing** (the Tiny Star Book Scanner, version 1.0) with three new things:
+
+- **Read aloud:** on the **Publish** tab, the student taps **Read aloud** and records each page in their own voice
+  (one short recording per page; "Listen" and "Record again" on every page).
+- **Animation book:** **Make my animation book** turns the scanned pages into a video on the phone:
+  gentle zooms, page turns with a soft swoosh, the student's voice on each page, and a "The End" card.
+  No AI and no server are used; it takes about as long as the book takes to read.
+- **Audiobook:** the same step also makes an audio file of the student's voice.
+
+Students can **Save to my device** (share sheet on iPhone/iPad), and the video and audiobook are sent
+automatically to the same Drive folder as the scanner (Town › School › Author), with a row in the Publishing Log.
+Students and parents only see "Sent to Tiny Star!" (no Drive folders or links).
+
+## Files
+
+| File | What it is |
+|---|---|
+| `app/Tiny Star Creator Studio - app.html` | The whole app (one page). Upload it to the "administration sheets" Drive folder with exactly this name. |
+| `apps-script/Code.gs` | Same as the scanner's Code.gs, except it loads `Tiny Star Creator Studio - app.html` and its title is "Tiny Star Creator Studio". |
+
+The scanner (TS-Scan-Submit-Save-app) is not changed and keeps its own link and QR code.
+
+## One-time setup (signed in as drmeng4u@gmail.com)
+
+1. Upload `app/Tiny Star Creator Studio - app.html` into **Tiny Star Scanner App - Saved PDF and Publishing Sheets › administration sheets**.
+2. script.google.com › **New project**, name it **Tiny Star Creator Studio**.
+3. Delete everything in `Code.gs`, paste in `apps-script/Code.gs`, click **Save**.
+4. Choose `setupCheck` in the function menu, click **Run**, and allow the permissions.
+5. **Deploy › New deployment › Web app**. Execute as: **Me**. Who has access: **Anyone**. Click **Deploy**.
+6. Copy the **Web app URL**: that is the Creator Studio link (make a new QR code for it).
+
+## Notes
+
+- Works best in Safari (iPhone/iPad) and Chrome. The first recording asks for microphone permission.
+  If the microphone is blocked, each page also has "Choose a recording for this page".
+- Keep the screen on while the animation book is being made.
+- Videos over 40 MB are not sent to Drive (the student can still save them to the device).
