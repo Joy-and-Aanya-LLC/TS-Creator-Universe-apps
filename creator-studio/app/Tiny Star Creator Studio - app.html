@@ -1138,23 +1138,29 @@ function findLines(img){
   out=out.filter(b=>b.y1-b.y0<H*2.6);                  // drop drawings that slipped in
   if(out.length<1||out.length>16)return[];
   return out}
-/* Tiny Star bunny, standing at (x, y=feet), height h */
-function drawBunny(g,x,y,h,t){
-  const s=h/100;g.save();g.translate(x,y);g.scale(s,s);
-  const hop=Math.abs(Math.sin(t*7))*22, squash=1+.06*Math.cos(t*14);g.translate(0,-hop);
-  g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(0,hop+2,28-hop*.4,6,0,0,7);g.fill();
+/* Tiny Star bunny, standing at (x, y=feet), height h. t = time (s), lift = jump height (px), sc = pop-in scale */
+function drawBunny(g,x,y,h,t,lift,sc){
+  lift=lift||0;sc=sc==null?1:sc;if(sc<=0)return;const s=h/100*sc;g.save();g.translate(x,y);
+  g.fillStyle='rgba(0,0,0,'+(.18*Math.max(.3,1-lift/h))+')';g.beginPath();g.ellipse(0,2,26*s,5*s,0,0,7);g.fill();
+  const breathe=1+.035*Math.sin(t*3.2);g.translate(0,-lift);g.scale(s,s*breathe);
   g.lineWidth=4;g.strokeStyle='#5a3d2b';
-  const ear=(dx,rot)=>{g.save();g.translate(dx,-70);g.rotate(rot+Math.sin(t*5)*.08);g.fillStyle='#fff6e0';g.beginPath();g.ellipse(0,-22,11,28,0,0,7);g.fill();g.stroke();g.fillStyle='#ffb3c1';g.beginPath();g.ellipse(0,-20,5,19,0,0,7);g.fill();g.restore()};
-  ear(-13,-.18);ear(13,.2);
-  g.fillStyle='#fff6e0';g.beginPath();g.ellipse(0,-28,26,30*squash,0,0,7);g.fill();g.stroke();      // body
-  g.beginPath();g.arc(0,-66,24,0,7);g.fill();g.stroke();                                         // head
-  g.fillStyle='#ffc93c';g.beginPath();g.arc(0,-28,10,0,7);g.fill();g.fillStyle='#5a3d2b';g.font='bold 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('★',0,-28);
-  g.fillStyle='#2b1d14';g.beginPath();g.arc(-8,-68,3.6,0,7);g.arc(8,-68,3.6,0,7);g.fill();
-  g.fillStyle='#fff';g.beginPath();g.arc(-7,-69.5,1.3,0,7);g.arc(9,-69.5,1.3,0,7);g.fill();
+  const ear=(dx,rot,w)=>{g.save();g.translate(dx,-70);g.rotate(rot+w);g.fillStyle='#fff6e0';g.beginPath();g.ellipse(0,-22,11,28,0,0,7);g.fill();g.stroke();g.fillStyle='#ffb3c1';g.beginPath();g.ellipse(0,-20,5,19,0,0,7);g.fill();g.restore()};
+  ear(-13,-.18,.12*Math.sin(t*4.1));ear(13,.2,lift>0?-.35:.1*Math.sin(t*4.1+1.3)); // ears wiggle; flop back while jumping
+  g.fillStyle='#fff6e0';g.beginPath();g.ellipse(0,-28,26,30,0,0,7);g.fill();g.stroke();              // body
+  // waving paw (says hi to the reader every few seconds)
+  const wv=(t%3.2)<1.1?Math.sin((t%3.2)/1.1*Math.PI*3)*.6:0;
+  g.save();g.translate(20,-38);g.rotate(-.9+wv);g.fillStyle='#fff6e0';g.beginPath();g.ellipse(0,-10,7,13,0,0,7);g.fill();g.stroke();g.restore();
+  g.beginPath();g.arc(0,-66,24,0,7);g.fill();g.stroke();                                              // head
+  g.fillStyle='#ffc93c';g.beginPath();g.arc(-4,-28,10,0,7);g.fill();g.fillStyle='#5a3d2b';g.font='bold 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('★',-4,-28);
+  const blink=(t%2.7)<.13;g.fillStyle='#2b1d14';g.strokeStyle='#2b1d14';
+  if(blink){g.lineWidth=3;g.beginPath();g.moveTo(-12,-68);g.lineTo(-4,-68);g.moveTo(4,-68);g.lineTo(12,-68);g.stroke()}
+  else{g.beginPath();g.arc(-8,-68,3.6,0,7);g.arc(8,-68,3.6,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-7,-69.5,1.3,0,7);g.arc(9,-69.5,1.3,0,7);g.fill()}
   g.fillStyle='#ff8fa3';g.beginPath();g.arc(-15,-60,4.5,0,7);g.arc(15,-60,4.5,0,7);g.fill();
   g.fillStyle='#e0607e';g.beginPath();g.ellipse(0,-61,3,2.2,0,0,7);g.fill();
-  g.fillStyle='#fff6e0';g.beginPath();g.ellipse(-13,-2,10,6,0,0,7);g.ellipse(13,-2,10,6,0,0,7);g.fill();g.stroke(); // feet
+  g.strokeStyle='#5a3d2b';g.lineWidth=2.5;g.beginPath();g.arc(0,-57,4,.15*Math.PI,.85*Math.PI);g.stroke();   // smile
+  g.lineWidth=4;g.fillStyle='#fff6e0';g.beginPath();g.ellipse(-13,-2,10,6,0,0,7);g.ellipse(13,-2,10,6,0,0,7);g.fill();g.stroke(); // feet
   g.restore()}
+function sparkle(g,x,y,r,a){g.save();g.globalAlpha=a;g.fillStyle='#ffc93c';for(let k=0;k<5;k++){const an=k*1.2566-1.57;g.beginPath();g.arc(x+Math.cos(an)*r,y+Math.sin(an)*r*.7,2.6+r*.05,0,7);g.fill()}g.restore()}
 /* Yellow highlight behind one line (multiply keeps the ink dark) */
 function drawHighlight(g,X,Y,W,H,alpha){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=alpha;g.fillStyle='#ffe45c';
   const r=Math.min(H/2,18);g.beginPath();g.roundRect?g.roundRect(X,Y,W,H,r):g.rect(X,Y,W,H);g.fill();g.restore()}
@@ -1229,7 +1235,12 @@ async function makeAnim(){
           if(j>=0&&tv<=ra.T[ra.T.length-1][1]+.6){const b=ra.L[j],[t0,t1]=ra.T[j],w=AW*z,dx=(AW-w)/2+dir*.25*(w-AW),dy=(AW-w)/2+(i%3-1)*.2*(w-AW),pd=.012;
             const X=dx+(b.x0-pd)*w,Y=dy+(b.y0-pd)*w,Wd=(b.x1-b.x0+2*pd)*w,Hd=(b.y1-b.y0+2*pd)*w;
             drawHighlight(g,X,Y,Wd,Hd,Math.min(.95,(tv-t0+.05)/.18));
-            const pr=Math.max(0,Math.min(1,(tv-t0)/Math.max(.3,t1-t0)));drawBunny(g,X+12+(Wd-24)*pr,Y+3,Math.max(30,Hd*.9),now)}}
+            const anchor=q=>{const c=ra.L[q];return[dx+(c.x0+Math.min(.06,(c.x1-c.x0)*.18))*w,dy+(c.y0-pd)*w+3,(c.y1-c.y0+2*pd)*w]};
+            const [ax,ay,ah]=anchor(j),bh=Math.max(30,ah*.95),JT=.42,since=tv-t0;let bx=ax,by=ay,lift=0,sc=1;
+            if(j>0&&since<JT){const [px0,py0]=anchor(j-1),u=Math.max(0,since)/JT,e=u*u*(3-2*u);bx=px0+(ax-px0)*e;by=py0+(ay-py0)*e;lift=Math.sin(u*Math.PI)*bh*.75}
+            if(j===0&&since<.35)sc=Math.max(0,since/.35)*(1+.15*Math.sin(Math.max(0,since)/.35*Math.PI));
+            drawBunny(g,bx,by,bh,now,lift,sc);
+            if(since>=JT&&since<JT+.5)sparkle(g,bx,by-bh*1.05,bh*.45*(1+(since-JT)),1-(since-JT)/.5)}}
         if(i>0&&loc<TURN&&imgs[T[i-1].k]){const x=ease(loc/TURN),w=Math.max(0,AW*Math.cos(x*Math.PI/2));const pv=T[i-1],pz=1.07;
           const sh=g.createLinearGradient(w,0,w+60,0);sh.addColorStop(0,'rgba(0,0,0,'+(.35*(1-x))+')');sh.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=sh;g.fillRect(w,0,60,AH);
           if(w>1){g.save();g.beginPath();g.rect(0,0,w,AH);g.clip();g.setTransform(w/AW,0,0,1,0,0);drawCover(g,imgs[pv.k],0,0,AW,pz,((i-1)%2?1:-1)*.25,((i-1)%3-1)*.2);g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(0,0,0,'+(.3*x)+')';g.fillRect(0,0,w,AH);g.restore()}}
