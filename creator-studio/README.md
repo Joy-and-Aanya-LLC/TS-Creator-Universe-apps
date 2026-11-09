@@ -9,7 +9,7 @@ A copy of **Tiny Star Publishing** (the Tiny Star Book Scanner, version 1.0) wit
   No AI and no server are used; it takes about as long as the book takes to read.
 - **Audiobook:** the same step also makes an audio file of the student's voice.
 
-Students can **Save to my device** (share sheet on iPhone/iPad), and the video and audiobook are sent
+Students can save it with **Save Animation Book to my device** on the Publish tab (iPhone/iPad: the share sheet, where they choose Save Video, Files and so on; computer: a Save As window to pick the folder), and the video and audiobook are sent
 automatically to the same Drive folder as the scanner (Town › School › Author), with a row in the Publishing Log.
 Students and parents only see "Sent to Tiny Star!" (no Drive folders or links).
 

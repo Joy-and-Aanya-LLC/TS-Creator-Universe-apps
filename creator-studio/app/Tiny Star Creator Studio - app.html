@@ -317,7 +317,7 @@ function read(){
   <div class="row" style="justify-content:center"><button class="btn btn-green" data-act="rec" ${count()?'':'disabled'}>${I('mic')} Read aloud${recCount()?` (${recCount()} of ${recPages().length})`:''}</button>${ANIM&&ANIM.video?`<button class="btn btn-white" data-act="animwatch">${I('film')} Watch my animation book</button>`:''}</div>
   <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish</button>
   ${DL?`<button class="btn btn-white" data-act="pdf" ${count()?'':'disabled'}>${I('download')} Save PDF to my device</button>`:''}
-  <p class="note">Tiny Star adds the copyright page and ${BOOK.includes('b2')?'two blank pages':'a blank page'} so your book prints correctly.${count()<CH.length?' Pages not scanned yet show as gaps.':''}</p>
+  <button class="btn btn-white" data-act="animsavebook" style="font-size:16px;white-space:nowrap" ${count()?'':'disabled'}>${I('download')} Save Animation Book to my device</button>
   </div>`}
 
 /* ---------- scanner ---------- */
@@ -1186,6 +1186,12 @@ function showAnim(o){if(o)AN=Object.assign(AN||{},o);
 function closeAnim(){if(AN&&AN.stage=='making'&&!confirm('Stop making the animation book?'))return;if(AN&&AN.url)URL.revokeObjectURL(AN.url);AN=null;layer.querySelector('.animsheet')?.remove();document.body.style.overflow='';if(S.screen=='read')render(false)}
 async function saveBlob(b,name){
   const file=new File([b],name,{type:b.type});
+  // Computer: open a "Save as" window so the user picks the folder.
+  if(window.showSaveFilePicker&&!/iPhone|iPad|Android/i.test(navigator.userAgent)){
+    try{const ext='.'+name.split('.').pop();const h=await showSaveFilePicker({suggestedName:name,types:[{description:/^audio/.test(b.type)?'Audiobook':'Animation book',accept:{[b.type||'application/octet-stream']:[ext]}}]});
+      const w=await h.createWritable();await w.write(b);await w.close();toast('Saved!');return}
+    catch(e){if(e&&e.name=='AbortError')return}}
+  // Phone/tablet: the share sheet lets the user choose Save Video, Files, AirDrop, Messages...
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:titleText()});return}}catch(e){if(e&&e.name=='AbortError')return}
   const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Saved to your device')}
 function watchAnim(){if(!ANIM||!ANIM.video)return;AN={stage:'done',video:ANIM.video,audio:ANIM.audio,url:URL.createObjectURL(ANIM.video),drive:''};showAnim()}
@@ -1199,6 +1205,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(act=='animmake')makeAnim();
   if(act=='animclose')closeAnim();
   if(act=='animwatch')watchAnim();
+  if(act=='animsavebook'){if(ANIM&&ANIM.video)saveBlob(ANIM.video,animName('animation book',ANIM.video));else{toast('First read your book aloud, then tap Make my animation book.');openRec()}}
   if(act=='animsave'&&AN&&AN.video)saveBlob(AN.video,animName('animation book',AN.video));
   if(act=='animsaveaudio'&&AN&&AN.audio)saveBlob(AN.audio,animName('audiobook',AN.audio));
   if(act=='animresend'&&AN&&AN.video){AN.drive='sending';showAnim();sendAnim(AN.video,AN.audio)}});
