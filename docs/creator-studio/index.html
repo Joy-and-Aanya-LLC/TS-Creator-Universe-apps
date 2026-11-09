@@ -1122,6 +1122,71 @@ async function recFromFile(input){const f=input.files&&input.files[0];input.valu
   S.rec=S.rec||{};S.rec[k]=blob;await put('rec:'+k,blob);
   const P=recPages();toast(recCount()>=P.length?'Every page is read! Make your animation book.':`${NAME[k]||'Page'} saved`);drawRec()}
 
+/* ---------- read-along: yellow line highlight + Tiny Star bunny ---------- */
+/* Find handwritten/typed text lines on a page. Returns [{y0,y1,x0,x1,w}] in 0..1 page units, or [] for picture pages. */
+function findLines(img){
+  const N=240,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d',{willReadFrequently:true});
+  g.drawImage(img,0,0,N,N);const d=g.getImageData(0,0,N,N).data;
+  const ink=new Uint8Array(N*N);let light=0,colorful=0;
+  for(let i=0,p=0;i<N*N;i++,p+=4){const r=d[p],gg=d[p+1],b=d[p+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),l=(r+gg+b)/3;
+    if(l>215&&mx-mn<40)light++;if(mx-mn>70&&l<215)colorful++;ink[i]=(l<150&&mx-mn<90)?1:0}
+  if(light<N*N*.6||colorful>N*N*.08)return[];               // picture page
+  const m=Math.round(N*.04),rows=new Float32Array(N);
+  for(let y=0;y<N;y++){let s=0;for(let x=m;x<N-m;x++)s+=ink[y*N+x];rows[y]=s}
+  // smooth the row profile; a row is "text" when it has a fair share of the page's ink
+  const sm=new Float32Array(N);for(let y=1;y<N-1;y++)sm[y]=(rows[y-1]+2*rows[y]+rows[y+1])/4;
+  let mx=0;for(let y=0;y<N;y++)if(sm[y]>mx)mx=sm[y];const th=Math.max(2,mx*.16);
+  let bands=[],s=-1;
+  for(let y=m;y<N-m;y++){const on=sm[y]>=th;if(on&&s<0)s=y;if(!on&&s>=0){bands.push([s,y]);s=-1}}if(s>=0)bands.push([s,N-m]);
+  const mg=[];for(const b of bands){const l=mg[mg.length-1];if(l&&b[0]-l[1]<=N*.006)l[1]=b[1];else mg.push(b.slice())}
+  // split bands at deep valleys (handwritten lines often touch)
+  const minH=Math.round(N*.03),split=b=>{const[y0,y1]=b;if(y1-y0<2*minH)return[b];let best=-1,bv=1e9;
+    for(let y=y0+minH;y<=y1-minH;y++)if(sm[y]<bv){bv=sm[y];best=y}
+    let l=0,r=0;for(let y=y0;y<best;y++)l=Math.max(l,sm[y]);for(let y=best;y<y1;y++)r=Math.max(r,sm[y]);
+    return bv<.38*Math.min(l,r)?[...split([y0,best]),...split([best,y1])]:[b]};
+  const sp=[];for(const b of mg)sp.push(...split(b));mg.length=0;mg.push(...sp);
+  // grow each band a little to catch ascenders/descenders, without touching the next one
+  for(let i=0;i<mg.length;i++){const lo=i?mg[i-1][1]:m,hi=i<mg.length-1?mg[i+1][0]:N-m;mg[i][0]=Math.max(lo,mg[i][0]-Math.round(N*.012));mg[i][1]=Math.min(hi,mg[i][1]+Math.round(N*.012))}
+  let out=mg.filter(b=>b[1]-b[0]>=N*.022).map(([y0,y1])=>{let x0=N,x1=0,w=0;for(let y=y0;y<y1;y++)for(let x=m;x<N-m;x++)if(ink[y*N+x]){if(x<x0)x0=x;if(x>x1)x1=x;w++}return{y0:y0/N,y1:y1/N,x0:x0/N,x1:(x1+1)/N,w}});
+  out=out.filter(b=>b.x1-b.x0>.12&&b.w>8);            // drop page numbers and specks
+  const H=out.map(b=>b.y1-b.y0).sort((a,b)=>a-b)[Math.floor(out.length/2)]||0;
+  out=out.filter(b=>b.y1-b.y0<H*2.6);                  // drop drawings that slipped in
+  if(out.length<1||out.length>16)return[];
+  return out}
+/* Tiny Star bunny, standing at (x, y=feet), height h */
+function drawBunny(g,x,y,h,t){
+  const s=h/100;g.save();g.translate(x,y);g.scale(s,s);
+  const hop=Math.abs(Math.sin(t*7))*22, squash=1+.06*Math.cos(t*14);g.translate(0,-hop);
+  g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(0,hop+2,28-hop*.4,6,0,0,7);g.fill();
+  g.lineWidth=4;g.strokeStyle='#5a3d2b';
+  const ear=(dx,rot)=>{g.save();g.translate(dx,-70);g.rotate(rot+Math.sin(t*5)*.08);g.fillStyle='#fff6e0';g.beginPath();g.ellipse(0,-22,11,28,0,0,7);g.fill();g.stroke();g.fillStyle='#ffb3c1';g.beginPath();g.ellipse(0,-20,5,19,0,0,7);g.fill();g.restore()};
+  ear(-13,-.18);ear(13,.2);
+  g.fillStyle='#fff6e0';g.beginPath();g.ellipse(0,-28,26,30*squash,0,0,7);g.fill();g.stroke();      // body
+  g.beginPath();g.arc(0,-66,24,0,7);g.fill();g.stroke();                                         // head
+  g.fillStyle='#ffc93c';g.beginPath();g.arc(0,-28,10,0,7);g.fill();g.fillStyle='#5a3d2b';g.font='bold 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('★',0,-28);
+  g.fillStyle='#2b1d14';g.beginPath();g.arc(-8,-68,3.6,0,7);g.arc(8,-68,3.6,0,7);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(-7,-69.5,1.3,0,7);g.arc(9,-69.5,1.3,0,7);g.fill();
+  g.fillStyle='#ff8fa3';g.beginPath();g.arc(-15,-60,4.5,0,7);g.arc(15,-60,4.5,0,7);g.fill();
+  g.fillStyle='#e0607e';g.beginPath();g.ellipse(0,-61,3,2.2,0,0,7);g.fill();
+  g.fillStyle='#fff6e0';g.beginPath();g.ellipse(-13,-2,10,6,0,0,7);g.ellipse(13,-2,10,6,0,0,7);g.fill();g.stroke(); // feet
+  g.restore()}
+/* Yellow highlight behind one line (multiply keeps the ink dark) */
+function drawHighlight(g,X,Y,W,H,alpha){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=alpha;g.fillStyle='#ffe45c';
+  const r=Math.min(H/2,18);g.beginPath();g.roundRect?g.roundRect(X,Y,W,H,r):g.rect(X,Y,W,H);g.fill();g.restore()}
+
+/* Parts of a recording where the child is speaking: [[t0,t1],...] in seconds */
+function voicedParts(buf){const d=buf.getChannelData(0),sr=buf.sampleRate,F=Math.max(1,Math.round(sr*.02)),n=Math.floor(d.length/F);if(n<3)return[];
+  const e=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j++)s+=d[j]*d[j];e[i]=Math.sqrt(s/F)}
+  const so=Array.from(e).sort((a,b)=>a-b),th=Math.max(.008,so[Math.floor(n*.9)]*.2);
+  let out=[],s=-1;for(let i=0;i<n;i++){const on=e[i]>th;if(on&&s<0)s=i;if(!on&&s>=0){out.push([s*.02,i*.02]);s=-1}}if(s>=0)out.push([s*.02,n*.02]);
+  const mg=[];for(const p of out){const l=mg[mg.length-1];if(l&&p[0]-l[1]<.28)l[1]=p[1];else mg.push(p.slice())}
+  return mg.filter(p=>p[1]-p[0]>=.12)}
+/* When each text line is read: uses the pauses in the voice; if they don't match the lines, shares the speaking time by line length */
+function lineTimes(lines,buf){if(!lines.length||!buf)return null;let segs=voicedParts(buf);if(!segs.length)return null;
+  if(segs.length===lines.length)return segs.map(p=>[p[0],p[1]]);
+  const W=lines.map(b=>Math.max(.05,b.x1-b.x0)),tot=W.reduce((a,b)=>a+b,0),S=segs.reduce((a,p)=>a+p[1]-p[0],0);
+  const at=x=>{let r=x;for(const p of segs){const L=p[1]-p[0];if(r<=L)return p[0]+r;r-=L}return segs[segs.length-1][1]};
+  let acc=0;return W.map(w=>{const a=at(acc/tot*S);acc+=w;return[a,at(acc/tot*S)]})}
 /* ---------- animation maker ---------- */
 const AW=720,AH=720,TURN=.75;
 function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
@@ -1146,6 +1211,7 @@ async function makeAnim(){
   const ctx=new AC();try{await ctx.resume()}catch(_){}
   const bufs=await decodeAll(ctx,P);
   const imgs={};for(const k of P){try{imgs[k]=await loadImg(S.pages[k])}catch(_){}}
+  const RA={};for(const k of P){try{const L=imgs[k]?findLines(imgs[k]):[];const T=lineTimes(L,bufs[k]);if(T)RA[k]={L,T}}catch(_){}}
   // timeline
   const T=[];let t=.4;P.forEach((k,i)=>{const b=bufs[k];const len=b?b.duration+1.1:(i==0?3.2:2.6);const voice=t+(i?TURN*.7:.5);T.push({k,start:t,voice,end:t+Math.max(len,i?TURN+1.4:2)});t=T[i].end});
   const endStart=t,TOTAL=t+3.4;
@@ -1174,6 +1240,11 @@ async function makeAnim(){
       else{let i=T.findIndex(s=>now<s.end);if(i<0)i=T.length-1;const s=T[i],loc=Math.max(0,now-s.start),dur=s.end-s.start;
         const dir=i%2?1:-1,z=1+.07*Math.min(1,loc/dur);
         if(imgs[s.k])drawCover(g,imgs[s.k],0,0,AW,z,dir*.25,(i%3-1)*.2);
+        const ra=RA[s.k];if(ra&&loc>=(i?TURN:0)){const tv=now-s.voice;let j=-1;for(let q=0;q<ra.T.length;q++)if(tv>=ra.T[q][0]-.05)j=q;
+          if(j>=0&&tv<=ra.T[ra.T.length-1][1]+.6){const b=ra.L[j],[t0,t1]=ra.T[j],w=AW*z,dx=(AW-w)/2+dir*.25*(w-AW),dy=(AW-w)/2+(i%3-1)*.2*(w-AW),pd=.012;
+            const X=dx+(b.x0-pd)*w,Y=dy+(b.y0-pd)*w,Wd=(b.x1-b.x0+2*pd)*w,Hd=(b.y1-b.y0+2*pd)*w;
+            drawHighlight(g,X,Y,Wd,Hd,Math.min(.95,(tv-t0+.05)/.18));
+            const pr=Math.max(0,Math.min(1,(tv-t0)/Math.max(.3,t1-t0)));drawBunny(g,X+12+(Wd-24)*pr,Y+3,Math.max(30,Hd*.9),now)}}
         if(i>0&&loc<TURN&&imgs[T[i-1].k]){const x=ease(loc/TURN),w=Math.max(0,AW*Math.cos(x*Math.PI/2));const pv=T[i-1],pz=1.07;
           const sh=g.createLinearGradient(w,0,w+60,0);sh.addColorStop(0,'rgba(0,0,0,'+(.35*(1-x))+')');sh.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=sh;g.fillRect(w,0,60,AH);
           if(w>1){g.save();g.beginPath();g.rect(0,0,w,AH);g.clip();g.setTransform(w/AW,0,0,1,0,0);drawCover(g,imgs[pv.k],0,0,AW,pz,((i-1)%2?1:-1)*.25,((i-1)%3-1)*.2);g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(0,0,0,'+(.3*x)+')';g.fillRect(0,0,w,AH);g.restore()}}
