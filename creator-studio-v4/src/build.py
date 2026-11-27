@@ -30,6 +30,9 @@ rep("const P={home:",
 css='''.mvpage{flex:none;width:min(100%,46vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .mvpage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 .mvchars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.mvbtns{display:flex;gap:10px}.mvbtns .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px;font-size:15px;gap:6px;white-space:nowrap}.mvbtns .btn svg{width:18px;height:18px;flex:none}
+.btn-red{background:#e85d5d;color:#fff;box-shadow:0 4px 0 #b8403f}
+.btn-red:hover{background:#f06a6a}
 .mvchipw{display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.14)}
 .mvx{border:0;background:rgba(255,255,255,.1);color:inherit;padding:0 10px;cursor:pointer;display:flex;align-items:center}
 .mvx svg{width:16px;height:16px}

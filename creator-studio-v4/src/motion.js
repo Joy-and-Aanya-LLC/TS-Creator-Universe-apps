@@ -144,12 +144,12 @@ function drawMove(){
     </div>
     ${L.length?`<div class="mvchars" role="group" aria-label="Characters on this page">${L.map((c,j)=>`<span class="mvchipw"><button class="mvchip${j==MS.sel?' on':''}" data-act="mvsel" data-j="${j}" aria-pressed="${j==MS.sel}">${j+1}. ${MOVE_NAME[c.m]||''}</button><button class="mvx" data-act="mvdel" data-j="${j}" aria-label="Remove character ${j+1}">${I('x')}</button></span>`).join('')}</div>`:''}
     ${sel?`<div class="paper stack" style="gap:8px">
-      <div style="display:flex;align-items:center;gap:8px;justify-content:space-between"><p style="margin:0;font-weight:700">How does character ${MS.sel+1} move?</p><button class="btn btn-ghost btn-sm" data-act="mvdel" style="flex:none">${I('x')} Remove</button></div>
+      <p style="margin:0;font-weight:700">How does character ${MS.sel+1} move?</p>
       <div class="mvmoves">${MOVES.map(m=>`<button class="mvmove${sel.m==m[0]?' on':''}" data-act="mvset" data-m="${m[0]}" aria-pressed="${sel.m==m[0]}"><span aria-hidden="true">${m[1]}</span>${m[2]}</button>`).join('')}</div>
     </div>`:''}
     <div class="paper stack" style="gap:10px">
       <p style="margin:0;font-weight:700">${mvCount()} moving character${mvCount()==1?'':'s'} in your book</p>
-      <button class="btn btn-gold" data-act="mvdone">${I('check')} Finished all pages</button>
+      <div class="mvbtns">${sel?`<button class="btn btn-red" data-act="mvdel">${I('x')} Cancel selection</button>`:''}<button class="btn btn-gold" data-act="mvdone">${I('check')} All pages done</button></div>
       <p class="sub" style="margin:0">Use the arrows to go to the next page. Pages you skip stay still. Draw the loop loosely: only the drawing inside moves, the paper stays.</p>
     </div>
   </div>`;
