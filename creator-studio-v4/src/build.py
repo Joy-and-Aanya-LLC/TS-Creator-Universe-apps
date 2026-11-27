@@ -14,6 +14,7 @@ mrep("if(imgs[s.k])drawCover(g,imgs[s.k],0,0,AW,z,dir*.25,(i%3-1)*.2);",
 mrep("drawCover(g,imgs[pv.k],0,0,AW,pz,","drawCover(g,pageAt(pv.k,imgs[pv.k],now-pv.start-(i>1?TURN:.5)),0,0,AW,pz,")
 mrep('''      <button class="btn btn-gold" data-act="animmake" ''','''      <button class="btn btn-white" data-act="mvopen" ${busy?'disabled':''}>✨ Make characters move${mvCount()?` (${mvCount()})`:''}</button>
       <button class="btn btn-gold" data-act="animmake" ''')
+mrep("const L=imgs[k]?findLines(imgs[k]):[];","const L=imgs[k]?mvNotLines(k,findLines(imgs[k])):[];")
 mod=mod+'\n'+open('motion.js',encoding='utf-8').read()
 def rep(o,n,cnt=1):
     global s

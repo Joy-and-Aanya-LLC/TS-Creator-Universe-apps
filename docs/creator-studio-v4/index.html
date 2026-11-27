@@ -1273,7 +1273,7 @@ async function makeAnim(){
   const imgs={};for(const k of P){try{imgs[k]=await loadImg(S.pages[k])}catch(_){}}
   for(const k of P){try{mvCut(k,imgs[k])}catch(e){console.warn(e)}}
   const BN=await loadBunnies();
-  const RA={};for(const k of P){try{const L=imgs[k]?findLines(imgs[k]):[];const T=lineTimes(L,bufs[k]);if(T)RA[k]={L,T}}catch(_){}}
+  const RA={};for(const k of P){try{const L=imgs[k]?mvNotLines(k,findLines(imgs[k])):[];const T=lineTimes(L,bufs[k]);if(T)RA[k]={L,T}}catch(_){}}
   // timeline
   const T=[];let t=.4;P.forEach((k,i)=>{const b=bufs[k];const len=b?b.duration+1.1:(i==0?3.2:2.6);const voice=t+(i?TURN*.7:.5);T.push({k,start:t,voice,end:t+Math.max(len,i?TURN+1.4:2)});t=T[i].end});
   const endStart=t,TOTAL=t+3.4;
@@ -1441,35 +1441,51 @@ function mvCut(k,img){
   const id=bg.getImageData(0,0,N,N),src=new Uint8ClampedArray(id.data),D=id.data,sp=[];
   for(const mv of list){
     const inP=polyMask(mv.pts,N);
-    let x0=N,y0=N,x1=-1,y1=-1;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(inP[y*N+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-    if(x1<0)continue;
-    x0=Math.max(0,x0-3);y0=Math.max(0,y0-3);x1=Math.min(N-1,x1+3);y1=Math.min(N-1,y1+3);
-    const W=x1-x0+1,H=y1-y0+1,at=(x,y)=>(y*N+x)*4;
+    let lx0=N,ly0=N,lx1=-1,ly1=-1;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(inP[y*N+x]){if(x<lx0)lx0=x;if(x>lx1)lx1=x;if(y<ly0)ly0=y;if(y>ly1)ly1=y}
+    if(lx1<0)continue;
+    // work in the loop's box plus a margin, so bits of the character just outside the loop can join it
+    const mg=Math.round(.35*Math.max(lx1-lx0,ly1-ly0))+3;
+    const x0=Math.max(0,lx0-mg),y0=Math.max(0,ly0-mg),x1=Math.min(N-1,lx1+mg),y1=Math.min(N-1,ly1+mg);
+    const W=x1-x0+1,H=y1-y0+1,at=(x,y)=>(y*N+x)*4,G2=i=>((i/W)|0)*N+(i%W)+y0*N+x0;
     // paper colour = median colour just inside the loop's edge
-    const R=[],G=[],B=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*N+x;if(!inP[i])continue;
+    const R=[],G=[],B=[];for(let y=ly0;y<=ly1;y++)for(let x=lx0;x<=lx1;x++){const i=y*N+x;if(!inP[i])continue;
       if(!(inP[i-1]&&inP[i+1]&&inP[i-N]&&inP[i+N])){const p=at(x,y);R.push(src[p]);G.push(src[p+1]);B.push(src[p+2])}}
     const med=a=>{a.sort((p,q)=>p-q);return a[a.length>>1]||255};const pr=med(R),pg=med(G),pb=med(B);
-    // ink = clearly different from the paper
-    const ink=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const gi=(y+y0)*N+x+x0;if(!inP[gi])continue;const p=gi*4;
-      if(Math.max(Math.abs(src[p]-pr),Math.abs(src[p+1]-pg),Math.abs(src[p+2]-pb))>48)ink[y*W+x]=1}
-    // lines that run out of the loop in another colour (the ground, a table, the sky line) stay on the page
-    {const away=new Uint8Array(W*H),q2=[];let inkN=0;const isInk=gi=>{const p=gi*4;return Math.max(Math.abs(src[p]-pr),Math.abs(src[p+1]-pg),Math.abs(src[p+2]-pb))>48};
-      for(let y=0;y<H;y++)for(let x=0;x<W;x++){const li=y*W+x;if(!ink[li])continue;inkN++;const gi=(y+y0)*N+x+x0;
-        for(const o of [-1,1,-N,N]){const gj=gi+o;if(gj>=0&&gj<N*N&&!inP[gj]&&isInk(gj)){away[li]=1;const p=gi*4;q2.push([li,src[p],src[p+1],src[p+2]]);break}}}
+    const isInk=gi=>{const p=gi*4;return Math.max(Math.abs(src[p]-pr),Math.abs(src[p+1]-pg),Math.abs(src[p+2]-pb))>48};
+    const loop=new Uint8Array(W*H),inkA=new Uint8Array(W*H);for(let i=0;i<W*H;i++){const gi=G2(i);loop[i]=inP[gi];inkA[i]=isInk(gi)?1:0}
+    const reg=loop.slice(),away=new Uint8Array(W*H),q2=[];
+    // flood the ink outside the loop from where it touches the inside; same=colour to match or null
+    const outFlood=(start,same)=>{const seenO=new Set([start]),st=[start];let esc=false;
+      while(st.length){const i=st.pop(),x=i%W,y=(i/W)|0;if(x==0||y==0||x==W-1||y==H-1){esc=true;break}
+        for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const j=(y+dy)*W+x+dx;if(seenO.has(j)||loop[j]||!inkA[j])continue;
+          if(same){const p=G2(j)*4;if(Math.max(Math.abs(src[p]-same[0]),Math.abs(src[p+1]-same[1]),Math.abs(src[p+2]-same[2]))>=70)continue}
+          seenO.add(j);st.push(j)}}
+      if(esc){for(const k of seenO)(same?escS:escN)[k]=1;return null}return seenO};
+    const doneO=new Uint8Array(W*H),escN=new Uint8Array(W*H),escS=new Uint8Array(W*H);
+    for(let i=0;i<W*H;i++){if(!loop[i]||!inkA[i])continue;const x=i%W,y=(i/W)|0;
+      for(const j of [i-1,i+1,i-W,i+W]){const X=j%W,Y=(j/W)|0;if(j<0||j>=W*H||Math.abs(X-x)>1||loop[j]||!inkA[j]||doneO[j])continue;
+        let part=escN[j]?null:outFlood(j,null);
+        if(!part){const p=G2(j)*4;part=escS[j]?null:outFlood(j,[src[p],src[p+1],src[p+2]]);
+          if(!part){const c=G2(i)*4;away[i]=1;q2.push([i,src[c],src[c+1],src[c+2]]);doneO[j]=1;continue}}
+        for(const k of part){reg[k]=1;doneO[k]=1}}}
+    // ink = clearly different from the paper, inside the loop or a bit of the character just outside it
+    const ink=new Uint8Array(W*H);for(let i=0;i<W*H;i++)if(reg[i]&&inkA[i])ink[i]=1;
+    // lines that run far out of the loop (the ground, a table, the sky line) stay on the page
+    {let inkN=0;for(let i=0;i<W*H;i++)inkN+=ink[i];
       while(q2.length){const [li,cr,cg,cb]=q2.pop(),x=li%W,y=(li/W)|0;
         for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const lj=Y*W+X;if(!ink[lj]||away[lj])continue;
-          const r=((Y+y0)*N+X+x0)*4;if(Math.max(Math.abs(src[r]-cr),Math.abs(src[r+1]-cg),Math.abs(src[r+2]-cb))<70){away[lj]=1;q2.push([lj,cr,cg,cb])}}}
-      let n=0;for(let i=0;i<W*H;i++)n+=away[i];
+          const r=G2(lj)*4;if(Math.max(Math.abs(src[r]-cr),Math.abs(src[r+1]-cg),Math.abs(src[r+2]-cb))<70){away[lj]=1;q2.push([lj,cr,cg,cb])}}}
+      let n=0;for(let i=0;i<W*H;i++)n+=away[i]&&ink[i];
       if(inkN-n>Math.max(40,inkN*.05))for(let i=0;i<W*H;i++)if(away[i])ink[i]=0}
     // close tiny gaps in the outline (2px) so the inside of a face moves with it
     const cl=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!ink[y*W+x])continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<W&&Y<H)cl[Y*W+X]=1}}
     // paper reachable from outside the loop stays on the page; what's enclosed by the lines moves
     const seen=new Uint8Array(W*H),q=new Int32Array(W*H);let qh=0,qt=0;
     const seed=(x,y)=>{const i=y*W+x;if(seen[i]||cl[i])return;seen[i]=1;q[qt++]=i};
-    for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(x==0||y==0||x==W-1||y==H-1||!inP[(y+y0)*N+x+x0])seed(x,y)}
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(x==0||y==0||x==W-1||y==H-1||!reg[y*W+x])seed(x,y)}
     while(qh<qt){const i=q[qh++],x=i%W,y=(i/W)|0;if(x>0)seed(x-1,y);if(x<W-1)seed(x+1,y);if(y>0)seed(x,y-1);if(y<H-1)seed(x,y+1)}
     // body = the lines, plus paper fully enclosed by them (like the inside of a face)
-    const body=new Uint8Array(W*H);let cnt=0;for(let i=0;i<W*H;i++){if(inP[(((i/W)|0)+y0)*N+i%W+x0]&&(ink[i]||!seen[i])){body[i]=1;cnt++}}
+    const body=new Uint8Array(W*H);let cnt=0;for(let i=0;i<W*H;i++){if(reg[i]&&(ink[i]||!seen[i])){body[i]=1;cnt++}}
     if(cnt<30)continue;
     // grow 1px for soft edges
     const grown=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!body[y*W+x])continue;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<W&&Y<H)grown[Y*W+X]=1}}
@@ -1512,6 +1528,10 @@ function movePose(m,u,w,h,N){let x=0,y=0,r=0,sx=1,sy=1,piv='foot';const T=Math.P
   return{x,y,r,sx,sy,piv}}
 function drawMover(g,s,u,sc){const P=movePose(s.m,u,s.w,s.h,sc);const px=s.x+s.w/2,py=P.piv=='mid'?s.y+s.h/2:s.y+s.h;
   g.save();g.translate(px+P.x,py+P.y);g.rotate(P.r);g.scale(P.sx,P.sy);g.drawImage(s.c,-s.w/2,P.piv=='mid'?-s.h/2:-s.h);g.restore()}
+/* text lines for the read-along, without the moving characters (a drawing is not a line of words) */
+function mvNotLines(k,L){const C=MVC[k];if(!C||!C.sp.length)return L;const N=C.N;
+  return L.filter(b=>!C.sp.some(s=>{const ox=Math.min(b.x1*N,s.x+s.w)-Math.max(b.x0*N,s.x),oy=Math.min(b.y1*N,s.y+s.h)-Math.max(b.y0*N,s.y);
+    return ox>0&&oy>0&&ox*oy>.4*Math.max(1,(b.x1-b.x0)*(b.y1-b.y0)*N*N)}))}
 /* the page at time t (seconds since its movers start); returns the original image when nothing moves */
 function pageAt(k,img,t){const C=mvCut(k,img);if(!C||!C.sp.length)return img;const g=C.pc.getContext('2d');g.drawImage(C.bg,0,0);
   C.sp.forEach((s,i)=>drawMover(g,s,t-i*.35,C.N));return C.pc}
