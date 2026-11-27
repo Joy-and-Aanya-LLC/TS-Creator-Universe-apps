@@ -12,10 +12,11 @@ mrep("const imgs={};for(const k of P){try{imgs[k]=await loadImg(S.pages[k])}catc
 mrep("if(imgs[s.k])drawCover(g,imgs[s.k],0,0,AW,z,dir*.25,(i%3-1)*.2);",
      "if(imgs[s.k])drawCover(g,pageAt(s.k,imgs[s.k],loc-(i?TURN:.5)),0,0,AW,z,dir*.25,(i%3-1)*.2);")
 mrep("drawCover(g,imgs[pv.k],0,0,AW,pz,","drawCover(g,pageAt(pv.k,imgs[pv.k],now-pv.start-(i>1?TURN:.5)),0,0,AW,pz,")
-mrep('''      <button class="btn btn-gold" data-act="animmake" ''','''      <button class="btn btn-white" data-act="mvopen" ${busy?'disabled':''}>✨ Make characters move${mvCount()?` (${mvCount()})`:''}</button>
-      <button class="btn btn-gold" data-act="animmake" ''')
+mrep('''      <button class="btn btn-gold" data-act="animmake" ${n&&!busy?'':'disabled'}>${I('film')} Make my animation book</button>
+      <p class="sub" style="margin:0">Pages without a recording show for a few seconds with no voice. The animation book also makes an audiobook of your voice.</p>''',
+     '''      <button class="btn btn-gold" data-act="recdone" ${busy?'disabled':''}>${I('check')} Done reading</button>''')
 mrep("const L=imgs[k]?findLines(imgs[k]):[];","const L=imgs[k]?mvNotLines(k,findLines(imgs[k])):[];")
-mod=mod+'\n'+open('motion.js',encoding='utf-8').read()
+mod=mod+'\n'+open('motion.js',encoding='utf-8').read()+'\n'+open('stages.js',encoding='utf-8').read()
 def rep(o,n,cnt=1):
     global s
     c=s.count(o)
@@ -30,6 +31,9 @@ rep("const P={home:",
 css='''.mvpage{flex:none;width:min(100%,46vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .mvpage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 .mvchars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.steptag{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.stepcover{width:min(62%,240px);aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.stepcover img{width:100%;height:100%;object-fit:cover;display:block}
 .mvbtns{display:flex;gap:10px}.mvbtns .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px;font-size:15px;gap:6px;white-space:nowrap}.mvbtns .btn svg{width:18px;height:18px;flex:none}
 .btn-red{background:#e85d5d;color:#fff;box-shadow:0 4px 0 #b8403f}
 .btn-red:hover{background:#f06a6a}
@@ -88,13 +92,9 @@ css='''.mvpage{flex:none;width:min(100%,46vh);aspect-ratio:1;margin:0 auto;backg
 '''
 rep('.kdpbody{display:flex;',css+'.kdpbody{display:flex;')
 # reader button
-rep('''  <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish</button>''',
-'''  <div class="row" style="justify-content:center"><button class="btn btn-green" data-act="rec" ${count()?'':'disabled'}>${I('mic')} Read aloud${recCount()?` (${recCount()} of ${recPages().length})`:''}</button><button class="btn btn-white" data-act="mvopen" ${count()?'':'disabled'}>✨ Make characters move</button>${ANIM&&ANIM.video?`<button class="btn btn-white" data-act="animwatch">${I('film')} Watch my animation book</button>`:''}</div>
-  <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish</button>''')
 # Save Animation Book button under Save PDF; remove the note under the buttons
 rep('''${I('download')} Save PDF to my device</button>`:''}''','''${I('download')} Save PDF to my device</button>`:''}
-  <button class="btn btn-white" data-act="animsavebook" style="font-size:16px;white-space:nowrap" ${count()?'':'disabled'}>${I('download')} Save Animation Book to my device</button>
-  ${ANIM&&ANIM.video?shareRow():''}''')
+  <button class="btn btn-white" data-go="audio">Next: Audio Book ${I('right')}</button>''')
 rep('''  <p class="note">Tiny Star adds the copyright page and ${BOOK.includes('b2')?'two blank pages':'a blank page'} so your book prints correctly.${count()<CH.length?' Pages not scanned yet show as gaps.':''}</p>
 ''','')
 # load recordings + last animation per book
@@ -114,6 +114,15 @@ s=s[:j]+'\n'+mod+s[j:]
 rep("S.rec={};ANIM=all.anim","S.mv={};S.rec={};ANIM=all.anim")
 rep("if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];","if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];")
 rep("pages:{},bp:0,extra:0,rec:{}};ANIM=null;","pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;")
+# three steps: Paper Book, Audio Book, Animation
+rep("const NAV=[['home','Welcome','home'],['map','My Book','map'],['read','Publish','upload']];","const NAV=[['home','Welcome','home'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];")
+rep(".tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))",".tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))")
+rep("({home,map,read,books})[S.screen]()","({home,map,read,books,audio,anim})[S.screen]()")
+rep("""${S.screen==n[0]?'aria-current="page"':''}""","""${(S.screen==='read'?'map':S.screen)==n[0]?'aria-current="page"':''}""")
+rep("return header('Publish')+","return header('Paper Book')+")
+rep('''<div style="text-align:center"><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''','''<div style="text-align:center"><p class="steptag">Step 1 of 3 · Paper Book</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''')
+rep("${I('book')} Read and publish my book","${I('upload')} Publish my paper book")
+s=s.replace("S.screen=='read'","/^(read|audio|anim)$/.test(S.screen)")
 open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
 # web version: same page plus the Google Drive bridge
 shim=open('shim.html',encoding='utf-8').read()

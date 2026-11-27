@@ -184,7 +184,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(act=='mvopen')openMove(Math.min(MV_LAST,Math.max(0,recPages().length-1)));
   if(!MS)return;const k=recPages()[MS.i],L=mvOf(k).slice();
   if(act=='mvclose')closeMove();
-  if(act=='mvdone'){closeMove();if(recPages().length)openRec()}
+  if(act=='mvdone'){closeMove();if(S.screen!='anim')go('anim')}
   if(act=='mvgo'){MS.i=Math.max(0,Math.min(recPages().length-1,MS.i+ +a.dataset.d));MS.sel=mvOf(recPages()[MS.i]).length?0:-1;MS.t0=performance.now();mvLoad();drawMove()}
   if(act=='mvsel'){MS.sel=+a.dataset.j;drawMove()}
   if(act=='mvset'&&L[MS.sel]){L[MS.sel]=Object.assign({},L[MS.sel],{m:a.dataset.m});mvSave(k,L);MS.t0=performance.now();drawMove()}
