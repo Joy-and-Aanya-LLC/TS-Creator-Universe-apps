@@ -1,0 +1,28 @@
+# Tiny Star Creator Studio app version 4
+
+**Test link (version 4, in progress):**
+https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v4/
+
+Version 4 is a copy of version 3 that makes the animation book *more animated*: each character on a page can move on its own.
+
+**Make characters move** (button on the book screen and in Read aloud):
+1. On a page, the child draws a loop around a character with a finger.
+2. The app lifts that character's lines and colours off the page and fills the paper behind it. Lines that run out of the loop in another colour (like the ground) stay on the page.
+3. The child picks a move: Hop, Jump, Sway, Dance, Walk, Fly, Float, Shiver, Grow or Spin. It plays right away.
+4. Up to 6 characters per page. They start one after another, so they don't all move at once.
+5. The animation book video uses the same moves.
+
+Everything runs on the phone: no AI, no server, $0 per book. The moves are saved on the device with the book (`mv:<page>`).
+
+It saves to the same Drive folders and Publishing Log as versions 2 and 3 (same Apps Script link).
+
+**Frozen, do not change:**
+- Version 2 (parents and students): `docs/creator-studio/`
+- Version 3 (phone-size video + share): `docs/creator-studio-v3/`
+
+## Build
+`src/` has `orig.html` (scanner base), `module.js` (Creator Studio v3 features), `motion.js` (v4 moving characters), `shim.html` (web bridge to Apps Script) and `build.py`.
+
+```
+cd creator-studio-v4/src && python3 build.py ../../docs/creator-studio-v4/index.html
+```
