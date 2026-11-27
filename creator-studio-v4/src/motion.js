@@ -121,12 +121,12 @@ function pageAt(k,img,t){const C=mvCut(k,img);if(!C||!C.sp.length)return img;con
   C.sp.forEach((s,i)=>drawMover(g,s,t-i*.35,C.N));return C.pc}
 
 /* ---------- the "Make characters move" screen ---------- */
-let MS=null;
+let MS=null,MV_LAST=0;
 function openMove(i){const P=recPages();if(!P.length){toast('Scan some pages first.');return}
   if(RS)closeRec();
   MS={i:i||0,sel:mvOf(P[i||0]).length?0:-1,pts:null,t0:performance.now(),raf:0,img:null,cv:null};mvLoad();drawMove()}
 function mvLoad(){const k=recPages()[MS.i];MS.img=null;loadImg(S.pages[k]).then(im=>{if(MS&&recPages()[MS.i]===k){MS.img=im}}).catch(()=>{})}
-function closeMove(){if(!MS)return;cancelAnimationFrame(MS.raf);MS=null;layer.querySelector('.mvsheet')?.remove();document.body.style.overflow='';if(S.screen=='read')render(false)}
+function closeMove(){if(!MS)return;MV_LAST=MS.i;cancelAnimationFrame(MS.raf);MS=null;layer.querySelector('.mvsheet')?.remove();document.body.style.overflow='';if(S.screen=='read')render(false)}
 function drawMove(){
   let el=layer.querySelector('.mvsheet');
   if(!el){el=document.createElement('div');el.className='scan mvsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Make characters move');layer.appendChild(el)}
@@ -149,8 +149,8 @@ function drawMove(){
     </div>`:''}
     <div class="paper stack" style="gap:10px">
       <p style="margin:0;font-weight:700">${mvCount()} moving character${mvCount()==1?'':'s'} in your book</p>
-      <button class="btn btn-gold" data-act="mvdone">${I('check')} Done</button>
-      <p class="sub" style="margin:0">Draw the loop loosely. Only the drawing inside moves, the paper stays.</p>
+      <button class="btn btn-gold" data-act="mvdone">${I('check')} Finished all pages</button>
+      <p class="sub" style="margin:0">Use the arrows to go to the next page. Pages you skip stay still. Draw the loop loosely: only the drawing inside moves, the paper stays.</p>
     </div>
   </div>`;
   const rb=el.querySelector('.recbody');if(rb)rb.scrollTop=keep;
@@ -181,7 +181,7 @@ function mvPointer(cv){
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)}
 function inPoly(p,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>p[1])!=(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
-  if(act=='mvopen')openMove(0);
+  if(act=='mvopen')openMove(Math.min(MV_LAST,Math.max(0,recPages().length-1)));
   if(!MS)return;const k=recPages()[MS.i],L=mvOf(k).slice();
   if(act=='mvclose')closeMove();
   if(act=='mvdone'){closeMove();if(recPages().length)openRec()}
