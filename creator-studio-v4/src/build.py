@@ -30,7 +30,11 @@ rep("const P={home:",
 css='''.mvpage{flex:none;width:min(100%,46vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .mvpage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 .mvchars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.mvchip{border:0;border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.14);color:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.mvchipw{display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.14)}
+.mvx{border:0;background:rgba(255,255,255,.1);color:inherit;padding:0 10px;cursor:pointer;display:flex;align-items:center}
+.mvx svg{width:16px;height:16px}
+.mvchipw:has(.mvchip.on) .mvx{background:#e8b32e;color:#1b2559}
+.mvchip{border:0;border-radius:0;padding:7px 10px 7px 12px;background:rgba(255,255,255,.14);color:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .mvchip.on{background:var(--gold);color:#1b2559}
 .mvmoves{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .mvmove{border:2px solid transparent;border-radius:12px;padding:6px 2px;background:#fff;color:#1b2559;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
