@@ -6,72 +6,102 @@
 <title>Creator Passport · Tiny Star</title>
 <meta name="description" content="A young author's Creator Passport in the Tiny Star Creator Universe.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
-:root{--purple:#7B2FBE;--purple-deep:#4A1A78;--ink:#3B1557;--cream:#FFF7E3;--cream-edge:#F2C94C;--gold:#FFD23F;--gold-deep:#E0A800;--sky:#5BC0F8;--grass:#5DBB63;--pink:#FF8FB1;--bg:#2A1B5E}
+:root{--purple:#6A2BB8;--purple-deep:#3E1678;--ink:#3A1260;--cream:#FFF6DC;--gold:#FFD23F;--gold-deep:#E8A500;--gold-line:#F6C63B}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{position:relative;overflow-x:hidden}
-body{background:#06123F;color:var(--ink);font-family:Fredoka,"Baloo 2","Comic Sans MS",system-ui,sans-serif;min-height:100vh}
+body{position:relative;overflow-x:hidden;background:#06123F;color:var(--ink);font-family:"Baloo 2",Fredoka,"Comic Sans MS",system-ui,sans-serif;min-height:100vh}
 .sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:
  radial-gradient(ellipse 60% 40% at 50% 40%,rgba(255,214,120,.10),transparent 70%),
  radial-gradient(ellipse 35% 25% at 95% 16%,rgba(150,90,220,.35),transparent 70%),
- radial-gradient(ellipse 30% 22% at 0% 62%,rgba(120,80,210,.25),transparent 70%),
  radial-gradient(ellipse 70% 40% at 30% 25%,rgba(40,90,200,.35),transparent 70%),
  radial-gradient(ellipse 60% 40% at 80% 75%,rgba(30,80,190,.35),transparent 70%),
  linear-gradient(180deg,#040A2E 0%,#081A55 40%,#0B2470 75%,#12307F 100%)}
 .sky svg{position:absolute;inset:0;width:100%;height:100%}
-.galaxy{position:absolute;top:4%;right:-40px;width:260px;height:150px;border-radius:50%;transform:rotate(-24deg);
- background:radial-gradient(ellipse at center,rgba(255,240,255,.95) 0,rgba(240,170,255,.7) 8%,rgba(190,110,240,.45) 22%,rgba(120,70,220,.25) 45%,transparent 70%);filter:blur(1px)}
-.galaxy::after{content:"";position:absolute;inset:18% 8%;border-radius:50%;border:3px solid rgba(255,200,255,.35);border-left-color:transparent;border-bottom-color:transparent;transform:rotate(30deg)}
+.galaxy{position:absolute;top:3%;right:-40px;width:260px;height:150px;border-radius:50%;transform:rotate(-24deg);background:radial-gradient(ellipse at center,rgba(255,240,255,.95) 0,rgba(240,170,255,.7) 8%,rgba(190,110,240,.45) 22%,rgba(120,70,220,.25) 45%,transparent 70%);filter:blur(1px)}
 .clouds{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;padding-bottom:120px!important;max-width:560px;margin:0 auto;padding:20px 16px 48px}
-.card{background:var(--cream);border:8px solid var(--purple);border-radius:28px;padding:18px 16px 20px;margin-bottom:22px;box-shadow:0 6px 0 var(--purple-deep);position:relative}
-.ribbon{display:block;width:max-content;max-width:100%;margin:-38px auto 14px;background:var(--cream);border:4px solid var(--cream-edge);border-radius:18px;padding:6px 22px;font-size:26px;font-weight:700;color:var(--ink);text-align:center;box-shadow:0 4px 0 var(--gold-deep);line-height:1.15}
-.hero{background:linear-gradient(#7CCBFF,#BDE8FF 70%,#9BDB7E 70%);border-radius:20px;padding:18px 12px 10px;position:relative;overflow:hidden;text-align:center}
-.portrait{width:168px;height:168px;margin:0 auto;border-radius:50%;background:#fff;border:7px solid var(--gold);box-shadow:0 5px 0 var(--gold-deep);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.portrait img,.portrait svg{width:100%;height:100%;object-fit:cover;display:block}
-.name{font-size:34px;font-weight:700;margin:12px 0 2px;color:var(--ink)}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--purple);color:#fff;border-radius:999px;padding:6px 18px;font-weight:600;font-size:19px;box-shadow:0 4px 0 var(--purple-deep);border:3px solid var(--gold)}
-.pill b{color:var(--gold);font-weight:700}
-.fav{margin:14px auto 0;max-width:420px;background:#fff;border:3px solid var(--cream-edge);border-radius:18px;padding:10px 14px;font-size:18px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:center}
-.fav .ic{font-size:26px}
-.stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.sticker{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:15px;font-weight:600}
-.sticker svg{width:76px;height:76px}
-.pill.sm{font-size:22px;padding:2px 16px}
-.sticker .lbl{font-size:14px;color:#6B4B8A}
-.num{color:var(--purple)}
-.fav small{font-size:15px;color:#6B4B8A;font-weight:600;margin-right:4px}
-.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.stamp{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;text-align:center}
-.stamp .disc{width:64px;height:64px;border-radius:50%;border:4px dashed var(--purple);display:flex;align-items:center;justify-content:center;font-size:30px;background:#fff;transform:rotate(-8deg)}
-.stamp.off .disc{border-color:#cdbfdc;filter:grayscale(1);opacity:.45}
-.stamp.off{color:#a798b8}
-.book{border-radius:24px;padding:0 12px 14px;margin-bottom:18px;border:6px solid var(--bc,#F6C443);background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18)}
-.book h3{margin:0 -12px 12px;padding:10px 14px;background:var(--bc,#F6C443);border-radius:16px 16px 0 0;font-size:22px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
-.book h3 img,.book h3 svg{width:44px;height:44px;border-radius:8px;border:3px solid #fff;flex:none;object-fit:cover;background:#fff}
-.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.fmt{appearance:none;border:4px solid var(--fc);background:var(--cream);border-radius:20px;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:var(--ink);box-shadow:0 4px 0 var(--fd)}
-.fmt svg{width:64px;height:64px}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:20px 16px 130px}
+
+/* brand */
+.brand{text-align:center;margin:6px 0 26px}
+.brand h1{margin:0;font-family:"Kaushan Script",Fredoka,system-ui,sans-serif;font-weight:400;font-size:40px;line-height:1.1;color:#FFD86B;text-shadow:0 2px 0 #B7791F,0 0 18px rgba(255,210,90,.55)}
+.brand .band{display:inline-block;margin-top:8px;padding:5px 28px;background:linear-gradient(#FFE7A0,#F4C04E);color:#3B1557;font-family:"Kaushan Script",Fredoka,system-ui,sans-serif;font-size:20px;border-radius:6px;box-shadow:0 3px 0 #B7791F;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.sample{background:var(--gold);color:var(--ink);border-radius:999px;font-weight:800;font-size:14px;padding:3px 14px;display:inline-block}
+
+/* Maya card */
+.mcard{--edge:#1C73DE;--edge-d:#0E4FA8;position:relative;margin:0 0 34px;border:10px solid var(--edge);border-radius:36px;padding:6px;background:#fff;box-shadow:0 7px 0 var(--edge-d),0 14px 30px rgba(0,0,0,.45)}
+.inner{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#2FA8F2 0%,#7FD0FF 48%,#C8EEFF 70%)}
+.scene{position:relative;padding:78px 12px 26px;min-height:300px;display:flex;justify-content:center;align-items:flex-end}
+.rays{position:absolute;left:50%;top:55%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.26) 0 7deg,transparent 7deg 20deg);border-radius:50%;
+ -webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 48%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 48%)}
+.glow{position:absolute;left:50%;top:55%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,210,.95),rgba(255,240,170,.5) 40%,transparent 70%)}
+.cloud{position:absolute;width:90px;height:30px;background:#fff;border-radius:30px;opacity:.95;filter:drop-shadow(0 3px 0 rgba(120,180,230,.35))}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:42px;height:42px;left:14px;top:-20px}.cloud::after{width:32px;height:32px;left:44px;top:-13px}
+.hills{position:absolute;left:-10%;right:-10%;bottom:0;height:90px;background:
+ radial-gradient(ellipse 40% 70% at 15% 100%,#3FAE4A 0 98%,transparent 100%),
+ radial-gradient(ellipse 45% 80% at 85% 100%,#3FAE4A 0 98%,transparent 100%),
+ radial-gradient(ellipse 70% 55% at 50% 100%,#6CCB5A 0 98%,transparent 100%)}
+.hills::after{content:"";position:absolute;left:30%;right:30%;bottom:6px;height:22px;border-radius:50%;background:rgba(80,160,230,.35)}
+.spark{position:absolute;width:30px;height:30px}
+.art{position:relative;z-index:2}
+
+/* arched banner */
+.banner{position:absolute;z-index:4;left:50%;top:12px;transform:translateX(-50%);width:min(92%,400px);height:86px;display:flex;align-items:center;justify-content:center;padding:6px 30px 14px}
+.banner svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.banner h2,.banner h3{position:relative;margin:0;text-align:center;font-weight:800;color:var(--ink);line-height:.95;font-size:31px;letter-spacing:-.3px;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.banner h3{font-size:25px}
+.banner.small h3{font-size:21px}
+
+/* corner badge */
+.badge{position:absolute;z-index:6;left:-22px;top:-24px;width:74px;height:74px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.badge svg{width:100%;height:100%}
+
+/* cream panel */
+.panel{position:relative;z-index:3;margin:-14px 8px 8px;background:var(--cream);border:5px solid var(--gold-line);border-radius:24px;padding:16px 12px 14px;text-align:center;box-shadow:0 4px 0 #E3AE22,inset 0 0 0 3px #fff}
+.lines{position:absolute;top:30%;width:34px;height:40px}
+.lines.l{left:-4px}.lines.r{right:-4px;transform:scaleX(-1)}
+.name{margin:0;font-size:40px;font-weight:800;line-height:1;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#8A45D6,#5E22A8);color:#fff;border-radius:999px;padding:4px 22px 2px;font-weight:800;font-size:22px;box-shadow:0 4px 0 var(--purple-deep),inset 0 2px 0 rgba(255,255,255,.3);margin-top:8px}
+.pill b{color:#FFD83A;font-weight:800}
+.love{margin:12px 0 0;font-size:21px;font-weight:700;color:var(--ink);line-height:1.2}
+.love .h{color:#F0456E}
+
+/* portrait */
+.frame{position:relative;width:200px;height:200px;margin-bottom:6px}
+.frame .seal{position:absolute;inset:0}
+.frame .pic{position:absolute;inset:22px;border-radius:50%;overflow:hidden;background:#fff;border:5px solid #fff;box-shadow:0 0 0 4px var(--gold-deep)}
+.frame .pic img,.frame .pic svg{width:100%;height:100%;object-fit:cover;display:block}
+
+/* stickers */
+.sgrid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;align-items:end}
+.st{display:flex;flex-direction:column;align-items:center}
+.st svg{width:96px;height:96px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
+.st .pill{font-size:26px;padding:2px 18px 0;margin-top:2px}
+.slbl{display:grid;grid-template-columns:repeat(3,1fr);font-size:18px;font-weight:700;color:var(--ink)}
+
+/* books */
+.cover{width:170px;height:170px;border-radius:14px;border:6px solid #fff;object-fit:cover;background:#fff;transform:rotate(-4deg);box-shadow:0 6px 0 rgba(0,0,0,.18),0 10px 18px rgba(0,0,0,.2);display:block}
+.bnum{position:absolute;z-index:6;right:-14px;top:-18px;width:58px;height:58px;border-radius:50%;background:linear-gradient(#8A45D6,#5E22A8);color:#FFD83A;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;border:4px solid #fff;box-shadow:0 4px 0 var(--purple-deep)}
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fmt{appearance:none;border:4px solid var(--fc);background:#fff;border-radius:20px;padding:6px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;color:var(--ink);box-shadow:0 4px 0 var(--fd)}
+.fmt svg{width:62px;height:62px}
 .fmt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--fd)}
 .fmt[disabled]{opacity:.35;cursor:default}
 .fmt:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
-.paper{--fc:#FF8FB1;--fd:#D9668A}.audio{--fc:#5BC0F8;--fd:#2E8FC6}.anim{--fc:#8E5BE8;--fd:#5E33B0}
-.brand{text-align:center;margin:6px 0 30px}
-.brand h1{margin:0;font-family:"Kaushan Script",Fredoka,system-ui,sans-serif;font-weight:400;font-size:40px;line-height:1.1;color:#FFD86B;text-shadow:0 2px 0 #B7791F,0 0 18px rgba(255,210,90,.55)}
-.brand h1 .st{font-family:Fredoka;font-size:34px;vertical-align:4px;margin-right:4px}
-.brand .band{display:inline-block;margin-top:8px;padding:5px 26px;background:linear-gradient(#FFE7A0,#F4C04E);color:#3B1557;font-family:"Kaushan Script",Fredoka,system-ui,sans-serif;font-size:20px;border-radius:6px;box-shadow:0 3px 0 #B7791F;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
-.foot{text-align:center;color:#D9CCF5;font-size:14px;margin-top:8px}
-.foot img{width:44px;height:44px;vertical-align:middle}
-.sample{background:var(--gold);color:var(--ink);border-radius:999px;font-weight:700;font-size:13px;padding:4px 12px;display:inline-block;margin-bottom:12px}
-.player{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--cream);border-top:6px solid var(--purple);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+.paper{--fc:#FF6F9A;--fd:#D3456F}.audio{--fc:#2FA8F2;--fd:#1A7CC0}.anim{--fc:#8A45D6;--fd:#5E22A8}
+
+.foot{text-align:center;color:#D9CCF5;font-size:15px;margin-top:4px;font-weight:600}
+.player{position:fixed;inset:auto 0 0 0;z-index:9;background:var(--cream);border-top:6px solid var(--purple);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
 .player.on{display:block}
 .player .row{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
 .player audio,.player video{width:100%;border-radius:12px;max-height:60vh;background:#000}
 .player button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:24px;cursor:pointer}
 .msg{text-align:center;color:#fff;font-size:20px;padding:60px 10px}
-@media (prefers-reduced-motion:no-preference){.twinkle{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+@media (max-width:380px){.banner h2{font-size:26px}.banner h3{font-size:21px}.banner.small h3{font-size:18px}.name{font-size:34px}.st svg{width:80px;height:80px}.frame{width:176px;height:176px}}
+@media (prefers-reduced-motion:no-preference){.twinkle{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+ .rays{animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
 </style>
 </head>
 <body>
@@ -105,7 +135,7 @@ const STICKERS=[
  ['hand','Feedback',`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 36V16a4 4 0 0 1 8 0v14V10a4 4 0 0 1 8 0v20V12a4 4 0 0 1 8 0v20V20a4 4 0 0 1 8 0v22c0 12-8 19-18 19S16 56 12 48l-6-10a4 4 0 0 1 7-4z" fill="#FFC9A3" stroke="#D98A5A" stroke-width="2.5" stroke-linejoin="round"/>${'FACE'}</svg>`,'33,44,.75']];
 const stickerSvg=s=>s[2].replace('FACE',FACE(...s[3].split(',').map(Number)));
 const SAMPLE_PORTRAIT=`<svg viewBox="0 0 160 160" role="img" aria-label="Self-portrait"><rect width="160" height="160" fill="#FFF7E3"/><path d="M30 160q4-44 50-46 46 2 50 46z" fill="#FF8FB1" stroke="#3B1557" stroke-width="3"/><circle cx="80" cy="74" r="36" fill="#FFD9B8" stroke="#3B1557" stroke-width="3"/><path d="M42 70q4-40 38-38 34-2 38 38-10-18-38-18-28 0-38 18z" fill="#8B5A2B" stroke="#3B1557" stroke-width="3"/><circle cx="67" cy="76" r="4" fill="#3B1557"/><circle cx="93" cy="76" r="4" fill="#3B1557"/><path d="M68 90q12 10 24 0" stroke="#3B1557" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="58" cy="88" r="5" fill="#FF8FB1" opacity=".7"/><circle cx="102" cy="88" r="5" fill="#FF8FB1" opacity=".7"/><path d="M118 40l4 8 8 2-8 3-4 8-4-8-8-3 8-2z" fill="#FFD23F"/></svg>`;
-const SAMPLE_COVER=(c1,c2,emoji)=>`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" fill="${c1}"/><circle cx="46" cy="14" r="8" fill="${c2}"/><text x="30" y="44" font-size="30" text-anchor="middle">${emoji}</text></svg>`)}`;
+const SAMPLE_COVER=(c1,c2,emoji)=>`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" fill="${c1}"/><circle cx="46" cy="14" r="8" fill="${c2}"/><text x="30" y="46" font-size="32" text-anchor="middle">${emoji}</text></svg>`)}`;
 const SAMPLE={slug:'sample',first_name:'Mira',last_initial:'C',age:8,favorite_thing:'drawing cats',portrait:'sample-portrait.jpg',sample:true,stickers:{star:46,flower:6,hand:12},
   books:[{title:'Bunny Goes to Space',banner_color:'#7CCBFF',cover:SAMPLE_COVER('#2A1B5E','#FFD23F','🐰'),formats:[{kind:'paper'},{kind:'audio'},{kind:'animation'}]},
          {title:'The Rainbow Cat',banner_color:'#FFD23F',cover:SAMPLE_COVER('#FFF0B3','#FF8FB1','🐱'),formats:[{kind:'paper'},{kind:'audio'}]}]};
@@ -122,34 +152,68 @@ async function loadPassport(){
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* ---------- Maya card pieces ---------- */
+const SPARK=(fill='#FFE14D')=>`<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.2-3 3-1.2 11 0 3 1.2 1.2 3 0 11-1.2 3-3 1.2-11 0-3-1.2-1.2-3 0-11z" fill="${fill}" stroke="#E8A500" stroke-width="1"/></svg>`;
+const LINES=`<svg class="lines" viewBox="0 0 34 40" aria-hidden="true"><g stroke="#FFC21A" stroke-width="5" stroke-linecap="round"><path d="M6 6l10 8"/><path d="M3 20h12"/><path d="M6 34l10-8"/></g></svg>`;
+function sealPath(R,r,n,cx,cy){let d='';for(let i=0;i<=n*8;i++){const t=i/(n*8)*Math.PI*2,rr=R+r*Math.cos(n*t);d+=(i?'L':'M')+(cx+rr*Math.cos(t)).toFixed(1)+' '+(cy+rr*Math.sin(t)).toFixed(1)}return d+'Z'}
+const BADGE=icon=>`<div class="badge" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="${sealPath(34,4,12,40,40)}" fill="#FFD23F" stroke="#5E22A8" stroke-width="3.5" stroke-linejoin="round"/><circle cx="40" cy="40" r="24" fill="#FFE57A"/>${icon}</svg></div>`;
+const B_STAR=`<path d="M40 22l5.3 10.8 11.9 1.7-8.6 8.4 2 11.8L40 49.1l-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z" fill="#8A45D6" stroke="#5E22A8" stroke-width="2" stroke-linejoin="round"/>`;
+const B_HEART=`<path d="M40 56C26 46 22 40 22 34a8.5 8.5 0 0 1 18-4 8.5 8.5 0 0 1 18 4c0 6-4 12-18 22z" fill="#F0456E" stroke="#5E22A8" stroke-width="2.5"/>`;
+const B_BOOK=`<path d="M22 30q9-5 18 1v24q-9-6-18-1z" fill="#8A45D6" stroke="#5E22A8" stroke-width="2"/><path d="M58 30q-9-5-18 1v24q9-6 18-1z" fill="#B07BEA" stroke="#5E22A8" stroke-width="2"/>`;
+const BANNER=(text,tag='h2',cls='')=>`<div class="banner ${cls}"><svg viewBox="0 0 400 86" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M6 30 L34 26 L26 48 L34 72 L4 70 L16 50z" fill="#F2C94C" stroke="#C98E12" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M394 30 L366 26 L374 48 L366 72 L396 70 L384 50z" fill="#F2C94C" stroke="#C98E12" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M26 22 Q200 -14 374 22 L374 66 Q200 34 26 66 Z" fill="#FFF3CF" stroke="#F2B71E" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M38 28 Q200 -4 362 28" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></svg><${tag}>${text}</${tag}></div>`;
+const SCENE=(inner,{rays=true,hills=true,sparks=4}={})=>`<div class="scene">
+  ${rays?'<div class="rays"></div><div class="glow"></div>':''}
+  <div class="cloud" style="left:-18px;top:150px;transform:scale(.8)"></div><div class="cloud" style="right:-20px;top:120px;transform:scale(.9)"></div>
+  ${hills?'<div class="hills"></div>':''}
+  ${[[8,96,1],[84,104,.8],[14,58,.6],[78,62,.7]].slice(0,sparks).map(([x,y,s])=>`<div class="spark twinkle" style="left:${x}%;top:${y}px;transform:scale(${s})">${SPARK()}</div>`).join('')}
+  <div class="art">${inner}</div></div>`;
+const shade=(hex,f)=>{const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return '#0E4FA8';const n=parseInt(m[1],16);return '#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*f).toString(16).padStart(2,'0')).join('')};
+
 /* ---------- page ---------- */
 function render(p){
   document.title=`${p.first_name} ${p.last_initial}. · Creator Passport · Tiny Star`;
   const NAMES={paper:'Paper',audio:'Audio',animation:'Animation'},CLS={paper:'paper',audio:'audio',animation:'anim'};
+  const seal=sealPath(96,5,16,100,100);
+  const portrait=p.portrait?`<img src="${esc(p.portrait)}" alt="${esc(p.first_name)}'s self-portrait">`:SAMPLE_PORTRAIT;
+  const stickerCard=`<section class="mcard" style="--edge:#8A3FD1;--edge-d:#5A1E9A" aria-label="My stickers">
+    ${BADGE(B_HEART)}
+    <div class="inner" style="background:linear-gradient(180deg,#FFB347 0%,#FFD45C 45%,#FFF0A8 75%)">
+      ${BANNER('My Stickers')}
+      <div class="scene" style="min-height:230px;padding-bottom:22px">
+        <div class="rays" style="top:62%"></div><div class="glow" style="top:62%"></div>
+        ${[[6,90,.9],[86,96,.8]].map(([x,y,s])=>`<div class="spark twinkle" style="left:${x}%;top:${y}px;transform:scale(${s})">${SPARK('#fff')}</div>`).join('')}
+        <div class="sgrid">${STICKERS.map(st=>`<div class="st bob">${stickerSvg(st)}<span class="pill"><b>${(p.stickers||{})[st[0]]||0}</b></span></div>`).join('')}</div>
+      </div>
+      <div class="panel">${LINES.replace('lines','lines l')}${LINES.replace('lines','lines r')}<div class="slbl">${STICKERS.map(st=>`<span>${st[1]}</span>`).join('')}</div></div>
+    </div></section>`;
+  const bookCard=(b,bi)=>{const c=b.banner_color||'#FFD23F';return `<section class="mcard" style="--edge:${esc(c)};--edge-d:${shade(c,.72)}" aria-label="Book ${bi+1}: ${esc(b.title)}">
+    ${BADGE(B_BOOK)}<div class="bnum">${bi+1}</div>
+    <div class="inner">
+      ${BANNER(esc(b.title),'h3',b.title.length>22?'small':'')}
+      ${SCENE(b.cover?`<img class="cover" src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}">`:'',{sparks:4})}
+      <div class="panel"><div class="formats">${['paper','audio','animation'].map(k=>{const f=b.formats.find(x=>x.kind===k);
+        return `<button type="button" class="fmt ${CLS[k]}" data-b="${bi}" data-k="${k}" ${f?'':'disabled'} aria-label="${NAMES[k]} book: ${esc(b.title)}${f?'':' (coming soon)'}">${ICON[k]}${NAMES[k]}</button>`}).join('')}</div></div>
+    </div></section>`};
   document.getElementById('app').innerHTML=`
-  <header class="brand"><h1><span class="st" aria-hidden="true">⭐</span>Tiny Star Creator Universe</h1><span class="band">Creativity to Confidence</span></header>
-  ${p.sample?'<div style="text-align:center"><span class="sample">Sample passport</span></div>':''}
-  <section class="card" style="margin-top:28px">
-    <h1 class="ribbon">Creator Passport</h1>
-    <div class="hero">
-      <div class="portrait bob">${p.portrait?`<img src="${esc(p.portrait)}" alt="${esc(p.first_name)}'s self-portrait">`:SAMPLE_PORTRAIT}</div>
-      <p class="name">${esc(p.first_name)} ${esc(p.last_initial)}.</p>
-      <span class="pill">Young Author${p.age?` · Age <b>${esc(p.age)}</b>`:''}</span>
-    </div>
-    ${p.favorite_thing?`<p class="fav"><span class="ic" aria-hidden="true">💛</span><span><small>I love</small> ${esc(p.favorite_thing)}</span></p>`:''}
-  </section>
-  <section class="card" aria-label="My stickers">
-    <h2 class="ribbon" style="font-size:22px">My Stickers</h2>
-    <div class="stickers">${STICKERS.map(st=>`<div class="sticker">${stickerSvg(st)}<span class="pill sm"><b>${(p.stickers||{})[st[0]]||0}</b></span><span class="lbl">${st[1]}</span></div>`).join('')}</div>
-  </section>
-  <section class="card" aria-label="My creations">
-    <h2 class="ribbon" style="font-size:22px">My Creations</h2>
-    ${p.books.length?p.books.map((b,bi)=>`<article class="book" style="--bc:${esc(b.banner_color||'#FFD23F')}">
-      <h3>${b.cover?`<img src="${esc(b.cover)}" alt="">`:''}<span><span class="num">${bi+1}.</span> ${esc(b.title)}</span></h3>
-      <div class="formats">${['paper','audio','animation'].map(k=>{const f=b.formats.find(x=>x.kind===k);
-        return `<button type="button" class="fmt ${CLS[k]}" data-b="${bi}" data-k="${k}" ${f?'':'disabled'} aria-label="${NAMES[k]} book: ${esc(b.title)}${f?'':' (coming soon)'}">${ICON[k]}${NAMES[k]}</button>`}).join('')}</div>
-    </article>`).join(''):'<p style="text-align:center;font-size:18px">Books are coming soon! 🌟</p>'}
-  </section>
+  <header class="brand"><h1>Tiny Star Creator Universe</h1><span class="band">Creativity to Confidence</span>
+    ${p.sample?'<div style="margin-top:12px"><span class="sample">Sample passport</span></div>':''}</header>
+  <section class="mcard" aria-label="Creator Passport">
+    ${BADGE(B_STAR)}
+    <div class="inner">
+      ${BANNER('Creator Passport')}
+      ${SCENE(`<div class="frame bob"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><path d="${seal}" fill="#FFD23F" stroke="#E8A500" stroke-width="4" stroke-linejoin="round"/></svg><div class="pic">${portrait}</div></div>`)}
+      <div class="panel">${LINES.replace('lines','lines l')}${LINES.replace('lines','lines r')}
+        <p class="name">${esc(p.first_name)} ${esc(p.last_initial)}.</p>
+        <span class="pill">Young Author${p.age?` · <b>${esc(p.age)}</b>`:''}</span>
+        ${p.favorite_thing?`<p class="love"><span class="h" aria-hidden="true">♥</span> I love ${esc(p.favorite_thing)}</p>`:''}
+      </div>
+    </div></section>
+  ${stickerCard}
+  ${p.books.length?p.books.map(bookCard).join(''):`<section class="mcard"><div class="inner">${BANNER('My Creations')}${SCENE('<p style="font-size:22px;font-weight:800;margin:0 0 30px">Books coming soon!</p>')}</div></section>`}
   <p class="foot">⭐ Tiny Star Creator Universe ⭐</p>`;
   document.querySelectorAll('.fmt').forEach(btn=>btn.addEventListener('click',()=>{const b=p.books[+btn.dataset.b],f=b.formats.find(x=>x.kind===btn.dataset.k);open(f,b)}));
 }
