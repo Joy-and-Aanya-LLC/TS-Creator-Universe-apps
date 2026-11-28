@@ -15,3 +15,9 @@ Decisions (Nov 27, 2026): Supabase for logins, database and files; the **parent*
 - Creator Studio saves each book (paper, audio, animation) into the child's account.
 - Tiny Star review screen to approve books.
 - Private Author Dashboard (readers, income, payment history) from `my_book_totals` and `royalty_entries`.
+
+## Storage plan (decided Nov 27, 2026: keep storage small and cheap)
+- **Supabase Storage** holds only web-sized files: page images (compressed JPEG, about 4–12 MB a book), self-portraits and covers (under 1 MB), audiobooks as **MP3** (about 2–3 MB a book; the app's WAV must be converted before upload). About 10–15 MB a book, so the Pro plan's 100 GB holds roughly 7,000–10,000 books; extra storage is $0.0213/GB/month.
+- **Print PDFs** stay in Google Drive / KDP, not in Supabase.
+- **Animation videos** go to a video service (e.g. Bunny Stream or Cloudflare Stream), billed by storage and minutes watched, not to Supabase.
+- If the library grows far past 10,000 books, move all large files to cheaper object storage (e.g. Cloudflare R2) and keep Supabase for logins and the database only. File paths are stored as text, so this move needs no database redesign.
