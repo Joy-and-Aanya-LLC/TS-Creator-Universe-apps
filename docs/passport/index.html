@@ -116,7 +116,7 @@ const kid=new URLSearchParams(location.search).get('kid');
 const fileUrl=(bucket,p)=>p?`${CFG.supabaseUrl}/storage/v1/object/public/${bucket}/${p.split('/').map(encodeURIComponent).join('/')}`:'';
 async function loadPassport(){
   if(!CFG.supabaseUrl||!CFG.supabaseAnonKey||!kid||kid==='sample')return SAMPLE;
-  const r=await fetch(`${CFG.supabaseUrl}/rest/v1/public_passports?slug=eq.${encodeURIComponent(kid)}&select=*`,{headers:{apikey:CFG.supabaseAnonKey,Authorization:`Bearer ${CFG.supabaseAnonKey}`}});
+  const r=await fetch(`${CFG.supabaseUrl}/rest/v1/public_passports?slug=eq.${encodeURIComponent(kid)}&select=*`,{headers:{apikey:CFG.supabaseAnonKey}});
   if(!r.ok)throw new Error('load');const rows=await r.json();if(!rows.length)return null;
   const p=rows[0];return {...p,portrait:fileUrl('portraits',p.portrait_path),books:(p.books||[]).map(b=>({...b,cover:fileUrl('covers',b.cover_path),formats:(b.formats||[]).map(f=>({...f,url:fileUrl('book-files',f.file_path)}))}))};
 }
