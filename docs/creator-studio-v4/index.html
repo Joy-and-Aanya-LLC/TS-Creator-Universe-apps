@@ -333,7 +333,7 @@ ${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost
 
 function map(){
   const nk=nextKey();
-  return header('My Book')+`<div class="paper stack"><div><h2>${esc(titleText())}</h2><p class="sub">Tap any page to scan it. You can scan in any order and rescan anytime.</p></div>${prog()}<button class="btn btn-white btn-sm" data-act="pdfimport">${I('upload')} A PDF of the whole book</button>
+  return header('Paper Book')+`<p class="steptag" style="text-align:center">Step 1 of 3 · Paper Book</p><div class="paper stack"><div><h2>${esc(titleText())}</h2><p class="sub">Tap any page to scan it. You can scan in any order and rescan anytime.</p></div>${prog()}<button class="btn btn-white btn-sm" data-act="pdfimport">${I('upload')} A PDF of the whole book</button>
   <div class="map">
     <span class="cap">Cover</span>${ORDER.slice(0,3).map(spread).join('')}
     <span class="cap">Story</span>${ORDER.slice(3,12).map(spread).join('')}
@@ -341,7 +341,13 @@ function map(){
     <div class="row" style="justify-content:center;gap:8px">${EXTRA.length<2?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} Add a page (like "The End")</button>`:''}${EXTRA.length?`<button class="btn btn-sm" style="color:#b3261e" data-act="delx">Remove ${NAME[EXTRA[EXTRA.length-1]].toLowerCase()}</button>`:''}</div>
     <p class="note" style="color:var(--ink-soft)">Extra pages go after the story, before the author page.</p>
     <div class="legend"><span><i class="sw" style="background:var(--green)"></i>Scanned</span><span><i class="sw" style="border:3px solid var(--green)"></i>Next</span><span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span><span><i class="sw" style="background:var(--grey-page)"></i>Added by Tiny Star</span></div>
-  </div></div>`}
+  </div></div>
+  <div class="paper stack" style="gap:10px;margin-top:16px">
+    <p style="margin:0;font-weight:700">${count()} of ${CH.length} pages scanned</p>
+    <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish my paper book</button>
+    <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="read" ${count()?'':'disabled'}>${I('book')} See my book</button>${DL?`<button class="btn btn-white btn-sm" style="flex:1" data-act="pdf" ${count()?'':'disabled'}>${I('download')} Save PDF</button>`:''}</div>
+  </div>
+  <button class="btn btn-white" data-go="audio" style="margin:16px auto 0;display:flex">Next: Audio Book ${I('right')}</button>`}
 function spread(p){return `<div class="spread">${p.map((k,j)=>{if(!k)return '<div></div>';const side=j?'R':'L';
   if(['cp','b1','b2'].includes(k))return `<div class="tile ${side} t-ts">${k=='cp'?'<span style="font-size:20px">&copy;</span>Copyright':'Blank'}<small>Tiny Star</small></div>`;
   const im=S.pages[k];const lab=STORY.includes(k)?`${k.slice(1)}<br>${k[0]=='w'?'write':'draw'}`:k[0]=='x'?`Extra<br><small>like The End</small>`:NAME[k];

@@ -120,6 +120,18 @@ rep(".tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-column
 rep("({home,map,read,books})[S.screen]()","({home,map,read,books,audio,anim})[S.screen]()")
 rep("""${S.screen==n[0]?'aria-current="page"':''}""","""${(S.screen==='read'?'map':S.screen)==n[0]?'aria-current="page"':''}""")
 rep("return header('Publish')+","return header('Paper Book')+")
+# Paper Book step = the book map, with Publish right there
+rep("""  return header('My Book')+`<div class="paper stack"><div><h2>${esc(titleText())}</h2>""","""  return header('Paper Book')+`<p class="steptag" style="text-align:center">Step 1 of 3 · Paper Book</p><div class="paper stack"><div><h2>${esc(titleText())}</h2>""")
+rep("""    <div class="legend"><span><i class="sw" style="background:var(--green)"></i>Scanned</span><span><i class="sw" style="border:3px solid var(--green)"></i>Next</span><span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span><span><i class="sw" style="background:var(--grey-page)"></i>Added by Tiny Star</span></div>
+  </div></div>`}""","""    <div class="legend"><span><i class="sw" style="background:var(--green)"></i>Scanned</span><span><i class="sw" style="border:3px solid var(--green)"></i>Next</span><span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span><span><i class="sw" style="background:var(--grey-page)"></i>Added by Tiny Star</span></div>
+  </div></div>
+  <div class="paper stack" style="gap:10px;margin-top:16px">
+    <p style="margin:0;font-weight:700">${count()} of ${CH.length} pages scanned</p>
+    <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish my paper book</button>
+    <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="read" ${count()?'':'disabled'}>${I('book')} See my book</button>${DL?`<button class="btn btn-white btn-sm" style="flex:1" data-act="pdf" ${count()?'':'disabled'}>${I('download')} Save PDF</button>`:''}</div>
+  </div>
+  <button class="btn btn-white" data-go="audio" style="margin:16px auto 0;display:flex">Next: Audio Book ${I('right')}</button>`}""")
+
 rep('''<div style="text-align:center"><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''','''<div style="text-align:center"><p class="steptag">Step 1 of 3 · Paper Book</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''')
 rep("${I('book')} Read and publish my book","${I('upload')} Publish my paper book")
 s=s.replace("S.screen=='read'","/^(read|audio|anim)$/.test(S.screen)")
