@@ -16,6 +16,28 @@ mrep('''      <button class="btn btn-gold" data-act="animmake" ${n&&!busy?'':'di
       <p class="sub" style="margin:0">Pages without a recording show for a few seconds with no voice. The animation book also makes an audiobook of your voice.</p>''',
      '''      <button class="btn btn-gold" data-act="recdone" ${busy?'disabled':''}>${I('check')} Done reading</button>''')
 mrep("const L=imgs[k]?findLines(imgs[k]):[];","const L=imgs[k]?mvNotLines(k,findLines(imgs[k])):[];")
+# 50-second sample made in the same pass as the full animation book
+mrep("const dest=ctx.createMediaStreamDestination();const sw=swooshBuf(ctx);",
+     "const dest=ctx.createMediaStreamDestination();const sw=swooshBuf(ctx);const mix=ctx.createGain();mix.connect(dest);const SAMPLE=50,doSample=TOTAL>SAMPLE+2;const dest2=ctx.createMediaStreamDestination();const sg=ctx.createGain();mix.connect(sg);sg.connect(dest2);")
+mrep("src.connect(gn).connect(dest);src.start(t0+s.voice)","src.connect(gn).connect(mix);src.start(t0+s.voice)")
+mrep("n.connect(gn).connect(dest);n.start(t0+s.start)","n.connect(gn).connect(mix);n.start(t0+s.start)")
+mrep("const vDone=new Promise(r=>vr.onstop=r),aDone=ar?new Promise(r=>ar.onstop=r):Promise.resolve();",
+     "const vDone=new Promise(r=>vr.onstop=r),aDone=ar?new Promise(r=>ar.onstop=r):Promise.resolve();\n  const cv2=document.createElement('canvas');cv2.width=VW;cv2.height=VH;const G2=cv2.getContext('2d');let sr=null,sDone=Promise.resolve(),sc=[],sampling=false;\n  if(doSample){try{const vs2=cv2.captureStream(30);sr=new MediaRecorder(new MediaStream([...vs2.getVideoTracks(),...dest2.stream.getAudioTracks()]),{mimeType:vmime,videoBitsPerSecond:2500000,audioBitsPerSecond:96000});sr.ondataavailable=e=>{if(e.data&&e.data.size)sc.push(e.data)};sDone=new Promise(r=>sr.onstop=()=>{vs2.getTracks().forEach(x=>x.stop());r()})}catch(_){sr=null}}")
+mrep("vr.start(1000);if(ar)ar.start(1000);","vr.start(1000);if(ar)ar.start(1000);if(sr){G2.drawImage(cv,0,0);try{sr.start(1000);sampling=true}catch(_){sr=null}}")
+mrep("const t0=ctx.currentTime+.15;","const t0=ctx.currentTime+.15;if(sr){sg.gain.setValueAtTime(1,t0+SAMPLE-4);sg.gain.linearRampToValueAtTime(0,t0+SAMPLE-1)}")
+mrep("      if(AN){const p=Math.min(99,Math.round(100*now/TOTAL));","      if(sampling){G2.drawImage(cv,0,0);if(now>=SAMPLE-3)sampleCard(G2,now-(SAMPLE-3),VW,VH);if(now>=SAMPLE){sampling=false;try{sr.stop()}catch(_){}}}\n      if(AN){const p=Math.min(99,Math.round(100*now/TOTAL));")
+mrep("if(!AN){try{vr.stop();ar&&ar.stop()}catch(_){}ctx.close();return}","if(!AN){try{vr.stop();ar&&ar.stop();if(sampling)sr.stop()}catch(_){}ctx.close();return}")
+mrep("vr.stop();if(ar)ar.stop();await Promise.all([vDone,aDone]);","vr.stop();if(ar)ar.stop();if(sampling){sampling=false;try{sr.stop()}catch(_){}}await Promise.all([vDone,aDone,sDone]);")
+mrep("ANIM={video,audio};put('anim',{video,audio,at:Date.now()});","const sample=sr&&sc.length?new Blob(sc,{type:(sr.mimeType||vmime).split(';')[0]}):null;\n  ANIM={video,audio,sample};put('anim',{video,audio,sample,at:Date.now()});")
+mrep("AN={stage:'done',video,audio,url:URL.createObjectURL(video),drive:isGS()?'sending':''};showAnim();\n  if(isGS())sendAnim(video,audio)}",
+     "AN={stage:'done',video,audio,sample,url:URL.createObjectURL(video),drive:isGS()?'sending':''};showAnim();\n  if(isGS())sendAnim(video,audio,sample)}")
+mrep("async function sendAnim(video,audio){","async function sendAnim(video,audio,sample){")
+mrep("for(const [b,kind] of [[audio,'audiobook'],[video,'animation book']]){","for(const [b,kind] of [[audio,'audiobook'],[video,'animation book'],[sample,'animation sample (50s)']]){")
+mrep("saved.push(kind=='audiobook'?'Audiobook':'Animation book')}","saved.push(kind=='audiobook'?'Audiobook':kind=='animation book'?'Animation book':'Animation sample (50s)')}")
+mrep("sendAnim(AN.video,AN.audio)","sendAnim(AN.video,AN.audio,AN.sample)")
+mrep("if(act=='animshare'){const v=(AN&&AN.video)||(ANIM&&ANIM.video);","if(act=='animshare'){const v=(AN&&(AN.sample||AN.video))||(ANIM&&(ANIM.sample||ANIM.video));")
+mrep("async function shareAnim(b,to){if(!b)return;const so=SOCIAL[to]||{},name=animName('animation book',b)","async function shareAnim(b,to){if(!b)return;const so=SOCIAL[to]||{},name=animName((ANIM&&b===ANIM.sample)||(AN&&b===AN.sample)?'animation sample':'animation book',b)")
+mrep('<p class="sharettl">Share my animation book</p>','<p class="sharettl">${(ANIM&&ANIM.sample)||(AN&&AN.sample)?"Share my 50-second sample":"Share my animation book"}</p>')
 mod=mod+'\n'+open('motion.js',encoding='utf-8').read()+'\n'+open('stages.js',encoding='utf-8').read()
 def rep(o,n,cnt=1):
     global s

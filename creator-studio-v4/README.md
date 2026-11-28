@@ -8,7 +8,7 @@ Version 4 is a copy of version 3 that makes the animation book *more animated*: 
 The app is in three steps (tabs at the bottom):
 1. **Paper Book**: scan the pages, then Publish (and Save PDF).
 2. **Audio Book**: read each page aloud, make the audiobook (one WAV file), save it or Publish it to Tiny Star.
-3. **Animation**: choose moving characters, make the animation book, save it or share it.
+3. **Animation**: choose moving characters, make the animation book, save it or share it. The same pass also makes a **50-second sample** (the first 47 seconds plus a 3-second "Watch the whole book!" card, voice fading out) for the Tiny Star YouTube channel; the full book is for the Tiny Star Creator Universe website. Publish sends both to Tiny Star; Share buttons share the sample. Books under 52 seconds have no separate sample.
 
 **Make characters move** (button on the book screen and in Read aloud):
 1. On a page, the child draws a loop around a character with a finger.

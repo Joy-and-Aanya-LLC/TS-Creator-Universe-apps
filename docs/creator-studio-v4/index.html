@@ -1288,20 +1288,22 @@ async function makeAnim(){
   const T=[];let t=.4;P.forEach((k,i)=>{const b=bufs[k];const len=b?b.duration+1.1:(i==0?3.2:2.6);const voice=t+(i?TURN*.7:.5);T.push({k,start:t,voice,end:t+Math.max(len,i?TURN+1.4:2)});t=T[i].end});
   const endStart=t,TOTAL=t+3.4;
   // audio graph -> one stream for the video, one recorder for the audiobook
-  const dest=ctx.createMediaStreamDestination();const sw=swooshBuf(ctx);
+  const dest=ctx.createMediaStreamDestination();const sw=swooshBuf(ctx);const mix=ctx.createGain();mix.connect(dest);const SAMPLE=50,doSample=TOTAL>SAMPLE+2;const dest2=ctx.createMediaStreamDestination();const sg=ctx.createGain();mix.connect(sg);sg.connect(dest2);
   const vs=cv.captureStream(30);
   const stream=new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()]);
   let vr,ar;try{vr=new MediaRecorder(stream,{mimeType:vmime,videoBitsPerSecond:2500000,audioBitsPerSecond:96000})}catch(e){showAnim({err:'The video recorder could not start on this phone.'});ctx.close();return}
   try{ar=amime?new MediaRecorder(dest.stream,{mimeType:amime,audioBitsPerSecond:96000}):null}catch(_){ar=null}
   const vc=[],acks=[];vr.ondataavailable=e=>{if(e.data&&e.data.size)vc.push(e.data)};if(ar)ar.ondataavailable=e=>{if(e.data&&e.data.size)acks.push(e.data)};
   const vDone=new Promise(r=>vr.onstop=r),aDone=ar?new Promise(r=>ar.onstop=r):Promise.resolve();
+  const cv2=document.createElement('canvas');cv2.width=VW;cv2.height=VH;const G2=cv2.getContext('2d');let sr=null,sDone=Promise.resolve(),sc=[],sampling=false;
+  if(doSample){try{const vs2=cv2.captureStream(30);sr=new MediaRecorder(new MediaStream([...vs2.getVideoTracks(),...dest2.stream.getAudioTracks()]),{mimeType:vmime,videoBitsPerSecond:2500000,audioBitsPerSecond:96000});sr.ondataavailable=e=>{if(e.data&&e.data.size)sc.push(e.data)};sDone=new Promise(r=>sr.onstop=()=>{vs2.getTracks().forEach(x=>x.stop());r()})}catch(_){sr=null}}
   const G=cv.getContext('2d'),g=pc.getContext('2d'),BG=phoneBg();
   // first frame before recording starts
   g.fillStyle='#fff';g.fillRect(0,0,AW,AH);if(imgs[P[0]])drawCover(g,imgs[P[0]],0,0,AW,1,0,0);phoneFrame(G,BG,pc,0,BN);
-  vr.start(1000);if(ar)ar.start(1000);
-  const t0=ctx.currentTime+.15;
-  T.forEach((s,i)=>{const b=bufs[s.k];if(b){const src=ctx.createBufferSource();src.buffer=b;const gn=ctx.createGain();gn.gain.value=1.15;src.connect(gn).connect(dest);src.start(t0+s.voice)}
-    if(i){const n=ctx.createBufferSource();n.buffer=sw;const gn=ctx.createGain();gn.gain.value=.22;n.connect(gn).connect(dest);n.start(t0+s.start)}});
+  vr.start(1000);if(ar)ar.start(1000);if(sr){G2.drawImage(cv,0,0);try{sr.start(1000);sampling=true}catch(_){sr=null}}
+  const t0=ctx.currentTime+.15;if(sr){sg.gain.setValueAtTime(1,t0+SAMPLE-4);sg.gain.linearRampToValueAtTime(0,t0+SAMPLE-1)}
+  T.forEach((s,i)=>{const b=bufs[s.k];if(b){const src=ctx.createBufferSource();src.buffer=b;const gn=ctx.createGain();gn.gain.value=1.15;src.connect(gn).connect(mix);src.start(t0+s.voice)}
+    if(i){const n=ctx.createBufferSource();n.buffer=sw;const gn=ctx.createGain();gn.gain.value=.22;n.connect(gn).connect(mix);n.start(t0+s.start)}});
   AN.stage='making';showAnim();
   await new Promise(done=>{
     function frame(){if(!AN){done();return}
@@ -1331,29 +1333,31 @@ async function makeAnim(){
           if(w>1){g.save();g.beginPath();g.rect(0,0,w,AH);g.clip();g.setTransform(w/AW,0,0,1,0,0);drawCover(g,pageAt(pv.k,imgs[pv.k],now-pv.start-(i>1?TURN:.5)),0,0,AW,pz,((i-1)%2?1:-1)*.25,((i-1)%3-1)*.2);g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(0,0,0,'+(.3*x)+')';g.fillRect(0,0,w,AH);g.restore()}}
         if(i==0&&loc<.6){g.fillStyle='rgba(13,24,86,'+(1-loc/.6)+')';g.fillRect(0,0,AW,AH)}
         phoneFrame(G,BG,pc,now,BN)}
+      if(sampling){G2.drawImage(cv,0,0);if(now>=SAMPLE-3)sampleCard(G2,now-(SAMPLE-3),VW,VH);if(now>=SAMPLE){sampling=false;try{sr.stop()}catch(_){}}}
       if(AN){const p=Math.min(99,Math.round(100*now/TOTAL));if(p!=AN.pct){AN.pct=p;const b=layer.querySelector('#anBar');if(b){b.style.width=p+'%';b.parentElement.setAttribute('aria-valuenow',p)}const l=layer.querySelector('#anPct');if(l)l.textContent=p+'%'}}
       requestAnimationFrame(frame)}
     requestAnimationFrame(frame)});
-  if(!AN){try{vr.stop();ar&&ar.stop()}catch(_){}ctx.close();return}
-  vr.stop();if(ar)ar.stop();await Promise.all([vDone,aDone]);ctx.close();vs.getTracks().forEach(x=>x.stop());
+  if(!AN){try{vr.stop();ar&&ar.stop();if(sampling)sr.stop()}catch(_){}ctx.close();return}
+  vr.stop();if(ar)ar.stop();if(sampling){sampling=false;try{sr.stop()}catch(_){}}await Promise.all([vDone,aDone,sDone]);ctx.close();vs.getTracks().forEach(x=>x.stop());
   const video=new Blob(vc,{type:(vr.mimeType||vmime).split(';')[0]}),audio=ar&&acks.length?new Blob(acks,{type:(ar.mimeType||amime).split(';')[0]}):null;
-  ANIM={video,audio};put('anim',{video,audio,at:Date.now()});
-  AN={stage:'done',video,audio,url:URL.createObjectURL(video),drive:isGS()?'sending':''};showAnim();
-  if(isGS())sendAnim(video,audio)}
+  const sample=sr&&sc.length?new Blob(sc,{type:(sr.mimeType||vmime).split(';')[0]}):null;
+  ANIM={video,audio,sample};put('anim',{video,audio,sample,at:Date.now()});
+  AN={stage:'done',video,audio,sample,url:URL.createObjectURL(video),drive:isGS()?'sending':''};showAnim();
+  if(isGS())sendAnim(video,audio,sample)}
 function animName(kind,b){return `${fileBase()} - ${kind}.${extOf(b.type)}`}
-async function sendAnim(video,audio){
+async function sendAnim(video,audio,sample){
   const set=st=>{if(AN&&AN.video===video){AN.drive=st;const el=layer.querySelector('#anDrive');if(el)el.innerHTML=driveLine(st)}};
   try{const A=(kdpField('author')||((S.name||'')+' '+(S.last||'')).trim()||'Young author').replace(/[\\/]/g,'-').trim();
     const folder=await gsTry('tsStart',{author:A,town:S.city||'',school:S.school||''});
     const saved=[];
-    for(const [b,kind] of [[audio,'audiobook'],[video,'animation book']]){if(!b)continue;
+    for(const [b,kind] of [[audio,'audiobook'],[video,'animation book'],[sample,'animation sample (50s)']]){if(!b)continue;
       if(b.size>40*1024*1024)continue;
       const b64=await blobB64(b),PIECE=4*1024*1024,name=animName(kind,b);
       if(b64.length<=PIECE)await gsTry('tsSaveFile',folder.id,name,b.type,b64);
       else{const n=Math.ceil(b64.length/PIECE),id=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'-a';
         for(let i=0;i<n;i++){set('sending:'+Math.round(100*i/n));await gsTry('tsSavePiece',id,i,b64.slice(i*PIECE,(i+1)*PIECE))}
         await gsTry('tsFinishFile',folder.id,id,n,name,b.type)}
-      saved.push(kind=='audiobook'?'Audiobook':'Animation book')}
+      saved.push(kind=='audiobook'?'Audiobook':kind=='animation book'?'Animation book':'Animation sample (50s)')}
     try{await gsTry('tsLog',{author:A,title:titleText(),teacher:'',age:(S.kdp&&S.kdp.age)||S.age||'',city:S.city||'',school:S.school||'',state:S.state||'',isbn:'',saved:saved.join(', '),failed:'',folderUrl:folder.url,sheetUrl:''})}catch(_){}
     set(saved.length?'ok':'big')}
   catch(e){console.warn(e);set('err')}}
@@ -1396,9 +1400,9 @@ const SOCIAL={youtube:{n:'YouTube',url:'https://www.youtube.com/upload',svg:'<sv
   instagram:{n:'Instagram',url:'https://www.instagram.com/',svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tsig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#tsig)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="15.9" cy="8.1" r=".95" fill="#fff"/></svg>'},
   facebook:{n:'Facebook',url:'https://www.facebook.com/',svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.3 23v-9.2h2.6l.4-3h-3V8.9c0-.9.3-1.5 1.5-1.5h1.6V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.7v3h2.6V23z" fill="#fff"/></svg>'}};
 function isPhone(){return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))}
-function shareRow(){return `<div class="sharebox"><p class="sharettl">Share my animation book</p><div class="sharerow">${Object.keys(SOCIAL).map(k=>`<button class="sharebtn" data-act="animshare" data-to="${k}" aria-label="Share on ${SOCIAL[k].n}">${SOCIAL[k].svg}<span>${SOCIAL[k].n}</span></button>`).join('')}</div>
+function shareRow(){return `<div class="sharebox"><p class="sharettl">${(ANIM&&ANIM.sample)||(AN&&AN.sample)?"Share my 50-second sample":"Share my animation book"}</p><div class="sharerow">${Object.keys(SOCIAL).map(k=>`<button class="sharebtn" data-act="animshare" data-to="${k}" aria-label="Share on ${SOCIAL[k].n}">${SOCIAL[k].svg}<span>${SOCIAL[k].n}</span></button>`).join('')}</div>
   <p class="sharetip">${isPhone()?'Tap an icon, then choose the app in the list. Don’t see it? Choose <b>Save Video</b>, then post it from your Photos.':'Your video is saved first, then the site opens so you can upload it.'}</p></div>`}
-async function shareAnim(b,to){if(!b)return;const so=SOCIAL[to]||{},name=animName('animation book',b),file=new File([b],name,{type:b.type});
+async function shareAnim(b,to){if(!b)return;const so=SOCIAL[to]||{},name=animName((ANIM&&b===ANIM.sample)||(AN&&b===AN.sample)?'animation sample':'animation book',b),file=new File([b],name,{type:b.type});
   if(isPhone()){try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name=='AbortError')return}
     saveBlob(b,name);return}
   // computer: download the video, then open the site in a new tab to upload it
@@ -1417,10 +1421,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(act=='animclose')closeAnim();
   if(act=='animwatch')watchAnim();
   if(act=='animsavebook'){if(ANIM&&ANIM.video)saveBlob(ANIM.video,animName('animation book',ANIM.video));else{toast('First read your book aloud, then tap Make my animation book.');openRec()}}
-  if(act=='animshare'){const v=(AN&&AN.video)||(ANIM&&ANIM.video);if(v)shareAnim(v,a.dataset.to);else{toast('First read your book aloud, then tap Make my animation book.');openRec()}}
+  if(act=='animshare'){const v=(AN&&(AN.sample||AN.video))||(ANIM&&(ANIM.sample||ANIM.video));if(v)shareAnim(v,a.dataset.to);else{toast('First read your book aloud, then tap Make my animation book.');openRec()}}
   if(act=='animsave'&&AN&&AN.video)saveBlob(AN.video,animName('animation book',AN.video));
   if(act=='animsaveaudio'&&AN&&AN.audio)saveBlob(AN.audio,animName('audiobook',AN.audio));
-  if(act=='animresend'&&AN&&AN.video){AN.drive='sending';showAnim();sendAnim(AN.video,AN.audio)}});
+  if(act=='animresend'&&AN&&AN.video){AN.drive='sending';showAnim();sendAnim(AN.video,AN.audio,AN.sample)}});
 document.addEventListener('change',e=>{if(e.target.id=='recFile'||e.target.id=='recCam')recFromFile(e.target)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(RS)closeRec();else if(AN&&AN.stage=='done')closeAnim()}});
 
@@ -1618,6 +1622,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(act=='mvdel'&&L[MS.sel]){L.splice(MS.sel,1);mvSave(k,L);MS.sel=L.length?Math.min(MS.sel,L.length-1):-1;drawMove()}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&MS)closeMove()});
 
+/* the last 3 seconds of the 50-second sample: where to watch the whole book */
+function sampleCard(g,t,W,H){const a=Math.min(1,t/.6);g.save();g.globalAlpha=a*.92;const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#081A55');gr.addColorStop(1,'#12307F');g.fillStyle=gr;g.fillRect(0,0,W,H);g.globalAlpha=a;
+  g.textAlign='center';g.fillStyle='#FFD86B';g.font='bold 64px "Baloo 2","Arial Rounded MT Bold",Arial,sans-serif';g.fillText('Watch the',W/2,H*.38);g.fillText('whole book!',W/2,H*.38+76);
+  g.fillStyle='#fff';g.font='bold 40px "Baloo 2",Arial,sans-serif';g.fillText('⭐ Tiny Star Creator Universe ⭐',W/2,H*.38+170);
+  g.fillStyle='#DCE4FF';g.font='34px "Baloo 2",Arial,sans-serif';const tt=titleText();g.fillText(tt.length>34?tt.slice(0,32)+'…':tt,W/2,H*.38+230);g.restore()}
 /* ========== Version 4: three steps — Paper Book, Audio Book, Animation ========== */
 let AB=null; // the audiobook made on this screen: {blob,url,drive}
 function stepHead(n,title,sub){return `<div style="text-align:center"><p class="steptag">Step ${n} of 3</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(title)}</h1><p style="color:var(--sky);margin:6px 0 0">${sub}</p></div>`}
@@ -1661,7 +1670,9 @@ function anim(){
     <p class="sub" style="margin:0">${r?`Uses your voice from the Audio Book (${r} page${r==1?'':'s'} read).`:'Tip: read your book aloud in Step 2 first, so the animation book has your voice.'}</p>
     <button class="btn btn-gold" data-act="animmake" ${count()?'':'disabled'}>${I('film')} Make my animation book</button>
     ${ANIM&&ANIM.video?`<button class="btn btn-white" data-act="animwatch">${I('play')} Watch my animation book</button>
-    <button class="btn btn-white" data-act="animsavebook" style="white-space:nowrap">${I('download')} Save animation book to my device</button>`:''}
+    <button class="btn btn-white" data-act="animsavebook" style="white-space:nowrap">${I('download')} Save animation book to my device</button>
+    ${ANIM.sample?`<p style="margin:6px 0 0;font-weight:700">50-second sample for the Tiny Star channel</p>
+    <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-act="smpwatch">${I('play')} Watch sample</button><button class="btn btn-white btn-sm" style="flex:1" data-act="smpsave">${I('download')} Save sample</button></div>`:'<p class="sub" style="margin:0">Your book is under 50 seconds, so the whole book is the sample.</p>'}`:''}
   </div>
   ${ANIM&&ANIM.video?shareRow():''}
   </div>`}
@@ -1697,6 +1708,10 @@ async function sendAudiobook(){if(!AB||!AB.blob)return;const set=st=>{AB.drive=s
   catch(e){console.warn(e);set('err')}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if(act=='abmake')makeAudiobook();
+  if(act=='smpsave'&&ANIM&&ANIM.sample)saveBlob(ANIM.sample,animName('animation sample (50s)',ANIM.sample));
+  if(act=='smpwatch'&&ANIM&&ANIM.sample){const u=URL.createObjectURL(ANIM.sample),el=document.createElement('div');el.className='scan smpsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','50-second sample');
+    el.innerHTML=`<div class="scan-head"><div style="flex:1"><span class="label" style="color:var(--muted)">50-second sample</span><h2>${esc(titleText())}</h2></div><button class="closebtn" data-act="smpclose" aria-label="Close">${I('x')}</button></div><div class="recbody"><video class="animvid" src="${u}" controls autoplay playsinline></video></div>`;el.dataset.url=u;layer.appendChild(el);document.body.style.overflow='hidden'}
+  if(act=='smpclose'){const el=layer.querySelector('.smpsheet');if(el){URL.revokeObjectURL(el.dataset.url);el.remove();document.body.style.overflow=''}}
   if(act=='absave'&&AB&&AB.blob)saveBlob(AB.blob,`${fileBase()} - audiobook.wav`);
   if(act=='absend')sendAudiobook();
   if(act=='recdone'){closeRec();if(S.screen!='audio')go('audio')}});

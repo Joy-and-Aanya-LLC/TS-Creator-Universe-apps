@@ -1,3 +1,8 @@
+/* the last 3 seconds of the 50-second sample: where to watch the whole book */
+function sampleCard(g,t,W,H){const a=Math.min(1,t/.6);g.save();g.globalAlpha=a*.92;const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#081A55');gr.addColorStop(1,'#12307F');g.fillStyle=gr;g.fillRect(0,0,W,H);g.globalAlpha=a;
+  g.textAlign='center';g.fillStyle='#FFD86B';g.font='bold 64px "Baloo 2","Arial Rounded MT Bold",Arial,sans-serif';g.fillText('Watch the',W/2,H*.38);g.fillText('whole book!',W/2,H*.38+76);
+  g.fillStyle='#fff';g.font='bold 40px "Baloo 2",Arial,sans-serif';g.fillText('⭐ Tiny Star Creator Universe ⭐',W/2,H*.38+170);
+  g.fillStyle='#DCE4FF';g.font='34px "Baloo 2",Arial,sans-serif';const tt=titleText();g.fillText(tt.length>34?tt.slice(0,32)+'…':tt,W/2,H*.38+230);g.restore()}
 /* ========== Version 4: three steps — Paper Book, Audio Book, Animation ========== */
 let AB=null; // the audiobook made on this screen: {blob,url,drive}
 function stepHead(n,title,sub){return `<div style="text-align:center"><p class="steptag">Step ${n} of 3</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(title)}</h1><p style="color:var(--sky);margin:6px 0 0">${sub}</p></div>`}
@@ -41,7 +46,9 @@ function anim(){
     <p class="sub" style="margin:0">${r?`Uses your voice from the Audio Book (${r} page${r==1?'':'s'} read).`:'Tip: read your book aloud in Step 2 first, so the animation book has your voice.'}</p>
     <button class="btn btn-gold" data-act="animmake" ${count()?'':'disabled'}>${I('film')} Make my animation book</button>
     ${ANIM&&ANIM.video?`<button class="btn btn-white" data-act="animwatch">${I('play')} Watch my animation book</button>
-    <button class="btn btn-white" data-act="animsavebook" style="white-space:nowrap">${I('download')} Save animation book to my device</button>`:''}
+    <button class="btn btn-white" data-act="animsavebook" style="white-space:nowrap">${I('download')} Save animation book to my device</button>
+    ${ANIM.sample?`<p style="margin:6px 0 0;font-weight:700">50-second sample for the Tiny Star channel</p>
+    <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-act="smpwatch">${I('play')} Watch sample</button><button class="btn btn-white btn-sm" style="flex:1" data-act="smpsave">${I('download')} Save sample</button></div>`:'<p class="sub" style="margin:0">Your book is under 50 seconds, so the whole book is the sample.</p>'}`:''}
   </div>
   ${ANIM&&ANIM.video?shareRow():''}
   </div>`}
@@ -77,6 +84,10 @@ async function sendAudiobook(){if(!AB||!AB.blob)return;const set=st=>{AB.drive=s
   catch(e){console.warn(e);set('err')}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if(act=='abmake')makeAudiobook();
+  if(act=='smpsave'&&ANIM&&ANIM.sample)saveBlob(ANIM.sample,animName('animation sample (50s)',ANIM.sample));
+  if(act=='smpwatch'&&ANIM&&ANIM.sample){const u=URL.createObjectURL(ANIM.sample),el=document.createElement('div');el.className='scan smpsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','50-second sample');
+    el.innerHTML=`<div class="scan-head"><div style="flex:1"><span class="label" style="color:var(--muted)">50-second sample</span><h2>${esc(titleText())}</h2></div><button class="closebtn" data-act="smpclose" aria-label="Close">${I('x')}</button></div><div class="recbody"><video class="animvid" src="${u}" controls autoplay playsinline></video></div>`;el.dataset.url=u;layer.appendChild(el);document.body.style.overflow='hidden'}
+  if(act=='smpclose'){const el=layer.querySelector('.smpsheet');if(el){URL.revokeObjectURL(el.dataset.url);el.remove();document.body.style.overflow=''}}
   if(act=='absave'&&AB&&AB.blob)saveBlob(AB.blob,`${fileBase()} - audiobook.wav`);
   if(act=='absend')sendAudiobook();
   if(act=='recdone'){closeRec();if(S.screen!='audio')go('audio')}});
