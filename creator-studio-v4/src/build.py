@@ -120,6 +120,16 @@ rep(".tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-column
 rep("({home,map,read,books})[S.screen]()","({home,map,read,books,audio,anim})[S.screen]()")
 rep("""${S.screen==n[0]?'aria-current="page"':''}""","""${(S.screen==='read'?'map':S.screen)==n[0]?'aria-current="page"':''}""")
 rep("return header('Publish')+","return header('Paper Book')+")
+# extra pages: up to 5, added right before the author page
+rep("NAME.x1='Extra page 1';NAME.x2='Extra page 2';","NAME.x1='Extra page 1';NAME.x2='Extra page 2';NAME.x3='Extra page 3';NAME.x4='Extra page 4';NAME.x5='Extra page 5';")
+rep("EXTRA=['x1','x2'].slice(0,Math.max(0,Math.min(2,S.extra|0)));","EXTRA=['x1','x2','x3','x4','x5'].slice(0,Math.max(0,Math.min(5,S.extra|0)));")
+rep("if(act=='addx'){S.extra=Math.min(2,(S.extra|0)+1);","if(act=='addx'){if((S.extra|0)>=5){toast('A book can have up to 5 extra pages.');return}S.extra=Math.min(5,(S.extra|0)+1);")
+rep("""${EXTRA.length<2?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} My book has an extra page</button>`:''}""","""${EXTRA.length<5?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} My book has an extra page</button>`:''}""")
+rep("${EXTRA.length==1?'the extra page':'the 2 extra pages'}","${EXTRA.length==1?'the extra page':`the ${EXTRA.length} extra pages`}")
+rep("""    <span class="cap">The end</span>${ORDER.slice(12).map(spread).join('')}
+    <div class="row" style="justify-content:center;gap:8px">${EXTRA.length<2?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} Add a page (like "The End")</button>`:''}${EXTRA.length?`<button class="btn btn-sm" style="color:#b3261e" data-act="delx">Remove ${NAME[EXTRA[EXTRA.length-1]].toLowerCase()}</button>`:''}</div>
+    <p class="note" style="color:var(--ink-soft)">Extra pages go after the story, before the author page.</p>""",
+"""    <span class="cap">The end</span><div class="xrow"><div class="row" style="justify-content:center;gap:8px">${EXTRA.length<5?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} Add a page before the author page</button>`:''}${EXTRA.length?`<button class="btn btn-sm" style="color:#b3261e" data-act="delx">Remove ${NAME[EXTRA[EXTRA.length-1]].toLowerCase()}</button>`:''}</div><p class="note" style="color:var(--ink-soft);margin:6px 0 0">${EXTRA.length} of 5 extra pages${EXTRA.length>=5?' (the most a book can have)':' · new pages go before the author page'}</p></div>${ORDER.slice(12).map(spread).join('')}""")
 # Paper Book step = the book map, with Publish right there
 rep("""  return header('My Book')+`<div class="paper stack"><div><h2>${esc(titleText())}</h2>""","""  return header('Paper Book')+`<p class="steptag" style="text-align:center">Step 1 of 3 · Paper Book</p><div class="paper stack"><div><h2>${esc(titleText())}</h2>""")
 rep("""    <div class="legend"><span><i class="sw" style="background:var(--green)"></i>Scanned</span><span><i class="sw" style="border:3px solid var(--green)"></i>Next</span><span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span><span><i class="sw" style="background:var(--grey-page)"></i>Added by Tiny Star</span></div>
