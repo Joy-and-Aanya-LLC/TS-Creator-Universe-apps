@@ -79,6 +79,17 @@ create table if not exists royalty_entries (
   created_at timestamptz not null default now()
 );
 
+-- Stickers a teacher or Tiny Star gives: a golden star for each finished manuscript page,
+-- a red flower for each presentation, a hand for each piece of feedback the child gives.
+create table if not exists sticker_awards (
+  id uuid primary key default gen_random_uuid(),
+  child_id uuid not null references children(id) on delete cascade,
+  kind text not null check (kind in ('star','flower','hand')),
+  book_id uuid references books(id) on delete set null,
+  note text,
+  created_at timestamptz not null default now()
+);
+
 create table if not exists reader_counts (
   book_id uuid not null references books(id) on delete cascade,
   kind text not null check (kind in ('paper','audio','animation')),
@@ -95,6 +106,7 @@ alter table book_formats enable row level security;
 alter table consents enable row level security;
 alter table royalty_entries enable row level security;
 alter table reader_counts enable row level security;
+alter table sticker_awards enable row level security;
 
 -- A parent sees and edits only their own family.
 create policy "parent owns family" on families for all using (id = auth.uid()) with check (id = auth.uid());
@@ -111,17 +123,23 @@ create policy "parent reads consent" on consents for select using (family_id = a
 -- Money and reader numbers: the parent can read; only Tiny Star (service role) writes.
 create policy "parent reads ledger" on royalty_entries for select
   using (exists (select 1 from children c where c.id = child_id and c.family_id = auth.uid()));
+create policy "parent reads stickers" on sticker_awards for select
+  using (exists (select 1 from children c where c.id = child_id and c.family_id = auth.uid()));
 create policy "parent reads readers" on reader_counts for select
   using (exists (select 1 from books b join children c on c.id = b.child_id where b.id = book_id and c.family_id = auth.uid()));
 
 -- ---------- the public passport: only safe fields, only approved books ----------
 create or replace view public_passports with (security_invoker = false) as
 select c.slug, c.first_name, upper(left(c.last_name, 1)) as last_initial, c.age, c.favorite_thing, c.portrait_path,
+  json_build_object(
+    'star',   (select count(*) from sticker_awards s where s.child_id = c.id and s.kind = 'star'),
+    'flower', (select count(*) from sticker_awards s where s.child_id = c.id and s.kind = 'flower'),
+    'hand',   (select count(*) from sticker_awards s where s.child_id = c.id and s.kind = 'hand')) as stickers,
   coalesce((select json_agg(json_build_object(
       'title', b.title, 'cover_path', b.cover_path, 'banner_color', b.banner_color, 'approved_at', b.approved_at,
       'formats', (select coalesce(json_agg(json_build_object('kind', f.kind, 'file_path', f.file_path) order by f.kind), '[]')
                   from book_formats f where f.book_id = b.id and f.published))
-    order by b.approved_at desc)
+    order by b.approved_at asc)
     from books b where b.child_id = c.id and b.status = 'approved'), '[]') as books
 from children c
 where c.passport_public;

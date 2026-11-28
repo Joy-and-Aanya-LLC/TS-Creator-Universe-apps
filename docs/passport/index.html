@@ -24,6 +24,13 @@ body{background:var(--bg);background-image:radial-gradient(circle at 20% 10%,#3D
 .pill b{color:var(--gold);font-weight:700}
 .fav{margin:14px auto 0;max-width:420px;background:#fff;border:3px solid var(--cream-edge);border-radius:18px;padding:10px 14px;font-size:18px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:center}
 .fav .ic{font-size:26px}
+.stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sticker{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:15px;font-weight:600}
+.sticker svg{width:76px;height:76px}
+.pill.sm{font-size:22px;padding:2px 16px}
+.sticker .lbl{font-size:14px;color:#6B4B8A}
+.num{color:var(--purple)}
+.fav small{font-size:15px;color:#6B4B8A;font-weight:600;margin-right:4px}
 .stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .stamp{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;text-align:center}
 .stamp .disc{width:64px;height:64px;border-radius:50%;border:4px dashed var(--purple);display:flex;align-items:center;justify-content:center;font-size:30px;background:#fff;transform:rotate(-8deg)}
@@ -64,10 +71,14 @@ const ICON={
  paper:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14q12-6 24 2v38q-12-8-24-2z" fill="#FFD1DE" stroke="#D9668A" stroke-width="2.5" stroke-linejoin="round"/><path d="M56 14q-12-6-24 2v38q12-8 24-2z" fill="#FFE6EE" stroke="#D9668A" stroke-width="2.5" stroke-linejoin="round"/>${FACE(32,34,.85)}<path d="M50 6l2 4 4 1-4 2-2 4-2-4-4-2 4-1z" fill="#FFD23F"/></svg>`,
  audio:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 36a20 20 0 0 1 40 0" fill="none" stroke="#2E8FC6" stroke-width="6" stroke-linecap="round"/><rect x="6" y="32" width="14" height="20" rx="7" fill="#5BC0F8" stroke="#2E8FC6" stroke-width="2.5"/><rect x="44" y="32" width="14" height="20" rx="7" fill="#5BC0F8" stroke="#2E8FC6" stroke-width="2.5"/>${FACE(32,40,.8)}<path d="M28 8q4-4 8 0M24 4q8-7 16 0" fill="none" stroke="#FFD23F" stroke-width="2.5" stroke-linecap="round"/></svg>`,
  animation:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="22" width="48" height="34" rx="6" fill="#C9B2F5" stroke="#5E33B0" stroke-width="2.5"/><path d="M8 22l44-12 3 9-44 12z" fill="#3B1557"/><path d="M15 18l6 7M27 15l6 7M39 12l6 7" stroke="#fff" stroke-width="3"/>${FACE(32,40,.85)}<path d="M52 40l3 6 6 2-6 2-3 6-3-6-6-2 6-2z" fill="#FFD23F"/></svg>`};
-const STAMPS=[['📖','First book'],['🎤','Read aloud'],['✨','Animated'],['🌟','Published']];
+const STICKERS=[
+ ['star','Pages',`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l8.6 17.5 19.3 2.8-14 13.6 3.3 19.2L32 48l-17.2 9.1 3.3-19.2-14-13.6 19.3-2.8z" fill="#FFD23F" stroke="#E0A800" stroke-width="3" stroke-linejoin="round"/>${'FACE'}</svg>`,'32,32,.8'],
+ ['flower','Shows',`<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#FF5A6E" stroke="#C93248" stroke-width="2.5"><circle cx="32" cy="13" r="11"/><circle cx="50" cy="26" r="11"/><circle cx="43" cy="47" r="11"/><circle cx="21" cy="47" r="11"/><circle cx="14" cy="26" r="11"/></g><circle cx="32" cy="32" r="13" fill="#FFD23F" stroke="#E0A800" stroke-width="2.5"/>${'FACE'}</svg>`,'32,32,.75'],
+ ['hand','Feedback',`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 36V16a4 4 0 0 1 8 0v14V10a4 4 0 0 1 8 0v20V12a4 4 0 0 1 8 0v20V20a4 4 0 0 1 8 0v22c0 12-8 19-18 19S16 56 12 48l-6-10a4 4 0 0 1 7-4z" fill="#FFC9A3" stroke="#D98A5A" stroke-width="2.5" stroke-linejoin="round"/>${'FACE'}</svg>`,'33,44,.75']];
+const stickerSvg=s=>s[2].replace('FACE',FACE(...s[3].split(',').map(Number)));
 const SAMPLE_PORTRAIT=`<svg viewBox="0 0 160 160" role="img" aria-label="Self-portrait"><rect width="160" height="160" fill="#FFF7E3"/><path d="M30 160q4-44 50-46 46 2 50 46z" fill="#FF8FB1" stroke="#3B1557" stroke-width="3"/><circle cx="80" cy="74" r="36" fill="#FFD9B8" stroke="#3B1557" stroke-width="3"/><path d="M42 70q4-40 38-38 34-2 38 38-10-18-38-18-28 0-38 18z" fill="#8B5A2B" stroke="#3B1557" stroke-width="3"/><circle cx="67" cy="76" r="4" fill="#3B1557"/><circle cx="93" cy="76" r="4" fill="#3B1557"/><path d="M68 90q12 10 24 0" stroke="#3B1557" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="58" cy="88" r="5" fill="#FF8FB1" opacity=".7"/><circle cx="102" cy="88" r="5" fill="#FF8FB1" opacity=".7"/><path d="M118 40l4 8 8 2-8 3-4 8-4-8-8-3 8-2z" fill="#FFD23F"/></svg>`;
 const SAMPLE_COVER=(c1,c2,emoji)=>`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" fill="${c1}"/><circle cx="46" cy="14" r="8" fill="${c2}"/><text x="30" y="44" font-size="30" text-anchor="middle">${emoji}</text></svg>`)}`;
-const SAMPLE={slug:'sample',first_name:'Mira',last_initial:'C',age:8,favorite_thing:'Drawing cats',portrait:null,sample:true,
+const SAMPLE={slug:'sample',first_name:'Mira',last_initial:'C',age:8,favorite_thing:'drawing cats',portrait:'sample-portrait.jpg',sample:true,stickers:{star:46,flower:6,hand:12},
   books:[{title:'Bunny Goes to Space',banner_color:'#7CCBFF',cover:SAMPLE_COVER('#2A1B5E','#FFD23F','🐰'),formats:[{kind:'paper'},{kind:'audio'},{kind:'animation'}]},
          {title:'The Rainbow Cat',banner_color:'#FFD23F',cover:SAMPLE_COVER('#FFF0B3','#FF8FB1','🐱'),formats:[{kind:'paper'},{kind:'audio'}]}]};
 
@@ -85,8 +96,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 /* ---------- page ---------- */
 function render(p){
-  const has=k=>p.books.some(b=>b.formats.some(f=>f.kind===k));
-  const stampOn=[p.books.length>0,has('audio'),has('animation'),p.books.length>0];
   document.title=`${p.first_name} ${p.last_initial}. · Creator Passport · Tiny Star`;
   const NAMES={paper:'Paper',audio:'Audio',animation:'Animation'},CLS={paper:'paper',audio:'audio',animation:'anim'};
   document.getElementById('app').innerHTML=`
@@ -98,16 +107,16 @@ function render(p){
       <p class="name">${esc(p.first_name)} ${esc(p.last_initial)}.</p>
       <span class="pill">Young Author${p.age?` · Age <b>${esc(p.age)}</b>`:''}</span>
     </div>
-    ${p.favorite_thing?`<p class="fav"><span class="ic" aria-hidden="true">💛</span><span>${esc(p.favorite_thing)}</span></p>`:''}
+    ${p.favorite_thing?`<p class="fav"><span class="ic" aria-hidden="true">💛</span><span><small>I love</small> ${esc(p.favorite_thing)}</span></p>`:''}
   </section>
-  <section class="card" aria-label="Passport stamps">
-    <h2 class="ribbon" style="font-size:22px">My Stamps</h2>
-    <div class="stamps">${STAMPS.map((s,i)=>`<div class="stamp${stampOn[i]?'':' off'}"><span class="disc" aria-hidden="true">${s[0]}</span>${s[1]}</div>`).join('')}</div>
+  <section class="card" aria-label="My stickers">
+    <h2 class="ribbon" style="font-size:22px">My Stickers</h2>
+    <div class="stickers">${STICKERS.map(st=>`<div class="sticker">${stickerSvg(st)}<span class="pill sm"><b>${(p.stickers||{})[st[0]]||0}</b></span><span class="lbl">${st[1]}</span></div>`).join('')}</div>
   </section>
-  <section class="card" aria-label="My books">
-    <h2 class="ribbon" style="font-size:22px">My Books <span style="color:var(--purple)">${p.books.length}</span></h2>
+  <section class="card" aria-label="My creations">
+    <h2 class="ribbon" style="font-size:22px">My Creations</h2>
     ${p.books.length?p.books.map((b,bi)=>`<article class="book" style="--bc:${esc(b.banner_color||'#FFD23F')}">
-      <h3>${b.cover?`<img src="${esc(b.cover)}" alt="">`:''}<span>${esc(b.title)}</span></h3>
+      <h3>${b.cover?`<img src="${esc(b.cover)}" alt="">`:''}<span><span class="num">${bi+1}.</span> ${esc(b.title)}</span></h3>
       <div class="formats">${['paper','audio','animation'].map(k=>{const f=b.formats.find(x=>x.kind===k);
         return `<button type="button" class="fmt ${CLS[k]}" data-b="${bi}" data-k="${k}" ${f?'':'disabled'} aria-label="${NAMES[k]} book: ${esc(b.title)}${f?'':' (coming soon)'}">${ICON[k]}${NAMES[k]}</button>`}).join('')}</div>
     </article>`).join(''):'<p style="text-align:center;font-size:18px">Books are coming soon! 🌟</p>'}
