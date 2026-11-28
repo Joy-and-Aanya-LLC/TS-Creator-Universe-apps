@@ -98,6 +98,14 @@ create table if not exists reader_counts (
   primary key (book_id, kind, period)
 );
 
+-- ---------- who may reach which table through the API ----------
+-- (the project was created with "grant API access to new tables automatically" turned off,
+--  so nothing is reachable unless granted here; row level security below then limits rows)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on families, children, books, book_formats to authenticated;
+grant select, insert on consents to authenticated;
+grant select on royalty_entries, reader_counts, sticker_awards to authenticated;
+
 -- ---------- privacy rules (row level security) ----------
 alter table families enable row level security;
 alter table children enable row level security;
@@ -152,6 +160,7 @@ select b.id as book_id, b.child_id, b.title,
   coalesce((select sum(readers) from reader_counts r where r.book_id = b.id), 0) as readers,
   coalesce((select sum(amount_cents) from royalty_entries e where e.book_id = b.id and e.entry_type = 'earned'), 0) as income_cents
 from books b;
+grant select on my_book_totals to authenticated;
 
 -- ---------- file storage ----------
 -- Create these buckets in Dashboard > Storage: 'portraits' (public), 'covers' (public), 'book-files' (public).
