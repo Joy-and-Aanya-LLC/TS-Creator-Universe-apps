@@ -6,107 +6,108 @@
 <title>Creator Passport · Tiny Star</title>
 <meta name="description" content="A young author's Creator Passport in the Tiny Star Creator Universe.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Chewy&family=Gochi+Hand&family=Kaushan+Script&family=Patrick+Hand&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="art/cover.webp">
 <style>
-:root{--purple:#6A2BB8;--purple-deep:#3E1678;--ink:#3A1260;--cream:#FFF6DC;--gold:#FFD23F;--gold-deep:#E8A500;--gold-line:#F6C63B}
+:root{--navy:#1F2B6C;--orange:#E4541C;--cream:#FBF3E4}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{position:relative;overflow-x:hidden;background:#06123F;color:var(--ink);font-family:"Baloo 2",Fredoka,"Comic Sans MS",system-ui,sans-serif;min-height:100vh}
+body{position:relative;overflow-x:hidden;background:#06123F;color:var(--navy);font-family:"Baloo 2",system-ui,sans-serif;min-height:100vh;min-height:100svh}
 .sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:
- radial-gradient(ellipse 60% 40% at 50% 40%,rgba(255,214,120,.10),transparent 70%),
- radial-gradient(ellipse 35% 25% at 95% 16%,rgba(150,90,220,.35),transparent 70%),
+ radial-gradient(ellipse 60% 40% at 50% 45%,rgba(255,214,120,.12),transparent 70%),
+ radial-gradient(ellipse 35% 25% at 95% 14%,rgba(150,90,220,.35),transparent 70%),
  radial-gradient(ellipse 70% 40% at 30% 25%,rgba(40,90,200,.35),transparent 70%),
- radial-gradient(ellipse 60% 40% at 80% 75%,rgba(30,80,190,.35),transparent 70%),
  linear-gradient(180deg,#040A2E 0%,#081A55 40%,#0B2470 75%,#12307F 100%)}
 .sky svg{position:absolute;inset:0;width:100%;height:100%}
 .galaxy{position:absolute;top:3%;right:-40px;width:260px;height:150px;border-radius:50%;transform:rotate(-24deg);background:radial-gradient(ellipse at center,rgba(255,240,255,.95) 0,rgba(240,170,255,.7) 8%,rgba(190,110,240,.45) 22%,rgba(120,70,220,.25) 45%,transparent 70%);filter:blur(1px)}
-.clouds{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:20px 16px 130px}
+.wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:16px 16px 28px;min-height:100vh;min-height:100svh}
+.brand{margin:0 0 4px;font-family:"Kaushan Script",cursive;font-weight:400;font-size:26px;color:#FFD86B;text-shadow:0 2px 0 #B7791F,0 0 14px rgba(255,210,90,.5);text-align:center}
+.sample{background:#FFD23F;color:#3B1557;border-radius:999px;font-weight:800;font-size:13px;padding:2px 12px;margin-bottom:10px}
 
-/* brand */
-.brand{text-align:center;margin:6px 0 26px}
-.brand h1{margin:0;font-family:"Kaushan Script",Fredoka,system-ui,sans-serif;font-weight:400;font-size:40px;line-height:1.1;color:#FFD86B;text-shadow:0 2px 0 #B7791F,0 0 18px rgba(255,210,90,.55)}
-.brand .band{display:inline-block;margin-top:8px;padding:5px 28px;background:linear-gradient(#FFE7A0,#F4C04E);color:#3B1557;font-family:"Kaushan Script",Fredoka,system-ui,sans-serif;font-size:20px;border-radius:6px;box-shadow:0 3px 0 #B7791F;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
-.sample{background:var(--gold);color:var(--ink);border-radius:999px;font-weight:800;font-size:14px;padding:3px 14px;display:inline-block}
+/* ---------- the passport ---------- */
+/* page width W; the cover is a little wider than the pages, like a real passport */
+.stage{--W:min(400px, calc((100vw - 40px) / 1.1), calc((100svh - 190px) / 1.53));width:calc(var(--W) * 1.1);margin:8px auto 0;perspective:2200px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.book{position:relative;width:var(--W);aspect-ratio:2/3;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform:translateX(2%)}
+.stage.open .book{transform:translateX(4.6%)}
+.leaf{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ transition:transform .95s cubic-bezier(.35,.6,.25,1),filter .95s;border-radius:3.5% / 2.3%;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.15)}
+.leaf.turned{transform:rotateY(-178deg);filter:brightness(.7)}
+.leaf.moving{z-index:999!important}
+.leaf.cover{width:auto;height:102%;top:-1%;aspect-ratio:1060/1484;border-radius:5% / 3.6%;overflow:visible;background:none;box-shadow:none;cursor:pointer;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
+.leaf.cover img{width:100%;height:100%;display:block}
+.leaf.cover .shine{position:absolute;inset:0;border-radius:5% / 3.6%;overflow:hidden;pointer-events:none}
+.leaf.cover .shine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:35%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg)}
+.page{container-type:inline-size;background:var(--cream) center/100% 100% no-repeat}
+.page::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(80,50,20,.18),transparent 5%);pointer-events:none;z-index:5}
+.pp{background-image:url(art/page-portrait.webp)}
+.ps{background-image:url(art/page-stickers.webp)}
+.pb{background-image:url(art/page-book.webp)}
+.abs{position:absolute}
 
-/* Maya card */
-.mcard{--edge:#1C73DE;--edge-d:#0E4FA8;position:relative;margin:0 0 34px;border:10px solid var(--edge);border-radius:36px;padding:6px;background:#fff;box-shadow:0 7px 0 var(--edge-d),0 14px 30px rgba(0,0,0,.45)}
-.inner{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#2FA8F2 0%,#7FD0FF 48%,#C8EEFF 70%)}
-.scene{position:relative;padding:78px 12px 26px;min-height:300px;display:flex;justify-content:center;align-items:flex-end}
-.rays{position:absolute;left:50%;top:55%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.26) 0 7deg,transparent 7deg 20deg);border-radius:50%;
- -webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 48%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 48%)}
-.glow{position:absolute;left:50%;top:55%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,210,.95),rgba(255,240,170,.5) 40%,transparent 70%)}
-.cloud{position:absolute;width:90px;height:30px;background:#fff;border-radius:30px;opacity:.95;filter:drop-shadow(0 3px 0 rgba(120,180,230,.35))}
-.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
-.cloud::before{width:42px;height:42px;left:14px;top:-20px}.cloud::after{width:32px;height:32px;left:44px;top:-13px}
-.hills{position:absolute;left:-10%;right:-10%;bottom:0;height:90px;background:
- radial-gradient(ellipse 40% 70% at 15% 100%,#3FAE4A 0 98%,transparent 100%),
- radial-gradient(ellipse 45% 80% at 85% 100%,#3FAE4A 0 98%,transparent 100%),
- radial-gradient(ellipse 70% 55% at 50% 100%,#6CCB5A 0 98%,transparent 100%)}
-.hills::after{content:"";position:absolute;left:30%;right:30%;bottom:6px;height:22px;border-radius:50%;background:rgba(80,160,230,.35)}
-.spark{position:absolute;width:30px;height:30px}
-.art{position:relative;z-index:2}
+/* photo page */
+.photo{left:5.6%;top:10.2%;width:47.6%;height:32.2%;border-radius:5.4cqw;overflow:hidden;background:#fff}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.side{left:57%;top:11%;width:38%;display:flex;flex-direction:column;gap:2.4cqw}
+.lbl{font:800 2.5cqw/1 "Baloo 2",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6A74A8}
+.val{font:400 5.2cqw/1.05 "Patrick Hand",cursive;color:var(--navy)}
+.val.big{font:400 9cqw/1 "Gochi Hand",cursive;color:var(--orange)}
+.fields{left:6%;top:46.5%;width:88%;display:grid;grid-template-columns:1fr 1fr;gap:3.6cqw 4cqw}
+.fields .wide{grid-column:1/-1}
+.sig{font:400 8cqw/1 "Kaushan Script",cursive;color:var(--navy);transform:rotate(-4deg);transform-origin:left;display:inline-block}
+.mrz{left:6%;right:6%;top:84.5%;font:700 3.15cqw/1.45 "Space Mono",monospace;color:#4B5694;letter-spacing:.04em;white-space:nowrap;overflow:hidden;opacity:.85}
 
-/* arched banner */
-.banner{position:absolute;z-index:4;left:50%;top:10px;transform:translateX(-50%);width:min(94%,410px);aspect-ratio:400/86}
-.banner svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.banner text.arc{font-family:"Baloo 2",Fredoka,system-ui,sans-serif;font-weight:800;font-size:31px;fill:#3A1260;stroke:#fff;stroke-width:3px;paint-order:stroke;letter-spacing:-.3px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
-/* corner badge */
-.badge{position:absolute;z-index:6;left:-22px;top:-24px;width:74px;height:74px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
-.badge svg{width:100%;height:100%}
+/* sticker page */
+.count{left:28.5%;width:18.5%;text-align:center;font:400 12cqw/1 "Gochi Hand",cursive;color:var(--orange);text-shadow:0 .4cqw 0 #FFD54A}
+.minis{left:51.5%;width:43%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1cqw}
+.minis span{width:7.6cqw;height:7.6cqw;border-radius:50%;border:.5cqw dashed var(--c);background:rgba(255,255,255,.65) center/88% no-repeat;transform:rotate(var(--r))}
+.minis em{font:400 4.6cqw/1 "Gochi Hand",cursive;color:var(--orange);font-style:normal;padding-left:.6cqw}
 
-/* cream panel */
-.panel{position:relative;z-index:3;margin:-14px 8px 8px;background:var(--cream);border:5px solid var(--gold-line);border-radius:24px;padding:16px 12px 14px;text-align:center;box-shadow:0 4px 0 #E3AE22,inset 0 0 0 3px #fff}
-.lines{position:absolute;top:30%;width:34px;height:40px}
-.lines.l{left:-4px}.lines.r{right:-4px;transform:scaleX(-1)}
-.name{margin:0;font-size:40px;font-weight:800;line-height:1;color:var(--ink)}
-.pill{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#8A45D6,#5E22A8);color:#fff;border-radius:999px;padding:4px 22px 2px;font-weight:800;font-size:22px;box-shadow:0 4px 0 var(--purple-deep),inset 0 2px 0 rgba(255,255,255,.3);margin-top:8px}
-.pill b{color:#FFD83A;font-weight:800}
-.love{margin:12px 0 0;font-size:21px;font-weight:700;color:var(--ink);line-height:1.2}
-.love .h{color:#F0456E}
+/* book page */
+.ribbon{left:20%;width:60%;top:3.4%;height:6%;display:flex;align-items:center;justify-content:center;font:400 9.6cqw/1 "Chewy",cursive;color:var(--orange);letter-spacing:.06em;text-shadow:0 .3cqw 0 rgba(160,40,10,.25);transform:rotate(-1deg)}
+.cov{left:19.4%;top:14.6%;width:61.4%;height:39.2%;overflow:hidden;background:#fff;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.12)}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.corner{position:absolute;width:6cqw;height:6cqw;background:#F3E9D6;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.18)}
+.corner.tl{left:0;top:0;clip-path:polygon(0 0,100% 0,0 100%)}.corner.tr{right:0;top:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+.corner.bl{left:0;bottom:0;clip-path:polygon(0 0,100% 100%,0 100%)}.corner.br{right:0;bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.stamp{top:55.6%;width:26.4%;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stamp:focus-visible{outline:.8cqw solid #FFD23F;outline-offset:.4cqw}
+.stamp.off{cursor:default;background:rgba(251,243,228,.78)}
+.stamp .ok{position:absolute;left:50%;bottom:4%;width:8cqw;height:8cqw;margin-left:-4cqw;border-radius:50%;background:#fff;border:.6cqw solid var(--c);color:var(--c);font:800 5cqw/6.6cqw "Baloo 2";text-align:center;box-shadow:0 .3cqw 0 rgba(0,0,0,.12)}
+.stamp .thump{position:absolute;inset:-4%;background:center/contain no-repeat;opacity:0;pointer-events:none}
+.page.show .stamp.on .thump{animation:thump 1.3s ease-out var(--d) both}
+@keyframes thump{0%{opacity:0;transform:scale(1.9) rotate(-14deg)}35%{opacity:1;transform:scale(.94) rotate(-4deg)}50%{transform:scale(1.02) rotate(-4deg);opacity:1}100%{opacity:0;transform:scale(1) rotate(-4deg)}}
+.dates{left:5%;width:90%;top:75.5%;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font:400 4.2cqw/1 "Patrick Hand",cursive;color:var(--navy)}
 
-/* portrait */
-.frame{position:relative;width:200px;height:200px;margin-bottom:6px}
-.frame .seal{position:absolute;inset:0}
-.frame .pic{position:absolute;inset:22px;border-radius:50%;overflow:hidden;background:#fff;border:5px solid #fff;box-shadow:0 0 0 4px var(--gold-deep)}
-.frame .pic img,.frame .pic svg{width:100%;height:100%;object-fit:cover;display:block}
+/* controls */
+.nav{display:flex;align-items:center;gap:14px;margin-top:16px}
+.nav button{width:52px;height:52px;border-radius:50%;border:4px solid #FFD23F;background:#6A2BB8;color:#fff;font:800 26px/1 "Baloo 2";cursor:pointer;box-shadow:0 4px 0 #3E1678}
+.nav button:disabled{opacity:.3;cursor:default}
+.nav button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dots{display:flex;gap:7px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots i.on{background:#FFD23F;transform:scale(1.3)}
+.hint{margin:16px 0 0;background:#FFD23F;color:#3B1557;font-weight:800;font-size:18px;border-radius:999px;padding:6px 22px;box-shadow:0 4px 0 #C98E12;border:0;cursor:pointer;font-family:inherit}
+.hint[hidden]{display:none}
 
-/* stickers */
-.sgrid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;align-items:end}
-.st{display:flex;flex-direction:column;align-items:center}
-.st svg{width:96px;height:96px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
-.st .pill{font-size:26px;padding:2px 18px 0;margin-top:2px}
-.slbl{display:grid;grid-template-columns:repeat(3,1fr);font-size:18px;font-weight:700;color:var(--ink)}
-
-/* books */
-.cover{width:170px;height:170px;border-radius:14px;border:6px solid #fff;object-fit:cover;background:#fff;transform:rotate(-4deg);box-shadow:0 6px 0 rgba(0,0,0,.18),0 10px 18px rgba(0,0,0,.2);display:block}
-.bnum{position:absolute;z-index:6;right:-14px;top:-18px;width:58px;height:58px;border-radius:50%;background:linear-gradient(#8A45D6,#5E22A8);color:#FFD83A;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;border:4px solid #fff;box-shadow:0 4px 0 var(--purple-deep)}
-.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.fmt{appearance:none;border:4px solid var(--fc);background:#fff;border-radius:20px;padding:6px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;color:var(--ink);box-shadow:0 4px 0 var(--fd)}
-.fmt svg{width:62px;height:62px}
-.fmt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--fd)}
-.fmt[disabled]{opacity:.35;cursor:default}
-.fmt:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
-.paper{--fc:#FF6F9A;--fd:#D3456F}.audio{--fc:#2FA8F2;--fd:#1A7CC0}.anim{--fc:#8A45D6;--fd:#5E22A8}
-
-.foot{text-align:center;color:#D9CCF5;font-size:15px;margin-top:4px;font-weight:600}
-.player{position:fixed;inset:auto 0 0 0;z-index:9;background:var(--cream);border-top:6px solid var(--purple);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+.player{position:fixed;inset:auto 0 0 0;z-index:2000;background:var(--cream);border-top:6px solid #6A2BB8;border-radius:22px 22px 0 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:none;box-shadow:0 -10px 30px rgba(0,0,0,.4)}
 .player.on{display:block}
-.player .row{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.player .row{max-width:560px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.player .ic{width:64px;height:64px;flex:none}
 .player audio,.player video{width:100%;border-radius:12px;max-height:60vh;background:#000}
-.player button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:24px;cursor:pointer}
+.player button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#6A2BB8;color:#fff;font-size:24px;cursor:pointer}
 .msg{text-align:center;color:#fff;font-size:20px;padding:60px 10px}
-@media (max-width:380px){.name{font-size:34px}.st svg{width:80px;height:80px}.frame{width:176px;height:176px}}
-@media (prefers-reduced-motion:no-preference){.twinkle{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
- .rays{animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.twinkle{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}
+ .stage:not(.open) .cover img{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+ .stage:not(.open) .cover .shine::after{animation:shine 3.6s ease-in-out 1s infinite}@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+ .hint{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.06)}}}
+@media (prefers-reduced-motion:reduce){.leaf,.book{transition:none}}
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="galaxy"></div><svg id="starfield"></svg></div>
-<svg class="clouds" aria-hidden="true" viewBox="0 0 400 150" preserveAspectRatio="none"><g fill="#9FA8F0" opacity=".55"><circle cx="20" cy="120" r="50"/><circle cx="90" cy="130" r="45"/><circle cx="330" cy="125" r="55"/><circle cx="395" cy="110" r="45"/></g><g fill="#C9CCFF" opacity=".75"><circle cx="50" cy="150" r="48"/><circle cx="130" cy="160" r="50"/><circle cx="210" cy="165" r="45"/><circle cx="290" cy="155" r="50"/><circle cx="370" cy="150" r="48"/></g><g fill="#EEF0FF" opacity=".85"><circle cx="0" cy="175" r="45"/><circle cx="100" cy="185" r="45"/><circle cx="200" cy="190" r="45"/><circle cx="300" cy="185" r="45"/><circle cx="400" cy="178" r="45"/></g></svg>
 <main class="wrap" id="app"><p class="msg">Loading passport…</p></main>
-<div class="player" id="player" role="dialog" aria-label="Book player"><div class="row"><div id="playerBody" style="flex:1"></div><button type="button" id="playerClose" aria-label="Close">✕</button></div></div>
+<div class="player" id="player" role="dialog" aria-label="Book player"><div class="row"><img class="ic" id="playerIc" alt=""><div id="playerBody" style="flex:1"></div><button type="button" id="playerClose" aria-label="Close">✕</button></div></div>
 
 <script>
 function drawSky(){const sv=document.getElementById('starfield');let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -121,22 +122,11 @@ addEventListener('resize',()=>drawSky());
 </script>
 <script src="config.js"></script>
 <script>
-/* ---------- drawings (Maya's card style: smiling characters) ---------- */
-const FACE=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 -2q3-4 6 0M3 -2q3-4 6 0" stroke="#3B1557" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6 4q6 7 12 0z" fill="#E0486E" stroke="#3B1557" stroke-width="2" stroke-linejoin="round"/><circle cx="-13" cy="4" r="3.5" fill="#FF8FB1" opacity=".7"/><circle cx="13" cy="4" r="3.5" fill="#FF8FB1" opacity=".7"/></g>`;
-const ICON={
- paper:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14q12-6 24 2v38q-12-8-24-2z" fill="#FFD1DE" stroke="#D9668A" stroke-width="2.5" stroke-linejoin="round"/><path d="M56 14q-12-6-24 2v38q12-8 24-2z" fill="#FFE6EE" stroke="#D9668A" stroke-width="2.5" stroke-linejoin="round"/>${FACE(32,34,.85)}<path d="M50 6l2 4 4 1-4 2-2 4-2-4-4-2 4-1z" fill="#FFD23F"/></svg>`,
- audio:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 36a20 20 0 0 1 40 0" fill="none" stroke="#2E8FC6" stroke-width="6" stroke-linecap="round"/><rect x="6" y="32" width="14" height="20" rx="7" fill="#5BC0F8" stroke="#2E8FC6" stroke-width="2.5"/><rect x="44" y="32" width="14" height="20" rx="7" fill="#5BC0F8" stroke="#2E8FC6" stroke-width="2.5"/>${FACE(32,40,.8)}<path d="M28 8q4-4 8 0M24 4q8-7 16 0" fill="none" stroke="#FFD23F" stroke-width="2.5" stroke-linecap="round"/></svg>`,
- animation:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="22" width="48" height="34" rx="6" fill="#C9B2F5" stroke="#5E33B0" stroke-width="2.5"/><path d="M8 22l44-12 3 9-44 12z" fill="#3B1557"/><path d="M15 18l6 7M27 15l6 7M39 12l6 7" stroke="#fff" stroke-width="3"/>${FACE(32,40,.85)}<path d="M52 40l3 6 6 2-6 2-3 6-3-6-6-2 6-2z" fill="#FFD23F"/></svg>`};
-const STICKERS=[
- ['star','Pages',`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l8.6 17.5 19.3 2.8-14 13.6 3.3 19.2L32 48l-17.2 9.1 3.3-19.2-14-13.6 19.3-2.8z" fill="#FFD23F" stroke="#E0A800" stroke-width="3" stroke-linejoin="round"/>${'FACE'}</svg>`,'32,32,.8'],
- ['flower','Shows',`<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#FF5A6E" stroke="#C93248" stroke-width="2.5"><circle cx="32" cy="13" r="11"/><circle cx="50" cy="26" r="11"/><circle cx="43" cy="47" r="11"/><circle cx="21" cy="47" r="11"/><circle cx="14" cy="26" r="11"/></g><circle cx="32" cy="32" r="13" fill="#FFD23F" stroke="#E0A800" stroke-width="2.5"/>${'FACE'}</svg>`,'32,32,.75'],
- ['hand','Feedback',`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 36V16a4 4 0 0 1 8 0v14V10a4 4 0 0 1 8 0v20V12a4 4 0 0 1 8 0v20V20a4 4 0 0 1 8 0v22c0 12-8 19-18 19S16 56 12 48l-6-10a4 4 0 0 1 7-4z" fill="#FFC9A3" stroke="#D98A5A" stroke-width="2.5" stroke-linejoin="round"/>${'FACE'}</svg>`,'33,44,.75']];
-const stickerSvg=s=>s[2].replace('FACE',FACE(...s[3].split(',').map(Number)));
-const SAMPLE_PORTRAIT=`<svg viewBox="0 0 160 160" role="img" aria-label="Self-portrait"><rect width="160" height="160" fill="#FFF7E3"/><path d="M30 160q4-44 50-46 46 2 50 46z" fill="#FF8FB1" stroke="#3B1557" stroke-width="3"/><circle cx="80" cy="74" r="36" fill="#FFD9B8" stroke="#3B1557" stroke-width="3"/><path d="M42 70q4-40 38-38 34-2 38 38-10-18-38-18-28 0-38 18z" fill="#8B5A2B" stroke="#3B1557" stroke-width="3"/><circle cx="67" cy="76" r="4" fill="#3B1557"/><circle cx="93" cy="76" r="4" fill="#3B1557"/><path d="M68 90q12 10 24 0" stroke="#3B1557" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="58" cy="88" r="5" fill="#FF8FB1" opacity=".7"/><circle cx="102" cy="88" r="5" fill="#FF8FB1" opacity=".7"/><path d="M118 40l4 8 8 2-8 3-4 8-4-8-8-3 8-2z" fill="#FFD23F"/></svg>`;
-const SAMPLE_COVER=(c1,c2,emoji)=>`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" fill="${c1}"/><circle cx="46" cy="14" r="8" fill="${c2}"/><text x="30" y="46" font-size="32" text-anchor="middle">${emoji}</text></svg>`)}`;
-const SAMPLE={slug:'sample',first_name:'Mira',last_initial:'C',age:8,favorite_thing:'drawing cats',portrait:'sample-portrait.jpg',sample:true,stickers:{star:46,flower:6,hand:12},
-  books:[{title:'Bunny Goes to Space',banner_color:'#7CCBFF',cover:SAMPLE_COVER('#2A1B5E','#FFD23F','🐰'),formats:[{kind:'paper'},{kind:'audio'},{kind:'animation'}]},
-         {title:'The Rainbow Cat',banner_color:'#FFD23F',cover:SAMPLE_COVER('#FFF0B3','#FF8FB1','🐱'),formats:[{kind:'paper'},{kind:'audio'}]}]};
+/* ---------- sample data (shown when no ?kid= is given) ---------- */
+const SAMPLE_COVER=(sky1,sky2,moon,emoji)=>`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient></defs><rect width="300" height="300" fill="url(#g)"/><circle cx="230" cy="70" r="38" fill="${moon}"/><path d="M0 240q80-40 150-10t150-10v70H0z" fill="#7BC96F"/><text x="140" y="215" font-size="120" text-anchor="middle">${emoji}</text></svg>`)}`;
+const SAMPLE={slug:'sample',first_name:'Mira',last_initial:'C',age:8,favorite_thing:'drawing cats',portrait:'sample-portrait.jpg',creator_since:2026,sample:true,stickers:{star:46,flower:6,hand:12},
+  books:[{title:'Bunny Goes to Space',cover:SAMPLE_COVER('#2A1B5E','#5B4AB8','#FFD23F','🐰'),formats:[{kind:'paper',published_at:'2026-11-28'},{kind:'audio',published_at:'2026-11-28'},{kind:'animation',published_at:'2026-11-28'}]},
+         {title:'The Rainbow Cat',cover:SAMPLE_COVER('#FFE7A8','#FFC2D6','#FF8FB1','🐱'),formats:[{kind:'paper',published_at:'2026-10-03'},{kind:'audio',published_at:'2026-10-17'}]}]};
 
 /* ---------- data: Supabase when configured, otherwise the sample ---------- */
 const CFG=window.TS_CONFIG||{};
@@ -149,82 +139,92 @@ async function loadPassport(){
   const p=rows[0];return {...p,portrait:fileUrl('portraits',p.portrait_path),books:(p.books||[]).map(b=>({...b,cover:fileUrl('covers',b.cover_path),formats:(b.formats||[]).map(f=>({...f,url:fileUrl('book-files',f.file_path)}))}))};
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=d=>{if(!d)return '';const t=new Date(String(d).length===10?d+'T12:00:00':d);return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+/* a friendly passport number made from the web name, e.g. TS-482913 (decoration only, not an ID) */
+const passNo=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return 'TS-'+String(h%1000000).padStart(6,'0')};
+const mrzName=s=>String(s||'').toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'');
 
-/* ---------- Maya card pieces ---------- */
-const SPARK=(fill='#FFE14D')=>`<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.2-3 3-1.2 11 0 3 1.2 1.2 3 0 11-1.2 3-3 1.2-11 0-3-1.2-1.2-3 0-11z" fill="${fill}" stroke="#E8A500" stroke-width="1"/></svg>`;
-const LINES=`<svg class="lines" viewBox="0 0 34 40" aria-hidden="true"><g stroke="#FFC21A" stroke-width="5" stroke-linecap="round"><path d="M6 6l10 8"/><path d="M3 20h12"/><path d="M6 34l10-8"/></g></svg>`;
-function sealPath(R,r,n,cx,cy){let d='';for(let i=0;i<=n*8;i++){const t=i/(n*8)*Math.PI*2,rr=R+r*Math.cos(n*t);d+=(i?'L':'M')+(cx+rr*Math.cos(t)).toFixed(1)+' '+(cy+rr*Math.sin(t)).toFixed(1)}return d+'Z'}
-const BADGE=icon=>`<div class="badge" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="${sealPath(34,4,12,40,40)}" fill="#FFD23F" stroke="#5E22A8" stroke-width="3.5" stroke-linejoin="round"/><circle cx="40" cy="40" r="24" fill="#FFE57A"/>${icon}</svg></div>`;
-const B_STAR=`<path d="M40 22l5.3 10.8 11.9 1.7-8.6 8.4 2 11.8L40 49.1l-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z" fill="#8A45D6" stroke="#5E22A8" stroke-width="2" stroke-linejoin="round"/>`;
-const B_HEART=`<path d="M40 56C26 46 22 40 22 34a8.5 8.5 0 0 1 18-4 8.5 8.5 0 0 1 18 4c0 6-4 12-18 22z" fill="#F0456E" stroke="#5E22A8" stroke-width="2.5"/>`;
-const B_BOOK=`<path d="M22 30q9-5 18 1v24q-9-6-18-1z" fill="#8A45D6" stroke="#5E22A8" stroke-width="2"/><path d="M58 30q-9-5-18 1v24q9-6 18-1z" fill="#B07BEA" stroke="#5E22A8" stroke-width="2"/>`;
-let ARC_ID=0;
-const BANNER=(text,tag='h2')=>{const id='arc'+(++ARC_ID);return `<div class="banner"><${tag} class="vh">${text}</${tag}><svg viewBox="0 0 400 86" aria-hidden="true">
-  <path d="M6 30 L34 26 L26 48 L34 72 L4 70 L16 50z" fill="#F2C94C" stroke="#C98E12" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M394 30 L366 26 L374 48 L366 72 L396 70 L384 50z" fill="#F2C94C" stroke="#C98E12" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M26 22 Q200 -14 374 22 L374 66 Q200 34 26 66 Z" fill="#FFF3CF" stroke="#F2B71E" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M38 28 Q200 -4 362 28" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
-  <path id="${id}" d="M34 57 Q200 21 366 57" fill="none"/>
-  <text class="arc"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${text}</textPath></text></svg></div>`};
-/* shrink each curved title until it fits on its ribbon */
-function fitBanners(){document.querySelectorAll('.banner text.arc').forEach(t=>{let fs=31;t.style.fontSize=fs+'px';t.removeAttribute('textLength');
-  try{while(t.getComputedTextLength()>300&&fs>17){fs--;t.style.fontSize=fs+'px'}
-  if(t.getComputedTextLength()>310){const tp=t.querySelector('textPath');tp.setAttribute('textLength','310');tp.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}})}
-const SCENE=(inner,{rays=true,hills=true,sparks=4}={})=>`<div class="scene">
-  ${rays?'<div class="rays"></div><div class="glow"></div>':''}
-  <div class="cloud" style="left:-18px;top:150px;transform:scale(.8)"></div><div class="cloud" style="right:-20px;top:120px;transform:scale(.9)"></div>
-  ${hills?'<div class="hills"></div>':''}
-  ${[[8,96,1],[84,104,.8],[14,58,.6],[78,62,.7]].slice(0,sparks).map(([x,y,s])=>`<div class="spark twinkle" style="left:${x}%;top:${y}px;transform:scale(${s})">${SPARK()}</div>`).join('')}
-  <div class="art">${inner}</div></div>`;
-const shade=(hex,f)=>{const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return '#0E4FA8';const n=parseInt(m[1],16);return '#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*f).toString(16).padStart(2,'0')).join('')};
+/* ---------- pages (positions are measured on Maya's 1060×1590 page pictures) ---------- */
+const STAMPS=[['paper','Paper','#D9336E',238],['audio','Audio','#1E7DD6',528],['animation','Animation','#EC6A1A',818]];
+const ROWS=[['star','mini-star','#F2B80F',29.6,28],['flower','mini-flower','#E2474F',51,49.7],['hand','mini-hand','#2E8FE0',73,71.8]];
+function portraitPage(p){
+  const l1=('P<TSU'+mrzName(p.last_initial)+'<<'+mrzName(p.first_name)+'<'.repeat(40)).slice(0,32);
+  const l2=(passNo(p.slug).replace('-','')+'<'+(p.age||'')+'<<CREATOR<<'+(p.creator_since||'')+'<'.repeat(40)).slice(0,32);
+  return `<section class="leaf page pp" aria-label="Photo page">
+   <div class="abs photo">${p.portrait?`<img src="${esc(p.portrait)}" alt="${esc(p.first_name)}'s self-portrait">`:''}</div>
+   <div class="abs side">
+     <div><div class="lbl">Passport</div><div class="val">Creator</div></div>
+     <div><div class="lbl">Passport No.</div><div class="val">${passNo(p.slug)}</div></div>
+     ${p.creator_since?`<div><div class="lbl">Creator since</div><div class="val">${esc(p.creator_since)}</div></div>`:''}
+     <div><div class="lbl">Books</div><div class="val">${p.books.length}</div></div>
+   </div>
+   <div class="abs fields">
+     <div class="wide"><div class="lbl">Name</div><div class="val big">${esc(p.first_name)} ${esc(p.last_initial)}.</div></div>
+     ${p.age?`<div><div class="lbl">Age</div><div class="val">${esc(p.age)}</div></div>`:''}
+     <div><div class="lbl">Job</div><div class="val">Young Author</div></div>
+     ${p.favorite_thing?`<div class="wide"><div class="lbl">I love</div><div class="val">${esc(p.favorite_thing)}</div></div>`:''}
+     <div class="wide"><div class="lbl">Signature</div><span class="sig">${esc(p.first_name)}</span></div>
+   </div>
+   <div class="abs mrz" aria-hidden="true">${esc(l1)}<br>${esc(l2)}</div>
+  </section>`}
+function stickerPage(p){
+  const n=k=>(p.stickers||{})[k]||0;const rot=[-8,5,-3,7,-5];
+  return `<section class="leaf page ps" aria-label="My stickers: ${n('star')} pages created, ${n('flower')} stories shared, ${n('hand')} helpful feedback">
+   ${ROWS.map(([k,img,c,ty,my])=>{const v=n(k),show=Math.min(v,5);
+     return `<div class="abs count" style="top:${ty}%;transform:translateY(-50%)" aria-hidden="true">${v}</div>
+     <div class="abs minis" style="top:${my}%;transform:translateY(-50%);--c:${c}" aria-hidden="true">${Array.from({length:show},(_,i)=>`<span style="background-image:url(art/${img}.webp);--r:${rot[i]}deg"></span>`).join('')}${v>5?`<em>+${v-5}</em>`:''}</div>`}).join('')}
+  </section>`}
+function bookPage(b,bi){
+  return `<section class="leaf page pb" aria-label="Book ${bi+1}: ${esc(b.title)}">
+   <div class="abs ribbon" aria-hidden="true">BOOK ${bi+1}</div>
+   <div class="abs cov">${b.cover?`<img src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}">`:''}<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+   ${STAMPS.map(([k,name,c,cx],si)=>{const f=b.formats.find(x=>x.kind===k);
+     return `<button type="button" class="abs stamp ${f?'on':'off'}" style="left:${((cx-140)/10.6).toFixed(2)}%;--c:${c};--d:${(.35+si*.35).toFixed(2)}s" data-b="${bi}" data-k="${k}" ${f?'':'disabled'} aria-label="${name} book: ${esc(b.title)}${f?'':' (coming soon)'}"><i class="thump" style="background-image:url(art/stamp-${k}.webp)"></i>${f?'<span class="ok" aria-hidden="true">✓</span>':''}</button>`}).join('')}
+   <div class="abs dates">${STAMPS.map(([k])=>{const f=b.formats.find(x=>x.kind===k);return `<span>${f?fmtDate(f.published_at):''}</span>`}).join('')}</div>
+  </section>`}
 
-/* ---------- page ---------- */
+/* ---------- turning pages ---------- */
+let cur=0,leaves=[],busy=false;
+function layout(){const N=leaves.length;
+  leaves.forEach((l,i)=>{l.classList.toggle('turned',i<cur);l.style.zIndex=i<cur?i:N-i;l.inert=i!==cur;l.classList.toggle('show',i===cur)});
+  document.getElementById('stage').classList.toggle('open',cur>0);
+  document.getElementById('openBtn').hidden=cur>0;
+  document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===N-1}
+function go(to){if(busy||to<0||to>=leaves.length||to===cur)return;const mover=leaves[Math.min(cur,to)];
+  busy=true;mover.classList.add('moving');cur=to;layout();setTimeout(()=>{mover.classList.remove('moving');busy=false},matchMedia('(prefers-reduced-motion:reduce)').matches?50:950)}
+
 function render(p){
   document.title=`${p.first_name} ${p.last_initial}. · Creator Passport · Tiny Star`;
-  const NAMES={paper:'Paper',audio:'Audio',animation:'Animation'},CLS={paper:'paper',audio:'audio',animation:'anim'};
-  const seal=sealPath(96,5,16,100,100);
-  const portrait=p.portrait?`<img src="${esc(p.portrait)}" alt="${esc(p.first_name)}'s self-portrait">`:SAMPLE_PORTRAIT;
-  const stickerCard=`<section class="mcard" style="--edge:#8A3FD1;--edge-d:#5A1E9A" aria-label="My stickers">
-    ${BADGE(B_HEART)}
-    <div class="inner" style="background:linear-gradient(180deg,#FFB347 0%,#FFD45C 45%,#FFF0A8 75%)">
-      ${BANNER('My Stickers')}
-      <div class="scene" style="min-height:230px;padding-bottom:22px">
-        <div class="rays" style="top:62%"></div><div class="glow" style="top:62%"></div>
-        ${[[6,90,.9],[86,96,.8]].map(([x,y,s])=>`<div class="spark twinkle" style="left:${x}%;top:${y}px;transform:scale(${s})">${SPARK('#fff')}</div>`).join('')}
-        <div class="sgrid">${STICKERS.map(st=>`<div class="st bob">${stickerSvg(st)}<span class="pill"><b>${(p.stickers||{})[st[0]]||0}</b></span></div>`).join('')}</div>
-      </div>
-      <div class="panel">${LINES.replace('lines','lines l')}${LINES.replace('lines','lines r')}<div class="slbl">${STICKERS.map(st=>`<span>${st[1]}</span>`).join('')}</div></div>
-    </div></section>`;
-  const bookCard=(b,bi)=>{const c=b.banner_color||'#FFD23F';return `<section class="mcard" style="--edge:${esc(c)};--edge-d:${shade(c,.72)}" aria-label="Book ${bi+1}: ${esc(b.title)}">
-    ${BADGE(B_BOOK)}<div class="bnum">${bi+1}</div>
-    <div class="inner">
-      ${BANNER(esc(b.title),'h3')}
-      ${SCENE(b.cover?`<img class="cover" src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}">`:'',{sparks:4})}
-      <div class="panel"><div class="formats">${['paper','audio','animation'].map(k=>{const f=b.formats.find(x=>x.kind===k);
-        return `<button type="button" class="fmt ${CLS[k]}" data-b="${bi}" data-k="${k}" ${f?'':'disabled'} aria-label="${NAMES[k]} book: ${esc(b.title)}${f?'':' (coming soon)'}">${ICON[k]}${NAMES[k]}</button>`}).join('')}</div></div>
-    </div></section>`};
+  const pages=[portraitPage(p),stickerPage(p),...p.books.map(bookPage)];
   document.getElementById('app').innerHTML=`
-  <header class="brand"><h1>Tiny Star Creator Universe</h1><span class="band">Creativity to Confidence</span>
-    ${p.sample?'<div style="margin-top:12px"><span class="sample">Sample passport</span></div>':''}</header>
-  <section class="mcard" aria-label="Creator Passport">
-    ${BADGE(B_STAR)}
-    <div class="inner">
-      ${BANNER('Creator Passport')}
-      ${SCENE(`<div class="frame bob"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><path d="${seal}" fill="#FFD23F" stroke="#E8A500" stroke-width="4" stroke-linejoin="round"/></svg><div class="pic">${portrait}</div></div>`)}
-      <div class="panel">${LINES.replace('lines','lines l')}${LINES.replace('lines','lines r')}
-        <p class="name">${esc(p.first_name)} ${esc(p.last_initial)}.</p>
-        <span class="pill">Young Author${p.age?` · <b>${esc(p.age)}</b>`:''}</span>
-        ${p.favorite_thing?`<p class="love"><span class="h" aria-hidden="true">♥</span> I love ${esc(p.favorite_thing)}</p>`:''}
-      </div>
-    </div></section>
-  ${stickerCard}
-  ${p.books.length?p.books.map(bookCard).join(''):`<section class="mcard"><div class="inner">${BANNER('My Creations')}${SCENE('<p style="font-size:22px;font-weight:800;margin:0 0 30px">Books coming soon!</p>')}</div></section>`}
-  <p class="foot">⭐ Tiny Star Creator Universe ⭐</p>`;
-  document.querySelectorAll('.fmt').forEach(btn=>btn.addEventListener('click',()=>{const b=p.books[+btn.dataset.b],f=b.formats.find(x=>x.kind===btn.dataset.k);open(f,b)}));
+  <h1 class="brand">Tiny Star Creator Universe</h1>
+  ${p.sample?'<span class="sample">Sample passport</span>':''}
+  <div class="stage" id="stage">
+    <div class="book" id="book">
+      <section class="leaf cover" aria-label="Passport cover. Tap to open."><img src="art/cover.webp" alt="Passport, Tiny Star Creator Universe"><div class="shine"></div></section>
+      ${pages.join('')}
+    </div>
+  </div>
+  <button type="button" class="hint" id="openBtn">Tap to open ✨</button>
+  <nav class="nav" aria-label="Turn pages"><button type="button" id="prev" aria-label="Previous page">‹</button><div class="dots">${'<i></i>'.repeat(pages.length+1)}</div><button type="button" id="next" aria-label="Next page">›</button></nav>
+  <p class="vh">${esc(p.first_name)} ${esc(p.last_initial)}., young author${p.age?`, age ${esc(p.age)}`:''}.</p>`;
+  leaves=[...document.querySelectorAll('.leaf')];layout();
+  document.querySelector('.cover').addEventListener('click',()=>go(1));
+  document.getElementById('openBtn').addEventListener('click',()=>go(1));
+  document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+  document.getElementById('next').addEventListener('click',()=>go(cur+1));
+  document.querySelectorAll('.stamp.on').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const b=p.books[+btn.dataset.b];openBook(b.formats.find(x=>x.kind===btn.dataset.k),b)}));
+  /* swipe left / right to turn */
+  const st=document.getElementById('stage');let x0=null,y0=0;
+  st.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+  st.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1))});
 }
-function open(f,b){
-  const body=document.getElementById('playerBody'),pl=document.getElementById('player');
-  if(!f.url){body.innerHTML=`<p style="margin:0;font-size:18px;font-weight:600">This is a sample. Real books play here. 📚</p>`;pl.classList.add('on');return}
+addEventListener('keydown',e=>{if(document.getElementById('player').classList.contains('on')||!leaves.length)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+function openBook(f,b){
+  const body=document.getElementById('playerBody'),pl=document.getElementById('player');document.getElementById('playerIc').src=`art/stamp-${f.kind}.webp`;
+  if(!f.url){body.innerHTML=`<p style="margin:0;font-size:18px;font-weight:700">This is a sample. Real books open here. 📚</p>`;pl.classList.add('on');return}
   if(f.kind==='paper'){window.open(f.url,'_blank','noopener');return}
   body.innerHTML=f.kind==='audio'?`<audio controls autoplay src="${esc(f.url)}" aria-label="${esc(b.title)} audiobook"></audio>`:`<video controls autoplay playsinline src="${esc(f.url)}" aria-label="${esc(b.title)} animation book"></video>`;
   pl.classList.add('on');
@@ -232,7 +232,7 @@ function open(f,b){
 document.getElementById('playerClose').addEventListener('click',()=>{document.getElementById('playerBody').innerHTML='';document.getElementById('player').classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('playerClose').click()});
 drawSky();
-loadPassport().then(p=>{if(!p){document.getElementById('app').innerHTML='<p class="msg">We could not find this passport. 🌙</p>';return}render(p);fitBanners();if(document.fonts)document.fonts.ready.then(fitBanners);drawSky();document.querySelectorAll('img').forEach(im=>im.addEventListener('load',drawSky))})
+loadPassport().then(p=>{if(!p){document.getElementById('app').innerHTML='<p class="msg">We could not find this passport. 🌙</p>';return}render(p);drawSky()})
   .catch(()=>{document.getElementById('app').innerHTML='<p class="msg">The passport could not load. Please try again. 🌙</p>'});
 </script>
 </body>
