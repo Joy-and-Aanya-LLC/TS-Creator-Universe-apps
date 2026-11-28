@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Passport · Tiny Star</title>
+<meta name="description" content="A young author's Creator Passport in the Tiny Star Creator Universe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#7B2FBE;--purple-deep:#4A1A78;--ink:#3B1557;--cream:#FFF7E3;--cream-edge:#F2C94C;--gold:#FFD23F;--gold-deep:#E0A800;--sky:#5BC0F8;--grass:#5DBB63;--pink:#FF8FB1;--bg:#2A1B5E}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(circle at 20% 10%,#3D2A8A 0,transparent 40%),radial-gradient(circle at 80% 60%,#3A2380 0,transparent 45%);color:var(--ink);font-family:Fredoka,"Baloo 2","Comic Sans MS",system-ui,sans-serif;min-height:100vh}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--cream);border:8px solid var(--purple);border-radius:28px;padding:18px 16px 20px;margin-bottom:22px;box-shadow:0 6px 0 var(--purple-deep);position:relative}
+.ribbon{display:block;width:max-content;max-width:100%;margin:-38px auto 14px;background:var(--cream);border:4px solid var(--cream-edge);border-radius:18px;padding:6px 22px;font-size:26px;font-weight:700;color:var(--ink);text-align:center;box-shadow:0 4px 0 var(--gold-deep);line-height:1.15}
+.hero{background:linear-gradient(#7CCBFF,#BDE8FF 70%,#9BDB7E 70%);border-radius:20px;padding:18px 12px 10px;position:relative;overflow:hidden;text-align:center}
+.portrait{width:168px;height:168px;margin:0 auto;border-radius:50%;background:#fff;border:7px solid var(--gold);box-shadow:0 5px 0 var(--gold-deep);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.portrait img,.portrait svg{width:100%;height:100%;object-fit:cover;display:block}
+.name{font-size:34px;font-weight:700;margin:12px 0 2px;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--purple);color:#fff;border-radius:999px;padding:6px 18px;font-weight:600;font-size:19px;box-shadow:0 4px 0 var(--purple-deep);border:3px solid var(--gold)}
+.pill b{color:var(--gold);font-weight:700}
+.fav{margin:14px auto 0;max-width:420px;background:#fff;border:3px solid var(--cream-edge);border-radius:18px;padding:10px 14px;font-size:18px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:center}
+.fav .ic{font-size:26px}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stamp{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;text-align:center}
+.stamp .disc{width:64px;height:64px;border-radius:50%;border:4px dashed var(--purple);display:flex;align-items:center;justify-content:center;font-size:30px;background:#fff;transform:rotate(-8deg)}
+.stamp.off .disc{border-color:#cdbfdc;filter:grayscale(1);opacity:.45}
+.stamp.off{color:#a798b8}
+.book{border-radius:24px;padding:0 12px 14px;margin-bottom:18px;border:6px solid var(--bc,#F6C443);background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.book h3{margin:0 -12px 12px;padding:10px 14px;background:var(--bc,#F6C443);border-radius:16px 16px 0 0;font-size:22px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
+.book h3 img,.book h3 svg{width:44px;height:44px;border-radius:8px;border:3px solid #fff;flex:none;object-fit:cover;background:#fff}
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fmt{appearance:none;border:4px solid var(--fc);background:var(--cream);border-radius:20px;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:var(--ink);box-shadow:0 4px 0 var(--fd)}
+.fmt svg{width:64px;height:64px}
+.fmt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--fd)}
+.fmt[disabled]{opacity:.35;cursor:default}
+.fmt:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.paper{--fc:#FF8FB1;--fd:#D9668A}.audio{--fc:#5BC0F8;--fd:#2E8FC6}.anim{--fc:#8E5BE8;--fd:#5E33B0}
+.foot{text-align:center;color:#D9CCF5;font-size:14px;margin-top:8px}
+.foot img{width:44px;height:44px;vertical-align:middle}
+.sample{background:var(--gold);color:var(--ink);border-radius:999px;font-weight:700;font-size:13px;padding:4px 12px;display:inline-block;margin-bottom:12px}
+.player{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--cream);border-top:6px solid var(--purple);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+.player.on{display:block}
+.player .row{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.player audio,.player video{width:100%;border-radius:12px;max-height:60vh;background:#000}
+.player button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:24px;cursor:pointer}
+.msg{text-align:center;color:#fff;font-size:20px;padding:60px 10px}
+@media (prefers-reduced-motion:no-preference){.twinkle{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+</style>
+</head>
+<body>
+<svg class="stars" aria-hidden="true" width="100%" height="100%"><g fill="#FFE27A"><circle class="twinkle" cx="8%" cy="6%" r="2"/><circle cx="92%" cy="9%" r="2.5"/><circle class="twinkle" cx="80%" cy="28%" r="1.6"/><circle cx="14%" cy="40%" r="1.8"/><circle class="twinkle" cx="94%" cy="55%" r="2"/><circle cx="5%" cy="70%" r="2.2"/><circle class="twinkle" cx="88%" cy="84%" r="1.6"/><circle cx="20%" cy="92%" r="2"/></g></svg>
+<main class="wrap" id="app"><p class="msg">Loading passport…</p></main>
+<div class="player" id="player" role="dialog" aria-label="Book player"><div class="row"><div id="playerBody" style="flex:1"></div><button type="button" id="playerClose" aria-label="Close">✕</button></div></div>
+
+<script src="config.js"></script>
+<script>
+/* ---------- drawings (Maya's card style: smiling characters) ---------- */
+const FACE=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 -2q3-4 6 0M3 -2q3-4 6 0" stroke="#3B1557" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6 4q6 7 12 0z" fill="#E0486E" stroke="#3B1557" stroke-width="2" stroke-linejoin="round"/><circle cx="-13" cy="4" r="3.5" fill="#FF8FB1" opacity=".7"/><circle cx="13" cy="4" r="3.5" fill="#FF8FB1" opacity=".7"/></g>`;
+const ICON={
+ paper:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14q12-6 24 2v38q-12-8-24-2z" fill="#FFD1DE" stroke="#D9668A" stroke-width="2.5" stroke-linejoin="round"/><path d="M56 14q-12-6-24 2v38q12-8 24-2z" fill="#FFE6EE" stroke="#D9668A" stroke-width="2.5" stroke-linejoin="round"/>${FACE(32,34,.85)}<path d="M50 6l2 4 4 1-4 2-2 4-2-4-4-2 4-1z" fill="#FFD23F"/></svg>`,
+ audio:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 36a20 20 0 0 1 40 0" fill="none" stroke="#2E8FC6" stroke-width="6" stroke-linecap="round"/><rect x="6" y="32" width="14" height="20" rx="7" fill="#5BC0F8" stroke="#2E8FC6" stroke-width="2.5"/><rect x="44" y="32" width="14" height="20" rx="7" fill="#5BC0F8" stroke="#2E8FC6" stroke-width="2.5"/>${FACE(32,40,.8)}<path d="M28 8q4-4 8 0M24 4q8-7 16 0" fill="none" stroke="#FFD23F" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+ animation:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="22" width="48" height="34" rx="6" fill="#C9B2F5" stroke="#5E33B0" stroke-width="2.5"/><path d="M8 22l44-12 3 9-44 12z" fill="#3B1557"/><path d="M15 18l6 7M27 15l6 7M39 12l6 7" stroke="#fff" stroke-width="3"/>${FACE(32,40,.85)}<path d="M52 40l3 6 6 2-6 2-3 6-3-6-6-2 6-2z" fill="#FFD23F"/></svg>`};
+const STAMPS=[['📖','First book'],['🎤','Read aloud'],['✨','Animated'],['🌟','Published']];
+const SAMPLE_PORTRAIT=`<svg viewBox="0 0 160 160" role="img" aria-label="Self-portrait"><rect width="160" height="160" fill="#FFF7E3"/><path d="M30 160q4-44 50-46 46 2 50 46z" fill="#FF8FB1" stroke="#3B1557" stroke-width="3"/><circle cx="80" cy="74" r="36" fill="#FFD9B8" stroke="#3B1557" stroke-width="3"/><path d="M42 70q4-40 38-38 34-2 38 38-10-18-38-18-28 0-38 18z" fill="#8B5A2B" stroke="#3B1557" stroke-width="3"/><circle cx="67" cy="76" r="4" fill="#3B1557"/><circle cx="93" cy="76" r="4" fill="#3B1557"/><path d="M68 90q12 10 24 0" stroke="#3B1557" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="58" cy="88" r="5" fill="#FF8FB1" opacity=".7"/><circle cx="102" cy="88" r="5" fill="#FF8FB1" opacity=".7"/><path d="M118 40l4 8 8 2-8 3-4 8-4-8-8-3 8-2z" fill="#FFD23F"/></svg>`;
+const SAMPLE_COVER=(c1,c2,emoji)=>`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" fill="${c1}"/><circle cx="46" cy="14" r="8" fill="${c2}"/><text x="30" y="44" font-size="30" text-anchor="middle">${emoji}</text></svg>`)}`;
+const SAMPLE={slug:'sample',first_name:'Mira',last_initial:'C',age:8,favorite_thing:'Drawing cats',portrait:null,sample:true,
+  books:[{title:'Bunny Goes to Space',banner_color:'#7CCBFF',cover:SAMPLE_COVER('#2A1B5E','#FFD23F','🐰'),formats:[{kind:'paper'},{kind:'audio'},{kind:'animation'}]},
+         {title:'The Rainbow Cat',banner_color:'#FFD23F',cover:SAMPLE_COVER('#FFF0B3','#FF8FB1','🐱'),formats:[{kind:'paper'},{kind:'audio'}]}]};
+
+/* ---------- data: Supabase when configured, otherwise the sample ---------- */
+const CFG=window.TS_CONFIG||{};
+const kid=new URLSearchParams(location.search).get('kid');
+const fileUrl=(bucket,p)=>p?`${CFG.supabaseUrl}/storage/v1/object/public/${bucket}/${p.split('/').map(encodeURIComponent).join('/')}`:'';
+async function loadPassport(){
+  if(!CFG.supabaseUrl||!CFG.supabaseAnonKey||!kid||kid==='sample')return SAMPLE;
+  const r=await fetch(`${CFG.supabaseUrl}/rest/v1/public_passports?slug=eq.${encodeURIComponent(kid)}&select=*`,{headers:{apikey:CFG.supabaseAnonKey,Authorization:`Bearer ${CFG.supabaseAnonKey}`}});
+  if(!r.ok)throw new Error('load');const rows=await r.json();if(!rows.length)return null;
+  const p=rows[0];return {...p,portrait:fileUrl('portraits',p.portrait_path),books:(p.books||[]).map(b=>({...b,cover:fileUrl('covers',b.cover_path),formats:(b.formats||[]).map(f=>({...f,url:fileUrl('book-files',f.file_path)}))}))};
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- page ---------- */
+function render(p){
+  const has=k=>p.books.some(b=>b.formats.some(f=>f.kind===k));
+  const stampOn=[p.books.length>0,has('audio'),has('animation'),p.books.length>0];
+  document.title=`${p.first_name} ${p.last_initial}. · Creator Passport · Tiny Star`;
+  const NAMES={paper:'Paper',audio:'Audio',animation:'Animation'},CLS={paper:'paper',audio:'audio',animation:'anim'};
+  document.getElementById('app').innerHTML=`
+  ${p.sample?'<div style="text-align:center"><span class="sample">Sample passport</span></div>':''}
+  <section class="card" style="margin-top:28px">
+    <h1 class="ribbon">Creator Passport</h1>
+    <div class="hero">
+      <div class="portrait bob">${p.portrait?`<img src="${esc(p.portrait)}" alt="${esc(p.first_name)}'s self-portrait">`:SAMPLE_PORTRAIT}</div>
+      <p class="name">${esc(p.first_name)} ${esc(p.last_initial)}.</p>
+      <span class="pill">Young Author${p.age?` · Age <b>${esc(p.age)}</b>`:''}</span>
+    </div>
+    ${p.favorite_thing?`<p class="fav"><span class="ic" aria-hidden="true">💛</span><span>${esc(p.favorite_thing)}</span></p>`:''}
+  </section>
+  <section class="card" aria-label="Passport stamps">
+    <h2 class="ribbon" style="font-size:22px">My Stamps</h2>
+    <div class="stamps">${STAMPS.map((s,i)=>`<div class="stamp${stampOn[i]?'':' off'}"><span class="disc" aria-hidden="true">${s[0]}</span>${s[1]}</div>`).join('')}</div>
+  </section>
+  <section class="card" aria-label="My books">
+    <h2 class="ribbon" style="font-size:22px">My Books <span style="color:var(--purple)">${p.books.length}</span></h2>
+    ${p.books.length?p.books.map((b,bi)=>`<article class="book" style="--bc:${esc(b.banner_color||'#FFD23F')}">
+      <h3>${b.cover?`<img src="${esc(b.cover)}" alt="">`:''}<span>${esc(b.title)}</span></h3>
+      <div class="formats">${['paper','audio','animation'].map(k=>{const f=b.formats.find(x=>x.kind===k);
+        return `<button type="button" class="fmt ${CLS[k]}" data-b="${bi}" data-k="${k}" ${f?'':'disabled'} aria-label="${NAMES[k]} book: ${esc(b.title)}${f?'':' (coming soon)'}">${ICON[k]}${NAMES[k]}</button>`}).join('')}</div>
+    </article>`).join(''):'<p style="text-align:center;font-size:18px">Books are coming soon! 🌟</p>'}
+  </section>
+  <p class="foot">⭐ Tiny Star Creator Universe ⭐</p>`;
+  document.querySelectorAll('.fmt').forEach(btn=>btn.addEventListener('click',()=>{const b=p.books[+btn.dataset.b],f=b.formats.find(x=>x.kind===btn.dataset.k);open(f,b)}));
+}
+function open(f,b){
+  const body=document.getElementById('playerBody'),pl=document.getElementById('player');
+  if(!f.url){body.innerHTML=`<p style="margin:0;font-size:18px;font-weight:600">This is a sample. Real books play here. 📚</p>`;pl.classList.add('on');return}
+  if(f.kind==='paper'){window.open(f.url,'_blank','noopener');return}
+  body.innerHTML=f.kind==='audio'?`<audio controls autoplay src="${esc(f.url)}" aria-label="${esc(b.title)} audiobook"></audio>`:`<video controls autoplay playsinline src="${esc(f.url)}" aria-label="${esc(b.title)} animation book"></video>`;
+  pl.classList.add('on');
+}
+document.getElementById('playerClose').addEventListener('click',()=>{document.getElementById('playerBody').innerHTML='';document.getElementById('player').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('playerClose').click()});
+loadPassport().then(p=>{if(!p){document.getElementById('app').innerHTML='<p class="msg">We could not find this passport. 🌙</p>';return}render(p)})
+  .catch(()=>{document.getElementById('app').innerHTML='<p class="msg">The passport could not load. Please try again. 🌙</p>'});
+</script>
+</body>
+</html>
