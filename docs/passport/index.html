@@ -6,14 +6,25 @@
 <title>Creator Passport · Tiny Star</title>
 <meta name="description" content="A young author's Creator Passport in the Tiny Star Creator Universe.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
 :root{--purple:#7B2FBE;--purple-deep:#4A1A78;--ink:#3B1557;--cream:#FFF7E3;--cream-edge:#F2C94C;--gold:#FFD23F;--gold-deep:#E0A800;--sky:#5BC0F8;--grass:#5DBB63;--pink:#FF8FB1;--bg:#2A1B5E}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);background-image:radial-gradient(circle at 20% 10%,#3D2A8A 0,transparent 40%),radial-gradient(circle at 80% 60%,#3A2380 0,transparent 45%);color:var(--ink);font-family:Fredoka,"Baloo 2","Comic Sans MS",system-ui,sans-serif;min-height:100vh}
-.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:20px 16px 48px}
+body{background:#0B0F3F;color:var(--ink);font-family:Fredoka,"Baloo 2","Comic Sans MS",system-ui,sans-serif;min-height:100vh}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:
+ radial-gradient(ellipse 60% 40% at 50% 38%,rgba(255,214,120,.18),transparent 70%),
+ radial-gradient(ellipse 55% 35% at 85% 18%,rgba(196,92,230,.55),transparent 70%),
+ radial-gradient(ellipse 50% 30% at 10% 30%,rgba(120,70,220,.55),transparent 70%),
+ radial-gradient(ellipse 70% 40% at 20% 75%,rgba(156,60,210,.45),transparent 70%),
+ radial-gradient(ellipse 60% 35% at 90% 70%,rgba(70,90,230,.5),transparent 70%),
+ linear-gradient(180deg,#0B1150 0%,#1C1A72 35%,#2B1E86 65%,#3A2394 100%)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.galaxy{position:absolute;top:4%;right:-40px;width:260px;height:150px;border-radius:50%;transform:rotate(-24deg);
+ background:radial-gradient(ellipse at center,rgba(255,240,255,.95) 0,rgba(240,170,255,.7) 8%,rgba(190,110,240,.45) 22%,rgba(120,70,220,.25) 45%,transparent 70%);filter:blur(1px)}
+.galaxy::after{content:"";position:absolute;inset:18% 8%;border-radius:50%;border:3px solid rgba(255,200,255,.35);border-left-color:transparent;border-bottom-color:transparent;transform:rotate(30deg)}
+.clouds{position:fixed;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;padding-bottom:120px!important;max-width:560px;margin:0 auto;padding:20px 16px 48px}
 .card{background:var(--cream);border:8px solid var(--purple);border-radius:28px;padding:18px 16px 20px;margin-bottom:22px;box-shadow:0 6px 0 var(--purple-deep);position:relative}
 .ribbon{display:block;width:max-content;max-width:100%;margin:-38px auto 14px;background:var(--cream);border:4px solid var(--cream-edge);border-radius:18px;padding:6px 22px;font-size:26px;font-weight:700;color:var(--ink);text-align:center;box-shadow:0 4px 0 var(--gold-deep);line-height:1.15}
 .hero{background:linear-gradient(#7CCBFF,#BDE8FF 70%,#9BDB7E 70%);border-radius:20px;padding:18px 12px 10px;position:relative;overflow:hidden;text-align:center}
@@ -46,6 +57,10 @@ body{background:var(--bg);background-image:radial-gradient(circle at 20% 10%,#3D
 .fmt[disabled]{opacity:.35;cursor:default}
 .fmt:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .paper{--fc:#FF8FB1;--fd:#D9668A}.audio{--fc:#5BC0F8;--fd:#2E8FC6}.anim{--fc:#8E5BE8;--fd:#5E33B0}
+.brand{text-align:center;margin:6px 0 30px}
+.brand h1{margin:0;font-family:"Kaushan Script",Fredoka,system-ui,sans-serif;font-weight:400;font-size:40px;line-height:1.1;color:#FFD86B;text-shadow:0 2px 0 #B7791F,0 0 18px rgba(255,210,90,.55)}
+.brand h1 .st{font-family:Fredoka;font-size:34px;vertical-align:4px;margin-right:4px}
+.brand .band{display:inline-block;margin-top:8px;padding:5px 26px;background:linear-gradient(#FFE7A0,#F4C04E);color:#3B1557;font-family:"Kaushan Script",Fredoka,system-ui,sans-serif;font-size:20px;border-radius:6px;box-shadow:0 3px 0 #B7791F;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
 .foot{text-align:center;color:#D9CCF5;font-size:14px;margin-top:8px}
 .foot img{width:44px;height:44px;vertical-align:middle}
 .sample{background:var(--gold);color:var(--ink);border-radius:999px;font-weight:700;font-size:13px;padding:4px 12px;display:inline-block;margin-bottom:12px}
@@ -59,10 +74,19 @@ body{background:var(--bg);background-image:radial-gradient(circle at 20% 10%,#3D
 </style>
 </head>
 <body>
-<svg class="stars" aria-hidden="true" width="100%" height="100%"><g fill="#FFE27A"><circle class="twinkle" cx="8%" cy="6%" r="2"/><circle cx="92%" cy="9%" r="2.5"/><circle class="twinkle" cx="80%" cy="28%" r="1.6"/><circle cx="14%" cy="40%" r="1.8"/><circle class="twinkle" cx="94%" cy="55%" r="2"/><circle cx="5%" cy="70%" r="2.2"/><circle class="twinkle" cx="88%" cy="84%" r="1.6"/><circle cx="20%" cy="92%" r="2"/></g></svg>
+<div class="sky" aria-hidden="true"><div class="galaxy"></div><svg id="starfield" preserveAspectRatio="xMidYMid slice"></svg></div>
+<svg class="clouds" aria-hidden="true" viewBox="0 0 400 150" preserveAspectRatio="none"><g fill="#B79AF0" opacity=".55"><circle cx="20" cy="120" r="50"/><circle cx="90" cy="130" r="45"/><circle cx="330" cy="125" r="55"/><circle cx="395" cy="110" r="45"/></g><g fill="#D9C4FF" opacity=".75"><circle cx="50" cy="150" r="48"/><circle cx="130" cy="160" r="50"/><circle cx="210" cy="165" r="45"/><circle cx="290" cy="155" r="50"/><circle cx="370" cy="150" r="48"/></g><g fill="#F2E8FF" opacity=".85"><circle cx="0" cy="175" r="45"/><circle cx="100" cy="185" r="45"/><circle cx="200" cy="190" r="45"/><circle cx="300" cy="185" r="45"/><circle cx="400" cy="178" r="45"/></g></svg>
 <main class="wrap" id="app"><p class="msg">Loading passport…</p></main>
 <div class="player" id="player" role="dialog" aria-label="Book player"><div class="row"><div id="playerBody" style="flex:1"></div><button type="button" id="playerClose" aria-label="Close">✕</button></div></div>
 
+<script>
+(function(){const sv=document.getElementById('starfield');let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const W=1000,H=1000;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);let h='<defs><radialGradient id="glow"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFD23F" stop-opacity="0"/></radialGradient></defs>';
+ for(let i=0;i<220;i++){const x=rnd()*W,y=rnd()*H,r=rnd()<.85?rnd()*1.4+.4:rnd()*2+1.6,o=(.45+rnd()*.55).toFixed(2);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${rnd()<.75?'#FFFFFF':'#FFE59A'}" opacity="${o}"${rnd()<.25?' class="twinkle"':''}/>`}
+ const sp=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"${c?' class="twinkle"':''}><circle r="26" fill="url(#glow)"/><path d="M0-22C2-6 6-2 22 0 6 2 2 6 0 22-2 6-6 2-22 0-6-2-2-6 0-22z" fill="#FFE27A"/><circle r="3" fill="#FFFBEA"/></g>`;
+ [[80,90,1.1,1],[910,60,.9,0],[760,250,.6,1],[60,420,.7,0],[950,470,1,1],[140,700,.8,1],[880,820,.7,0],[480,40,.5,1],[300,560,.45,0],[640,900,.55,1]].forEach(a=>h+=sp(...a));
+ sv.innerHTML=h})();
+</script>
 <script src="config.js"></script>
 <script>
 /* ---------- drawings (Maya's card style: smiling characters) ---------- */
@@ -99,6 +123,7 @@ function render(p){
   document.title=`${p.first_name} ${p.last_initial}. · Creator Passport · Tiny Star`;
   const NAMES={paper:'Paper',audio:'Audio',animation:'Animation'},CLS={paper:'paper',audio:'audio',animation:'anim'};
   document.getElementById('app').innerHTML=`
+  <header class="brand"><h1><span class="st" aria-hidden="true">⭐</span>Tiny Star Creator Universe</h1><span class="band">Creativity to Confidence</span></header>
   ${p.sample?'<div style="text-align:center"><span class="sample">Sample passport</span></div>':''}
   <section class="card" style="margin-top:28px">
     <h1 class="ribbon">Creator Passport</h1>
