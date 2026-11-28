@@ -12,10 +12,33 @@ mrep("const imgs={};for(const k of P){try{imgs[k]=await loadImg(S.pages[k])}catc
 mrep("if(imgs[s.k])drawCover(g,imgs[s.k],0,0,AW,z,dir*.25,(i%3-1)*.2);",
      "if(imgs[s.k])drawCover(g,pageAt(s.k,imgs[s.k],loc-(i?TURN:.5)),0,0,AW,z,dir*.25,(i%3-1)*.2);")
 mrep("drawCover(g,imgs[pv.k],0,0,AW,pz,","drawCover(g,pageAt(pv.k,imgs[pv.k],now-pv.start-(i>1?TURN:.5)),0,0,AW,pz,")
-mrep('''      <button class="btn btn-gold" data-act="animmake" ''','''      <button class="btn btn-white" data-act="mvopen" ${busy?'disabled':''}>✨ Make characters move${mvCount()?` (${mvCount()})`:''}</button>
-      <button class="btn btn-gold" data-act="animmake" ''')
+mrep('''      <button class="btn btn-gold" data-act="animmake" ${n&&!busy?'':'disabled'}>${I('film')} Make my animation book</button>
+      <p class="sub" style="margin:0">Pages without a recording show for a few seconds with no voice. The animation book also makes an audiobook of your voice.</p>''',
+     '''      <button class="btn btn-gold" data-act="recdone" ${busy?'disabled':''}>${I('check')} Done reading</button>''')
 mrep("const L=imgs[k]?findLines(imgs[k]):[];","const L=imgs[k]?mvNotLines(k,findLines(imgs[k])):[];")
-mod=mod+'\n'+open('motion.js',encoding='utf-8').read()
+# 50-second sample made in the same pass as the full animation book
+mrep("const dest=ctx.createMediaStreamDestination();const sw=swooshBuf(ctx);",
+     "const dest=ctx.createMediaStreamDestination();const sw=swooshBuf(ctx);const mix=ctx.createGain();mix.connect(dest);const SAMPLE=50,doSample=TOTAL>SAMPLE+2;const dest2=ctx.createMediaStreamDestination();const sg=ctx.createGain();mix.connect(sg);sg.connect(dest2);")
+mrep("src.connect(gn).connect(dest);src.start(t0+s.voice)","src.connect(gn).connect(mix);src.start(t0+s.voice)")
+mrep("n.connect(gn).connect(dest);n.start(t0+s.start)","n.connect(gn).connect(mix);n.start(t0+s.start)")
+mrep("const vDone=new Promise(r=>vr.onstop=r),aDone=ar?new Promise(r=>ar.onstop=r):Promise.resolve();",
+     "const vDone=new Promise(r=>vr.onstop=r),aDone=ar?new Promise(r=>ar.onstop=r):Promise.resolve();\n  const cv2=document.createElement('canvas');cv2.width=VW;cv2.height=VH;const G2=cv2.getContext('2d');let sr=null,sDone=Promise.resolve(),sc=[],sampling=false;\n  if(doSample){try{const vs2=cv2.captureStream(30);sr=new MediaRecorder(new MediaStream([...vs2.getVideoTracks(),...dest2.stream.getAudioTracks()]),{mimeType:vmime,videoBitsPerSecond:2500000,audioBitsPerSecond:96000});sr.ondataavailable=e=>{if(e.data&&e.data.size)sc.push(e.data)};sDone=new Promise(r=>sr.onstop=()=>{vs2.getTracks().forEach(x=>x.stop());r()})}catch(_){sr=null}}")
+mrep("vr.start(1000);if(ar)ar.start(1000);","vr.start(1000);if(ar)ar.start(1000);if(sr){G2.drawImage(cv,0,0);try{sr.start(1000);sampling=true}catch(_){sr=null}}")
+mrep("const t0=ctx.currentTime+.15;","const t0=ctx.currentTime+.15;if(sr){sg.gain.setValueAtTime(1,t0+SAMPLE-4);sg.gain.linearRampToValueAtTime(0,t0+SAMPLE-1)}")
+mrep("      if(AN){const p=Math.min(99,Math.round(100*now/TOTAL));","      if(sampling){G2.drawImage(cv,0,0);if(now>=SAMPLE-3)sampleCard(G2,now-(SAMPLE-3),VW,VH);if(now>=SAMPLE){sampling=false;try{sr.stop()}catch(_){}}}\n      if(AN){const p=Math.min(99,Math.round(100*now/TOTAL));")
+mrep("if(!AN){try{vr.stop();ar&&ar.stop()}catch(_){}ctx.close();return}","if(!AN){try{vr.stop();ar&&ar.stop();if(sampling)sr.stop()}catch(_){}ctx.close();return}")
+mrep("vr.stop();if(ar)ar.stop();await Promise.all([vDone,aDone]);","vr.stop();if(ar)ar.stop();if(sampling){sampling=false;try{sr.stop()}catch(_){}}await Promise.all([vDone,aDone,sDone]);")
+mrep("ANIM={video,audio};put('anim',{video,audio,at:Date.now()});","const sample=sr&&sc.length?new Blob(sc,{type:(sr.mimeType||vmime).split(';')[0]}):null;\n  ANIM={video,audio,sample};put('anim',{video,audio,sample,at:Date.now()});")
+mrep("AN={stage:'done',video,audio,url:URL.createObjectURL(video),drive:isGS()?'sending':''};showAnim();\n  if(isGS())sendAnim(video,audio)}",
+     "AN={stage:'done',video,audio,sample,url:URL.createObjectURL(video),drive:isGS()?'sending':''};showAnim();\n  if(isGS())sendAnim(video,audio,sample)}")
+mrep("async function sendAnim(video,audio){","async function sendAnim(video,audio,sample){")
+mrep("for(const [b,kind] of [[audio,'audiobook'],[video,'animation book']]){","for(const [b,kind] of [[audio,'audiobook'],[video,'animation book'],[sample,'animation sample (50s)']]){")
+mrep("saved.push(kind=='audiobook'?'Audiobook':'Animation book')}","saved.push(kind=='audiobook'?'Audiobook':kind=='animation book'?'Animation book':'Animation sample (50s)')}")
+mrep("sendAnim(AN.video,AN.audio)","sendAnim(AN.video,AN.audio,AN.sample)")
+mrep("if(act=='animshare'){const v=(AN&&AN.video)||(ANIM&&ANIM.video);","if(act=='animshare'){const v=(AN&&(AN.sample||AN.video))||(ANIM&&(ANIM.sample||ANIM.video));")
+mrep("async function shareAnim(b,to){if(!b)return;const so=SOCIAL[to]||{},name=animName('animation book',b)","async function shareAnim(b,to){if(!b)return;const so=SOCIAL[to]||{},name=animName((ANIM&&b===ANIM.sample)||(AN&&b===AN.sample)?'animation sample':'animation book',b)")
+mrep('<p class="sharettl">Share my animation book</p>','<p class="sharettl">${(ANIM&&ANIM.sample)||(AN&&AN.sample)?"Share my 50-second sample":"Share my animation book"}</p>')
+mod=mod+'\n'+open('motion.js',encoding='utf-8').read()+'\n'+open('stages.js',encoding='utf-8').read()
 def rep(o,n,cnt=1):
     global s
     c=s.count(o)
@@ -30,7 +53,17 @@ rep("const P={home:",
 css='''.mvpage{flex:none;width:min(100%,46vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .mvpage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 .mvchars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.mvchip{border:0;border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.14);color:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.steptag{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.stepcover{width:min(62%,240px);aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.stepcover img{width:100%;height:100%;object-fit:cover;display:block}
+.mvbtns{display:flex;gap:10px}.mvbtns .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px;font-size:15px;gap:6px;white-space:nowrap}.mvbtns .btn svg{width:18px;height:18px;flex:none}
+.btn-red{background:#e85d5d;color:#fff;box-shadow:0 4px 0 #b8403f}
+.btn-red:hover{background:#f06a6a}
+.mvchipw{display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.14)}
+.mvx{border:0;background:rgba(255,255,255,.1);color:inherit;padding:0 10px;cursor:pointer;display:flex;align-items:center}
+.mvx svg{width:16px;height:16px}
+.mvchipw:has(.mvchip.on) .mvx{background:#e8b32e;color:#1b2559}
+.mvchip{border:0;border-radius:0;padding:7px 10px 7px 12px;background:rgba(255,255,255,.14);color:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .mvchip.on{background:var(--gold);color:#1b2559}
 .mvmoves{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .mvmove{border:2px solid transparent;border-radius:12px;padding:6px 2px;background:#fff;color:#1b2559;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
@@ -81,13 +114,9 @@ css='''.mvpage{flex:none;width:min(100%,46vh);aspect-ratio:1;margin:0 auto;backg
 '''
 rep('.kdpbody{display:flex;',css+'.kdpbody{display:flex;')
 # reader button
-rep('''  <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish</button>''',
-'''  <div class="row" style="justify-content:center"><button class="btn btn-green" data-act="rec" ${count()?'':'disabled'}>${I('mic')} Read aloud${recCount()?` (${recCount()} of ${recPages().length})`:''}</button><button class="btn btn-white" data-act="mvopen" ${count()?'':'disabled'}>✨ Make characters move</button>${ANIM&&ANIM.video?`<button class="btn btn-white" data-act="animwatch">${I('film')} Watch my animation book</button>`:''}</div>
-  <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish</button>''')
 # Save Animation Book button under Save PDF; remove the note under the buttons
 rep('''${I('download')} Save PDF to my device</button>`:''}''','''${I('download')} Save PDF to my device</button>`:''}
-  <button class="btn btn-white" data-act="animsavebook" style="font-size:16px;white-space:nowrap" ${count()?'':'disabled'}>${I('download')} Save Animation Book to my device</button>
-  ${ANIM&&ANIM.video?shareRow():''}''')
+  <button class="btn btn-white" data-go="audio">Next: Audio Book ${I('right')}</button>''')
 rep('''  <p class="note">Tiny Star adds the copyright page and ${BOOK.includes('b2')?'two blank pages':'a blank page'} so your book prints correctly.${count()<CH.length?' Pages not scanned yet show as gaps.':''}</p>
 ''','')
 # load recordings + last animation per book
@@ -107,6 +136,37 @@ s=s[:j]+'\n'+mod+s[j:]
 rep("S.rec={};ANIM=all.anim","S.mv={};S.rec={};ANIM=all.anim")
 rep("if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];","if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];")
 rep("pages:{},bp:0,extra:0,rec:{}};ANIM=null;","pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;")
+# three steps: Paper Book, Audio Book, Animation
+rep("const NAV=[['home','Welcome','home'],['map','My Book','map'],['read','Publish','upload']];","const NAV=[['home','Welcome','home'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];")
+rep(".tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))",".tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))")
+rep("({home,map,read,books})[S.screen]()","({home,map,read,books,audio,anim})[S.screen]()")
+rep("""${S.screen==n[0]?'aria-current="page"':''}""","""${(S.screen==='read'?'map':S.screen)==n[0]?'aria-current="page"':''}""")
+rep("return header('Publish')+","return header('Paper Book')+")
+# extra pages: up to 5, added right before the author page
+rep("NAME.x1='Extra page 1';NAME.x2='Extra page 2';","NAME.x1='Extra page 1';NAME.x2='Extra page 2';NAME.x3='Extra page 3';NAME.x4='Extra page 4';NAME.x5='Extra page 5';")
+rep("EXTRA=['x1','x2'].slice(0,Math.max(0,Math.min(2,S.extra|0)));","EXTRA=['x1','x2','x3','x4','x5'].slice(0,Math.max(0,Math.min(5,S.extra|0)));")
+rep("if(act=='addx'){S.extra=Math.min(2,(S.extra|0)+1);","if(act=='addx'){if((S.extra|0)>=5){toast('A book can have up to 5 extra pages.');return}S.extra=Math.min(5,(S.extra|0)+1);")
+rep("""${EXTRA.length<2?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} My book has an extra page</button>`:''}""","""${EXTRA.length<5?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} My book has an extra page</button>`:''}""")
+rep("${EXTRA.length==1?'the extra page':'the 2 extra pages'}","${EXTRA.length==1?'the extra page':`the ${EXTRA.length} extra pages`}")
+rep("""    <span class="cap">The end</span>${ORDER.slice(12).map(spread).join('')}
+    <div class="row" style="justify-content:center;gap:8px">${EXTRA.length<2?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} Add a page (like "The End")</button>`:''}${EXTRA.length?`<button class="btn btn-sm" style="color:#b3261e" data-act="delx">Remove ${NAME[EXTRA[EXTRA.length-1]].toLowerCase()}</button>`:''}</div>
+    <p class="note" style="color:var(--ink-soft)">Extra pages go after the story, before the author page.</p>""",
+"""    <span class="cap">The end</span><div class="xrow"><div class="row" style="justify-content:center;gap:8px">${EXTRA.length<5?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} Add a page before the author page</button>`:''}${EXTRA.length?`<button class="btn btn-sm" style="color:#b3261e" data-act="delx">Remove ${NAME[EXTRA[EXTRA.length-1]].toLowerCase()}</button>`:''}</div><p class="note" style="color:var(--ink-soft);margin:6px 0 0">${EXTRA.length} of 5 extra pages${EXTRA.length>=5?' (the most a book can have)':' · new pages go before the author page'}</p></div>${ORDER.slice(12).map(spread).join('')}""")
+# Paper Book step = the book map, with Publish right there
+rep("""  return header('My Book')+`<div class="paper stack"><div><h2>${esc(titleText())}</h2>""","""  return header('Paper Book')+`<p class="steptag" style="text-align:center">Step 1 of 3 · Paper Book</p><div class="paper stack"><div><h2>${esc(titleText())}</h2>""")
+rep("""    <div class="legend"><span><i class="sw" style="background:var(--green)"></i>Scanned</span><span><i class="sw" style="border:3px solid var(--green)"></i>Next</span><span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span><span><i class="sw" style="background:var(--grey-page)"></i>Added by Tiny Star</span></div>
+  </div></div>`}""","""    <div class="legend"><span><i class="sw" style="background:var(--green)"></i>Scanned</span><span><i class="sw" style="border:3px solid var(--green)"></i>Next</span><span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span><span><i class="sw" style="background:var(--grey-page)"></i>Added by Tiny Star</span></div>
+  </div></div>
+  <div class="paper stack" style="gap:10px;margin-top:16px">
+    <p style="margin:0;font-weight:700">${count()} of ${CH.length} pages scanned</p>
+    <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish my paper book</button>
+    <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="read" ${count()?'':'disabled'}>${I('book')} See my book</button>${DL?`<button class="btn btn-white btn-sm" style="flex:1" data-act="pdf" ${count()?'':'disabled'}>${I('download')} Save PDF</button>`:''}</div>
+  </div>
+  <button class="btn btn-white" data-go="audio" style="margin:16px auto 0;display:flex">Next: Audio Book ${I('right')}</button>`}""")
+
+rep('''<div style="text-align:center"><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''','''<div style="text-align:center"><p class="steptag">Step 1 of 3 · Paper Book</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''')
+rep("${I('book')} Read and publish my book","${I('upload')} Publish my paper book")
+s=s.replace("S.screen=='read'","/^(read|audio|anim)$/.test(S.screen)")
 open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
 # web version: same page plus the Google Drive bridge
 shim=open('shim.html',encoding='utf-8').read()

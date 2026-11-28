@@ -5,6 +5,11 @@ https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v4/
 
 Version 4 is a copy of version 3 that makes the animation book *more animated*: each character on a page can move on its own.
 
+The app is in three steps (tabs at the bottom):
+1. **Paper Book**: scan the pages, then Publish (and Save PDF).
+2. **Audio Book**: read each page aloud, make the audiobook (one WAV file), save it or Publish it to Tiny Star.
+3. **Animation**: choose moving characters, make the animation book, save it or share it. The same pass also makes a **50-second sample** (the first 47 seconds plus a 3-second "Watch the whole book!" card, voice fading out) for the Tiny Star YouTube channel; the full book is for the Tiny Star Creator Universe website. Publish sends both to Tiny Star; Share buttons share the sample. Books under 52 seconds have no separate sample.
+
 **Make characters move** (button on the book screen and in Read aloud):
 1. On a page, the child draws a loop around a character with a finger.
 2. The app lifts that character's lines and colours off the page and fills the paper behind it. Lines that run out of the loop in another colour (like the ground) stay on the page.
@@ -21,7 +26,7 @@ It saves to the same Drive folders and Publishing Log as versions 2 and 3 (same 
 - Version 3 (phone-size video + share): `docs/creator-studio-v3/`
 
 ## Build
-`src/` has `orig.html` (scanner base), `module.js` (Creator Studio v3 features), `motion.js` (v4 moving characters), `shim.html` (web bridge to Apps Script) and `build.py`.
+`src/` has `orig.html` (scanner base), `module.js` (Creator Studio v3 features), `motion.js` (v4 moving characters), `stages.js` (v4 three steps), `shim.html` (web bridge to Apps Script) and `build.py`.
 
 ```
 cd creator-studio-v4/src && python3 build.py ../../docs/creator-studio-v4/index.html

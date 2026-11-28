@@ -121,12 +121,12 @@ function pageAt(k,img,t){const C=mvCut(k,img);if(!C||!C.sp.length)return img;con
   C.sp.forEach((s,i)=>drawMover(g,s,t-i*.35,C.N));return C.pc}
 
 /* ---------- the "Make characters move" screen ---------- */
-let MS=null;
+let MS=null,MV_LAST=0;
 function openMove(i){const P=recPages();if(!P.length){toast('Scan some pages first.');return}
   if(RS)closeRec();
   MS={i:i||0,sel:mvOf(P[i||0]).length?0:-1,pts:null,t0:performance.now(),raf:0,img:null,cv:null};mvLoad();drawMove()}
 function mvLoad(){const k=recPages()[MS.i];MS.img=null;loadImg(S.pages[k]).then(im=>{if(MS&&recPages()[MS.i]===k){MS.img=im}}).catch(()=>{})}
-function closeMove(){if(!MS)return;cancelAnimationFrame(MS.raf);MS=null;layer.querySelector('.mvsheet')?.remove();document.body.style.overflow='';if(S.screen=='read')render(false)}
+function closeMove(){if(!MS)return;MV_LAST=MS.i;cancelAnimationFrame(MS.raf);MS=null;layer.querySelector('.mvsheet')?.remove();document.body.style.overflow='';if(S.screen=='read')render(false)}
 function drawMove(){
   let el=layer.querySelector('.mvsheet');
   if(!el){el=document.createElement('div');el.className='scan mvsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Make characters move');layer.appendChild(el)}
@@ -139,19 +139,18 @@ function drawMove(){
     <div class="recdots" aria-hidden="true">${P.map((x,j)=>`<span class="${mvOf(x).length?'on':''}${j==MS.i?' cur':''}"></span>`).join('')}</div>
     <div class="recctl" style="gap:14px">
       <button class="navarrow" data-act="mvgo" data-d="-1" aria-label="Previous page" ${MS.i==0?'disabled':''}>${I('left')}</button>
-      <p class="rechint" style="flex:1;max-width:300px">${L.length>=MV_MAX?'This page has lots of moving characters!':sel?'Pick a move below. Draw another loop to add one more character.':'Use your finger to draw a loop around a character.'}</p>
+      <p class="rechint" style="flex:1;max-width:300px">${L.length>=MV_MAX?'This page has lots of moving characters! Tap ✕ to remove one.':sel?'Pick a move below, or tap ✕ to remove it. Draw another loop to add one more.':'Use your finger to draw a loop around a character.'}</p>
       <button class="navarrow" data-act="mvgo" data-d="1" aria-label="Next page" ${MS.i>=P.length-1?'disabled':''}>${I('right')}</button>
     </div>
-    ${L.length?`<div class="mvchars" role="group" aria-label="Characters on this page">${L.map((c,j)=>`<button class="mvchip${j==MS.sel?' on':''}" data-act="mvsel" data-j="${j}" aria-pressed="${j==MS.sel}">${j+1}. ${MOVE_NAME[c.m]||''}</button>`).join('')}</div>`:''}
+    ${L.length?`<div class="mvchars" role="group" aria-label="Characters on this page">${L.map((c,j)=>`<span class="mvchipw"><button class="mvchip${j==MS.sel?' on':''}" data-act="mvsel" data-j="${j}" aria-pressed="${j==MS.sel}">${j+1}. ${MOVE_NAME[c.m]||''}</button><button class="mvx" data-act="mvdel" data-j="${j}" aria-label="Remove character ${j+1}">${I('x')}</button></span>`).join('')}</div>`:''}
     ${sel?`<div class="paper stack" style="gap:8px">
       <p style="margin:0;font-weight:700">How does character ${MS.sel+1} move?</p>
       <div class="mvmoves">${MOVES.map(m=>`<button class="mvmove${sel.m==m[0]?' on':''}" data-act="mvset" data-m="${m[0]}" aria-pressed="${sel.m==m[0]}"><span aria-hidden="true">${m[1]}</span>${m[2]}</button>`).join('')}</div>
-      <button class="btn btn-ghost btn-sm" data-act="mvdel">${I('x')} Stop moving this one</button>
     </div>`:''}
     <div class="paper stack" style="gap:10px">
       <p style="margin:0;font-weight:700">${mvCount()} moving character${mvCount()==1?'':'s'} in your book</p>
-      <button class="btn btn-gold" data-act="mvdone">${I('check')} Done</button>
-      <p class="sub" style="margin:0">Draw the loop loosely. Only the drawing inside moves, the paper stays.</p>
+      <div class="mvbtns">${sel?`<button class="btn btn-red" data-act="mvdel">${I('x')} Cancel selection</button>`:''}<button class="btn btn-gold" data-act="mvdone">${I('check')} All pages done</button></div>
+      <p class="sub" style="margin:0">Use the arrows to go to the next page. Pages you skip stay still. Draw the loop loosely: only the drawing inside moves, the paper stays.</p>
     </div>
   </div>`;
   const rb=el.querySelector('.recbody');if(rb)rb.scrollTop=keep;
@@ -182,12 +181,13 @@ function mvPointer(cv){
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)}
 function inPoly(p,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>p[1])!=(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
-  if(act=='mvopen')openMove(0);
+  if(act=='mvopen')openMove(Math.min(MV_LAST,Math.max(0,recPages().length-1)));
   if(!MS)return;const k=recPages()[MS.i],L=mvOf(k).slice();
   if(act=='mvclose')closeMove();
-  if(act=='mvdone'){closeMove();if(recPages().length)openRec()}
+  if(act=='mvdone'){closeMove();if(S.screen!='anim')go('anim')}
   if(act=='mvgo'){MS.i=Math.max(0,Math.min(recPages().length-1,MS.i+ +a.dataset.d));MS.sel=mvOf(recPages()[MS.i]).length?0:-1;MS.t0=performance.now();mvLoad();drawMove()}
   if(act=='mvsel'){MS.sel=+a.dataset.j;drawMove()}
   if(act=='mvset'&&L[MS.sel]){L[MS.sel]=Object.assign({},L[MS.sel],{m:a.dataset.m});mvSave(k,L);MS.t0=performance.now();drawMove()}
+  if(act=='mvdel'&&a.dataset.j!=null)MS.sel=+a.dataset.j;
   if(act=='mvdel'&&L[MS.sel]){L.splice(MS.sel,1);mvSave(k,L);MS.sel=L.length?Math.min(MS.sel,L.length-1):-1;drawMove()}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&MS)closeMove()});
