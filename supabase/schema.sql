@@ -163,9 +163,11 @@ from books b;
 grant select on my_book_totals to authenticated;
 
 -- ---------- file storage ----------
--- Create these buckets in Dashboard > Storage: 'portraits' (public), 'covers' (public), 'book-files' (public).
+-- Three public buckets: 'portraits', 'covers', 'book-files' (created here).
 -- Files are named <child_id>/<file>. Parents may upload only into their own children's folders:
--- (run after creating the buckets)
+insert into storage.buckets (id, name, public) values
+  ('portraits','portraits',true), ('covers','covers',true), ('book-files','book-files',true)
+on conflict (id) do nothing;
 create policy "parent uploads own files" on storage.objects for insert to authenticated
   with check (bucket_id in ('portraits','covers','book-files')
     and exists (select 1 from children c where c.id::text = (storage.foldername(name))[1] and c.family_id = auth.uid()));

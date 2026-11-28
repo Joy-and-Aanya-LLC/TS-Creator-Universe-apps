@@ -4,7 +4,7 @@ Decisions (Nov 27, 2026): Supabase for logins, database and files; the **parent*
 
 ## One-time setup
 1. Create a free project at supabase.com (organization: Tiny Star).
-2. SQL Editor > New query > paste `schema.sql` > Run. (Create the three storage buckets first if you want the last two storage rules: `portraits`, `covers`, `book-files`, all public.)
+2. SQL Editor > New query > paste `schema.sql` > Run. It also creates the three storage buckets.
 3. Project Settings > API: copy the Project URL and the `anon public` key into `docs/passport/config.js`. Never commit the `service_role` key.
 
 ## Public passport page
