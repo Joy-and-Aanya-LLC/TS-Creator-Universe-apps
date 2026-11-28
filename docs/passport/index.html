@@ -48,12 +48,10 @@ body{position:relative;overflow-x:hidden;background:#06123F;color:var(--ink);fon
 .art{position:relative;z-index:2}
 
 /* arched banner */
-.banner{position:absolute;z-index:4;left:50%;top:12px;transform:translateX(-50%);width:min(92%,400px);height:86px;display:flex;align-items:center;justify-content:center;padding:6px 30px 14px}
+.banner{position:absolute;z-index:4;left:50%;top:10px;transform:translateX(-50%);width:min(94%,410px);aspect-ratio:400/86}
 .banner svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.banner h2,.banner h3{position:relative;margin:0;text-align:center;font-weight:800;color:var(--ink);line-height:.95;font-size:31px;letter-spacing:-.3px;text-shadow:0 2px 0 rgba(255,255,255,.6)}
-.banner h3{font-size:25px}
-.banner.small h3{font-size:21px}
-
+.banner text.arc{font-family:"Baloo 2",Fredoka,system-ui,sans-serif;font-weight:800;font-size:31px;fill:#3A1260;stroke:#fff;stroke-width:3px;paint-order:stroke;letter-spacing:-.3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 /* corner badge */
 .badge{position:absolute;z-index:6;left:-22px;top:-24px;width:74px;height:74px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
 .badge svg{width:100%;height:100%}
@@ -99,7 +97,7 @@ body{position:relative;overflow-x:hidden;background:#06123F;color:var(--ink);fon
 .player audio,.player video{width:100%;border-radius:12px;max-height:60vh;background:#000}
 .player button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:24px;cursor:pointer}
 .msg{text-align:center;color:#fff;font-size:20px;padding:60px 10px}
-@media (max-width:380px){.banner h2{font-size:26px}.banner h3{font-size:21px}.banner.small h3{font-size:18px}.name{font-size:34px}.st svg{width:80px;height:80px}.frame{width:176px;height:176px}}
+@media (max-width:380px){.name{font-size:34px}.st svg{width:80px;height:80px}.frame{width:176px;height:176px}}
 @media (prefers-reduced-motion:no-preference){.twinkle{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
  .rays{animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
 </style>
@@ -160,11 +158,18 @@ const BADGE=icon=>`<div class="badge" aria-hidden="true"><svg viewBox="0 0 80 80
 const B_STAR=`<path d="M40 22l5.3 10.8 11.9 1.7-8.6 8.4 2 11.8L40 49.1l-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z" fill="#8A45D6" stroke="#5E22A8" stroke-width="2" stroke-linejoin="round"/>`;
 const B_HEART=`<path d="M40 56C26 46 22 40 22 34a8.5 8.5 0 0 1 18-4 8.5 8.5 0 0 1 18 4c0 6-4 12-18 22z" fill="#F0456E" stroke="#5E22A8" stroke-width="2.5"/>`;
 const B_BOOK=`<path d="M22 30q9-5 18 1v24q-9-6-18-1z" fill="#8A45D6" stroke="#5E22A8" stroke-width="2"/><path d="M58 30q-9-5-18 1v24q9-6 18-1z" fill="#B07BEA" stroke="#5E22A8" stroke-width="2"/>`;
-const BANNER=(text,tag='h2',cls='')=>`<div class="banner ${cls}"><svg viewBox="0 0 400 86" preserveAspectRatio="none" aria-hidden="true">
+let ARC_ID=0;
+const BANNER=(text,tag='h2')=>{const id='arc'+(++ARC_ID);return `<div class="banner"><${tag} class="vh">${text}</${tag}><svg viewBox="0 0 400 86" aria-hidden="true">
   <path d="M6 30 L34 26 L26 48 L34 72 L4 70 L16 50z" fill="#F2C94C" stroke="#C98E12" stroke-width="3" stroke-linejoin="round"/>
   <path d="M394 30 L366 26 L374 48 L366 72 L396 70 L384 50z" fill="#F2C94C" stroke="#C98E12" stroke-width="3" stroke-linejoin="round"/>
   <path d="M26 22 Q200 -14 374 22 L374 66 Q200 34 26 66 Z" fill="#FFF3CF" stroke="#F2B71E" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M38 28 Q200 -4 362 28" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></svg><${tag}>${text}</${tag}></div>`;
+  <path d="M38 28 Q200 -4 362 28" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+  <path id="${id}" d="M34 57 Q200 21 366 57" fill="none"/>
+  <text class="arc"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${text}</textPath></text></svg></div>`};
+/* shrink each curved title until it fits on its ribbon */
+function fitBanners(){document.querySelectorAll('.banner text.arc').forEach(t=>{let fs=31;t.style.fontSize=fs+'px';t.removeAttribute('textLength');
+  try{while(t.getComputedTextLength()>300&&fs>17){fs--;t.style.fontSize=fs+'px'}
+  if(t.getComputedTextLength()>310){const tp=t.querySelector('textPath');tp.setAttribute('textLength','310');tp.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}})}
 const SCENE=(inner,{rays=true,hills=true,sparks=4}={})=>`<div class="scene">
   ${rays?'<div class="rays"></div><div class="glow"></div>':''}
   <div class="cloud" style="left:-18px;top:150px;transform:scale(.8)"></div><div class="cloud" style="right:-20px;top:120px;transform:scale(.9)"></div>
@@ -193,7 +198,7 @@ function render(p){
   const bookCard=(b,bi)=>{const c=b.banner_color||'#FFD23F';return `<section class="mcard" style="--edge:${esc(c)};--edge-d:${shade(c,.72)}" aria-label="Book ${bi+1}: ${esc(b.title)}">
     ${BADGE(B_BOOK)}<div class="bnum">${bi+1}</div>
     <div class="inner">
-      ${BANNER(esc(b.title),'h3',b.title.length>22?'small':'')}
+      ${BANNER(esc(b.title),'h3')}
       ${SCENE(b.cover?`<img class="cover" src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}">`:'',{sparks:4})}
       <div class="panel"><div class="formats">${['paper','audio','animation'].map(k=>{const f=b.formats.find(x=>x.kind===k);
         return `<button type="button" class="fmt ${CLS[k]}" data-b="${bi}" data-k="${k}" ${f?'':'disabled'} aria-label="${NAMES[k]} book: ${esc(b.title)}${f?'':' (coming soon)'}">${ICON[k]}${NAMES[k]}</button>`}).join('')}</div></div>
@@ -227,7 +232,7 @@ function open(f,b){
 document.getElementById('playerClose').addEventListener('click',()=>{document.getElementById('playerBody').innerHTML='';document.getElementById('player').classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('playerClose').click()});
 drawSky();
-loadPassport().then(p=>{if(!p){document.getElementById('app').innerHTML='<p class="msg">We could not find this passport. 🌙</p>';return}render(p);drawSky();document.querySelectorAll('img').forEach(im=>im.addEventListener('load',drawSky))})
+loadPassport().then(p=>{if(!p){document.getElementById('app').innerHTML='<p class="msg">We could not find this passport. 🌙</p>';return}render(p);fitBanners();if(document.fonts)document.fonts.ready.then(fitBanners);drawSky();document.querySelectorAll('img').forEach(im=>im.addEventListener('load',drawSky))})
   .catch(()=>{document.getElementById('app').innerHTML='<p class="msg">The passport could not load. Please try again. 🌙</p>'});
 </script>
 </body>
