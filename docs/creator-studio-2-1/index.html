@@ -86,6 +86,7 @@ p{margin:0}
 .map{display:flex;flex-direction:column;align-items:center;gap:10px}
 .cap{font-size:13px;color:var(--ink-soft);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
 .spread{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:280px}
+.map .tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.map .tile img{-webkit-user-drag:none;pointer-events:none}.tile.dropon{outline:4px solid #e5383b;outline-offset:-4px}.dragghost{position:fixed;z-index:300;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;transform:scale(1.1) rotate(-4deg);background:#fff}.dragghost img{width:100%;height:100%;object-fit:cover}
 .tile{position:relative;aspect-ratio:1;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;line-height:1.2;text-align:center;overflow:hidden;padding:4px;font-weight:600}
 .tile.L{border-radius:10px 0 0 10px;border-right:2px solid #9aa0c4!important}
 .tile.R{border-radius:0 10px 10px 0}
@@ -963,6 +964,29 @@ async function publishBook(btn){
   if(!kdpField('desc')&&window.claude){const label=btn.innerHTML;try{await aiWrite(btn,true)}catch(_){}if(document.body.contains(btn))btn.innerHTML=label}
   await driveSave(['int','cov'],btn)}
 /* ---------- router ---------- */
+/* ---------- hold and drag a scanned page to move it ---------- */
+let DRG=null,NOCLICK=false;
+function swapPages(a,b){if(a==b)return;const pa=S.pages[a],pb=S.pages[b];
+  if(pb)S.pages[a]=pb;else delete S.pages[a];if(pa)S.pages[b]=pa;else delete S.pages[b];put('page:'+a,pb||null);put('page:'+b,pa||null);
+  const ca=CLEANED[a],cb=CLEANED[b];if(cb)CLEANED[a]=cb;else delete CLEANED[a];if(ca)CLEANED[b]=ca;else delete CLEANED[b];put('cleaned',CLEANED);
+  if(S.rec){const ra=S.rec[a],rb=S.rec[b];if(rb)S.rec[a]=rb;else delete S.rec[a];if(ra)S.rec[b]=ra;else delete S.rec[b];put('rec:'+a,rb||null);put('rec:'+b,ra||null)}
+  render(false);toast(pb?`Swapped: ${NAME[a]} and ${NAME[b]}`:`Moved to ${NAME[b]}`)}
+function dragEnd(){if(!DRG)return;clearTimeout(DRG.timer);DRG.ghost?.remove();document.querySelectorAll('.tile.dropon').forEach(x=>x.classList.remove('dropon'));DRG=null}
+function dropTarget(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest('.map .tile[data-k]')}
+document.addEventListener('pointerdown',e=>{if(S.screen!='scan'||SC)return;const t=e.target.closest('.map .tile[data-k]');if(!t||!S.pages[t.dataset.k])return;
+  dragEnd();DRG={k:t.dataset.k,x:e.clientX,y:e.clientY,on:false};
+  DRG.timer=setTimeout(()=>{if(!DRG)return;DRG.on=true;const g=document.createElement('div');g.className='dragghost';g.innerHTML=`<img src="${S.pages[DRG.k]}" alt="">`;g.style.left=DRG.x+'px';g.style.top=DRG.y+'px';document.body.appendChild(g);DRG.ghost=g;try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}},350)});
+document.addEventListener('pointermove',e=>{if(!DRG)return;
+  if(!DRG.on){if(Math.hypot(e.clientX-DRG.x,e.clientY-DRG.y)>10)dragEnd();return}
+  DRG.ghost.style.left=e.clientX+'px';DRG.ghost.style.top=e.clientY+'px';
+  document.querySelectorAll('.tile.dropon').forEach(x=>x.classList.remove('dropon'));const tg=dropTarget(e.clientX,e.clientY);if(tg&&tg.dataset.k!=DRG.k)tg.classList.add('dropon');
+  if(e.clientY<70)scrollBy(0,-12);else if(e.clientY>innerHeight-110)scrollBy(0,12)});
+document.addEventListener('touchmove',e=>{if(DRG&&DRG.on)e.preventDefault()},{passive:false});
+document.addEventListener('pointerup',e=>{if(!DRG)return;if(DRG.on){NOCLICK=true;setTimeout(()=>NOCLICK=false,80);const tg=dropTarget(e.clientX,e.clientY),a=DRG.k;dragEnd();if(tg&&tg.dataset.k!=a)swapPages(a,tg.dataset.k)}else dragEnd()});
+document.addEventListener('pointercancel',dragEnd);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.map .tile'))e.preventDefault()});
+window.addEventListener('click',e=>{if(NOCLICK){e.stopPropagation();e.preventDefault();NOCLICK=false}},true);
+
 function authorBar(){return `<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">${count()} of ${CH.length} pages scanned</p></div></div>
   <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="books">${I('home')} All authors</button><button class="btn btn-gold btn-sm" style="flex:1" data-act="newbook">${I('plus')} New author</button></div>`}
 function scanScr(){
@@ -978,7 +1002,7 @@ function scanScr(){
   ${done?`<p><b>All ${CH.length} pages are in!</b></p><button class="btn btn-red" data-go="info">${I('right')} Next: Info</button>`
    :`<button class="btn btn-red" data-act="scan" data-k="${nk}">${I('scan')} Scan next: ${NAME[nk]}</button>`}
   <button class="btn btn-white btn-sm" data-act="pdfimport">${I('upload')} A PDF of the whole book</button>
-  <p class="sub">Tap any page to scan it. You can scan in any order and rescan anytime.</p>
+  <p class="sub">Tap a page to scan it. Page in the wrong place? Hold it, then drag it to the right place.</p>
   <div class="map">
     <span class="cap">Cover</span>${ORDER.slice(0,3).map(spread).join('')}
     <span class="cap">Story</span>${ORDER.slice(3,ai).map(spread).join('')}
