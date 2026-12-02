@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Star — Home Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..900,0..100;1,9..144,600..900,0..100&amp;family=Lobster+Two:ital,wght@1,700&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#001c9a}
+a{color:#1f4fd1}a:hover{color:#14348f}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff7a1a;outline-offset:3px}
+.serif{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100}
+.ts-outer{position:relative;overflow:hidden;background:url(assets/5152c52350d21c7c0d880fb56eb2bdea.webp) center top/100% auto no-repeat,url(assets/58ea5c4cc0c815dfecc948841e3ead62.webp) center bottom/100% auto no-repeat,url(assets/838fbb610c76003f90156e1bae55f17f.webp) center 47.57vw/100% auto repeat-y,#001c9a}
+.ts-outer::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.6px 1.6px at 40px 60px,#fff,transparent),radial-gradient(1.2px 1.2px at 150px 20px,#ffe9a8,transparent),radial-gradient(2.2px 2.2px at 90px 150px,#ffd25e,transparent),radial-gradient(1px 1px at 190px 110px,#cfe3ff,transparent);background-size:220px 200px;animation:tsDrift 70s linear infinite}
+@keyframes tsDrift{from{background-position:0 0}to{background-position:220px -1200px}}
+.ts-wrap{position:relative;z-index:1;width:84%;max-width:1440px;margin:0 auto;box-sizing:border-box}
+.ts-yellow{background-color:#fff6d8;background-image:radial-gradient(1.6px 1.6px at 30px 40px,#ffc83d,transparent),radial-gradient(1.1px 1.1px at 130px 95px,#ffb300,transparent),radial-gradient(2px 2px at 205px 170px,#ffd25e,transparent),linear-gradient(180deg,#fffbea 0%,#fff3cc 50%,#ffeebd 100%);background-size:250px 230px,250px 230px,250px 230px,100% 100%}
+.ts-ribbon{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:88px;padding:0 16px 8px;font-size:clamp(26px,2.8vw,40px);border-style:solid;border-width:0 90px;border-image:url(assets/681d9a5993a233bfb9c1dc5d93512aac.webp) 0 300 fill / 0 90px stretch;color:#fff;text-shadow:0 2px 2px rgba(140,40,0,.55)}
+.ts-card{background:#fff;border-radius:26px;box-shadow:0 0 0 2px #ffe3a0,0 10px 26px rgba(220,160,60,.18)}
+.ts-btn{transition:transform .2s}.ts-btn:hover{transform:translateY(-3px)}
+.ts-div{display:flex;align-items:center;justify-content:center;gap:8px;max-width:560px;margin:10px auto}.ts-div i{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(233,180,58,0),#e9b43a)}
+.ts-earth{display:block;position:relative;width:100vw;max-width:none;margin:-7.4vw 0 0 calc(50% - 50vw);height:auto;pointer-events:none}
+.ts-field{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:15px;color:#16236b}
+.ts-field input,.ts-field select,.ts-field textarea{font:700 16px 'Nunito',sans-serif;color:#16236b;min-height:48px;padding:10px 14px;border:2px solid #f3cf6a;border-radius:14px;background:#fff;box-sizing:border-box}
+.ts-cmp td,.ts-cmp th{padding:14px 16px;border-bottom:2px solid #fde9b4;text-align:left;vertical-align:top}
+@media (max-width:900px){.ts-wrap{width:100%}.ts-outer{padding-left:6.5%!important;padding-right:6.5%!important}.ts-inner{padding:0 8px 0!important}.ts-ribbon{font-size:19px;white-space:nowrap;border-width:0 34px;border-image-width:0 34px;min-height:48px;padding:0 2px 4px}.ts-sec{padding:22px 14px!important}footer{margin:14px -8px 0!important}}
+@media (prefers-reduced-motion:reduce){.ts-outer::before{animation:none}.ts-btn{transition:none}}
+</style>
+</head>
+<body>
+<div id="dc-app"></div>
+<template id="dc-template">
+
+<div class="ts-outer" style="min-height: 100vh; font-family: 'Nunito', system-ui, sans-serif; color: #1b2a6b; padding: 0 14px; box-sizing: border-box">
+<div class="ts-wrap ts-yellow ts-inner" style="padding: 0 16px; box-shadow: 0 0 60px rgba(150,200,255,.35)">
+
+  <!-- HEADER -->
+  <section class="ts-sec" style="padding: 18px 8px 6px">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; padding: 6px 10px 6px 14px; background: rgba(255,255,255,.96); border: 2px solid #ffd36b; border-radius: 999px; box-shadow: 0 0 22px rgba(255,220,140,.75)">
+      <a href="index.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1b2a6b">
+        <img src="assets/6be42543511c714e5e30127ebaf510dd.png" alt="" style="width: 48px; height: auto">
+        <span>
+          <span style="display: block; font-family: 'Lobster Two', cursive; font-style: italic; font-weight: 700; font-size: 27px; line-height: 1; color: #d38b00; text-shadow: 0 1px 0 #8a5300">Tiny Star</span>
+          <span style="display: block; font-weight: 800; font-size: 13px; color: #1b2a6b">Creativity to Confidence</span>
+        </span>
+      </a>
+      <nav aria-label="Main" class="serif" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-weight: 800; font-size: 20px">
+        <a href="index.html" style="color: #1b2a6b; text-decoration: none">Create</a>
+        <a href="index.html" style="color: #1b2a6b; text-decoration: none">Read</a>
+        <a href="programs.html" style="color: #e0520a; text-decoration: underline; text-decoration-color: #ffb020; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Programs</a>
+        <a href="#about" style="color: #1b2a6b; text-decoration: none">About</a>
+      </nav>
+      <div style="display: flex; gap: 8px">
+        <a href="#login" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #ff7a1a; border-radius: 999px; color: #d9480a; font-weight: 800; font-size: 16px; text-decoration: none; background: #fff">Log In</a>
+        <a href="#signup" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 60%, #f55a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 3px 0 rgba(214,90,0,.45)">Sign Up</a>
+      </div>
+    </header>
+  </section>
+
+  <!-- HERO -->
+  <section class="ts-sec" style="padding: 26px 24px 18px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px">
+      <div style="flex: 1 1 420px; min-width: 0">
+        <p style="margin: 0 0 8px; font-weight: 800; font-size: 17px; color: #e0520a">Home Program · 1:1 Tutor · Ages 6–12</p>
+        <h1 class="serif" style="margin: 0; font-weight: 900; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.08; color: #16236b">Home Program</h1>
+        <p style="margin: 14px 0 0; font-weight: 700; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: #2c3a85">Turn your living room into your child’s creating studio. Personalized reading, writing and drawing with a licensed Tiny Star teacher. One child. One teacher. One semester. One published book series.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px">
+          <a href="#register" class="ts-btn serif" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #ff5a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 900; font-size: 21px; text-decoration: none; box-shadow: 0 4px 0 rgba(214,90,0,.45)">Register Now</a>
+          <a href="#how" class="ts-btn serif" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; border-radius: 999px; background: #fff; border: 2px solid #3a5fd0; color: #1a2672; font-weight: 800; font-size: 19px; text-decoration: none">How It Works</a>
+        </div>
+      </div>
+      <div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center">
+        <img src="assets/a19e7187cd6895564f5a4c6859bf1d69.webp" alt="A hand-drawn house with an orange roof" style="width: 100%; max-width: 480px; height: auto">
+      </div>
+    </div>
+  </section>
+
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"/></svg><i style="transform: scaleX(-1)"></i></div>
+  <section class="ts-sec" style="padding: 22px 24px">
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">Program Outcomes</h2></div>
+
+    <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px">
+      <li class="ts-card" style="padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-weight: 800; color: #16236b"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="11" fill="#ff8a1f"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Stronger reading and writing skills</li>
+      <li class="ts-card" style="padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-weight: 800; color: #16236b"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="11" fill="#ff8a1f"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Trackable vocabulary collections</li>
+      <li class="ts-card" style="padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-weight: 800; color: #16236b"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="11" fill="#ff8a1f"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Personalized reading &amp; writing progress report</li>
+      <li class="ts-card" style="padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-weight: 800; color: #16236b"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="11" fill="#ff8a1f"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Individual strategy and action plan for continued growth</li>
+      <li class="ts-card" style="padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-weight: 800; color: #16236b"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="11" fill="#ff8a1f"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A mini book every 4 weeks</li>
+      <li class="ts-card" style="padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-weight: 800; color: #16236b"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="11" fill="#ff8a1f"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A professionally published book</li>
+      <li class="ts-card" style="padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-weight: 800; color: #16236b"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="11" fill="#ff8a1f"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A growing portfolio of your child’s completed work</li>
+      <li class="ts-card" style="padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-weight: 800; color: #16236b"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="11" fill="#ff8a1f"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Preparation for national writing competitions</li>
+    </ul>
+  </section>
+
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"/></svg><i style="transform: scaleX(-1)"></i></div>
+  <section id="how" class="ts-sec" style="padding: 22px 24px">
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">How the Home Program Works</h2></div>
+
+    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+      <li class="ts-card" style="padding: 18px; display: flex; gap: 14px; align-items: flex-start">
+        <span class="serif" style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(180deg, #ff9a2e, #f05300); color: #fff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #ffd36b">1</span>
+        <span><strong class="serif" style="display: block; font-size: 20px; color: #16236b">16-week semester</strong><span style="font-weight: 700; color: #3a4785">One child, one licensed Tiny Star teacher, one semester.</span></span>
+      </li>
+      <li class="ts-card" style="padding: 18px; display: flex; gap: 14px; align-items: flex-start">
+        <span class="serif" style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(180deg, #ff9a2e, #f05300); color: #fff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #ffd36b">2</span>
+        <span><strong class="serif" style="display: block; font-size: 20px; color: #16236b">60-minute live lesson each week</strong><span style="font-weight: 700; color: #3a4785">Personalized reading, writing and drawing, built on the Tiny Star 4C Method™.</span></span>
+      </li>
+      <li class="ts-card" style="padding: 18px; display: flex; gap: 14px; align-items: flex-start">
+        <span class="serif" style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(180deg, #ff9a2e, #f05300); color: #fff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #ffd36b">3</span>
+        <span><strong class="serif" style="display: block; font-size: 20px; color: #16236b">15 minutes of daily practice</strong><span style="font-weight: 700; color: #3a4785">Short daily reading and writing practice between lessons.</span></span>
+      </li>
+      <li class="ts-card" style="padding: 18px; display: flex; gap: 14px; align-items: flex-start">
+        <span class="serif" style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(180deg, #ff9a2e, #f05300); color: #fff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #ffd36b">4</span>
+        <span><strong class="serif" style="display: block; font-size: 20px; color: #16236b">A personal learning plan</strong><span style="font-weight: 700; color: #3a4785">An individual strategy and action plan for your child.</span></span>
+      </li>
+    </ol>
+  </section>
+
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"/></svg><i style="transform: scaleX(-1)"></i></div>
+  <section id="register" class="ts-sec" style="padding: 22px 24px 30px">
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">Register for the Home Program</h2></div>
+
+    <div class="ts-card" style="padding: 22px">
+      <h3 class="serif" style="margin: 0 0 6px; font-size: 24px; color: #16236b">1. Choose a start</h3>
+      <p style="margin: 0 0 14px; font-weight: 700; color: #4a5590">Lessons are scheduled with your teacher to fit your family.</p>
+      <div style="overflow-x: auto">
+        <table class="ts-cmp" style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 16px">
+          <thead><tr><th scope="col">Option</th><th scope="col">Days &amp; dates</th><th scope="col">Seats</th><th scope="col">Tuition</th><th scope="col"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Choose</span></th></tr></thead>
+          <tbody>
+            <template data-for="sessions" data-as="s">
+              <tr>
+                <td style="font-weight: 800">{{s.name}}</td>
+                <td style="font-weight: 700; color: #8a6200">{{s.when}}</td>
+                <td style="font-weight: 700; color: #8a6200">{{s.seats}}</td>
+                <td class="serif" style="font-weight: 900; font-size: 19px; color: #e0520a">{{s.price}}</td>
+                <td><button type="button" onClick="{{s.choose}}" aria-pressed="{{s.on}}" style="{{s.btn}}">{{s.label}}</button></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-weight: 800; color: #16236b">
+        <span>Included:</span><span>✓ 16 weekly 60-minute lessons</span><span>✓ Progress report</span><span>✓ Mini book every 4 weeks</span><span>✓ Published book</span>
+      </div>
+      <p style="margin: 10px 0 0; font-size: 14px; font-weight: 700; color: #4a5590">[Refund &amp; cancellation policy — to confirm] · Scholarships available: [details to confirm]</p>
+    </div>
+
+    <template data-if="hasPick">
+      <form onSubmit="{{submit}}" class="ts-card" style="padding: 22px; margin-top: 18px">
+        <h3 class="serif" style="margin: 0 0 4px; font-size: 24px; color: #16236b">2. Student &amp; parent details</h3>
+        <p style="margin: 0 0 14px; font-weight: 700; color: #4a5590">You chose: {{chosenName}}</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+          <label class="ts-field">Student first name<input type="text" name="sfirst" autocomplete="off" required></label>
+          <label class="ts-field">Student last name<input type="text" name="slast" autocomplete="off" required></label>
+          <label class="ts-field">Age<input type="number" name="age" min="5" max="12" required></label>
+          <label class="ts-field">Grade<input type="text" name="grade" required></label>
+          <label class="ts-field">Parent / guardian name<input type="text" name="pname" autocomplete="name" required></label>
+          <label class="ts-field">Parent email<input type="email" name="pemail" autocomplete="email" required></label>
+          <label class="ts-field">Parent phone<input type="tel" name="pphone" autocomplete="tel" required></label>
+          <label class="ts-field">Town / city<input type="text" name="town" autocomplete="address-level2" required></label>
+          <label class="ts-field">Preferred days &amp; times<input type="text" name="times" placeholder="e.g. weekday afternoons"></label>
+        </div>
+        <label class="ts-field" style="margin-top: 14px">Anything we should know to support your child? (optional)<textarea name="notes" rows="3"></textarea></label>
+        <label style="display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-weight: 700; color: #16236b; cursor: pointer">
+          <input type="checkbox" required style="width: 22px; height: 22px; margin-top: 2px; accent-color: #ff6a00">
+          <span>I agree to the <a href="#terms">Terms</a> and refund policy, and I have read the <a href="#parents-privacy">Parents’ Privacy Notice</a>. Tiny Star will ask for separate parental consent before publishing any child’s work.</span>
+        </label>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 20px">
+          <button type="submit" class="ts-btn serif" style="min-height: 56px; padding: 0 34px; border-radius: 999px; border: 1.5px solid #ffd45c; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #ff5a00 100%); color: #fff; font-weight: 900; font-size: 21px; cursor: pointer; box-shadow: 0 4px 0 rgba(214,90,0,.45)">Continue to Secure Payment</button>
+          <span style="font-size: 14px; font-weight: 700; color: #4a5590">Payment is handled by Stripe. Tiny Star never stores card details.</span>
+        </div>
+        <template data-if="sent">
+          <p role="status" style="margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: #fff3cc; font-weight: 800; color: #16236b">Thank you! In the live site, this step opens secure Stripe checkout.</p>
+        </template>
+      </form>
+    </template>
+
+    <p style="margin: 22px 0 0; text-align: center; font-weight: 800; font-size: 17px; color: #16236b">Questions? Joy Meng, PhD · <a href="mailto:joy@thetinystar.com">joy@thetinystar.com</a> · <a href="tel:+18578328338">857-832-8338</a> · <a href="programs.html">See all programs</a></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="about" style="margin: 16px -16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 28px 6px; background: #ffffff; border-top: 3px solid #ffe3a3; font-size: 14px; font-weight: 700">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <img src="assets/6be42543511c714e5e30127ebaf510dd.png" alt="" style="width: 40px; height: 40px; border-radius: 50%">
+      <div style="display: flex; align-items: baseline; gap: 10px; white-space: nowrap"><span style="font-family: 'Lobster Two', cursive; font-style: italic; font-weight: 700; font-size: 24px; line-height: 1; color: #d38b00; text-shadow: 0 1px 0 #8a5300">Tiny Star</span><span style="color: #1b2a6b">Creativity to Confidence</span></div>
+    </div>
+    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 6px 18px">
+      <a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#parents-privacy">Parents' Privacy Notice</a><a href="#teach">Teach with Tiny Star</a>
+    </nav>
+    <span>© 2026 Tiny Star</span>
+  </footer>
+</div>
+<img class="ts-earth" src="assets/9d451dc3dba64bec39d59559b43ac6e3.webp" alt="" aria-hidden="true">
+</div>
+</template>
+<script id="dc-logic" type="text/x-dc" data-props='{"$preview": {"width": 1440, "height": 3400}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { pick: null, sent: false };
+  }
+  renderVals() {
+    // Dates and tuition come from Tiny Star's admin session records before launch; these rows are placeholders.
+    const SESSIONS = [{"name": "Home Program — 16-week semester", "when": "Flexible start · weekly 60-minute lesson", "seats": "1:1 (one child, one teacher)", "price": "[Tuition — to confirm]"}];
+    const pick = this.state.pick;
+    const sessions = SESSIONS.map((s, i) => ({
+      ...s,
+      on: pick === i,
+      label: pick === i ? 'Chosen' : 'Choose',
+      btn: 'min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer;font:800 16px Nunito,sans-serif;' +
+        (pick === i ? 'background:linear-gradient(180deg,#ff9a2e,#f05300);color:#fff;border:2px solid #ffd45c' : 'background:#fff;color:#16236b;border:2px solid #3a5fd0'),
+      choose: () => this.setState({ pick: i, sent: false })
+    }));
+    return {
+      sessions,
+      hasPick: pick !== null,
+      chosenName: pick !== null ? SESSIONS[pick].name : '',
+      sent: this.state.sent,
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+<script>window.DC_BLOBS = {"1158150eac73372602bfa925d03ef505": "1158150eac73372602bfa925d03ef505.webp", "bef542695b39489bfb17a9d68967ea38": "bef542695b39489bfb17a9d68967ea38.webp", "e6807f837ebbb7935676bb9910e0aede": "e6807f837ebbb7935676bb9910e0aede.webp", "c0a8c290fe5d30381fc84aca9613735e": "c0a8c290fe5d30381fc84aca9613735e.webp", "ee096855e391adfc305084e63851bcc7": "ee096855e391adfc305084e63851bcc7.webp", "aeb4468fe4d19d4e710b8b30a9a51705": "aeb4468fe4d19d4e710b8b30a9a51705.webp", "b16dce2c36bf1a33487910e24b4ca553": "b16dce2c36bf1a33487910e24b4ca553.webp", "f2e26f0fd329e1b81074f5d65d8905c4": "f2e26f0fd329e1b81074f5d65d8905c4.webp", "97a5527a4bc0a50fca26bfb82033fd86": "97a5527a4bc0a50fca26bfb82033fd86.webp", "73c66082db18fa0c4ba60c19716787ed": "73c66082db18fa0c4ba60c19716787ed.webp", "5152c52350d21c7c0d880fb56eb2bdea": "5152c52350d21c7c0d880fb56eb2bdea.webp", "a244efdd8e53be41b8b9baea3df2d79e": "a244efdd8e53be41b8b9baea3df2d79e.webp", "212d6983916f43c5171a123acc1d1e68": "212d6983916f43c5171a123acc1d1e68.webp", "9d451dc3dba64bec39d59559b43ac6e3": "9d451dc3dba64bec39d59559b43ac6e3.webp", "e550b7b3c7555cbe32c87024e01979fe": "e550b7b3c7555cbe32c87024e01979fe.webp", "f7c7e64502196b41e88a9758d47077dd": "f7c7e64502196b41e88a9758d47077dd.png", "6f631f05d6612b9efa9c07921e5c1761": "6f631f05d6612b9efa9c07921e5c1761.webp", "21b3396caff9744bcfc3b51ca0b97660": "21b3396caff9744bcfc3b51ca0b97660.webp", "4c13e567202dada493cf355d3b05576a": "4c13e567202dada493cf355d3b05576a.webp", "287726e5047a0ed932e9254ac4225b1d": "287726e5047a0ed932e9254ac4225b1d.webp", "81090220aa72b126a1de5c88a49c86f9": "81090220aa72b126a1de5c88a49c86f9.webp", "9382ee9adec19587449dcf86c068a03e": "9382ee9adec19587449dcf86c068a03e.webp", "30fd5d63e2c099b8b95dfc9a76db38d4": "30fd5d63e2c099b8b95dfc9a76db38d4.webp", "95e3379dc7106b76f5aee6e88623b23f": "95e3379dc7106b76f5aee6e88623b23f.webp", "50f02867f1be5cbea3c11f12bc29f2f7": "50f02867f1be5cbea3c11f12bc29f2f7.webp", "838fbb610c76003f90156e1bae55f17f": "838fbb610c76003f90156e1bae55f17f.webp", "22ab1b550bfe14d843c125cae24eab8d": "22ab1b550bfe14d843c125cae24eab8d.webp", "710a05a2e5959ead1e80252d393e5636": "710a05a2e5959ead1e80252d393e5636.webp", "adc82848d2d7d8e0c09e456c74058bed": "adc82848d2d7d8e0c09e456c74058bed.jpg", "c1cded216d5837aa1ba923cf54171d82": "c1cded216d5837aa1ba923cf54171d82.webp", "5213ad73740f494f9b6178701528d8e0": "5213ad73740f494f9b6178701528d8e0.webp", "f664cb2958825948ed1bbbf2b4c97a4c": "f664cb2958825948ed1bbbf2b4c97a4c.webp", "318a4c65bfe0fbed56f2ff8d30af7ec8": "318a4c65bfe0fbed56f2ff8d30af7ec8.webp", "bab8c00e86d74e1166083615686e06a5": "bab8c00e86d74e1166083615686e06a5.webp", "d578b14190d588cdd4dfd4e3331e6876": "d578b14190d588cdd4dfd4e3331e6876.png", "8ccbf6c4892551a34b8f2d1f528e08bc": "8ccbf6c4892551a34b8f2d1f528e08bc.webp", "b486b4cc50c954556f9043307ba09e67": "b486b4cc50c954556f9043307ba09e67.webp", "319c3d20be0b04898c362699777c5f17": "319c3d20be0b04898c362699777c5f17.webp", "ed4db2382d3595d5c31b8fe7a5202963": "ed4db2382d3595d5c31b8fe7a5202963.webp", "f58f8f31a41550b17a222b1e3475d328": "f58f8f31a41550b17a222b1e3475d328.jpg", "49cad7736551a90102589c49c7cb5a4a": "49cad7736551a90102589c49c7cb5a4a.jpg", "681d9a5993a233bfb9c1dc5d93512aac": "681d9a5993a233bfb9c1dc5d93512aac.webp", "15670368ce4a61fd4d1b074d4a8faed8": "15670368ce4a61fd4d1b074d4a8faed8.webp", "9a886a4ca3c30bced14507ed99212ebb": "9a886a4ca3c30bced14507ed99212ebb.webp", "051b281d81858eed075009ec93dd7989": "051b281d81858eed075009ec93dd7989.webp", "08d080783e0cff0ca31e551457ad9313": "08d080783e0cff0ca31e551457ad9313.png", "68fc7c39bdb84d6c51c240cb2eefa890": "68fc7c39bdb84d6c51c240cb2eefa890.webp", "6be42543511c714e5e30127ebaf510dd": "6be42543511c714e5e30127ebaf510dd.png", "a19e7187cd6895564f5a4c6859bf1d69": "a19e7187cd6895564f5a4c6859bf1d69.webp", "58ea5c4cc0c815dfecc948841e3ead62": "58ea5c4cc0c815dfecc948841e3ead62.webp", "bbc8bc936b8363a2d498ba15d4b62161": "bbc8bc936b8363a2d498ba15d4b62161.webp"};</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
