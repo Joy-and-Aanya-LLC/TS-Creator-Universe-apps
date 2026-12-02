@@ -200,6 +200,10 @@ p{margin:0}
 .snapbtn{width:78px;height:78px;border-radius:50%;background:#e5383b;border:6px solid #fff;box-shadow:0 0 0 3px #e5383b;margin:4px auto 0;display:block}
 .snapbtn:active{transform:scale(.92)}
 .t-done img.pstar,.pstar{position:absolute;top:4px;width:28px;height:28px;border-radius:50%;background:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));animation:sbPop .4s cubic-bezier(.2,1.6,.4,1)}.pstar.L{left:4px}.pstar.R{right:4px}
+.coinbank{display:inline-flex;align-items:center;gap:4px;font-weight:800}.coinbank img{width:22px;height:22px}.coinbank small{font-weight:600;opacity:.7}
+.coinbank.inscan{margin-right:8px}.coinbank.bump{animation:bankBump .45s ease}
+@keyframes bankBump{30%{transform:scale(1.35)}60%{transform:scale(.92)}}
+.flycoin{position:fixed;z-index:400;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;transition:transform .75s cubic-bezier(.5,-0.4,.7,1),opacity .2s .7s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
 .sentbig{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,24,86,.82);animation:sbIn .25s ease-out}
 .sentbig .sb-card{position:relative;width:min(100%,440px);background:#fff8e6;border:6px solid #2fb757;border-radius:28px;padding:26px 20px 22px;text-align:center;color:#1d1a4a;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .sentbig .sb-check{width:120px;height:120px;margin:0 auto 10px;border-radius:50%;background:#2fb757;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px #c9f2d4;animation:sbPop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -285,7 +289,7 @@ const nextKey=()=>CH.find(k=>!S.pages[k]);
 const app=document.getElementById('app'),tab=document.getElementById('tabbar'),layer=document.getElementById('layer');
 const planet=(img,s,ring=true)=>`<div class="planet" style="--s:${s}px"><div class="pl-img" style="background-image:url('${img}')"></div>${ring?'<span class="ring"></span>':''}</div>`;
 const prog=()=>`<div class="prog" role="img" style="grid-template-columns:repeat(${CH.length},minmax(0,1fr))" aria-label="${count()} of ${CH.length} pages scanned">${CH.map((_,i)=>`<i class="${i<count()?'on':''}"></i>`).join('')}</div>`;
-const header=t=>`<header class="top"><img src="${IMG.logo}" alt="Tiny Star"><span class="logo-word">${t||'Tiny Star'}</span><span class="sp"></span>${BOOKS.filter(b=>b.name).length>1&&S.screen!='books'?`<button class="chip" data-go="books" style="border:0;cursor:pointer;margin-right:6px">Authors</button>`:''}<span class="chip">${count()} / ${CH.length}</span></header>`;
+const header=t=>`<header class="top"><img src="${IMG.logo}" alt="Tiny Star"><span class="logo-word">${t||'Tiny Star'}</span><span class="sp"></span>${BOOKS.filter(b=>b.name).length>1&&S.screen!='books'?`<button class="chip" data-go="books" style="border:0;cursor:pointer;margin-right:6px">Authors</button>`:''}<span class="chip coinbank" data-bank><img src="${IMG.logo}" alt="">×${count()}<small> / ${CH.length}</small></span></header>`;
 const titleText=()=>S.title||'My Book';
 let tt;function toast(m){layer.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;layer.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2600)}
 
@@ -431,7 +435,7 @@ function drawScanner(){setTimeout(()=>{if(SC&&SC.step=='shoot'&&!SC.nocam)startC
   if(SC.step=='result'){body=`<img class="result" src="${SC.mode=='scan'?SC.outScan:SC.outOrig}" alt="Scanned page">`;
     foot=`<div class="seg" role="group" aria-label="Look"><button data-act="mode" data-m="scan" aria-pressed="${SC.mode=='scan'}">Clean scan</button><button data-act="mode" data-m="orig" aria-pressed="${SC.mode=='orig'}">Original</button></div>
       <div class="row" style="justify-content:center;width:100%"><button class="btn btn-white btn-sm" data-act="recrop">${I('crop')} Adjust corners</button><button class="btn btn-white btn-sm" data-act="retake">${I('camera')} Retake</button><button class="btn btn-green" data-act="savepage">${I('check')} Save page</button></div>`}
-  el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"><span class="label" style="color:var(--muted)">${k?'Scan page':'Scanned PDF'}</span><h2>${k?NAME[k]:'Upload my whole book'}</h2></div><button class="closebtn" data-act="closescan" aria-label="Close scanner">${I('x')}</button></div>
+  el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"><span class="label" style="color:var(--muted)">${k?'Scan page':'Scanned PDF'}</span><h2>${k?NAME[k]:'Upload my whole book'}</h2></div><span class="chip coinbank inscan" data-bank><img src="${IMG.logo}" alt="">×${count()}<small> / ${CH.length}</small></span><button class="closebtn" data-act="closescan" aria-label="Close scanner">${I('x')}</button></div>
   <div class="stage">${body}</div>${SC.step=='crop'?'<p class="hint">Drag the yellow corners onto the corners of the page.</p>':''}${foot?`<div class="scan-foot">${foot}</div>`:''}`;
   if(SC.step=='crop')setupCrop();
   if(SC.step=='shoot'){const b=el.querySelector('#camIn');b&&b.focus({preventScroll:true})}}
@@ -989,12 +993,22 @@ async function publishBook(btn){
   if(!kdpField('desc')&&window.claude){const label=btn.innerHTML;try{await aiWrite(btn,true)}catch(_){}if(document.body.contains(btn))btn.innerHTML=label}
   await driveSave(['int','cov'],btn)}
 /* ---------- router ---------- */
+/* ---------- each saved page drops a coin into the Tiny Star coin bank ---------- */
+let ACX=null;
+function clink(){try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const now=ACX.currentTime;
+  [[1318,0],[1975,.07]].forEach(([f,d])=>{const o=ACX.createOscillator(),g=ACX.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,now+d);g.gain.exponentialRampToValueAtTime(.25,now+d+.01);g.gain.exponentialRampToValueAtTime(.0001,now+d+.35);o.connect(g).connect(ACX.destination);o.start(now+d);o.stop(now+d+.4)})}catch(_){}}
+function coinDrop(){const banks=[...document.querySelectorAll('[data-bank]')].filter(b=>b.offsetParent!==null);const bank=banks[banks.length-1];
+  const r=bank?bank.getBoundingClientRect():{left:innerWidth-60,top:20,width:40,height:20};const tx=r.left+r.width*.25,ty=r.top+r.height/2;
+  const c=document.createElement('img');c.className='flycoin';c.src=IMG.logo;c.alt='';const sx=innerWidth/2,sy=innerHeight*.55;c.style.left=sx+'px';c.style.top=sy+'px';c.style.transform='scale(1.4)';document.body.appendChild(c);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${tx-sx}px,${ty-sy}px) scale(.35) rotate(540deg)`;c.style.opacity='0'}));
+  setTimeout(()=>{c.remove();clink();document.querySelectorAll('[data-bank]').forEach(b=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')})},780)}
+
 function showAllDone(){layer.querySelectorAll('.sentbig').forEach(n=>n.remove());const d=document.createElement('div');d.className='sentbig';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','All pages scanned');
   d.innerHTML=`<div class="sb-card" style="border-color:#f15a24"><span class="sb-spark" style="left:14px;top:10px">✨</span><span class="sb-spark" style="right:16px;top:14px;animation-delay:.4s">⭐</span><span class="sb-spark" style="right:34px;top:120px;animation-delay:.8s">✨</span>
   <img src="${IMG.logo}" alt="Tiny Star bunny" style="width:120px;height:120px;display:block;margin:0 auto;animation:sbPop .5s cubic-bezier(.2,1.6,.4,1)">
   <h1 style="color:#f15a24">All pages<br>done!</h1>
   <div class="sb-what" style="background:#f15a24;color:#fff">${CH.length} of ${CH.length} pages · ${esc(S.name||'')}</div>
-  <p class="sb-sub">Great job! Next: fill in your author info.</p>
+  <p class="sb-sub">You saved ${CH.length} Tiny Star coins! Next: fill in your author info.</p>
   <button class="btn btn-red sb-ok" type="button">Next: Info</button></div>`;
   d.querySelector('.sb-ok').onclick=()=>{d.remove();go('info')};layer.appendChild(d);try{navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}catch(_){}}
 
@@ -1103,7 +1117,7 @@ document.addEventListener('click',e=>{
   if(act=='mode'){SC.mode=a.dataset.m;drawScanner()}
   if(act=='recrop'){SC.step='crop';drawScanner()}
   if(act=='retake'){SC.step='shoot';drawScanner()}
-  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});const n=count(),nx=nextKey();
+  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});const n=count(),nx=nextKey();setTimeout(coinDrop,60);
     if(nx&&CAM&&CAM.active&&!SC.nocam){render(false);SC={k:nx,step:'shoot',img:null,corners:null,mode:SC.mode,out:null};drawScanner();toast(`${NAME[k]} saved · ${n} of ${CH.length}. Next: ${NAME[nx]}`);return}
     closeScanner();render(false);
     if(n>=CH.length)showAllDone();else toast(`${NAME[k]} saved · ${n} of ${CH.length}`)}
