@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Star Creator Universe — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..900,0..100;1,9..144,600..900,0..100&amp;family=Dancing+Script:wght@700&amp;family=Lobster+Two:ital,wght@1,700&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#001c9a}
+a{color:#1f4fd1}a:hover{color:#14348f}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff7a1a;outline-offset:3px}
+.sky{background-color:#071b6a;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 120px,#ffe9a8,transparent),radial-gradient(2px 2px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 60px 170px,#fff,transparent),radial-gradient(2.5px 2.5px at 200px 190px,#ffd76a,transparent),radial-gradient(1.2px 1.2px at 130px 15px,#cfe3ff,transparent),radial-gradient(1.8px 1.8px at 40px 95px,#fff6c8,transparent),radial-gradient(1px 1px at 185px 140px,#fff,transparent),radial-gradient(1.4px 1.4px at 110px 200px,#fff,transparent),radial-gradient(1px 1px at 75px 55px,#ffe28a,transparent),radial-gradient(1.6px 1.6px at 50px 40px,#fff,transparent),radial-gradient(1px 1px at 120px 90px,#cfe3ff,transparent),radial-gradient(2px 2px at 30px 130px,#ffe28a,transparent);background-size:230px 220px,230px 220px,230px 220px,230px 220px,230px 220px,230px 220px,230px 220px,230px 220px,230px 220px,230px 220px,150px 140px,150px 140px,150px 140px}
+.serif{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100}
+@keyframes tsArt{0%{opacity:0;transform:scale(1);filter:brightness(.5)}14%{opacity:1;filter:brightness(1)}100%{opacity:1;transform:scale(1.035)}}
+@keyframes tsGlow{0%,60%{opacity:0}80%{opacity:.55}100%{opacity:.35}}
+@keyframes tsTwinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes tsArtOut{0%{opacity:1}100%{opacity:0}}
+@keyframes tsFade{0%{opacity:0}100%{opacity:1}}
+.ts-book,.ts-btn{transition:transform .2s}.ts-book:hover,.ts-btn:hover{transform:translateY(-4px)}
+.ts-shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 20px}
+.ts-wrap{width:84%;max-width:1440px;margin:0 auto}
+.ts-hero{position:relative;container-type:inline-size;aspect-ratio:1024/320}.ts-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ts-head{position:absolute;top:.9cqw;left:3.3%;right:3.1%;z-index:2}.ts-htext{position:absolute;left:22.5%;right:22.5%;top:19.5%;text-align:center}
+.ts-h1{font-size:2.85cqw}.ts-cta{font-size:1.95cqw;min-height:4.5cqw;padding:0 3.4cqw;min-width:13cqw}.ts-award{font-size:max(13px,1.08cqw)}
+.ts-ribbon{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:96px;padding:0 16px 8px;font-size:clamp(28px,3.1vw,44px)!important;border-style:solid;border-width:0 100px;border-image:url(assets/681d9a5993a233bfb9c1dc5d93512aac.webp) 0 300 fill / 0 100px stretch;color:#fff;text-shadow:0 2px 2px rgba(140,40,0,.55)}
+.ts-prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+@media (max-width:1000px){.ts-prog{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:480px){.ts-prog{grid-template-columns:1fr}}
+.ts-kids-m{display:none}.ts-mimg{display:none}
+@media (max-width:900px){.ts-mimg{display:block}.ts-hero{display:none!important}}
+@media (max-width:900px){.ts-art{display:none}.ts-hero{background-color:#12308f;background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff,transparent),radial-gradient(1.4px 1.4px at 90px 120px,#ffe9a8,transparent),radial-gradient(2px 2px at 150px 70px,#fff,transparent),radial-gradient(1.2px 1.2px at 60px 170px,#fff,transparent),radial-gradient(ellipse 95% 26% at 50% 52%,rgba(255,255,255,.88),rgba(255,255,255,0) 72%),radial-gradient(ellipse 90% 16% at 50% 100%,rgba(255,214,120,.95),rgba(255,214,120,0) 75%),linear-gradient(180deg,#071c6a 0%,#1a46c2 40%,#2f66e2 70%,#7fb0ff 100%);background-size:180px 190px,180px 190px,180px 190px,180px 190px,100% 100%,100% 100%,100% 100%}.ts-htext{margin-top:4px!important}}
+@media (max-width:900px){.ts-kids-m{display:flex}.ts-hero{aspect-ratio:auto;padding:12px 12px 90px}.ts-head,.ts-htext{position:relative;inset:auto;left:auto;right:auto;top:auto}.ts-htext{margin-top:24px}.ts-art{object-position:50% 100%}.ts-h1{font-size:28px}.ts-cta{font-size:19px;min-height:54px;padding:0 24px}.ts-award{font-size:13px}}.ts-line{display:block}
+.ts-m{display:none}.ts-aw-sub{display:inline}
+@media (max-width:900px){.ts-line{display:inline}.ts-d{display:none!important}.ts-m{display:inline}
+.ts-head{border-radius:22px!important;padding:8px 12px!important;gap:6px 8px!important}.ts-dot{display:none}.ts-nav{order:3;width:100%;justify-content:space-around;font-size:16px!important;padding-top:6px;border-top:1px solid #ffe3a3}.ts-brand{flex:1 1 auto;min-width:0;gap:6px!important}.ts-brand img{width:34px!important}.ts-brand>span>span:first-child{font-size:20px!important}.ts-brand>span>span:last-child{font-size:10.5px!important}.ts-auth{flex:none;gap:6px!important}.ts-auth a{font-size:13px!important;padding:0 11px!important;min-height:38px!important}
+.ts-award{align-items:stretch!important;margin:18px 0 0!important;padding:12px 14px!important;gap:10px!important;background:linear-gradient(180deg,#fffaf0,#fff1d1);border:1.5px solid #ffd36b;border-radius:18px;box-shadow:0 4px 14px rgba(255,180,60,.25)}
+.ts-award li{align-items:flex-start!important;text-align:left;background:none!important;padding:0!important;font-size:14px!important}.ts-aw-sub{display:block;color:#c24a00}.ts-aw-dash{display:none}
+.ts-fcell{border-left:0!important}.ts-ribbon{font-size:19px!important;white-space:nowrap;border-width:0 36px;border-image-width:0 36px;min-height:48px;padding:0 2px 4px}.ts-ribbon-big{font-size:16.5px!important;border-width:0 32px;border-image-width:0 32px;min-height:44px}.ts-tabs{gap:6px!important}.ts-tabs button{font-size:13px!important;min-height:38px!important;padding:0 11px!important}
+.ts-ctas{flex-wrap:nowrap!important;gap:12px!important;margin-top:18px!important}.ts-ctas .ts-cta{font-size:20px!important;min-height:54px!important;padding:0 16px!important;flex:1 1 0;max-width:none}}
+@media (max-width:860px){.ts-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.ts-wrap{width:100%}.ts-outer{padding-left:6.5%!important;padding-right:6.5%!important}}
+@media (max-width:480px){.ts-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.ts-book,.ts-btn{transition:none}.ts-tw{animation:none!important;opacity:.85!important}}
+.ts-outer{position:relative;background:url(assets/5152c52350d21c7c0d880fb56eb2bdea.webp) center top/100% auto no-repeat,url(assets/58ea5c4cc0c815dfecc948841e3ead62.webp) center bottom/100% auto no-repeat,url(assets/838fbb610c76003f90156e1bae55f17f.webp) center 47.57vw/100% auto repeat-y,#001c9a}
+.ts-earth{display:block;position:relative;width:100vw;max-width:none;margin:-7.4vw 0 0 calc(50% - 50vw);height:auto;pointer-events:none}
+.ts-yellow{position:relative;z-index:0;background-color:#fff6d8;background-image:radial-gradient(1.6px 1.6px at 30px 40px,#ffc83d,transparent),radial-gradient(1.1px 1.1px at 130px 95px,#ffb300,transparent),radial-gradient(2px 2px at 205px 170px,#ffd25e,transparent),radial-gradient(ellipse 55% 22% at 12% 22%,rgba(255,222,130,.55),transparent 70%),radial-gradient(ellipse 50% 20% at 90% 55%,rgba(255,214,120,.5),transparent 70%),radial-gradient(ellipse 55% 22% at 18% 86%,rgba(255,222,130,.5),transparent 70%),linear-gradient(180deg,#fffbea 0%,#fff3cc 50%,#ffeebd 100%);background-size:250px 230px,250px 230px,250px 230px,100% 100%,100% 100%,100% 100%,100% 100%}
+.ts-authors-m{display:none}
+.ts-sec{border-radius:30px;overflow:hidden}.ts-sec1{border-top-left-radius:0!important;border-top-right-radius:0!important;margin:0 -16px;box-shadow:none!important}
+.ts-sec1{background:linear-gradient(180deg,#fdf1d2 0%,#fff6e0 100%);box-shadow:0 0 0 2px #ffe3a0,0 12px 36px rgba(200,140,40,.18)}
+.ts-sec2{background:radial-gradient(ellipse 60% 30% at 50% 0%,#fffbe8,rgba(255,251,232,0) 70%),linear-gradient(180deg,#fff4d2,#ffecb8);box-shadow:0 0 0 2px #ffe3a0,0 12px 36px rgba(200,140,40,.18)}
+.ts-sec3{background-color:#14296f;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 120px 70px,#ffe28a,transparent),radial-gradient(1.2px 1.2px at 70px 110px,#cfe3ff,transparent),radial-gradient(1px 1px at 160px 140px,#fff,transparent),linear-gradient(180deg,#14296f,#102163);background-size:180px 160px,180px 160px,180px 160px,180px 160px,100% 100%;box-shadow:0 14px 44px rgba(10,20,80,.45)}
+.ts-low{background-color:#fee78c;background-image:radial-gradient(1.6px 1.6px at 30px 40px,#fff,transparent),radial-gradient(2px 2px at 140px 110px,#ffc83d,transparent),radial-gradient(1.4px 1.4px at 210px 30px,#fff6c8,transparent),linear-gradient(180deg,#fee68a 0%,#fff0b6 45%,#fff6d4 100%);background-size:240px 180px,240px 180px,240px 180px,100% 100%}
+.ts-bridge{display:block;position:relative;width:100%;height:auto;margin-bottom:-1px}
+@media (max-width:600px){.ts-roy-steps{flex-direction:column;align-items:center;gap:14px!important}.ts-roy-arrow{transform:rotate(90deg);margin:0!important}}
+#programs,#read{scroll-margin-top:12px}
+.ts-div{display:flex;align-items:center;justify-content:center;gap:8px;max-width:560px;margin:14px auto}.ts-div i{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(233,180,58,0),#e9b43a)}
+.ts-outer{overflow:hidden}
+@media (max-width:900px){.ts-wrap{padding:0 8px 0!important}#create{padding:6px 20px 20px!important}.ts-sec1{margin:0 -8px}#programs{padding:22px 12px 24px!important}.ts-shelfwrap{padding:0 12px 26px!important}footer{margin:14px -8px 0!important}}
+.ts-band{background-color:transparent;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 120px 60px,#ffe28a,transparent),radial-gradient(1.2px 1.2px at 70px 90px,#cfe3ff,transparent),radial-gradient(ellipse 60% 120% at 50% 100%,#1f3f9e,transparent);background-size:160px 110px,160px 110px,160px 110px,100% 100%}
+.ts-outer::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.6px 1.6px at 40px 60px,#fff,transparent),radial-gradient(1.2px 1.2px at 150px 20px,#ffe9a8,transparent),radial-gradient(2.2px 2.2px at 90px 150px,#ffd25e,transparent),radial-gradient(1px 1px at 190px 110px,#cfe3ff,transparent);background-size:220px 200px;animation:tsDrift 70s linear infinite}
+.ts-outer::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 50% 14% at 0% 25%,rgba(80,170,255,.45),transparent 70%),radial-gradient(ellipse 50% 14% at 100% 55%,rgba(255,210,110,.35),transparent 70%),radial-gradient(ellipse 50% 14% at 0% 85%,rgba(90,190,255,.4),transparent 70%);animation:tsBreathe 6s ease-in-out infinite}
+@keyframes tsDrift{from{background-position:0 0}to{background-position:220px -1200px}}
+@keyframes tsBreathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes tsShoot{0%{opacity:0;transform:translate(0,0) rotate(var(--a))}4%{opacity:1}14%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--a))}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--a))}}
+@media (prefers-reduced-motion:reduce){.ts-outer::before,.ts-outer::after{animation:none!important}.ts-shoot{display:none}}
+@media (max-width:900px){.ts-authors-d{display:none}.ts-authors-m{display:block}}
+</style>
+</head>
+<body>
+<div id="dc-app"></div>
+<template id="dc-template">
+
+<div class="ts-outer" style="min-height: 100vh; font-family: 'Nunito', system-ui, sans-serif; color: #1b2a6b; padding: 0 14px 0; box-sizing: border-box">
+
+<!-- ========== OPENING: complete approved cover art, 6 seconds ========== -->
+<template data-if="showIntro">
+<div class="sky" role="dialog" aria-label="Welcome to Tiny Star Creator Universe" style="position: fixed; inset: 0; z-index: 50; overflow: hidden">
+  <div style="position: absolute; inset: 0; animation: tsArtOut .45s ease-in 2.4s forwards">
+    <picture>
+      <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/adc82848d2d7d8e0c09e456c74058bed.jpg">
+      <img src="assets/49cad7736551a90102589c49c7cb5a4a.jpg" alt="Tiny Star Creator Universe — Creativity to Confidence. Children create stories on a glowing Earth, surrounded by their published books and the Tiny Star rabbit." onError="{{skipIntro}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; animation: tsArt 2.4s ease-out forwards">
+    </picture>
+    <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 45% 50% at 50% 50%, rgba(255,214,120,.7), rgba(255,200,90,0) 70%); mix-blend-mode: screen; opacity: 0; animation: tsGlow 2.4s ease-in-out forwards; pointer-events: none" aria-hidden="true"></div>
+    <template data-for="twinkles" data-as="s">
+      <div style="{{s.style}}" aria-hidden="true"></div>
+    </template>
+  </div>
+  <button onClick="{{skipIntro}}" style="position: absolute; top: 18px; right: 18px; z-index: 4; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #ffcf4d; background: rgba(14,28,92,.85); color: #fff4d0; font: 800 16px 'Nunito', sans-serif; cursor: pointer">Skip intro →</button>
+</div>
+</template>
+
+<!-- ========== OPENING (reduced motion): still art + Enter button ========== -->
+<template data-if="showStill">
+<div class="sky" role="dialog" aria-label="Welcome to Tiny Star Creator Universe" style="position: fixed; inset: 0; z-index: 50">
+  <picture>
+    <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/adc82848d2d7d8e0c09e456c74058bed.jpg">
+    <img src="assets/49cad7736551a90102589c49c7cb5a4a.jpg" alt="Tiny Star Creator Universe — Creativity to Confidence" onError="{{skipIntro}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain">
+  </picture>
+  <button onClick="{{skipIntro}}" style="position: absolute; left: 50%; bottom: 5vh; transform: translateX(-50%); min-height: 56px; padding: 0 34px; border-radius: 999px; border: 0; background: linear-gradient(#ff8a26, #ea5a0c); color: #fff; font: 900 21px 'Nunito', sans-serif; cursor: pointer; box-shadow: 0 5px 0 #b84200">Enter Tiny Star</button>
+</div>
+</template>
+
+<!-- shooting stars in the deep-blue frame -->
+<template data-for="shoots" data-as="t"><div class="ts-tw ts-shoot" style="{{t.style}}" aria-hidden="true"></div></template>
+<!-- magical twinkling stars in the deep-blue frame -->
+<template data-for="frameSparks" data-as="t"><div class="ts-tw" style="{{t.style}}" aria-hidden="true"></div></template>
+
+<!-- ========== HOMEPAGE ========== -->
+<div style="{{homeStyle}}">
+<div class="ts-wrap ts-yellow" style="border-radius: 0; padding: 0 16px 0; box-sizing: border-box; box-shadow: 0 0 60px rgba(150,200,255,.35)">
+  <template data-for="pageSparks" data-as="t"><div class="ts-tw" style="{{t.style}}" aria-hidden="true"></div></template>
+
+  <!-- ===== SECTION 1 — INTRODUCTION ===== -->
+  <div class="ts-sec ts-sec1">
+  <!-- PHONE HERO: Maya's phone design as the artwork, with real buttons and links on top -->
+  <div class="ts-mimg" style="position: relative; container-type: inline-size">
+    <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">We Help Children Turn Their Hand-Drawn and Handwritten Stories into Books and Beyond.</h1>
+    <img src="assets/f2e26f0fd329e1b81074f5d65d8905c4.webp" alt="Young authors Kiaan and Vera holding their books among the stars. Awards: 2026 Babson College B.E.T.A. Challenge, Grand Prize Winner; 2026 CAST Global Youth STEM Innovation &amp; Entrepreneurship Championship, Champion." style="width: 100%; height: auto; display: block">
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 5%; background: linear-gradient(rgba(253,241,210,0), #fdf1d2); pointer-events: none" aria-hidden="true"></div>
+    <a href="#top" style="position: absolute; left: 7.6%; top: 1.6%; width: 10.2%; aspect-ratio: 1; border-radius: 50%; background: #fff8e6"><img src="assets/6be42543511c714e5e30127ebaf510dd.png" alt="Tiny Star home" style="width: 100%; height: 100%; display: block"></a>
+    <a href="#login" style="position: absolute; left: 53.2%; top: 2.28%; width: 17.3%; height: 4.62%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 999px; background: #fff; border: 2px solid #ff7a1a; color: #e0520a; font: 800 3.5cqw 'Nunito', sans-serif; text-decoration: none">Log In</a>
+    <a href="#signup" style="position: absolute; left: 72.6%; top: 2.28%; width: 19.4%; height: 4.62%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e, #ff6a00 60%, #f55a00); border: 1.5px solid #ffd45c; color: #fff; font: 800 3.5cqw 'Nunito', sans-serif; text-decoration: none; text-shadow: 0 1px 1px rgba(150,45,0,.45)">Sign Up</a>
+    <nav aria-label="Main">
+      <a href="#programs" onClick="{{goPrograms}}" style="position: absolute; left: 8%; top: 8.3%; width: 16%; height: 3.8%"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Create</span></a>
+      <a href="#read" onClick="{{goRead}}" style="position: absolute; left: 29.5%; top: 8.3%; width: 14%; height: 3.8%"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Read</span></a>
+      <a href="#programs" onClick="{{goPrograms}}" style="position: absolute; left: 48.5%; top: 8.3%; width: 23%; height: 3.8%"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Programs</span></a>
+      <a href="#about" style="position: absolute; left: 76.5%; top: 8.3%; width: 16%; height: 3.8%"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">About</span></a>
+    </nav>
+    <a href="#programs" onClick="{{goPrograms}}" style="position: absolute; left: 5.3%; top: 89.2%; width: 43.3%; height: 6.9%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #f25400 100%); border: 1.5px solid #ffd45c; color: #fff; font: 800 5.2cqw 'Nunito', sans-serif; text-decoration: none; box-shadow: 0 0 4cqw rgba(255,170,60,.65); text-shadow: 0 1px 2px rgba(150,45,0,.5)">Create</a>
+    <a href="#read" onClick="{{goRead}}" style="position: absolute; left: 51.2%; top: 89%; width: 42.6%; height: 7.1%; display: flex; align-items: center; justify-content: center; gap: 2cqw; box-sizing: border-box; border-radius: 999px; background: #fff; border: 2.5px solid #2f56e8; color: #1f3fc8; font: 800 5.2cqw 'Nunito', sans-serif; text-decoration: none; box-shadow: 0 0 4cqw rgba(120,170,255,.6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 1.15em; height: 1.15em"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>Read</a>
+  </div>
+
+  <!-- HERO: Maya's illustrated world (art layer) + real HTML on top -->
+  <section id="top" class="ts-hero">
+    <img class="ts-art" src="assets/f58f8f31a41550b17a222b1e3475d328.jpg" alt="">
+    <div style="position: absolute; left: 30%; right: 30%; bottom: 0; height: 26%; background: radial-gradient(ellipse 50% 70% at 50% 100%, rgba(255,226,120,.85), rgba(255,200,80,.35) 45%, rgba(255,200,80,0) 75%); mix-blend-mode: screen; pointer-events: none; animation: tsTwinkle 4s ease-in-out infinite; opacity: .8" aria-hidden="true"></div>
+    <div style="position: absolute; left: 34%; top: 30%; width: 10px; height: 10px; background: #fff6c8; box-shadow: 0 0 10px #ffd25e; clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); animation: tsTwinkle 2.2s ease-in-out infinite" aria-hidden="true"></div>
+    <div style="position: absolute; right: 31%; top: 26%; width: 12px; height: 12px; background: #fff6c8; box-shadow: 0 0 10px #ffd25e; clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); animation: tsTwinkle 2.6s ease-in-out .8s infinite" aria-hidden="true"></div>
+    <div style="position: absolute; right: 27%; top: 58%; width: 9px; height: 9px; background: #fff6c8; box-shadow: 0 0 10px #ffd25e; clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); animation: tsTwinkle 2s ease-in-out 1.4s infinite" aria-hidden="true"></div>
+
+    <header class="ts-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; padding: 6px 10px 6px 14px; background: rgba(255,255,255,.96); border: 2px solid #ffd36b; border-radius: 999px; box-shadow: 0 0 22px rgba(255,220,140,.75)">
+      <a href="#top" class="ts-brand" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1b2a6b">
+        <img src="assets/6be42543511c714e5e30127ebaf510dd.png" alt="" style="width: clamp(40px, 3.6cqw, 54px); height: auto">
+        <span>
+          <span style="display: block; font-family: 'Lobster Two', cursive; font-style: italic; font-weight: 700; font-size: clamp(22px, 2.1cqw, 32px); line-height: 1; color: #d38b00; text-shadow: 0 1px 0 #8a5300">Tiny Star<span style="font-family: 'Nunito', sans-serif; font-style: normal; font-size: 11px; vertical-align: top; text-shadow: none; color: #1b2a6b">™</span></span>
+          <span style="display: block; font-weight: 800; font-size: clamp(11px, 1cqw, 14px); color: #1b2a6b">Creativity to Confidence</span>
+        </span>
+      </a>
+      <nav aria-label="Main" class="serif ts-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font-weight: 800; font-size: clamp(17px, 1.75cqw, 25px)">
+        <a href="#programs" onClick="{{goPrograms}}" style="color: #1b2a6b; text-decoration: none">Create</a><span class="ts-dot" aria-hidden="true" style="color: #1b2a6b">·</span>
+        <a href="#read" onClick="{{goRead}}" style="color: #1b2a6b; text-decoration: none">Read</a><span class="ts-dot" aria-hidden="true" style="color: #1b2a6b">·</span>
+        <a href="#programs" onClick="{{goPrograms}}" style="color: #1b2a6b; text-decoration: none">Programs</a><span class="ts-dot" aria-hidden="true" style="color: #1b2a6b">·</span>
+        <a href="#about" style="color: #1b2a6b; text-decoration: none">About</a>
+      </nav>
+      <div class="ts-auth" style="display: flex; gap: 8px">
+        <a href="#login" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #ff7a1a; border-radius: 999px; color: #d9480a; font-weight: 800; font-size: clamp(15px, 1.4cqw, 19px); text-decoration: none; background: #fff">Log In</a>
+        <a href="#signup" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 60%, #f55a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 800; font-size: clamp(15px, 1.4cqw, 19px); text-decoration: none; box-shadow: 0 3px 0 rgba(214,90,0,.45); text-shadow: 0 1px 1px rgba(150,45,0,.45)">Sign Up</a>
+      </div>
+    </header>
+
+    <div class="ts-kids-m" style="position: relative; margin: 6px -12px 0">
+      <img src="assets/9a886a4ca3c30bced14507ed99212ebb.webp" alt="Young authors Kiaan and Vera holding the books they wrote and illustrated, among the stars and clouds" style="width: 100%; height: auto; display: block">
+    </div>
+
+    <div class="ts-htext">
+      <h1 class="serif ts-h1" style="margin: 0; font-weight: 800; line-height: 1.17; color: #1a2672; text-shadow: 0 0 18px rgba(255,255,255,.9)"><span class="ts-line"><span style="position: relative; display: inline-block; font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 1.38em; line-height: .9; color: #ff6a00; text-shadow: 0 0 14px rgba(255,255,255,.95)">We Help<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 4%; right: 0; bottom: -.12em; width: 92%; height: .22em; overflow: visible"><path d="M2 9C40 2 80 1 118 5" fill="none" stroke="#4f8dff" stroke-width="5" stroke-linecap="round" style="filter: drop-shadow(0 0 3px #9fd0ff) drop-shadow(0 0 7px #6fb3ff)"/></svg></span> Children Turn Their</span> <span class="ts-line">Hand-Drawn and Handwritten</span> <span class="ts-line">Stories into Books and Beyond.</span></h1>
+      <ul class="ts-award" aria-label="Awards" style="list-style: none; margin: 1.1cqw 0 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: .35cqw; font-weight: 800; color: #1a2672; line-height: 1.3">
+        <li style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 12px; background: rgba(255,255,255,.75); border-radius: 999px"><svg width="18" height="18" viewBox="0 0 24 24" fill="#f2b300" style="flex: none; margin-top: 1px" stroke="#a86b00" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 3 2 5 4.5 5M17 5h4c0 3-2 5-4.5 5M10 14h4v3h-4zM7 21h10l-1-4H8z"/></svg><span>2026 Babson College B.E.T.A. Challenge<span class="ts-aw-dash"> — </span><span class="ts-aw-sub">Grand Prize Winner</span></span></li>
+        <li style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 12px; background: rgba(255,255,255,.75); border-radius: 999px"><svg width="18" height="18" viewBox="0 0 24 24" fill="#f2b300" style="flex: none; margin-top: 1px" stroke="#a86b00" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 3 2 5 4.5 5M17 5h4c0 3-2 5-4.5 5M10 14h4v3h-4zM7 21h10l-1-4H8z"/></svg><span>2026 CAST Global Youth STEM Innovation &amp; Entrepreneurship Championship<span class="ts-aw-dash"> — </span><span class="ts-aw-sub">Champion</span></span></li>
+      </ul>
+      <div class="ts-ctas" style="display: flex; flex-wrap: wrap; gap: 2.4cqw; justify-content: center; margin-top: 1.3cqw">
+        <a href="#programs" onClick="{{goPrograms}}" class="ts-btn serif ts-cta" style="display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #ff5a00 100%); color: #fff; font-weight: 800; text-decoration: none; border: 1.5px solid #ffd45c; box-shadow: 0 3px 0 rgba(214,90,0,.45), 0 0 2.2cqw rgba(255,150,40,.6); text-shadow: 0 1px 2px rgba(150,45,0,.5)">Create</a>
+        <a href="#read" onClick="{{goRead}}" class="ts-btn serif ts-cta" style="display: inline-flex; align-items: center; justify-content: center; gap: .7cqw; border-radius: 999px; background: #fff; border: 2px solid #3a5fd0; color: #1a2672; font-weight: 800; text-decoration: none; box-shadow: 0 0 2cqw rgba(255,255,255,.95)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2a46b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 1.25em; height: 1.25em"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>Read</a>
+      </div>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: linear-gradient(rgba(253,241,210,0), #fdf1d2); pointer-events: none" aria-hidden="true"></div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section id="create" style="padding: 8px 40px 26px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); background: #fff; border-radius: 28px; padding: 14px 10px; box-shadow: 0 0 0 2px #ffe3a0, 0 10px 28px rgba(220,160,60,.2)">
+      <template data-for="features" data-as="f">
+        <div class="ts-fcell" style="{{f.cell}}">
+          <img src="{{f.img}}" alt="" style="flex: none; width: 86px; height: 66px; object-fit: contain">
+          <div class="serif" style="line-height: 1.15"><div style="{{f.tStyle}}">{{f.title}}</div><div style="font-weight: 700; font-size: 16px; color: #2c3a85">{{f.sub}}</div></div>
+          <template data-if="f.pop"><button onClick="{{f.pop}}" aria-label="How royalties work" style="position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer; border-radius: 18px"></button></template>
+        </div>
+      </template>
+    </div>
+  </section>
+  </div>
+
+  <!-- golden star divider -->
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"/></svg><i style="transform: scaleX(-1)"></i></div>
+
+  <!-- ===== SECTION 2 — CHOOSE YOUR WAY TO CREATE ===== -->
+  <section id="programs" class="ts-sec ts-sec2" style="padding: 30px 24px 30px">
+    <div style="text-align: center; margin-bottom: 24px">
+      <h2 style="margin: 0"><img src="assets/9382ee9adec19587449dcf86c068a03e.webp" alt="Choose Your Way to Create" style="display: block; width: min(640px, 100%); height: auto; margin: 0 auto"></h2>
+    </div>
+    <div class="ts-prog">
+      <template data-for="programs" data-as="p">
+        <a href="{{p.href}}" class="ts-book" style="aspect-ratio: 1 / 1; display: grid; grid-template-rows: 42% auto 1fr auto; justify-items: center; align-items: start; gap: 10px; padding: 18px 16px 20px; box-sizing: border-box; text-align: center; text-decoration: none; border-radius: 28px; background: #ffffff; box-shadow: 0 10px 30px rgba(230,160,40,.25)">
+          <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 2px 8px; box-sizing: border-box"><img src="{{p.art}}" alt="" style="width: 100%; height: 100%; object-fit: contain; display: block"></div>
+          <span class="serif" style="padding: 6px 18px; border-radius: 999px; background: linear-gradient(#ffd75a, #ffbe2e); font-weight: 900; font-size: 20px; color: #16236b; box-shadow: 0 3px 0 #e09a00; white-space: nowrap">{{p.title}}</span>
+          <span style="font-size: 16px; font-weight: 700; line-height: 1.35; color: #34407a">{{p.text}}</span>
+          <span style="font-weight: 800; font-size: 16px; color: #1f4fd1; text-decoration: underline">Get Started →</span>
+        </a>
+      </template>
+    </div>
+    <!-- gift call-to-action -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 26px; margin-top: 28px; padding: 18px 22px; background: #ffffff; border-radius: 28px; box-shadow: 0 0 0 2px #ffe3a0, 0 10px 28px rgba(220,160,60,.2)">
+      <img src="assets/68fc7c39bdb84d6c51c240cb2eefa890.webp" alt="" style="display: block; width: 190px; max-width: 70%; height: auto; margin: 0">
+      <h3 class="serif" style="margin: 0; font-weight: 900; font-size: clamp(24px, 2.8vw, 34px); color: #16236b; text-align: center">Best Gift for Your Child</h3>
+      <a href="school-program.html" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 34px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #f05300 100%); border: 1.5px solid #ffd45c; color: #fff; font: 900 20px 'Nunito', sans-serif; text-decoration: none; box-shadow: 0 3px 0 rgba(214,90,0,.45), 0 0 18px rgba(255,160,50,.5); text-shadow: 0 1px 2px rgba(150,45,0,.5)">Register</a>
+    </div>
+  </section>
+
+  <!-- golden star divider -->
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"/></svg><i style="transform: scaleX(-1)"></i></div>
+
+  <!-- ===== SECTION 3 — EXPLORE CREATORS & CREATIONS ===== -->
+  <section id="read" class="ts-sec ts-sec3">
+    <!-- one connected card: starry header + Tiny Authors scene + book shelf -->
+    <div class="ts-explore">
+      <div class="ts-band" style="padding: 26px 12px 6px; text-align: center">
+        <h2 style="margin: 0"><img src="assets/8ccbf6c4892551a34b8f2d1f528e08bc.webp" alt="Explore Creators & Creations" style="display: block; width: min(680px, 100%); height: auto; margin: 0 auto"></h2>
+      </div>
+      <div class="ts-authors-d" style="position: relative; container-type: inline-size">
+        <img src="assets/710a05a2e5959ead1e80252d393e5636.webp" alt="Young authors Misha R., Hélène G. and Aiden G. in gold star frames among the clouds" style="width: 100%; height: auto; display: block">
+        <div style="position: absolute; left: 0; right: 0; top: 0; height: 6%; background: linear-gradient(#14296f, rgba(20,41,111,0))" aria-hidden="true"></div>
+        <p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Tiny Authors, Big Stories. The Power of Authentic Creativity from Children Ages 6–10. Meet young authors Misha R., Hélène G. and Aiden G.</p>
+        <a href="#creator-stories" style="position: absolute; left: 24.6%; top: 79.6%; width: 50.3%; height: 13.6%; font-size: 3.3cqw; display: flex; align-items: center; justify-content: center; gap: .5em; box-sizing: border-box; border-radius: 999px; white-space: nowrap; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #f05300 100%); border: 2px solid #ffd45c; color: #fff; font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100; font-weight: 900; text-decoration: none; text-shadow: 0 2px 2px rgba(140,40,0,.5); box-shadow: 0 0 3cqw rgba(255,160,50,.7)">More Authors’ Stories<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: .85em; height: .85em; flex: none"><path d="m9 5 7 7-7 7"/></svg></a>
+      </div>
+      <div class="ts-authors-m" style="position: relative; container-type: inline-size">
+        <img src="assets/a244efdd8e53be41b8b9baea3df2d79e.webp" alt="Young authors Misha R., Hélène G. and Aiden G. in gold star frames among the clouds" style="width: 100%; height: auto; display: block">
+        <div style="position: absolute; left: 0; right: 0; top: 0; height: 4%; background: linear-gradient(#14296f, rgba(20,41,111,0))" aria-hidden="true"></div>
+        <p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Tiny Authors, Big Stories. The Power of Authentic Creativity from Children Ages 6–10. Meet young authors Misha R., Hélène G. and Aiden G.</p>
+        <a href="#creator-stories" style="position: absolute; left: 13.2%; top: 85.6%; width: 73.7%; height: 9%; font-size: 4.7cqw; display: flex; align-items: center; justify-content: center; gap: .5em; box-sizing: border-box; border-radius: 999px; white-space: nowrap; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #f05300 100%); border: 2px solid #ffd45c; color: #fff; font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100; font-weight: 900; text-decoration: none; text-shadow: 0 2px 2px rgba(140,40,0,.5); box-shadow: 0 0 3cqw rgba(255,160,50,.7)">More Authors’ Stories<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: .85em; height: .85em; flex: none"><path d="m9 5 7 7-7 7"/></svg></a>
+      </div>
+      <img class="ts-bridge ts-authors-d" src="assets/22ab1b550bfe14d843c125cae24eab8d.webp" alt="" aria-hidden="true" style="margin-top: -4.3%">
+      <img class="ts-bridge ts-authors-m" src="assets/73c66082db18fa0c4ba60c19716787ed.webp" alt="" aria-hidden="true" style="margin-top: -6.45%">
+      <!-- book shelf on starlight yellow -->
+      <div class="ts-shelfwrap ts-low" style="padding: 0 24px 32px">
+        <h3 class="serif" style="margin: 0 0 16px; text-align: center; font-weight: 900; font-size: clamp(24px, 2.6vw, 32px); color: #16236b; text-shadow: 0 0 16px rgba(255,255,255,.9)">Explore Books</h3>
+      <label style="display: flex; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto 20px; background: #fff; border: 2px solid #ffcf4d; border-radius: 999px; padding: 0 22px; min-height: 54px; box-shadow: 0 0 0 4px rgba(255,207,77,.18), 0 0 22px rgba(255,200,80,.25)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f3fa8" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search books</span>
+        <input type="search" placeholder="Search books, authors, characters…" style="flex: 1; border: 0; outline: none; background: transparent; font: 700 17px 'Nunito', sans-serif; color: #1b2a6b; min-width: 0">
+      </label>
+      <div class="ts-tabs" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center" role="tablist" aria-label="Book categories">
+        <template data-for="tabs" data-as="t">
+          <button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+        </template>
+      </div>
+
+      <div class="ts-shelf" style="margin-top: 24px">
+        <template data-for="shelf" data-as="b">
+          <a href="#book" class="ts-book" style="text-decoration: none; color: #16236b; text-align: center">
+            <img src="{{b.src}}" alt="{{b.alt}}" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 14px; border: 3px solid #ffcf4d; box-sizing: border-box; box-shadow: 0 0 18px rgba(255,190,60,.55), 0 8px 18px rgba(170,110,20,.2)">
+            <div style="display: flex; justify-content: center; gap: 14px; margin-top: 10px">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4fd1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Paperback available" role="img"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{b.audioColor}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="{{b.audioLabel}}" role="img"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h3v6H3zM18 14h3v6h-3z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="{{b.animFill}}" aria-label="{{b.animLabel}}" role="img"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg>
+            </div>
+            <div style="margin-top: 6px; font-weight: 800; font-size: 17px; line-height: 1.25">{{b.by}}</div>
+          </a>
+        </template>
+      </div>
+      <div style="text-align: center; margin-top: 24px"><a href="#library" style="font-weight: 800; font-size: 17px; color: #1f3fa8">View All Books →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section style="margin-top: 26px; border-radius: 30px; padding: 34px 20px; background: radial-gradient(ellipse 60% 90% at 50% 0%, #fff6d8, rgba(255,246,216,0) 70%), #ffe9c4">
+    <div style="max-width: 600px; margin: 0 auto; text-align: center">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px">
+        <button class="ts-btn" style="min-height: 50px; padding: 0 26px; border: 1.5px solid #ffd45c; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #f05300 100%); color: #fff; font: 900 19px 'Nunito', sans-serif; cursor: pointer; box-shadow: 0 3px 0 rgba(214,90,0,.45), 0 0 18px rgba(255,160,50,.5); text-shadow: 0 1px 2px rgba(150,45,0,.5)">Subscribe</button>
+        <h2 class="serif" style="margin: 0; font-weight: 900; font-size: clamp(28px, 3.4vw, 38px); color: #16236b">Newsletter</h2>
+      </div>
+      <p style="margin: 12px 0 16px; font-weight: 700; font-size: 17px; color: #4a5590">New opportunities, new programs, tips and events</p>
+      <label style="display: block; max-width: 460px; margin: 0 auto"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Parent email</span><input type="email" placeholder="Parent email" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 20px; border-radius: 999px; border: 3px solid #ffcf4d; font: 700 16px 'Nunito', sans-serif; color: #1b2a6b; text-align: center"></label>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="about" style="margin: 16px -16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 28px 6px; background: #ffffff; border-top: 3px solid #ffe3a3; font-size: 14px; font-weight: 700">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <img src="assets/6be42543511c714e5e30127ebaf510dd.png" alt="" style="width: 40px; height: 40px; border-radius: 50%">
+      <div style="display: flex; align-items: baseline; gap: 10px; white-space: nowrap"><span style="font-family: 'Lobster Two', cursive; font-style: italic; font-weight: 700; font-size: 24px; line-height: 1; color: #d38b00; text-shadow: 0 1px 0 #8a5300">Tiny Star</span><span style="color: #1b2a6b">Creativity to Confidence</span></div>
+    </div>
+    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 6px 18px">
+      <a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#parents-privacy">Parents' Privacy Notice</a><a href="#teach">Teach with Tiny Star</a>
+    </nav>
+    <div style="display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; white-space: nowrap; font-size: 14px">
+      <button onClick="{{replay}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1f4fd1; font: 800 14px 'Nunito', sans-serif; text-decoration: underline; cursor: pointer">Replay the magic
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5b82e" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg></button>
+      <span aria-hidden="true" style="width: 2px; height: 26px; background: #1b2a6b; border-radius: 2px"></span>
+      <span>© 2026 Tiny Star</span>
+    </div>
+  </footer>
+  <template data-if="showRoyal">
+    <div onClick="{{closeRoyal}}" onKeyDown="{{royalKey}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(10,20,70,.62); display: flex; align-items: center; justify-content: center; padding: 16px; animation: tsFade .25s ease-out">
+      <div role="dialog" aria-modal="true" aria-label="How royalties work" onClick="{{stop}}" style="position: relative; width: 100%; max-width: 720px; max-height: 92vh; overflow: auto; box-sizing: border-box; padding: 28px 22px 24px; border-radius: 28px; background: radial-gradient(1.6px 1.6px at 30px 40px, #fff, transparent), radial-gradient(2px 2px at 140px 110px, #ffc83d, transparent), linear-gradient(180deg, #fee68a 0%, #fff0b6 50%, #fff6d4 100%); background-size: 240px 180px, 240px 180px, 100% 100%; border: 4px solid #ffcf4d; box-shadow: 0 0 40px rgba(255,200,80,.6)">
+        <button onClick="{{closeRoyal}}" autofocus aria-label="Close" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #16236b; font: 900 22px 'Nunito', sans-serif; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.15)">✕</button>
+        <h2 class="serif" style="margin: 0 0 18px; text-align: center; font-weight: 900; font-size: 28px; color: #16236b">How Royalties Work</h2>
+        <div class="ts-roy-steps" style="display: flex; justify-content: center; gap: 6px">
+          <div style="flex: 1 1 150px; max-width: 200px; text-align: center">
+            <div style="position: relative; width: 112px; height: 112px; margin: 0 auto 8px; border-radius: 50%; background: radial-gradient(circle, #fff7d6 0%, #ffe6a0 70%, #ffd36a 100%); box-shadow: 0 0 0 4px #fff, 0 0 22px rgba(255,190,60,.7); display: flex; align-items: center; justify-content: center">
+              <img src="assets/97a5527a4bc0a50fca26bfb82033fd86.webp" alt="" style="width: 82px; height: 82px; object-fit: contain">
+              <span style="position: absolute; top: -4px; left: -4px; width: 34px; height: 34px; border-radius: 50%; background: #ff6a00; color: #fff; font: 900 18px 'Nunito', sans-serif; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #b84200">1</span>
+            </div>
+            <div class="serif" style="font-weight: 900; font-size: 19px; color: #16236b">Create Your Book</div>
+            <div style="font-weight: 700; font-size: 14px; color: #3a4785; margin-top: 2px">Write and draw your own story</div>
+          </div>
+          <svg viewBox="0 0 40 24" aria-hidden="true" class="ts-roy-arrow" style="width: 40px; flex: none; align-self: center; margin-top: -40px"><path d="M2 12h30M24 4l9 8-9 8" fill="none" stroke="#ffb020" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="flex: 1 1 150px; max-width: 200px; text-align: center">
+            <div style="position: relative; width: 112px; height: 112px; margin: 0 auto 8px; border-radius: 50%; background: radial-gradient(circle, #fff7d6 0%, #ffe6a0 70%, #ffd36a 100%); box-shadow: 0 0 0 4px #fff, 0 0 22px rgba(255,190,60,.7); display: flex; align-items: center; justify-content: center">
+              <img src="assets/21b3396caff9744bcfc3b51ca0b97660.webp" alt="" style="width: 82px; height: 82px; object-fit: contain">
+              <span style="position: absolute; top: -4px; left: -4px; width: 34px; height: 34px; border-radius: 50%; background: #ff6a00; color: #fff; font: 900 18px 'Nunito', sans-serif; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #b84200">2</span>
+            </div>
+            <div class="serif" style="font-weight: 900; font-size: 19px; color: #16236b">Readers Buy It</div>
+            <div style="font-weight: 700; font-size: 14px; color: #3a4785; margin-top: 2px">Your book is published and sold</div>
+          </div>
+          <svg viewBox="0 0 40 24" aria-hidden="true" class="ts-roy-arrow" style="width: 40px; flex: none; align-self: center; margin-top: -40px"><path d="M2 12h30M24 4l9 8-9 8" fill="none" stroke="#ffb020" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="flex: 1 1 150px; max-width: 200px; text-align: center">
+            <div style="position: relative; width: 112px; height: 112px; margin: 0 auto 8px; border-radius: 50%; background: radial-gradient(circle, #fff7d6 0%, #ffe6a0 70%, #ffd36a 100%); box-shadow: 0 0 0 4px #fff, 0 0 22px rgba(255,190,60,.7); display: flex; align-items: center; justify-content: center">
+              <img src="assets/bef542695b39489bfb17a9d68967ea38.webp" alt="" style="width: 82px; height: 82px; object-fit: contain">
+              <span style="position: absolute; top: -4px; left: -4px; width: 34px; height: 34px; border-radius: 50%; background: #ff6a00; color: #fff; font: 900 18px 'Nunito', sans-serif; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #b84200">3</span>
+            </div>
+            <div class="serif" style="font-weight: 900; font-size: 19px; color: #16236b">You Earn Royalties</div>
+            <div style="font-weight: 700; font-size: 14px; color: #3a4785; margin-top: 2px">A share of each sale goes to you</div>
+          </div>
+        </div>
+        <p style="margin: 20px 0 0; text-align: center; font-size: 13px; font-weight: 700; color: #4a5590">Royalty earnings vary with book sales and are never guaranteed.</p>
+      </div>
+    </div>
+  </template>
+</div>
+<img class="ts-earth" src="assets/9d451dc3dba64bec39d59559b43ac6e3.webp" alt="" aria-hidden="true">
+</div>
+</div>
+</template>
+<script id="dc-logic" type="text/x-dc" data-props='{"playIntro":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let seen = false, reduced = false;
+    try { seen = sessionStorage.getItem('tsIntroSeen') === '1'; } catch (e) {}
+    try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this.state = { intro: !seen, reduced, tab: 'books', entered: seen, royal: false };
+  }
+  componentDidMount() { if (this.state.intro) this.arm(); }
+  componentWillUnmount() { clearTimeout(this.t); }
+  goTo(e, id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (e && e.preventDefault) e.preventDefault();
+    el.scrollIntoView({ behavior: this.state.reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  markSeen() { try { sessionStorage.setItem('tsIntroSeen', '1'); } catch (e) {} }
+  arm() {
+    clearTimeout(this.t);
+    this.markSeen();
+    if (this.state.reduced) return;
+    // Art fades out 2.4–2.85s, then the homepage dissolves in (0.45s) → done at ~3.3s.
+    this.t = setTimeout(() => this.setState({ intro: false, entered: true }), 2850);
+  }
+  renderVals() {
+    const B = (id) => '/_blob/' + id;
+    // Front covers cut from the 2025–2026 Winter full-cover files. Names shown as first name + last initial.
+    const books = [
+      ['051b281d81858eed075009ec93dd7989', 'Escape 2', 'Amelia A.', 'picks read'],
+      ['b486b4cc50c954556f9043307ba09e67', 'Missy the Cat and Carl the Mean One', 'Harper S.', 'picks read anim'],
+      ['c1cded216d5837aa1ba923cf54171d82', 'The Super Bunny Book', 'Casilda G.', 'picks anim'],
+      ['b16dce2c36bf1a33487910e24b4ca553', 'Ryan', 'Oliver B.', 'new read'],
+      ['c0a8c290fe5d30381fc84aca9613735e', 'Drive', 'Cici P.', 'picks read anim'],
+      ['5213ad73740f494f9b6178701528d8e0', 'The Missing Child', 'Kiaan K.', 'new read'],
+      ['aeb4468fe4d19d4e710b8b30a9a51705', 'VR Gone Bad', 'Henry G.', 'new anim'],
+      ['ee096855e391adfc305084e63851bcc7', 'Classroom Chaos', 'Lucas Z.', 'picks anim'],
+      ['318a4c65bfe0fbed56f2ff8d30af7ec8', 'The Lost Snowboard', 'Jayden Z.', 'read anim'],
+      ['95e3379dc7106b76f5aee6e88623b23f', 'Sonya and Gigi', 'Serena G.', 'new'],
+      ['e550b7b3c7555cbe32c87024e01979fe', 'The Hit', 'Robert B.', 'new read'],
+      ['e6807f837ebbb7935676bb9910e0aede', 'Macy Is Missing', 'Mackenzie H.', 'read'],
+      ['50f02867f1be5cbea3c11f12bc29f2f7', 'Bob\u2019s Head Is Too Big', 'Lincoln G.', 'picks read'],
+      ['212d6983916f43c5171a123acc1d1e68', 'The Dots', 'Elise R.', 'anim'],
+      ['bbc8bc936b8363a2d498ba15d4b62161', 'Food Fight!', 'Lucas L.', 'new anim'],
+      ['81090220aa72b126a1de5c88a49c86f9', 'The Escape from Jail', 'Lucas W.', 'read'],
+      ['287726e5047a0ed932e9254ac4225b1d', 'Cupcake and Limy and the Scary Night', 'Uma C.', 'picks read anim'],
+      ['bab8c00e86d74e1166083615686e06a5', 'The Chase', 'Vera L.', 'new read'],
+      ['15670368ce4a61fd4d1b074d4a8faed8', 'Spaghetti and Meatballs and the Lost Jewelry Box', 'Vera M.', 'picks anim'],
+      ['319c3d20be0b04898c362699777c5f17', 'A Little Girl in a Big Rock Scramble', 'Marea Z.', 'new read'],
+      ['f664cb2958825948ed1bbbf2b4c97a4c', 'Three Hamsters\u2019 Big Shower Day', 'Aria G.', 'read anim']
+    ].map(([id, title, by, t]) => ({ id, title, by, tags: t.split(' ') }));
+    const tabDefs = [['picks', 'Tiny Star Picks'], ['books', 'Books'], ['anim', 'Animated'], ['read', 'Read Along'], ['new', 'New']];
+    const tab = this.state.tab;
+    const tabs = tabDefs.map(([id, label]) => ({
+      label, on: tab === id ? 'true' : 'false',
+      pick: () => this.setState({ tab: id }),
+      style: 'min-height:46px;padding:0 24px;border-radius:999px;cursor:pointer;font:800 16px Nunito,sans-serif;' + (tab === id ? 'background:linear-gradient(180deg,#ff9a2e,#f05300);color:#fff;border:1.5px solid #ffd45c;box-shadow:0 0 14px rgba(255,160,50,.55);text-shadow:0 1px 2px rgba(150,50,0,.5)' : 'background:rgba(255,255,255,.92);color:#16236b;border:2px solid #3a5fd0')
+    }));
+    const shelf = books.filter(b => tab === 'books' || b.tags.includes(tab)).map(b => {
+      const au = b.tags.includes('read'), an = b.tags.includes('anim');
+      return {
+        src: B(b.id), alt: b.title + ' — book cover by ' + b.by, by: 'By ' + b.by,
+        audioColor: au ? '#1f4fd1' : 'rgba(30,50,120,.25)', audioLabel: au ? 'Audiobook available' : 'Audiobook not available yet',
+        animFill: an ? '#ff6a00' : 'rgba(30,50,120,.25)', animLabel: an ? 'Animated book available' : 'Animated book not available yet'
+      };
+    });
+    const tw = [[9, 8, 14, 0], [22, 20, 10, .6], [46, 6, 12, 1.1], [71, 12, 16, .3], [88, 30, 12, .9], [5, 52, 10, 1.4], [93, 62, 14, .5], [60, 4, 9, 1.7], [34, 48, 8, 2.1], [80, 86, 11, 1.2], [4, 2, 12, .2], [17, 4, 9, .8], [30, 1.5, 14, 1.3], [52, 3, 10, .4], [66, 1, 12, 1.9], [79, 4, 10, .7], [95, 2, 14, 1.5], [12, 95, 13, 1], [27, 97, 9, .3], [41, 94, 12, 1.6], [57, 98, 10, .9], [73, 95, 14, .1], [90, 97, 11, 1.2], [2, 30, 9, 2], [97, 40, 10, .6], [3, 75, 12, 1.1], [96, 88, 9, 1.8], [15, 38, 8, .5], [85, 50, 9, 1.4], [50, 70, 8, 2.2]];
+    const twinkles = tw.map(([x, y, s, d]) => ({
+      style: 'position:absolute;left:' + x + '%;top:' + y + '%;width:' + s + 'px;height:' + s + 'px;background:#fff2b8;box-shadow:0 0 10px #ffd25e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tsTwinkle 1.8s ease-in-out ' + d + 's infinite;pointer-events:none'
+    }));
+    const features = [
+      ['Write & Draw', 'Your Paperback Books', '97a5527a4bc0a50fca26bfb82033fd86'],
+      ['Create', 'Your Audiobook', '6f631f05d6612b9efa9c07921e5c1761'],
+      ['Make', 'Animated Books', '4c13e567202dada493cf355d3b05576a'],
+      ['Earn Royalties', 'From Book Sales', 'bef542695b39489bfb17a9d68967ea38']
+    ].map(([title, sub, img], i) => ({ title, sub, img: B(img), cell: 'position:relative;display:flex;align-items:center;gap:12px;padding:6px 16px;' + (i ? 'border-left:2px solid #e3e9f8' : ''), tStyle: 'font-weight:800;font-size:21px;color:#1a2672' + (i === 3 ? ';text-decoration:underline;text-decoration-color:#ffb020;text-decoration-thickness:3px;text-underline-offset:4px' : ''), pop: i === 3 ? (() => this.setState({ royal: true })) : null }));
+    const programs = [
+      ['Creator Studio', 'Create Your Story Planets at Your Own Pace', '30fd5d63e2c099b8b95dfc9a76db38d4', 'creator-studio.html'],
+      ['School Program', 'With a Tiny Star Certified Teacher at Your School', '1158150eac73372602bfa925d03ef505', 'school-program.html'],
+      ['Home Program', 'With a Tiny Star Certified Teacher at Your Home', 'a19e7187cd6895564f5a4c6859bf1d69', 'home-program.html'],
+      ['Online Program', 'With a Tiny Star Certified Teacher Online', 'ed4db2382d3595d5c31b8fe7a5202963', 'online-program.html']
+    ].map(([title, text, art, href]) => ({ title, text, href, art: B(art) }));
+    const authors = [
+      { src: B('08d080783e0cff0ca31e551457ad9313'), alt: 'Young author Misha R.', name: 'Misha R.' },
+      { src: B('f7c7e64502196b41e88a9758d47077dd'), alt: 'Young author Hélène G.', name: 'Hélène G.' },
+      { src: B('d578b14190d588cdd4dfd4e3331e6876'), alt: 'Young author Aiden G.', name: 'Aiden G.' }
+    ];
+    const rnd = (n) => { const x = Math.sin(n * 9301 + 49297) * 233280; return x - Math.floor(x); };
+    const star = 'clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);';
+    const frameSparks = Array.from({ length: 52 }, (_, i) => {
+      const left = i % 2 ? (95.3 + rnd(i) * 4).toFixed(2) : (0.4 + rnd(i) * 4).toFixed(2);
+      const top = (1 + rnd(i + 50) * 97).toFixed(2), sz = Math.round(7 + rnd(i + 90) * 13), gold = rnd(i + 7) > 0.35;
+      return { style: 'position:absolute;z-index:2;pointer-events:none;left:' + left + '%;top:' + top + '%;width:' + sz + 'px;height:' + sz + 'px;background:' + (gold ? '#ffe27a' : '#ffffff') + ';box-shadow:0 0 10px ' + (gold ? '#ffcf4d' : '#bcd8ff') + ';' + star + 'animation:tsTwinkle ' + (1.8 + rnd(i + 3) * 2.4).toFixed(2) + 's ease-in-out ' + (rnd(i + 11) * 3).toFixed(2) + 's infinite' };
+    });
+    const shoots = [[2, 8, 7.5, 0], [96, 30, 9, 2.5], [1.5, 55, 8.5, 5], [97, 78, 10, 7]].map(([x, y, dur, delay], i) => {
+      const leftSide = x < 50;
+      return { style: 'position:absolute;z-index:1;pointer-events:none;left:' + x + '%;top:' + y + '%;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,230,140,0),#fff3c4 70%,#fff);box-shadow:0 0 8px #ffd25e;opacity:0;transform-origin:right center;--a:' + (leftSide ? '35deg' : '145deg') + ';--dx:' + (leftSide ? '60px' : '-60px') + ';--dy:180px;animation:tsShoot ' + dur + 's linear ' + delay + 's infinite' };
+    });
+    const pageSparks = Array.from({ length: 12 }, (_, i) => {
+      const left = (2 + rnd(i + 200) * 96).toFixed(2), top = (14 + rnd(i + 300) * 84).toFixed(2), sz = Math.round(12 + rnd(i + 400) * 8);
+      return { style: 'position:absolute;z-index:-1;pointer-events:none;left:' + left + '%;top:' + top + '%;width:' + sz + 'px;height:' + sz + 'px;background:#ffc21a;box-shadow:0 0 8px #ffd25e;' + star + 'animation:tsTwinkle ' + (2.2 + rnd(i + 500) * 2).toFixed(2) + 's ease-in-out ' + (rnd(i + 600) * 3).toFixed(2) + 's infinite' };
+    });
+    const on = (this.props.playIntro ?? true) && this.state.intro;
+    return {
+      showIntro: on && !this.state.reduced,
+      showStill: on && this.state.reduced,
+      homeStyle: on && !this.state.reduced ? 'opacity:0' : (this.state.entered ? 'animation:tsFade .45s ease-out' : ''),
+      skipIntro: () => { clearTimeout(this.t); this.markSeen(); this.setState({ intro: false, entered: true }); },
+      replay: () => { this.setState({ intro: false }, () => { this.setState({ intro: true, entered: false }); this.arm(); }); },
+      goPrograms: (e) => this.goTo(e, 'programs'),
+      goRead: (e) => this.goTo(e, 'read'),
+      showRoyal: this.state.royal,
+      closeRoyal: () => this.setState({ royal: false }),
+      royalKey: (e) => { if (e.key === 'Escape') this.setState({ royal: false }); },
+      stop: (e) => e.stopPropagation(),
+      twinkles, tabs, shelf, features, programs, authors, frameSparks, pageSparks, shoots
+    };
+  }
+}
+</script>
+<script>window.DC_BLOBS = {"1158150eac73372602bfa925d03ef505": "1158150eac73372602bfa925d03ef505.webp", "bef542695b39489bfb17a9d68967ea38": "bef542695b39489bfb17a9d68967ea38.webp", "e6807f837ebbb7935676bb9910e0aede": "e6807f837ebbb7935676bb9910e0aede.webp", "c0a8c290fe5d30381fc84aca9613735e": "c0a8c290fe5d30381fc84aca9613735e.webp", "ee096855e391adfc305084e63851bcc7": "ee096855e391adfc305084e63851bcc7.webp", "aeb4468fe4d19d4e710b8b30a9a51705": "aeb4468fe4d19d4e710b8b30a9a51705.webp", "b16dce2c36bf1a33487910e24b4ca553": "b16dce2c36bf1a33487910e24b4ca553.webp", "f2e26f0fd329e1b81074f5d65d8905c4": "f2e26f0fd329e1b81074f5d65d8905c4.webp", "97a5527a4bc0a50fca26bfb82033fd86": "97a5527a4bc0a50fca26bfb82033fd86.webp", "73c66082db18fa0c4ba60c19716787ed": "73c66082db18fa0c4ba60c19716787ed.webp", "5152c52350d21c7c0d880fb56eb2bdea": "5152c52350d21c7c0d880fb56eb2bdea.webp", "a244efdd8e53be41b8b9baea3df2d79e": "a244efdd8e53be41b8b9baea3df2d79e.webp", "212d6983916f43c5171a123acc1d1e68": "212d6983916f43c5171a123acc1d1e68.webp", "9d451dc3dba64bec39d59559b43ac6e3": "9d451dc3dba64bec39d59559b43ac6e3.webp", "e550b7b3c7555cbe32c87024e01979fe": "e550b7b3c7555cbe32c87024e01979fe.webp", "f7c7e64502196b41e88a9758d47077dd": "f7c7e64502196b41e88a9758d47077dd.png", "6f631f05d6612b9efa9c07921e5c1761": "6f631f05d6612b9efa9c07921e5c1761.webp", "21b3396caff9744bcfc3b51ca0b97660": "21b3396caff9744bcfc3b51ca0b97660.webp", "4c13e567202dada493cf355d3b05576a": "4c13e567202dada493cf355d3b05576a.webp", "287726e5047a0ed932e9254ac4225b1d": "287726e5047a0ed932e9254ac4225b1d.webp", "81090220aa72b126a1de5c88a49c86f9": "81090220aa72b126a1de5c88a49c86f9.webp", "9382ee9adec19587449dcf86c068a03e": "9382ee9adec19587449dcf86c068a03e.webp", "30fd5d63e2c099b8b95dfc9a76db38d4": "30fd5d63e2c099b8b95dfc9a76db38d4.webp", "95e3379dc7106b76f5aee6e88623b23f": "95e3379dc7106b76f5aee6e88623b23f.webp", "50f02867f1be5cbea3c11f12bc29f2f7": "50f02867f1be5cbea3c11f12bc29f2f7.webp", "838fbb610c76003f90156e1bae55f17f": "838fbb610c76003f90156e1bae55f17f.webp", "22ab1b550bfe14d843c125cae24eab8d": "22ab1b550bfe14d843c125cae24eab8d.webp", "710a05a2e5959ead1e80252d393e5636": "710a05a2e5959ead1e80252d393e5636.webp", "adc82848d2d7d8e0c09e456c74058bed": "adc82848d2d7d8e0c09e456c74058bed.jpg", "c1cded216d5837aa1ba923cf54171d82": "c1cded216d5837aa1ba923cf54171d82.webp", "5213ad73740f494f9b6178701528d8e0": "5213ad73740f494f9b6178701528d8e0.webp", "f664cb2958825948ed1bbbf2b4c97a4c": "f664cb2958825948ed1bbbf2b4c97a4c.webp", "318a4c65bfe0fbed56f2ff8d30af7ec8": "318a4c65bfe0fbed56f2ff8d30af7ec8.webp", "bab8c00e86d74e1166083615686e06a5": "bab8c00e86d74e1166083615686e06a5.webp", "d578b14190d588cdd4dfd4e3331e6876": "d578b14190d588cdd4dfd4e3331e6876.png", "8ccbf6c4892551a34b8f2d1f528e08bc": "8ccbf6c4892551a34b8f2d1f528e08bc.webp", "b486b4cc50c954556f9043307ba09e67": "b486b4cc50c954556f9043307ba09e67.webp", "319c3d20be0b04898c362699777c5f17": "319c3d20be0b04898c362699777c5f17.webp", "ed4db2382d3595d5c31b8fe7a5202963": "ed4db2382d3595d5c31b8fe7a5202963.webp", "f58f8f31a41550b17a222b1e3475d328": "f58f8f31a41550b17a222b1e3475d328.jpg", "49cad7736551a90102589c49c7cb5a4a": "49cad7736551a90102589c49c7cb5a4a.jpg", "681d9a5993a233bfb9c1dc5d93512aac": "681d9a5993a233bfb9c1dc5d93512aac.webp", "15670368ce4a61fd4d1b074d4a8faed8": "15670368ce4a61fd4d1b074d4a8faed8.webp", "9a886a4ca3c30bced14507ed99212ebb": "9a886a4ca3c30bced14507ed99212ebb.webp", "051b281d81858eed075009ec93dd7989": "051b281d81858eed075009ec93dd7989.webp", "08d080783e0cff0ca31e551457ad9313": "08d080783e0cff0ca31e551457ad9313.png", "68fc7c39bdb84d6c51c240cb2eefa890": "68fc7c39bdb84d6c51c240cb2eefa890.webp", "6be42543511c714e5e30127ebaf510dd": "6be42543511c714e5e30127ebaf510dd.png", "a19e7187cd6895564f5a4c6859bf1d69": "a19e7187cd6895564f5a4c6859bf1d69.webp", "58ea5c4cc0c815dfecc948841e3ead62": "58ea5c4cc0c815dfecc948841e3ead62.webp", "bbc8bc936b8363a2d498ba15d4b62161": "bbc8bc936b8363a2d498ba15d4b62161.webp"};</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
