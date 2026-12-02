@@ -192,6 +192,14 @@ p{margin:0}
 .spec{margin:0;padding-left:18px;color:var(--ink);font-size:15px;line-height:1.6}
 .kdpsheet .scan-foot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .blist{display:flex;flex-direction:column;gap:8px}.blist .fcard{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;text-align:left;color:var(--ink);width:100%}.blist .info{flex:1;min-width:0;display:flex;flex-direction:column}.blist .opentag{font-size:11px;font-weight:700;background:#eafbef;color:#1f8a46;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}.blist .meta{font-size:13px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.livecam{position:relative;width:100%;max-width:520px;margin:0 auto;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:3/4}
+.livecam video{width:100%;height:100%;object-fit:cover;display:block}
+.livecam .guide{position:absolute;inset:7%;border:3px dashed rgba(255,255,255,.85);border-radius:10px;pointer-events:none}
+.livecam .lvl{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;background:#e5383b;white-space:nowrap}
+.livecam .lvl.ok{background:#2fb757}
+.snapbtn{width:78px;height:78px;border-radius:50%;background:#e5383b;border:6px solid #fff;box-shadow:0 0 0 3px #e5383b;margin:4px auto 0;display:block}
+.snapbtn:active{transform:scale(.92)}
+.pstar{position:absolute;top:3px;font-size:20px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));animation:sbPop .4s cubic-bezier(.2,1.6,.4,1)}.pstar.L{left:4px}.pstar.R{right:4px}
 .sentbig{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,24,86,.82);animation:sbIn .25s ease-out}
 .sentbig .sb-card{position:relative;width:min(100%,440px);background:#fff8e6;border:6px solid #2fb757;border-radius:28px;padding:26px 20px 22px;text-align:center;color:#1d1a4a;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .sentbig .sb-check{width:120px;height:120px;margin:0 auto 10px;border-radius:50%;background:#2fb757;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px #c9f2d4;animation:sbPop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -328,7 +336,7 @@ function map(){
 function spread(p){return `<div class="spread">${p.map((k,j)=>{if(!k)return '<div></div>';const side=j?'R':'L';
   if(['cp','b1','b2'].includes(k))return `<div class="tile ${side} t-ts">${k=='cp'?'<span style="font-size:20px">&copy;</span>Copyright':'Blank'}<small>Tiny Star</small></div>`;
   const im=S.pages[k];const lab=STORY.includes(k)?`${k.slice(1)}<br>${k[0]=='w'?'write':'draw'}`:k[0]=='x'?`Extra<br><small>like The End</small>`:NAME[k];
-  return `<button class="tile ${side} ${im?'t-done':k==nextKey()?'t-next':'t-blank'}" data-act="scan" data-k="${k}" aria-label="${NAME[k]}${im?', scanned. Tap to rescan':', tap to scan'}">${im?`<img src="${im}" alt=""><span class="badge">${I('check')}</span>`:I('scan')+lab}</button>`}).join('')}</div>`}
+  return `<button class="tile ${side} ${im?'t-done':k==nextKey()?'t-next':'t-blank'}" data-act="scan" data-k="${k}" aria-label="${NAME[k]}${im?', scanned. Tap to rescan':', tap to scan'}">${im?`<img src="${im}" alt=""><span class="pstar ${side}" aria-hidden="true">⭐</span><span class="badge">${I('check')}</span>`:I('scan')+lab}</button>`}).join('')}</div>`}
 
 // the Read view skips the copyright page and the blank page after the dedication (both stay in the printed KDP book)
 const readBook=()=>BOOK.filter(k=>k!='cp'&&k!='b1');
@@ -382,9 +390,20 @@ async function importPdf(file){
   catch(e){SC.step='pdf';SC.err=(e&&e.message=='load')?'The PDF reader did not load. Check your internet and try again.':"This PDF couldn't be read. Try saving it again from the scanner.";drawScanner()}}
 
 let SC=null;
-function openScanner(k){SC={k,step:'shoot',img:null,corners:null,mode:'scan',out:null};drawScanner()}
-function closeScanner(){SC=null;layer.querySelector('.scan')?.remove();document.body.style.overflow=''}
-function drawScanner(){
+let CAM=null,TILT=null,TILTASK=false;
+function askTilt(){if(TILTASK)return;TILTASK=true;try{const D=window.DeviceOrientationEvent;const on=()=>addEventListener('deviceorientation',e=>{if(e.beta==null)return;TILT={b:e.beta,g:e.gamma};const el=document.getElementById('lvl');if(el){const ok=Math.abs(TILT.b)<10&&Math.abs(TILT.g)<10;el.classList.toggle('ok',ok);el.textContent=ok?'Flat! Snap now':'Hold the phone flat'}});
+  if(D&&typeof D.requestPermission=='function')D.requestPermission().then(s=>{if(s=='granted')on()}).catch(()=>{});else if(D)on()}catch(_){}}
+async function startCam(){if(CAM&&CAM.active)return attachCam();if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){SC&&(SC.nocam=true);return drawScanner()}
+  try{CAM=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}}});attachCam()}
+  catch(e){if(SC){SC.nocam=true;drawScanner()}}}
+function attachCam(){const v=document.getElementById('camV');if(v&&CAM&&v.srcObject!==CAM){v.srcObject=CAM;v.play().catch(()=>{})}}
+function stopCam(){try{CAM&&CAM.getTracks().forEach(x=>x.stop())}catch(_){}CAM=null}
+function snap(){const v=document.getElementById('camV');if(!v||!v.videoWidth){toast('The camera is still starting. Try again.');return}
+  const m=4000,s=Math.min(1,m/Math.max(v.videoWidth,v.videoHeight));const c=document.createElement('canvas');c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+  try{navigator.vibrate&&navigator.vibrate(40)}catch(_){}SC.src=c;SC.corners=findPage(c);SC.step='crop';drawScanner()}
+function openScanner(k){SC={k,step:'shoot',img:null,corners:null,mode:'scan',out:null};askTilt();drawScanner()}
+function closeScanner(keepCam){if(!keepCam)stopCam();SC=null;layer.querySelector('.scan')?.remove();document.body.style.overflow=''}
+function drawScanner(){setTimeout(()=>{if(SC&&SC.step=='shoot'&&!SC.nocam)startCam()},0);
   let el=layer.querySelector('.scan');if(!el){el=document.createElement('div');el.className='scan';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');layer.appendChild(el)}
   document.body.style.overflow='hidden';
   const k=SC.k;let body='',foot='';
@@ -394,9 +413,15 @@ function drawScanner(){
   if(SC.step=='pdfdone'){const ok=SC.n==CH.length||SC.n==BOOK.length;body=`<div class="camwrap"><div class="planet" style="--s:110px"><div class="pl-empty">${I('check')}</div></div><h2 class="logo-word" style="font-size:30px">${SC.placed} pages added!</h2>
       <p style="color:var(--sky)">${ok?'Your whole book is in. Take a look and rescan any page that needs it.':SC.n<CH.length?`Your PDF has ${SC.n} pages. This book has ${CH.length}, so scan the missing pages in My Book.`:`Your PDF has ${SC.n} pages. We used the first ${CH.length}. Check the order in My Book.`}</p>
       <button class="btn btn-gold" data-act="pdfsee">${I('book')} See my book</button></div>`}
-  if(SC.step=='shoot'){
+  if(SC.step=='shoot'&&!SC.nocam){
+    body=`<div class="camwrap"><div class="livecam"><video id="camV" autoplay playsinline muted></video><div class="guide"></div>${TILT?`<span class="lvl" id="lvl">Hold the phone flat</span>`:''}</div>
+      <p class="hint" style="margin:4px 0">Fit the whole page inside the dashed box. Dark table, bright light.</p>
+      <button class="snapbtn" data-act="snap" aria-label="Take the photo"></button>
+      <label class="btn btn-white btn-sm filebtn" for="libIn">${I('image')} Choose a photo instead<input id="libIn" type="file" accept="image/*"></label>
+      ${S.pages[k]?`<button class="btn btn-sm" style="color:#ffb3b3" data-act="delpage">Remove this scan</button>`:''}</div>`}
+  if(SC.step=='shoot'&&SC.nocam){
     body=`<div class="camwrap">${S.pages[k]?`<img src="${S.pages[k]}" alt="Current scan" style="width:150px;border-radius:8px;background:#fff">`:`<div class="planet" style="--s:120px"><div class="pl-empty" style="font-size:18px">${I('scan')}</div></div>`}
-      <ul class="tips">${k=='bc'?`<li>${I('crop')}Back cover: leave the bottom third empty. Amazon prints the barcode there.</li>`:''}<li>${I('flat')}Lay the page flat on a plain table.</li><li>${I('sun')}Use bright light, no shadows.</li><li>${I('crop')}Fit the whole page in the photo.</li></ul>
+      <ul class="tips">${k=='bc'?`<li>${I('crop')}Back cover: leave the bottom third empty. Amazon prints the barcode there.</li>`:''}<li>${I('flat')}Lay the page flat on a dark, plain table. Hold the phone flat above it.</li><li>${I('sun')}Use bright light, no shadows.</li><li>${I('crop')}Fit the whole page in the photo.</li></ul>
       <label class="btn btn-gold filebtn" for="camIn">${I('camera')} Open camera<input id="camIn" type="file" accept="image/*" capture="environment"></label>
       <label class="btn btn-white btn-sm filebtn" for="libIn">${I('image')} Choose a photo instead<input id="libIn" type="file" accept="image/*"></label>
       ${S.pages[k]?`<button class="btn btn-sm" style="color:#ffb3b3" data-act="delpage">Remove this scan</button>`:''}</div>`}
@@ -964,6 +989,15 @@ async function publishBook(btn){
   if(!kdpField('desc')&&window.claude){const label=btn.innerHTML;try{await aiWrite(btn,true)}catch(_){}if(document.body.contains(btn))btn.innerHTML=label}
   await driveSave(['int','cov'],btn)}
 /* ---------- router ---------- */
+function showAllDone(){layer.querySelectorAll('.sentbig').forEach(n=>n.remove());const d=document.createElement('div');d.className='sentbig';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','All pages scanned');
+  d.innerHTML=`<div class="sb-card" style="border-color:#ffc83d"><span class="sb-spark" style="left:14px;top:10px">✨</span><span class="sb-spark" style="right:16px;top:14px;animation-delay:.4s">⭐</span><span class="sb-spark" style="left:22px;top:150px;animation-delay:.8s">✨</span>
+  <div style="font-size:96px;line-height:1;animation:sbPop .5s cubic-bezier(.2,1.6,.4,1)">🌟</div>
+  <h1 style="color:#e8a400">All pages<br>done!</h1>
+  <div class="sb-what">${CH.length} of ${CH.length} pages · ${esc(S.name||'')}</div>
+  <p class="sb-sub">Great job! Next: fill in your author info.</p>
+  <button class="btn btn-red sb-ok" type="button">Next: Info</button></div>`;
+  d.querySelector('.sb-ok').onclick=()=>{d.remove();go('info')};layer.appendChild(d);try{navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}catch(_){}}
+
 /* ---------- hold and drag a scanned page to move it ---------- */
 let DRG=null,NOCLICK=false;
 function swapPages(a,b){if(a==b)return;const pa=S.pages[a],pb=S.pages[b];
@@ -1059,6 +1093,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if(act=='scan'){if(!S.name){toast('Type your first name first');document.getElementById('nm')?.focus();return}openScanner(a.dataset.k)}
   if(act=='closescan')closeScanner();
+  if(act=='snap')snap();
   if(act=='pdfimport'){if(!S.name){toast('Type your first name first');return}openPdfImport()}
   if(act=='pdfsee'){closeScanner();go('map')}
   if(act=='rot')rotate();
@@ -1068,8 +1103,10 @@ document.addEventListener('click',e=>{
   if(act=='mode'){SC.mode=a.dataset.m;drawScanner()}
   if(act=='recrop'){SC.step='crop';drawScanner()}
   if(act=='retake'){SC.step='shoot';drawScanner()}
-  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});closeScanner();render(false);
-    const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}
+  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});const n=count(),nx=nextKey();
+    if(nx&&CAM&&CAM.active&&!SC.nocam){render(false);SC={k:nx,step:'shoot',img:null,corners:null,mode:SC.mode,out:null};drawScanner();toast(`${NAME[k]} saved · ${n} of ${CH.length}. Next: ${NAME[nx]}`);return}
+    closeScanner();render(false);
+    if(n>=CH.length)showAllDone();else toast(`${NAME[k]} saved · ${n} of ${CH.length}`)}
   if(act=='delpage'){const k=SC.k;delete S.pages[k];put('page:'+k,null);closeScanner();render(false);toast('Scan removed')}
   if(act=='flip'){S.bp=Math.max(0,Math.min(bookSpreads().length-1,(S.bp||0)+ +a.dataset.d));render(false)}
   if(act=='pdfOLD'){const miss=CH.filter(k=>!S.pages[k]);if(miss.length){toast(`Scan ${miss.length} more page${miss.length>1?'s':''} first: ${NAME[miss[0]]}`);return}
