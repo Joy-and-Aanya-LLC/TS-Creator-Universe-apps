@@ -204,6 +204,7 @@ p{margin:0}
 .coinbank.inscan{margin-right:8px}.coinbank.bump{animation:bankBump .45s ease}
 @keyframes bankBump{30%{transform:scale(1.35)}60%{transform:scale(.92)}}
 .flycoin{position:fixed;z-index:400;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;transition:transform .75s cubic-bezier(.5,-0.4,.7,1),opacity .2s .7s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.gplanet{width:var(--s);height:var(--s);margin:0 auto;filter:drop-shadow(0 0 18px rgba(255,214,120,.45))}.gplanet svg{display:block}.gplanet.grow{animation:sbPop .6s cubic-bezier(.2,1.6,.4,1)}
 .sentbig{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,24,86,.82);animation:sbIn .25s ease-out}
 .sentbig .sb-card{position:relative;width:min(100%,440px);background:#fff8e6;border:6px solid #2fb757;border-radius:28px;padding:26px 20px 22px;text-align:center;color:#1d1a4a;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .sentbig .sb-check{width:120px;height:120px;margin:0 auto 10px;border-radius:50%;background:#2fb757;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px #c9f2d4;animation:sbPop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -993,15 +994,37 @@ async function publishBook(btn){
   if(!kdpField('desc')&&window.claude){const label=btn.innerHTML;try{await aiWrite(btn,true)}catch(_){}if(document.body.contains(btn))btn.innerHTML=label}
   await driveSave(['int','cov'],btn)}
 /* ---------- router ---------- */
+/* ---------- the story planet grows as pages are saved (8 steps; step 8 = the book cover) ---------- */
+const PSTEPS=['','green land','water','plants','a bunny friend','a house','a little path','a golden ring'];
+function planetSize(){const n=count();return n>=CH.length?210:150+12*Math.floor(Math.min(n,20)/5)}
+function planetStep(){const n=count(),T=CH.length;if(n>=T)return 8;return n?Math.min(7,Math.ceil(n*7/(T-1))):0}
+function growPlanet(s,size){const st=planetStep();if(st>=8&&(S.pages.fc||S.pages.ti))return planet(S.pages.fc||S.pages.ti,size);
+  const z=size;return `<div class="gplanet" data-planet style="--s:${z}px"><svg viewBox="0 0 200 200" width="${z}" height="${z}" aria-label="My story planet, step ${st} of 8">
+  <defs><clipPath id="pc"><circle cx="100" cy="100" r="78"/></clipPath><radialGradient id="pg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#5b8fd9"/></radialGradient>
+  <radialGradient id="ps" cx="35%" cy="30%" r="80%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0d1856" stop-opacity=".45"/></radialGradient></defs>
+  ${st>=7?'<ellipse cx="100" cy="104" rx="98" ry="24" fill="none" stroke="#ffc83d" stroke-width="7" transform="rotate(-14 100 104)" opacity=".9"/>':''}
+  <circle cx="100" cy="100" r="78" fill="${st?'url(#pg)':'#9aa6c8'}"/>
+  <g clip-path="url(#pc)">
+   ${st>=1?'<path d="M10 120 Q40 80 80 95 T150 85 T200 100 V200 H0Z" fill="#5ec26a"/><path d="M30 60 Q55 40 80 55 T120 50 Q110 75 75 78 T30 60Z" fill="#7bd47f"/>':''}
+   ${st>=2?'<path d="M-5 150 Q40 128 70 145 T140 140 T210 150" stroke="#3aa7f0" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="118" rx="16" ry="8" fill="#3aa7f0"/>':''}
+   ${st>=3?'<g><circle cx="45" cy="105" r="11" fill="#2f9e48"/><rect x="43" y="110" width="4" height="12" fill="#8a5a2b"/><circle cx="160" cy="95" r="9" fill="#2f9e48"/><rect x="158" y="99" width="4" height="10" fill="#8a5a2b"/><circle cx="95" cy="62" r="4" fill="#ff7aa8"/><circle cx="108" cy="66" r="4" fill="#ffd84a"/><circle cx="62" cy="70" r="3.5" fill="#ff9d3a"/></g>':''}
+   ${st>=5?'<g><rect x="112" y="98" width="26" height="20" fill="#fff3d6" stroke="#c0763b" stroke-width="2"/><path d="M108 100 L125 84 L142 100Z" fill="#f15a24"/><rect x="121" y="106" width="8" height="12" fill="#c0763b"/></g>':''}
+   ${st>=6?'<path d="M125 118 Q118 130 100 132 T70 150" stroke="#f6d38b" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>':''}
+   ${st>=4?'<g transform="translate(78 92)"><ellipse cx="10" cy="-6" rx="3.2" ry="10" fill="#fff" stroke="#d6c7b8"/><ellipse cx="18" cy="-6" rx="3.2" ry="10" fill="#fff" stroke="#d6c7b8"/><ellipse cx="10" cy="-6" rx="1.4" ry="7" fill="#ffb3c7"/><ellipse cx="18" cy="-6" rx="1.4" ry="7" fill="#ffb3c7"/><circle cx="14" cy="8" r="9" fill="#fff" stroke="#d6c7b8"/><circle cx="11" cy="7" r="1.3" fill="#333"/><circle cx="17" cy="7" r="1.3" fill="#333"/><ellipse cx="14" cy="11" rx="1.6" ry="1.1" fill="#ff8aa8"/></g>':''}
+  </g>
+  <circle cx="100" cy="100" r="78" fill="url(#ps)"/>
+  ${st>=7?'<path d="M4 110 Q100 140 196 82" fill="none" stroke="#ffc83d" stroke-width="7" opacity=".95" transform="rotate(-4 100 104)"/>':''}
+  </svg></div>`}
+
 /* ---------- each saved page drops a coin into the Tiny Star coin bank ---------- */
 let ACX=null;
 function clink(){try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const now=ACX.currentTime;
   [[1318,0],[1975,.07]].forEach(([f,d])=>{const o=ACX.createOscillator(),g=ACX.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,now+d);g.gain.exponentialRampToValueAtTime(.25,now+d+.01);g.gain.exponentialRampToValueAtTime(.0001,now+d+.35);o.connect(g).connect(ACX.destination);o.start(now+d);o.stop(now+d+.4)})}catch(_){}}
-function coinDrop(){const banks=[...document.querySelectorAll('[data-bank]')].filter(b=>b.offsetParent!==null);const bank=banks[banks.length-1];
+function coinDrop(prev){const pl=document.querySelector('[data-planet],.featured .planet');const plv=pl&&pl.getBoundingClientRect();const onScreen=plv&&plv.bottom>0&&plv.top<innerHeight&&!SC;const banks=[...document.querySelectorAll('[data-bank]')].filter(b=>b.offsetParent!==null);const bank=onScreen?pl:banks[banks.length-1];
   const r=bank?bank.getBoundingClientRect():{left:innerWidth-60,top:20,width:40,height:20};const tx=r.left+r.width*.25,ty=r.top+r.height/2;
   const c=document.createElement('img');c.className='flycoin';c.src=IMG.logo;c.alt='';const sx=innerWidth/2,sy=innerHeight*.55;c.style.left=sx+'px';c.style.top=sy+'px';c.style.transform='scale(1.4)';document.body.appendChild(c);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${tx-sx}px,${ty-sy}px) scale(.35) rotate(540deg)`;c.style.opacity='0'}));
-  setTimeout(()=>{c.remove();clink();document.querySelectorAll('[data-bank]').forEach(b=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')})},780)}
+  setTimeout(()=>{c.remove();clink();document.querySelectorAll('[data-bank]').forEach(b=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')});const st=planetStep();if(prev!=null&&st>prev){const p=document.querySelector('[data-planet],.featured .planet');if(p){p.classList.remove('grow');void p.offsetWidth;p.classList.add('grow')}if(st<8)toast(`Your planet grew ${PSTEPS[st]}!`)}},780)}
 
 function showAllDone(){layer.querySelectorAll('.sentbig').forEach(n=>n.remove());const d=document.createElement('div');d.className='sentbig';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','All pages scanned');
   d.innerHTML=`<div class="sb-card" style="border-color:#f15a24"><span class="sb-spark" style="left:14px;top:10px">✨</span><span class="sb-spark" style="right:16px;top:14px;animation-delay:.4s">⭐</span><span class="sb-spark" style="right:34px;top:120px;animation-delay:.8s">✨</span>
@@ -1043,9 +1066,9 @@ function scanScr(){
     <form class="paper stack" id="namefirst"><h2>Hi, young author!</h2><p class="sub">What is your first name?</p>
     <div class="field"><label for="nm1">First name</label><input id="nm1" maxlength="20" autocomplete="off" placeholder="Mira" required></div>
     <button class="btn btn-red">${I('scan')} Start scanning</button></form></div>`;
-  const nk=nextKey(),done=count()>=CH.length,cover=S.pages.fc||S.pages.ti,ai=ORDER.findIndex(p=>p.includes('au'));
+  const nk=nextKey(),done=count()>=CH.length,ai=ORDER.findIndex(p=>p.includes('au'));
   return header('Scan')+`<div class="stack">${authorBar()}
-  <div class="featured"><div class="bob">${cover?planet(cover,180):`<div class="planet" style="--s:180px"><div class="pl-empty">Scan your front cover to make your planet!</div></div>`}</div><span class="plabel">${esc(titleText())}</span></div>
+  <div class="featured"><div class="bob">${growPlanet(0,planetSize())}</div><span class="plabel">${esc(titleText())}</span><p class="sub" style="color:var(--sky);text-align:center;margin:6px 0 0">${planetStep()>=8?'Your story planet is complete!':planetStep()?`Step ${planetStep()} of 8: your planet has ${PSTEPS[planetStep()]}. Keep saving pages!`:'Every page you save is a coin that grows your story planet.'}</p></div>
   <div class="paper stack">${prog()}
   ${done?`<p><b>All ${CH.length} pages are in!</b></p><button class="btn btn-red" data-go="info">${I('right')} Next: Info</button>`
    :`<button class="btn btn-red" data-act="scan" data-k="${nk}">${I('scan')} Scan next: ${NAME[nk]}</button>`}
@@ -1117,7 +1140,7 @@ document.addEventListener('click',e=>{
   if(act=='mode'){SC.mode=a.dataset.m;drawScanner()}
   if(act=='recrop'){SC.step='crop';drawScanner()}
   if(act=='retake'){SC.step='shoot';drawScanner()}
-  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});const n=count(),nx=nextKey();setTimeout(coinDrop,60);
+  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});const n=count(),nx=nextKey();const pst=Math.min(7,Math.ceil(Math.max(0,n-1)*7/(CH.length-1)));setTimeout(()=>coinDrop(pst),60);
     if(nx&&CAM&&CAM.active&&!SC.nocam){render(false);SC={k:nx,step:'shoot',img:null,corners:null,mode:SC.mode,out:null};drawScanner();toast(`${NAME[k]} saved · ${n} of ${CH.length}. Next: ${NAME[nx]}`);return}
     closeScanner();render(false);
     if(n>=CH.length)showAllDone();else toast(`${NAME[k]} saved · ${n} of ${CH.length}`)}
