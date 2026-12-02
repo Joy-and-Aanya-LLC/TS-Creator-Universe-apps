@@ -174,6 +174,16 @@ p{margin:0}
 .spec{margin:0;padding-left:18px;color:var(--ink);font-size:15px;line-height:1.6}
 .kdpsheet .scan-foot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .blist{display:flex;flex-direction:column;gap:8px}.blist .fcard{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;text-align:left;color:var(--ink);width:100%}.blist .info{flex:1;min-width:0;display:flex;flex-direction:column}.blist .opentag{font-size:11px;font-weight:700;background:#eafbef;color:#1f8a46;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}.blist .meta{font-size:13px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sentbig{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,24,86,.82);animation:sbIn .25s ease-out}
+.sentbig .sb-card{position:relative;width:min(100%,440px);background:#fff8e6;border:6px solid #2fb757;border-radius:28px;padding:26px 20px 22px;text-align:center;color:#1d1a4a;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.sentbig .sb-check{width:120px;height:120px;margin:0 auto 10px;border-radius:50%;background:#2fb757;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px #c9f2d4;animation:sbPop .5s cubic-bezier(.2,1.6,.4,1)}
+.sentbig .sb-check svg{width:72px;height:72px}
+.sentbig h1{margin:8px 0 6px;font:900 clamp(34px,10vw,48px)/1.02 var(--f-ui,inherit);letter-spacing:.5px;color:#2fb757;text-transform:uppercase}
+.sentbig .sb-what{display:inline-block;margin:6px 0 10px;padding:6px 16px;border-radius:999px;background:#6b3fd1;color:#ffd84a;font-weight:800;font-size:17px}
+.sentbig .sb-sub{margin:0 0 16px;font-size:16px;font-weight:600}
+.sentbig .sb-ok{width:100%;min-height:58px;font-size:22px;font-weight:900}
+.sentbig .sb-spark{position:absolute;font-size:30px;animation:sbTw 1.4s ease-in-out infinite}
+@keyframes sbIn{from{opacity:0}to{opacity:1}}@keyframes sbPop{from{transform:scale(.3)}to{transform:scale(1)}}@keyframes sbTw{50%{transform:scale(1.35) rotate(15deg);opacity:.6}}
 .pubnote{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:70;max-width:560px;margin:0 auto;background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:3px solid var(--green)}.pubnote.bad{border-color:#e0593b}.pubnote p{margin:0 0 10px;font-weight:600}
 .chips2{display:flex;flex-wrap:wrap;gap:6px}.chips2 button{min-height:38px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 14px var(--f-ui,inherit)}.chips2 button[aria-pressed="true"]{border-color:var(--green);background:#eafbef}
 .kdpsheet .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
@@ -764,6 +774,15 @@ ${row('AI-generated content','No, the words and pictures are the author\'s own (
 <li>Upload the interior PDF and the cover PDF from this folder.</li><li>Launch the Previewer and check every page.</li>
 <li>Paperback Rights &amp; Pricing: set the price as $9.99, then publish.</li></ol>
 </body></html>`}
+function showSent(what){layer.querySelectorAll('.sentbig,.pubnote').forEach(n=>n.remove());const d=document.createElement('div');d.className='sentbig';d.setAttribute('role','alertdialog');d.setAttribute('aria-live','assertive');d.setAttribute('aria-label','Sent to Tiny Star');
+  const who=((S.name||'')+' '+(S.last||'')).trim();
+  d.innerHTML=`<div class="sb-card"><span class="sb-spark" style="left:14px;top:10px">✨</span><span class="sb-spark" style="right:16px;top:14px;animation-delay:.4s">⭐</span><span class="sb-spark" style="left:22px;top:150px;animation-delay:.8s">✨</span>
+  <div class="sb-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></div>
+  <h1>Sent to<br>Tiny Star!</h1>
+  <div class="sb-what">${esc(what||titleText())}${who?' · '+esc(who):''}</div>
+  <p class="sb-sub">Published! Now you can close this page or start the next book.</p>
+  <button class="btn btn-gold sb-ok" type="button">OK</button></div>`;
+  d.querySelector('.sb-ok').onclick=()=>d.remove();layer.appendChild(d);try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(_){}}
 function showNote(msg,bad,url){layer.querySelectorAll('.pubnote').forEach(n=>n.remove());const d=document.createElement('div');d.className='pubnote';d.setAttribute('role','status');
   d.innerHTML=`<p>${esc(msg)}</p><div class="row" style="gap:8px;justify-content:flex-end">${url?`<a class="btn btn-white btn-sm" href="${esc(url)}" target="_blank" rel="noopener">Open folder</a>`:''}<button class="btn btn-gold btn-sm" type="button">OK</button></div>`;
   if(bad)d.classList.add('bad');d.querySelector('button').onclick=()=>d.remove();layer.appendChild(d)}
@@ -814,7 +833,7 @@ async function driveSave(kinds,btn){
     const lab={int:'Interior PDF',cov:'Cover PDF',prev:'Preview PDF',book:'Book PDF'};
     if(failed.length){const m=`Saved to ${A}: ${done.map(k=>lab[k]).join(', ')||'publishing sheet only'}. Not saved: ${failed.map(f=>lab[f.k]+' ('+f.code+')').join(', ')}. Tap Publish again to retry the missing files.`;
       if(KD)KD.drive={err:m};showNote(m,true);if(failed[0].msg)console.warn('Drive upload',failed)}
-    else{if(KD)KD.drive={ok:true,url:S.kdp.driveUrl,name:A};showNote(`Published! All files are in Google Drive: ${parent.name} / ${A}`,false,S.kdp.driveUrl)}}
+    else{if(KD)KD.drive={ok:true,url:S.kdp.driveUrl,name:A};showSent()}}
   catch(e){const c=e&&e.code;
     if(['not_granted','capability_disabled','capability_removed','no_files'].includes(c)){if(KD){KD.busy='';KD.prog=null}unlock();await fallback("This Claude app can't send files to Google Drive, so the PDF is saved to this device.");if(KD)drawKdp();return}
     const msg={too_big:'The book is too big to upload in one file.',pdf:"The PDF couldn't be made. Try again.",
@@ -875,7 +894,7 @@ async function gsSave(kinds,btn){
     S.kdp=S.kdp||{};S.kdp.driveUrl=folder.url;put('kdp',S.kdp);
     if(failed.length){const m='Almost there! Part of the book did not send. Tap Publish again to finish.';
       if(KD)KD.drive={err:m};showNote(m,true);console.warn('Upload problems',failed)}
-    else{if(KD)KD.drive={ok:true,name:A};showNote(`Published! ${titleText()} is on its way to the Tiny Star publishing team.`,false)}}
+    else{if(KD)KD.drive={ok:true,name:A};showSent()}}
   catch(e){const m=folder?'Publishing was interrupted. Tap Publish again to finish.':'Could not reach Tiny Star. Check the internet connection and try again.';if(KD)KD.drive={err:m};showNote(m,true);console.warn(e)}
   if(KD){KD.busy='';KD.prog=null;drawKdp()}
   if(btn&&document.body.contains(btn)){btn.disabled=false;btn.innerHTML=label}}
@@ -1284,7 +1303,7 @@ async function sendAnim(video,audio){
         await gsTry('tsFinishFile',folder.id,id,n,name,b.type)}
       saved.push(kind=='audiobook'?'Audiobook':'Animation book')}
     try{await gsTry('tsLog',{author:A,title:titleText(),teacher:'',age:(S.kdp&&S.kdp.age)||S.age||'',city:S.city||'',school:S.school||'',state:S.state||'',isbn:'',saved:saved.join(', '),failed:'',folderUrl:folder.url,sheetUrl:''})}catch(_){}
-    set(saved.length?'ok':'big')}
+    set(saved.length?'ok':'big');if(saved.length)showSent(titleText()+' (animation book)')}
   catch(e){console.warn(e);set('err')}}
 function driveLine(st){if(!st)return '';if(st=='ok')return `${I('check')} Sent to Tiny Star!`;if(st=='err')return `Could not send it to Tiny Star. <button class="btn btn-white btn-sm" data-act="animresend">Try again</button>`;if(st=='big')return 'This book is too long to send. Save it to your device instead.';
   const p=String(st).split(':')[1];return `Sending your animation book to Tiny Star${p?` (${p}%)`:''}... Please keep this page open.`}
