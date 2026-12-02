@@ -27,6 +27,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width:900px){.ts-wrap{width:100%}.ts-outer{padding-left:6.5%!important;padding-right:6.5%!important}.ts-inner{padding:0 8px 0!important}.ts-ribbon{font-size:19px;white-space:nowrap;border-width:0 34px;border-image-width:0 34px;min-height:48px;padding:0 2px 4px}.ts-sec{padding:22px 14px!important}footer{margin:14px -8px 0!important}}
 @media (max-width:600px){.ts-head{border-radius:22px!important;padding:8px 10px!important;gap:6px 8px!important}.ts-head>a:first-child img{width:36px!important}.ts-head>a:first-child>span>span:first-child{font-size:21px!important}.ts-head>a:first-child>span>span:last-child{font-size:10.5px!important}.ts-acct{order:2;gap:6px!important}.ts-acct a{min-height:38px!important;padding:0 12px!important;font-size:14px!important}.ts-nav{order:3;width:100%;justify-content:space-around;font-size:16px!important;gap:2px 8px!important;padding-top:4px;border-top:1.5px solid #fde9b4}.ts-ctas{flex-wrap:nowrap!important;gap:10px!important}.ts-ctas a{flex:1 1 0;min-width:0;min-height:50px!important;padding:0 8px!important;font-size:17px!important;white-space:nowrap}.ts-div{margin:0 auto!important}.ts-ribbon{max-width:100%!important;white-space:normal!important;text-align:center;line-height:1.08;font-size:clamp(15px,4.5vw,18px)!important;padding:8px 4px 16px!important;min-height:58px!important}}
 @media (prefers-reduced-motion:reduce){.ts-outer::before{animation:none}.ts-btn{transition:none}}
+.ts-arc{flex-direction:column;padding-bottom:16px!important;padding-top:0!important}.ts-arc .ts-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ts-arc svg{display:block;height:auto;max-width:100%;overflow:visible;filter:drop-shadow(0 2px 1.5px rgba(140,40,0,.55))}.ts-arc svg text{fill:#fff;font-weight:900}.ts-arc .ts-two{display:none}@media (max-width:600px){.ts-arc.ts-long .ts-one{display:none}.ts-arc.ts-long .ts-two{display:block}.ts-ribbon.ts-arc{border-width:0 28px!important;border-image-width:0 28px!important;font-size:20px!important;padding:2px 0 10px!important;min-height:56px!important}}
 </style>
 </head>
 <body>
@@ -47,14 +48,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         </span>
       </a>
       <nav aria-label="Main" class="serif ts-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-weight: 800; font-size: 20px">
-        <a href="index.html" style="color: #1b2a6b; text-decoration: none">Create</a>
-        <a href="index.html" style="color: #1b2a6b; text-decoration: none">Read</a>
-        <a href="programs.html" style="color: #e0520a; text-decoration: underline; text-decoration-color: #ffb020; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Programs</a>
-        <a href="#about" style="color: #1b2a6b; text-decoration: none">About</a>
+        <a href="creator-studio.html" style="color: #1b2a6b; text-decoration: none">Create</a>
+        <a href="index.html#read" style="color: #1b2a6b; text-decoration: none">Read</a>
+        <a href="programs.html" style="color: #e0520a; text-decoration: underline; text-decoration-color: #ffb020; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Register</a>
+        <a href="join.html" style="color: #1b2a6b; text-decoration: none">Join</a>
+        <a href="about.html" style="color: #1b2a6b; text-decoration: none">About</a>
       </nav>
       <div class="ts-acct" style="display: flex; gap: 8px">
-        <a href="#login" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #ff7a1a; border-radius: 999px; color: #d9480a; font-weight: 800; font-size: 16px; text-decoration: none; background: #fff">Log In</a>
-        <a href="#signup" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 60%, #f55a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 3px 0 rgba(214,90,0,.45)">Sign Up</a>
+        <a href="account.html#login" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #ff7a1a; border-radius: 999px; color: #d9480a; font-weight: 800; font-size: 16px; text-decoration: none; background: #fff">Log In</a>
+        <a href="account.html#signup" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 60%, #f55a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 3px 0 rgba(214,90,0,.45)">Sign Up</a>
       </div>
     </header>
   </section>
@@ -79,7 +81,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"/></svg><i style="transform: scaleX(-1)"></i></div>
   <section class="ts-sec" style="padding: 22px 24px">
-    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">Program Outcomes</h2></div>
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon ts-arc" style="margin: 0; font-weight: 900"><span class="ts-sr">Program Outcomes</span><svg class="ts-one" viewBox="0 1 408 62" style="width: 10.20em" aria-hidden="true" focusable="false"><path id="rb-homeprogram-1-ts-one-0" d="M 0 60 Q 204 46 408 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-homeprogram-1-ts-one-0" startOffset="50%">Program Outcomes</textPath></text></svg></h2></div>
 
     <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px">
       <li class="ts-card" style="padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-weight: 800; color: #16236b"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="11" fill="#ff8a1f"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Stronger reading and writing skills</li>
@@ -95,7 +97,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"/></svg><i style="transform: scaleX(-1)"></i></div>
   <section id="how" class="ts-sec" style="padding: 22px 24px">
-    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">How the Home Program Works</h2></div>
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon ts-arc ts-long" style="margin: 0; font-weight: 900"><span class="ts-sr">How the Home Program Works</span><svg class="ts-one" viewBox="0 -2 648 62" style="width: 16.20em" aria-hidden="true" focusable="false"><path id="rb-homeprogram-2-ts-one-0" d="M 0 60 Q 324 40 648 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-homeprogram-2-ts-one-0" startOffset="50%">How the Home Program Works</textPath></text></svg><svg class="ts-two" viewBox="0 2 336 108" style="width: 8.40em" aria-hidden="true" focusable="false"><path id="rb-homeprogram-2-ts-two-0" d="M 12 60 Q 168 48 324 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-homeprogram-2-ts-two-0" startOffset="50%">How the Home</textPath></text><path id="rb-homeprogram-2-ts-two-1" d="M 0 106 Q 168 94 336 106" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-homeprogram-2-ts-two-1" startOffset="50%">Program Works</textPath></text></svg></h2></div>
 
     <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
       <li class="ts-card" style="padding: 18px; display: flex; gap: 14px; align-items: flex-start">
@@ -119,7 +121,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"/></svg><i style="transform: scaleX(-1)"></i></div>
   <section id="register" class="ts-sec" style="padding: 22px 24px 30px">
-    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">Register for the Home Program</h2></div>
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon ts-arc ts-long" style="margin: 0; font-weight: 900"><span class="ts-sr">Register for the Home Program</span><svg class="ts-one" viewBox="0 -4 720 62" style="width: 18.00em" aria-hidden="true" focusable="false"><path id="rb-homeprogram-3-ts-one-0" d="M 0 60 Q 360 36 720 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-homeprogram-3-ts-one-0" startOffset="50%">Register for the Home Program</textPath></text></svg><svg class="ts-two" viewBox="0 1 408 108" style="width: 10.20em" aria-hidden="true" focusable="false"><path id="rb-homeprogram-3-ts-two-0" d="M 48 60 Q 204 46 360 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-homeprogram-3-ts-two-0" startOffset="50%">Register for</textPath></text><path id="rb-homeprogram-3-ts-two-1" d="M 0 106 Q 204 92 408 106" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-homeprogram-3-ts-two-1" startOffset="50%">the Home Program</textPath></text></svg></h2></div>
 
     <div class="ts-card" style="padding: 22px">
       <h3 class="serif" style="margin: 0 0 6px; font-size: 24px; color: #16236b">1. Choose a start</h3>
@@ -167,11 +169,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <span>I agree to the <a href="#terms">Terms</a> and refund policy, and I have read the <a href="#parents-privacy">Parents’ Privacy Notice</a>. Tiny Star will ask for separate parental consent before publishing any child’s work.</span>
         </label>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 20px">
-          <button type="submit" class="ts-btn serif" style="min-height: 56px; padding: 0 34px; border-radius: 999px; border: 1.5px solid #ffd45c; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #ff5a00 100%); color: #fff; font-weight: 900; font-size: 21px; cursor: pointer; box-shadow: 0 4px 0 rgba(214,90,0,.45)">Continue to Secure Payment</button>
+          <button type="submit" class="ts-btn serif" style="min-height: 56px; padding: 0 34px; border-radius: 999px; border: 1.5px solid #ffd45c; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #ff5a00 100%); color: #fff; font-weight: 900; font-size: 21px; cursor: pointer; box-shadow: 0 4px 0 rgba(214,90,0,.45)">Send Registration Request</button>
           <span style="font-size: 14px; font-weight: 700; color: #4a5590">Payment is handled by Stripe. Tiny Star never stores card details.</span>
         </div>
         <template data-if="sent">
-          <p role="status" style="margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: #fff3cc; font-weight: 800; color: #16236b">Thank you! In the live site, this step opens secure Stripe checkout.</p>
+          <p role="status" style="margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: #fff3cc; font-weight: 800; color: #16236b">Thank you! Your email app should open with your registration ready to send. Tiny Star will reply with your confirmation and a secure payment link.</p>
         </template>
       </form>
     </template>
@@ -180,13 +182,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </section>
 
   <!-- FOOTER -->
-  <footer id="about" style="margin: 16px -16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 28px 6px; background: #ffffff; border-top: 3px solid #ffe3a3; font-size: 14px; font-weight: 700">
+  <footer style="margin: 16px -16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 28px 6px; background: #ffffff; border-top: 3px solid #ffe3a3; font-size: 14px; font-weight: 700">
     <div style="display: flex; align-items: center; gap: 10px">
       <img src="assets/6be42543511c714e5e30127ebaf510dd.png" alt="" style="width: 40px; height: 40px; border-radius: 50%">
       <div style="display: flex; align-items: baseline; gap: 10px; white-space: nowrap"><span style="font-family: 'Lobster Two', cursive; font-style: italic; font-weight: 700; font-size: 24px; line-height: 1; color: #d38b00; text-shadow: 0 1px 0 #8a5300">Tiny Star</span><span style="color: #1b2a6b">Creativity to Confidence</span></div>
     </div>
     <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 6px 18px">
-      <a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#parents-privacy">Parents' Privacy Notice</a><a href="#teach">Teach with Tiny Star</a>
+      <a href="about.html">About</a><a href="contact.html">Contact</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#terms">Terms</a><a href="policies.html#parents">Parents' Privacy Notice</a><a href="join.html#teach">Teach with Tiny Star</a>
     </nav>
     <span>© 2026 Tiny Star</span>
   </footer>
@@ -217,7 +219,22 @@ class Component extends DCLogic {
       hasPick: pick !== null,
       chosenName: pick !== null ? SESSIONS[pick].name : '',
       sent: this.state.sent,
-      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const chosenName = pick !== null ? SESSIONS[pick].name : '';
+        const f = e.target, lines = [];
+        Array.from(f.elements).forEach((el) => {
+          if (!el.name && !el.closest('label')) return;
+          if (el.type === 'submit' || el.type === 'button') return;
+          if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+          const lab = el.closest('label');
+          const name = lab ? lab.textContent.replace(el.value, '').trim().split('\n')[0] : el.name;
+          lines.push(name + ': ' + (el.type === 'checkbox' ? 'Yes' : el.value));
+        });
+        const subject = 'Registration request: ' + (document.querySelector('h1') || {}).textContent + (chosenName ? ' — ' + chosenName : '');
+        window.location.href = 'mailto:joy@thetinystar.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+        this.setState({ sent: true });
+      }
     };
   }
 }
