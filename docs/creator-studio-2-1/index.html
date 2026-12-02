@@ -199,7 +199,7 @@ p{margin:0}
 .livecam .lvl.ok{background:#2fb757}
 .snapbtn{width:78px;height:78px;border-radius:50%;background:#e5383b;border:6px solid #fff;box-shadow:0 0 0 3px #e5383b;margin:4px auto 0;display:block}
 .snapbtn:active{transform:scale(.92)}
-.pstar{position:absolute;top:3px;font-size:20px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));animation:sbPop .4s cubic-bezier(.2,1.6,.4,1)}.pstar.L{left:4px}.pstar.R{right:4px}
+.t-done img.pstar,.pstar{position:absolute;top:4px;width:28px;height:28px;border-radius:50%;background:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));animation:sbPop .4s cubic-bezier(.2,1.6,.4,1)}.pstar.L{left:4px}.pstar.R{right:4px}
 .sentbig{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,24,86,.82);animation:sbIn .25s ease-out}
 .sentbig .sb-card{position:relative;width:min(100%,440px);background:#fff8e6;border:6px solid #2fb757;border-radius:28px;padding:26px 20px 22px;text-align:center;color:#1d1a4a;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .sentbig .sb-check{width:120px;height:120px;margin:0 auto 10px;border-radius:50%;background:#2fb757;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px #c9f2d4;animation:sbPop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -336,7 +336,7 @@ function map(){
 function spread(p){return `<div class="spread">${p.map((k,j)=>{if(!k)return '<div></div>';const side=j?'R':'L';
   if(['cp','b1','b2'].includes(k))return `<div class="tile ${side} t-ts">${k=='cp'?'<span style="font-size:20px">&copy;</span>Copyright':'Blank'}<small>Tiny Star</small></div>`;
   const im=S.pages[k];const lab=STORY.includes(k)?`${k.slice(1)}<br>${k[0]=='w'?'write':'draw'}`:k[0]=='x'?`Extra<br><small>like The End</small>`:NAME[k];
-  return `<button class="tile ${side} ${im?'t-done':k==nextKey()?'t-next':'t-blank'}" data-act="scan" data-k="${k}" aria-label="${NAME[k]}${im?', scanned. Tap to rescan':', tap to scan'}">${im?`<img src="${im}" alt=""><span class="pstar ${side}" aria-hidden="true">⭐</span><span class="badge">${I('check')}</span>`:I('scan')+lab}</button>`}).join('')}</div>`}
+  return `<button class="tile ${side} ${im?'t-done':k==nextKey()?'t-next':'t-blank'}" data-act="scan" data-k="${k}" aria-label="${NAME[k]}${im?', scanned. Tap to rescan':', tap to scan'}">${im?`<img src="${im}" alt=""><img class="pstar ${side}" src="${IMG.logo}" alt="" aria-hidden="true"><span class="badge">${I('check')}</span>`:I('scan')+lab}</button>`}).join('')}</div>`}
 
 // the Read view skips the copyright page and the blank page after the dedication (both stay in the printed KDP book)
 const readBook=()=>BOOK.filter(k=>k!='cp'&&k!='b1');
@@ -990,10 +990,10 @@ async function publishBook(btn){
   await driveSave(['int','cov'],btn)}
 /* ---------- router ---------- */
 function showAllDone(){layer.querySelectorAll('.sentbig').forEach(n=>n.remove());const d=document.createElement('div');d.className='sentbig';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','All pages scanned');
-  d.innerHTML=`<div class="sb-card" style="border-color:#ffc83d"><span class="sb-spark" style="left:14px;top:10px">✨</span><span class="sb-spark" style="right:16px;top:14px;animation-delay:.4s">⭐</span><span class="sb-spark" style="left:22px;top:150px;animation-delay:.8s">✨</span>
-  <div style="font-size:96px;line-height:1;animation:sbPop .5s cubic-bezier(.2,1.6,.4,1)">🌟</div>
-  <h1 style="color:#e8a400">All pages<br>done!</h1>
-  <div class="sb-what">${CH.length} of ${CH.length} pages · ${esc(S.name||'')}</div>
+  d.innerHTML=`<div class="sb-card" style="border-color:#f15a24"><span class="sb-spark" style="left:14px;top:10px">✨</span><span class="sb-spark" style="right:16px;top:14px;animation-delay:.4s">⭐</span><span class="sb-spark" style="right:34px;top:120px;animation-delay:.8s">✨</span>
+  <img src="${IMG.logo}" alt="Tiny Star bunny" style="width:120px;height:120px;display:block;margin:0 auto;animation:sbPop .5s cubic-bezier(.2,1.6,.4,1)">
+  <h1 style="color:#f15a24">All pages<br>done!</h1>
+  <div class="sb-what" style="background:#f15a24;color:#fff">${CH.length} of ${CH.length} pages · ${esc(S.name||'')}</div>
   <p class="sb-sub">Great job! Next: fill in your author info.</p>
   <button class="btn btn-red sb-ok" type="button">Next: Info</button></div>`;
   d.querySelector('.sb-ok').onclick=()=>{d.remove();go('info')};layer.appendChild(d);try{navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}catch(_){}}
