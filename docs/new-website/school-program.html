@@ -27,6 +27,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width:900px){.ts-wrap{width:100%}.ts-outer{padding-left:6.5%!important;padding-right:6.5%!important}.ts-inner{padding:0 8px 0!important}.ts-ribbon{font-size:19px;white-space:nowrap;border-width:0 34px;border-image-width:0 34px;min-height:48px;padding:0 2px 4px}.ts-sec{padding:22px 14px!important}footer{margin:14px -8px 0!important}}
 @media (max-width:600px){.ts-head{border-radius:22px!important;padding:8px 10px!important;gap:6px 8px!important}.ts-head>a:first-child img{width:36px!important}.ts-head>a:first-child>span>span:first-child{font-size:21px!important}.ts-head>a:first-child>span>span:last-child{font-size:10.5px!important}.ts-acct{order:2;gap:6px!important}.ts-acct a{min-height:38px!important;padding:0 12px!important;font-size:14px!important}.ts-nav{order:3;width:100%;justify-content:space-around;font-size:16px!important;gap:2px 8px!important;padding-top:4px;border-top:1.5px solid #fde9b4}.ts-ctas{flex-wrap:nowrap!important;gap:10px!important}.ts-ctas a{flex:1 1 0;min-width:0;min-height:50px!important;padding:0 8px!important;font-size:17px!important;white-space:nowrap}.ts-div{margin:0 auto!important}.ts-ribbon{max-width:100%!important;white-space:normal!important;text-align:center;line-height:1.08;font-size:clamp(15px,4.5vw,18px)!important;padding:8px 4px 16px!important;min-height:58px!important}}
 @media (prefers-reduced-motion:reduce){.ts-outer::before{animation:none}.ts-btn{transition:none}}
+.ts-arc{flex-direction:column;padding-bottom:16px!important;padding-top:0!important}.ts-arc .ts-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ts-arc svg{display:block;height:auto;max-width:100%;overflow:visible;filter:drop-shadow(0 2px 1.5px rgba(140,40,0,.55))}.ts-arc svg text{fill:#fff;font-weight:900}.ts-arc .ts-two{display:none}@media (max-width:600px){.ts-arc.ts-long .ts-one{display:none}.ts-arc.ts-long .ts-two{display:block}.ts-ribbon.ts-arc{border-width:0 28px!important;border-image-width:0 28px!important;font-size:20px!important;padding:2px 0 10px!important;min-height:56px!important}}
 </style>
 </head>
 <body>
@@ -47,14 +48,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         </span>
       </a>
       <nav aria-label="Main" class="serif ts-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-weight: 800; font-size: 20px">
-        <a href="index.html" style="color: #1b2a6b; text-decoration: none">Create</a>
-        <a href="index.html" style="color: #1b2a6b; text-decoration: none">Read</a>
-        <a href="programs.html" style="color: #e0520a; text-decoration: underline; text-decoration-color: #ffb020; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Programs</a>
-        <a href="#about" style="color: #1b2a6b; text-decoration: none">About</a>
+        <a href="creator-studio.html" style="color: #1b2a6b; text-decoration: none">Create</a>
+        <a href="index.html#read" style="color: #1b2a6b; text-decoration: none">Read</a>
+        <a href="programs.html" style="color: #e0520a; text-decoration: underline; text-decoration-color: #ffb020; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Register</a>
+        <a href="join.html" style="color: #1b2a6b; text-decoration: none">Join</a>
+        <a href="about.html" style="color: #1b2a6b; text-decoration: none">About</a>
       </nav>
       <div class="ts-acct" style="display: flex; gap: 8px">
-        <a href="#login" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #ff7a1a; border-radius: 999px; color: #d9480a; font-weight: 800; font-size: 16px; text-decoration: none; background: #fff">Log In</a>
-        <a href="#signup" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 60%, #f55a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 3px 0 rgba(214,90,0,.45)">Sign Up</a>
+        <a href="account.html#login" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #ff7a1a; border-radius: 999px; color: #d9480a; font-weight: 800; font-size: 16px; text-decoration: none; background: #fff">Log In</a>
+        <a href="account.html#signup" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 60%, #f55a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 3px 0 rgba(214,90,0,.45)">Sign Up</a>
       </div>
     </header>
   </section>
@@ -85,7 +87,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <!-- WHAT EVERY STUDENT GETS -->
   <section class="ts-sec" style="padding: 22px 24px">
-    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">Every Student Becomes a Published Author</h2></div>
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon ts-arc ts-long" style="margin: 0; font-weight: 900"><span class="ts-sr">Every Student Becomes a Published Author</span><svg class="ts-one" viewBox="0 -8 984 62" style="width: 24.60em" aria-hidden="true" focusable="false"><path id="rb-schoolprogram-1-ts-one-0" d="M 0 60 Q 492 28 984 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-schoolprogram-1-ts-one-0" startOffset="50%">Every Student Becomes a Published Author</textPath></text></svg><svg class="ts-two" viewBox="0 0 528 108" style="width: 13.20em" aria-hidden="true" focusable="false"><path id="rb-schoolprogram-1-ts-two-0" d="M 0 60 Q 264 44 528 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-schoolprogram-1-ts-two-0" startOffset="50%">Every Student Becomes</textPath></text><path id="rb-schoolprogram-1-ts-two-1" d="M 36 106 Q 264 90 492 106" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-schoolprogram-1-ts-two-1" startOffset="50%">a Published Author</textPath></text></svg></h2></div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px">
       <div class="ts-card" style="padding: 20px; text-align: center">
         <img src="assets/97a5527a4bc0a50fca26bfb82033fd86.webp" alt="" style="width: 120px; height: 90px; object-fit: contain">
@@ -115,7 +117,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <!-- 4C METHOD -->
   <section id="method" class="ts-sec" style="padding: 22px 24px">
-    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">The Tiny Star 4C Method™</h2></div>
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon ts-arc" style="margin: 0; font-weight: 900"><span class="ts-sr">The Tiny Star 4C Method™</span><svg class="ts-one" viewBox="0 -2 600 62" style="width: 15.00em" aria-hidden="true" focusable="false"><path id="rb-schoolprogram-2-ts-one-0" d="M 0 60 Q 300 40 600 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-schoolprogram-2-ts-one-0" startOffset="50%">The Tiny Star 4C Method™</textPath></text></svg></h2></div>
     <p style="margin: 0 auto 20px; max-width: 820px; text-align: center; font-weight: 700; font-size: 18px; line-height: 1.55; color: #2c3a85">Psychologist Erik Erikson described ages 6–12 as the time children ask: <em>Am I capable? Do my ideas matter?</em> Children answer those questions by creating and completing real work they value. The 4C Method is a structured creative authorship system built for exactly that.</p>
     <h3 class="serif" style="margin: 0 0 12px; text-align: center; font-size: 24px; color: #16236b">4 Lifelong Competencies</h3>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
@@ -139,7 +141,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <!-- WHAT MAKES TINY STAR DIFFERENT -->
   <section class="ts-sec" style="padding: 22px 24px">
-    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">What Makes Tiny Star Different</h2></div>
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon ts-arc ts-long" style="margin: 0; font-weight: 900"><span class="ts-sr">What Makes Tiny Star Different</span><svg class="ts-one" viewBox="0 -4 744 62" style="width: 18.60em" aria-hidden="true" focusable="false"><path id="rb-schoolprogram-3-ts-one-0" d="M 0 60 Q 372 36 744 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-schoolprogram-3-ts-one-0" startOffset="50%">What Makes Tiny Star Different</textPath></text></svg><svg class="ts-two" viewBox="0 2 384 108" style="width: 9.60em" aria-hidden="true" focusable="false"><path id="rb-schoolprogram-3-ts-two-0" d="M 0 60 Q 192 48 384 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-schoolprogram-3-ts-two-0" startOffset="50%">What Makes Tiny</textPath></text><path id="rb-schoolprogram-3-ts-two-1" d="M 12 106 Q 192 94 372 106" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-schoolprogram-3-ts-two-1" startOffset="50%">Star Different</textPath></text></svg></h2></div>
     <div class="ts-card" style="overflow-x: auto; padding: 6px">
       <table class="ts-cmp" style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 17px">
         <thead>
@@ -158,7 +160,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <!-- REGISTER -->
   <section id="register" class="ts-sec" style="padding: 22px 24px 30px">
-    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">Register for the Young Author Lab</h2></div>
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon ts-arc ts-long" style="margin: 0; font-weight: 900"><span class="ts-sr">Register for the Young Author Lab</span><svg class="ts-one" viewBox="0 -5 816 62" style="width: 20.40em" aria-hidden="true" focusable="false"><path id="rb-schoolprogram-4-ts-one-0" d="M 0 60 Q 408 34 816 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-schoolprogram-4-ts-one-0" startOffset="50%">Register for the Young Author Lab</textPath></text></svg><svg class="ts-two" viewBox="0 1 408 108" style="width: 10.20em" aria-hidden="true" focusable="false"><path id="rb-schoolprogram-4-ts-two-0" d="M 0 60 Q 204 46 408 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-schoolprogram-4-ts-two-0" startOffset="50%">Register for the</textPath></text><path id="rb-schoolprogram-4-ts-two-1" d="M 0 106 Q 204 92 408 106" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-schoolprogram-4-ts-two-1" startOffset="50%">Young Author Lab</textPath></text></svg></h2></div>
 
     <div class="ts-card" style="padding: 22px">
       <h3 class="serif" style="margin: 0 0 6px; font-size: 24px; color: #16236b">1. Find your school</h3>
@@ -218,11 +220,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <span>I agree to the <a href="#terms">Terms</a> and refund policy, and I have read the <a href="#parents-privacy">Parents’ Privacy Notice</a>. Tiny Star will ask for separate parental consent before publishing any child’s work.</span>
         </label>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 20px">
-          <button type="submit" class="ts-btn serif" style="min-height: 56px; padding: 0 34px; border-radius: 999px; border: 1.5px solid #ffd45c; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #ff5a00 100%); color: #fff; font-weight: 900; font-size: 21px; cursor: pointer; box-shadow: 0 4px 0 rgba(214,90,0,.45)">Continue to Secure Payment</button>
+          <button type="submit" class="ts-btn serif" style="min-height: 56px; padding: 0 34px; border-radius: 999px; border: 1.5px solid #ffd45c; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #ff5a00 100%); color: #fff; font-weight: 900; font-size: 21px; cursor: pointer; box-shadow: 0 4px 0 rgba(214,90,0,.45)">Send Registration Request</button>
           <span style="font-size: 14px; font-weight: 700; color: #4a5590">Payment is handled by Stripe. Tiny Star never stores card details.</span>
         </div>
         <template data-if="sent">
-          <p role="status" style="margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: #fff3cc; font-weight: 800; color: #16236b">Thank you! In the live site, this step opens secure Stripe checkout to reserve your seat.</p>
+          <p role="status" style="margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: #fff3cc; font-weight: 800; color: #16236b">Thank you! Your email app should open with your registration ready to send. Tiny Star will reply with your confirmation and a secure payment link.</p>
         </template>
       </form>
     </template>
@@ -231,13 +233,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </section>
 
   <!-- FOOTER -->
-  <footer id="about" style="margin: 16px -16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 28px 6px; background: #ffffff; border-top: 3px solid #ffe3a3; font-size: 14px; font-weight: 700">
+  <footer style="margin: 16px -16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 28px 6px; background: #ffffff; border-top: 3px solid #ffe3a3; font-size: 14px; font-weight: 700">
     <div style="display: flex; align-items: center; gap: 10px">
       <img src="assets/6be42543511c714e5e30127ebaf510dd.png" alt="" style="width: 40px; height: 40px; border-radius: 50%">
       <div style="display: flex; align-items: baseline; gap: 10px; white-space: nowrap"><span style="font-family: 'Lobster Two', cursive; font-style: italic; font-weight: 700; font-size: 24px; line-height: 1; color: #d38b00; text-shadow: 0 1px 0 #8a5300">Tiny Star</span><span style="color: #1b2a6b">Creativity to Confidence</span></div>
     </div>
     <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 6px 18px">
-      <a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#parents-privacy">Parents' Privacy Notice</a><a href="#teach">Teach with Tiny Star</a>
+      <a href="about.html">About</a><a href="contact.html">Contact</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#terms">Terms</a><a href="policies.html#parents">Parents' Privacy Notice</a><a href="join.html#teach">Teach with Tiny Star</a>
     </nav>
     <span>© 2026 Tiny Star</span>
   </footer>
@@ -271,7 +273,21 @@ class Component extends DCLogic {
       hasTown: !!town, hasSchool: !!school, schoolName: school || '',
       sess: (town && school) ? (TOWNS[town].find((x) => x.name === school) || {}) : {},
       sent: this.state.sent,
-      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); },
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const f = e.target, lines = [];
+        Array.from(f.elements).forEach((el) => {
+          if (!el.name && !el.closest('label')) return;
+          if (el.type === 'submit' || el.type === 'button') return;
+          if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+          const lab = el.closest('label');
+          const name = lab ? lab.textContent.replace(el.value, '').trim().split('\n')[0] : el.name;
+          lines.push(name + ': ' + (el.type === 'checkbox' ? 'Yes' : el.value));
+        });
+        const subject = 'Registration request: ' + (document.querySelector('h1') || {}).textContent + (school ? ' — ' + school : '');
+        window.location.href = 'mailto:joy@thetinystar.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+        this.setState({ sent: true });
+      },
       competencies: [['C', 'Creativity'], ['C', 'Communication'], ['C', 'Confidence'], ['C', 'Creator Identity']].map(([letter, name]) => ({ letter, name })),
       skills: ['Storytelling', 'Writing', 'Visual Expression', 'Sharing Ideas', 'Giving Feedback', 'Active Listening', 'Curiosity', 'Public Speaking', 'Project Completion'],
       compare: [

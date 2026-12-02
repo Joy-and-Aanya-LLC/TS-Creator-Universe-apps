@@ -27,6 +27,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width:900px){.ts-wrap{width:100%}.ts-outer{padding-left:6.5%!important;padding-right:6.5%!important}.ts-inner{padding:0 8px 0!important}.ts-ribbon{font-size:19px;white-space:nowrap;border-width:0 34px;border-image-width:0 34px;min-height:48px;padding:0 2px 4px}.ts-sec{padding:22px 14px!important}footer{margin:14px -8px 0!important}}
 @media (max-width:600px){.ts-head{border-radius:22px!important;padding:8px 10px!important;gap:6px 8px!important}.ts-head>a:first-child img{width:36px!important}.ts-head>a:first-child>span>span:first-child{font-size:21px!important}.ts-head>a:first-child>span>span:last-child{font-size:10.5px!important}.ts-acct{order:2;gap:6px!important}.ts-acct a{min-height:38px!important;padding:0 12px!important;font-size:14px!important}.ts-nav{order:3;width:100%;justify-content:space-around;font-size:16px!important;gap:2px 8px!important;padding-top:4px;border-top:1.5px solid #fde9b4}.ts-ctas{flex-wrap:nowrap!important;gap:10px!important}.ts-ctas a{flex:1 1 0;min-width:0;min-height:50px!important;padding:0 8px!important;font-size:17px!important;white-space:nowrap}.ts-div{margin:0 auto!important}.ts-ribbon{max-width:100%!important;white-space:normal!important;text-align:center;line-height:1.08;font-size:clamp(15px,4.5vw,18px)!important;padding:8px 4px 16px!important;min-height:58px!important}}
 @media (prefers-reduced-motion:reduce){.ts-outer::before{animation:none}.ts-btn{transition:none}}
+.ts-arc{flex-direction:column;padding-bottom:16px!important;padding-top:0!important}.ts-arc .ts-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ts-arc svg{display:block;height:auto;max-width:100%;overflow:visible;filter:drop-shadow(0 2px 1.5px rgba(140,40,0,.55))}.ts-arc svg text{fill:#fff;font-weight:900}.ts-arc .ts-two{display:none}@media (max-width:600px){.ts-arc.ts-long .ts-one{display:none}.ts-arc.ts-long .ts-two{display:block}.ts-ribbon.ts-arc{border-width:0 28px!important;border-image-width:0 28px!important;font-size:20px!important;padding:2px 0 10px!important;min-height:56px!important}}
 </style>
 </head>
 <body>
@@ -47,14 +48,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         </span>
       </a>
       <nav aria-label="Main" class="serif ts-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-weight: 800; font-size: 20px">
-        <a href="index.html" style="color: #1b2a6b; text-decoration: none">Create</a>
-        <a href="index.html" style="color: #1b2a6b; text-decoration: none">Read</a>
-        <a href="programs.html" style="color: #e0520a; text-decoration: underline; text-decoration-color: #ffb020; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Programs</a>
-        <a href="#about" style="color: #1b2a6b; text-decoration: none">About</a>
+        <a href="creator-studio.html" style="color: #1b2a6b; text-decoration: none">Create</a>
+        <a href="index.html#read" style="color: #1b2a6b; text-decoration: none">Read</a>
+        <a href="programs.html" style="color: #e0520a; text-decoration: underline; text-decoration-color: #ffb020; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Register</a>
+        <a href="join.html" style="color: #1b2a6b; text-decoration: none">Join</a>
+        <a href="about.html" style="color: #1b2a6b; text-decoration: none">About</a>
       </nav>
       <div class="ts-acct" style="display: flex; gap: 8px">
-        <a href="#login" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #ff7a1a; border-radius: 999px; color: #d9480a; font-weight: 800; font-size: 16px; text-decoration: none; background: #fff">Log In</a>
-        <a href="#signup" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 60%, #f55a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 3px 0 rgba(214,90,0,.45)">Sign Up</a>
+        <a href="account.html#login" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #ff7a1a; border-radius: 999px; color: #d9480a; font-weight: 800; font-size: 16px; text-decoration: none; background: #fff">Log In</a>
+        <a href="account.html#signup" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 60%, #f55a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 3px 0 rgba(214,90,0,.45)">Sign Up</a>
       </div>
     </header>
   </section>
@@ -71,7 +73,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <!-- FOUR WAYS -->
   <section class="ts-sec" style="padding: 22px 24px">
-    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">Choose Your Way to Create</h2></div>
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon ts-arc ts-long" style="margin: 0; font-weight: 900"><span class="ts-sr">Choose Your Way to Create</span><svg class="ts-one" viewBox="0 -2 624 62" style="width: 15.60em" aria-hidden="true" focusable="false"><path id="rb-programs-1-ts-one-0" d="M 0 60 Q 312 40 624 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-programs-1-ts-one-0" startOffset="50%">Choose Your Way to Create</textPath></text></svg><svg class="ts-two" viewBox="0 2 336 108" style="width: 8.40em" aria-hidden="true" focusable="false"><path id="rb-programs-1-ts-two-0" d="M 24 60 Q 168 48 312 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-programs-1-ts-two-0" startOffset="50%">Choose Your</textPath></text><path id="rb-programs-1-ts-two-1" d="M 0 106 Q 168 94 336 106" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-programs-1-ts-two-1" startOffset="50%">Way to Create</textPath></text></svg></h2></div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
       <a href="creator-studio.html" class="ts-card ts-btn" style="padding: 20px; text-align: center; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px">
@@ -105,7 +107,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <!-- AVAILABLE PROGRAMS -->
   <section id="available" class="ts-sec" style="padding: 22px 24px 30px">
-    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">Available Programs, Dates &amp; Tuition</h2></div>
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon ts-arc ts-long" style="margin: 0; font-weight: 900"><span class="ts-sr">Available Programs, Dates &amp; Tuition</span><svg class="ts-one" viewBox="0 -7 960 62" style="width: 24.00em" aria-hidden="true" focusable="false"><path id="rb-programs-2-ts-one-0" d="M 0 60 Q 480 30 960 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-programs-2-ts-one-0" startOffset="50%">Available Programs, Dates &amp; Tuition</textPath></text></svg><svg class="ts-two" viewBox="0 0 480 108" style="width: 12.00em" aria-hidden="true" focusable="false"><path id="rb-programs-2-ts-two-0" d="M 0 60 Q 240 44 480 60" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-programs-2-ts-two-0" startOffset="50%">Available Programs,</textPath></text><path id="rb-programs-2-ts-two-1" d="M 0 106 Q 240 90 480 106" fill="none"></path><text font-size="40" text-anchor="middle"><textPath href="#rb-programs-2-ts-two-1" startOffset="50%">Dates &amp; Tuition</textPath></text></svg></h2></div>
 
     <div class="ts-card" style="overflow-x: auto; padding: 6px">
       <table class="ts-cmp" style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 16px">
@@ -232,13 +234,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </section>
 
   <!-- FOOTER -->
-  <footer id="about" style="margin: 16px -16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 28px 6px; background: #ffffff; border-top: 3px solid #ffe3a3; font-size: 14px; font-weight: 700">
+  <footer style="margin: 16px -16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 28px 6px; background: #ffffff; border-top: 3px solid #ffe3a3; font-size: 14px; font-weight: 700">
     <div style="display: flex; align-items: center; gap: 10px">
       <img src="assets/6be42543511c714e5e30127ebaf510dd.png" alt="" style="width: 40px; height: 40px; border-radius: 50%">
       <div style="display: flex; align-items: baseline; gap: 10px; white-space: nowrap"><span style="font-family: 'Lobster Two', cursive; font-style: italic; font-weight: 700; font-size: 24px; line-height: 1; color: #d38b00; text-shadow: 0 1px 0 #8a5300">Tiny Star</span><span style="color: #1b2a6b">Creativity to Confidence</span></div>
     </div>
     <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 6px 18px">
-      <a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#parents-privacy">Parents' Privacy Notice</a><a href="#teach">Teach with Tiny Star</a>
+      <a href="about.html">About</a><a href="contact.html">Contact</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#terms">Terms</a><a href="policies.html#parents">Parents' Privacy Notice</a><a href="join.html#teach">Teach with Tiny Star</a>
     </nav>
     <span>© 2026 Tiny Star</span>
   </footer>
