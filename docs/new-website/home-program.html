@@ -25,6 +25,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .ts-field input,.ts-field select,.ts-field textarea{font:700 16px 'Nunito',sans-serif;color:#16236b;min-height:48px;padding:10px 14px;border:2px solid #f3cf6a;border-radius:14px;background:#fff;box-sizing:border-box}
 .ts-cmp td,.ts-cmp th{padding:14px 16px;border-bottom:2px solid #fde9b4;text-align:left;vertical-align:top}
 @media (max-width:900px){.ts-wrap{width:100%}.ts-outer{padding-left:6.5%!important;padding-right:6.5%!important}.ts-inner{padding:0 8px 0!important}.ts-ribbon{font-size:19px;white-space:nowrap;border-width:0 34px;border-image-width:0 34px;min-height:48px;padding:0 2px 4px}.ts-sec{padding:22px 14px!important}footer{margin:14px -8px 0!important}}
+@media (max-width:600px){.ts-head{border-radius:22px!important;padding:8px 10px!important;gap:6px 8px!important}.ts-head>a:first-child img{width:36px!important}.ts-head>a:first-child>span>span:first-child{font-size:21px!important}.ts-head>a:first-child>span>span:last-child{font-size:10.5px!important}.ts-acct{order:2;gap:6px!important}.ts-acct a{min-height:38px!important;padding:0 12px!important;font-size:14px!important}.ts-nav{order:3;width:100%;justify-content:space-around;font-size:16px!important;gap:2px 8px!important;padding-top:4px;border-top:1.5px solid #fde9b4}.ts-ctas{flex-wrap:nowrap!important;gap:10px!important}.ts-ctas a{flex:1 1 0;min-width:0;min-height:50px!important;padding:0 8px!important;font-size:17px!important;white-space:nowrap}.ts-div{margin:0 auto!important}}
 @media (prefers-reduced-motion:reduce){.ts-outer::before{animation:none}.ts-btn{transition:none}}
 </style>
 </head>
@@ -37,7 +38,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <!-- HEADER -->
   <section class="ts-sec" style="padding: 18px 8px 6px">
-    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; padding: 6px 10px 6px 14px; background: rgba(255,255,255,.96); border: 2px solid #ffd36b; border-radius: 999px; box-shadow: 0 0 22px rgba(255,220,140,.75)">
+    <header class="ts-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; padding: 6px 10px 6px 14px; background: rgba(255,255,255,.96); border: 2px solid #ffd36b; border-radius: 999px; box-shadow: 0 0 22px rgba(255,220,140,.75)">
       <a href="index.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1b2a6b">
         <img src="assets/6be42543511c714e5e30127ebaf510dd.png" alt="" style="width: 48px; height: auto">
         <span>
@@ -45,13 +46,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <span style="display: block; font-weight: 800; font-size: 13px; color: #1b2a6b">Creativity to Confidence</span>
         </span>
       </a>
-      <nav aria-label="Main" class="serif" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-weight: 800; font-size: 20px">
+      <nav aria-label="Main" class="serif ts-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-weight: 800; font-size: 20px">
         <a href="index.html" style="color: #1b2a6b; text-decoration: none">Create</a>
         <a href="index.html" style="color: #1b2a6b; text-decoration: none">Read</a>
         <a href="programs.html" style="color: #e0520a; text-decoration: underline; text-decoration-color: #ffb020; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Programs</a>
         <a href="#about" style="color: #1b2a6b; text-decoration: none">About</a>
       </nav>
-      <div style="display: flex; gap: 8px">
+      <div class="ts-acct" style="display: flex; gap: 8px">
         <a href="#login" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #ff7a1a; border-radius: 999px; color: #d9480a; font-weight: 800; font-size: 16px; text-decoration: none; background: #fff">Log In</a>
         <a href="#signup" class="ts-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 60%, #f55a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 3px 0 rgba(214,90,0,.45)">Sign Up</a>
       </div>
@@ -65,7 +66,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <p style="margin: 0 0 8px; font-weight: 800; font-size: 17px; color: #e0520a">Home Program · 1:1 Tutor · Ages 6–12</p>
         <h1 class="serif" style="margin: 0; font-weight: 900; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.08; color: #16236b">Home Program</h1>
         <p style="margin: 14px 0 0; font-weight: 700; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: #2c3a85">Turn your living room into your child’s creating studio. Personalized reading, writing and drawing with a licensed Tiny Star teacher. One child. One teacher. One semester. One published book series.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px">
+        <div class="ts-ctas" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px">
           <a href="#register" class="ts-btn serif" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #ff5a00 100%); border: 1.5px solid #ffd45c; color: #fff; font-weight: 900; font-size: 21px; text-decoration: none; box-shadow: 0 4px 0 rgba(214,90,0,.45)">Register Now</a>
           <a href="#how" class="ts-btn serif" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; border-radius: 999px; background: #fff; border: 2px solid #3a5fd0; color: #1a2672; font-weight: 800; font-size: 19px; text-decoration: none">How It Works</a>
         </div>
