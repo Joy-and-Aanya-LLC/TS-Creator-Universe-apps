@@ -4,7 +4,7 @@
    name: first name + last initial only (passport rule). */
 window.TS_SHOP = {
   price: 15.99,                       // paperback price shown on every book page (USD)
-  stripePaymentLink: '',              // paste the Stripe Payment Link here, e.g. 'https://buy.stripe.com/...'
+  stripePaymentLink: 'https://buy.stripe.com/8x200j3ut7CMgx00EtcEw0b',  // Stripe Payment Link: Tiny Star Paperback Book, $15.99, quantity 1–50
   orderEmail: 'joy@thetinystar.com'   // used for orders until the Stripe link is added
 };
 
