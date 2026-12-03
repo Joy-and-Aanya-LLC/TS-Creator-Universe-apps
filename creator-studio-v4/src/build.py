@@ -39,6 +39,8 @@ mrep("if(act=='animshare'){const v=(AN&&AN.video)||(ANIM&&ANIM.video);","if(act=
 mrep("async function shareAnim(b,to){if(!b)return;const so=SOCIAL[to]||{},name=animName('animation book',b)","async function shareAnim(b,to){if(!b)return;const so=SOCIAL[to]||{},name=animName((ANIM&&b===ANIM.sample)||(AN&&b===AN.sample)?'animation sample':'animation book',b)")
 mrep('<p class="sharettl">Share my animation book</p>','<p class="sharettl">${(ANIM&&ANIM.sample)||(AN&&AN.sample)?"Share my 50-second sample":"Share my animation book"}</p>')
 mod=mod+'\n'+open('motion.js',encoding='utf-8').read()+'\n'+open('stages.js',encoding='utf-8').read()
+import base64
+mod=mod+'\nconst COVER_IMG="data:image/jpeg;base64,'+base64.b64encode(open('cover.jpg','rb').read()).decode()+'";\n'+open('extra.js',encoding='utf-8').read()
 def rep(o,n,cnt=1):
     global s
     c=s.count(o)
@@ -167,6 +169,55 @@ rep("""    <div class="legend"><span><i class="sw" style="background:var(--green
 rep('''<div style="text-align:center"><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''','''<div style="text-align:center"><p class="steptag">Step 1 of 3 · Paper Book</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''')
 rep("${I('book')} Read and publish my book","${I('upload')} Publish my paper book")
 s=s.replace("S.screen=='read'","/^(read|audio|anim)$/.test(S.screen)")
+# Dec 2026: app cover, favorite colour, WAIT/DONE screen while publishing
+css2=""".appcover{position:fixed;inset:0;z-index:200;background:#0b1a5c;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .45s}
+.appcover.out{opacity:0;pointer-events:none}
+.appcover img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;display:block}
+.covergo{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);border:0;border-radius:999px;padding:14px 34px;font:700 24px "Baloo 2",sans-serif;background:var(--gold);color:#1b2559;box-shadow:0 5px 0 var(--gold-deep),0 0 30px rgba(255,201,60,.6);display:flex;align-items:center;gap:8px;cursor:pointer;animation:coverpulse 1.6s ease-in-out infinite}
+.covergo svg{width:24px;height:24px}
+@keyframes coverpulse{50%{transform:translateX(-50%) scale(1.06)}}
+.waitbox{position:fixed;inset:0;z-index:150;background:rgba(11,20,70,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+.waitcard{position:relative;width:min(100%,400px);background:var(--cream);color:#1b2559;border-radius:28px;border:8px solid #ff5a5f;padding:44px 20px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.waitcard.done{border-color:#3cc46b}.waitcard.oops{border-color:var(--gold-deep)}
+.waitbanner{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:#ff5a5f;color:#fff;font:800 40px/1 "Baloo 2",sans-serif;letter-spacing:.06em;padding:12px 30px 8px;border-radius:999px;box-shadow:0 5px 0 #c9393e;white-space:nowrap}
+.done .waitbanner{background:#3cc46b;box-shadow:0 5px 0 #24924c}.oops .waitbanner{background:var(--gold-deep);box-shadow:0 5px 0 #c27a08}
+.waithand{font-size:86px;line-height:1;margin:6px 0 4px}
+.wait .waithand{animation:waithand 1.2s ease-in-out infinite}
+@keyframes waithand{50%{transform:rotate(-12deg) scale(1.08)}}
+.done .waithand{animation:waitpop .6s ease-out}
+@keyframes waitpop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.waitbig{font:800 30px/1.15 "Baloo 2",sans-serif;margin:6px 0 4px}
+.waitsub{font-size:18px;margin:0 0 12px;color:#4a5070}
+.waittrack{position:relative;height:40px;border-radius:999px;background:#ffe39a;margin:6px 4px 14px;overflow:hidden}
+.waitrocket{position:absolute;top:2px;left:0;font-size:30px;animation:waitfly 3s linear infinite}
+.waitstar{position:absolute;right:8px;top:3px;font-size:28px}
+@keyframes waitfly{from{left:-10%}to{left:85%}}
+.waitpill{display:inline-block;background:#6b3fd4;color:#ffd84a;font:700 18px "Baloo 2",sans-serif;border-radius:999px;padding:6px 18px;margin:0 0 10px}
+.waitsmall{font-size:14px;color:#5a5f8a;margin:0;min-height:1.3em}
+.waitok{width:100%;font-size:22px}
+@media (prefers-reduced-motion:reduce){.wait .waithand,.waitrocket,.covergo{animation:none}.waitrocket{left:40%}}
+"""
+rep('.kdpbody{display:flex;',css2+'.kdpbody{display:flex;')
+FAV_OPTS=[('Red','🔴'),('Orange','🟠'),('Yellow','🟡'),('Green','🟢'),('Blue','🔵'),('Purple','🟣'),('Pink','💗'),('Brown','🟤'),('Black','⚫'),('White','⚪'),('Gold','⭐'),('Rainbow','🌈')]
+rep('<div class="field"><label for="fav">My most favorite thing <span class="sub">(anything!)</span></label><input id="fav" maxlength="80" autocomplete="off" placeholder="My dog Honey, pizza, drawing cats..." required></div>',
+    '<div class="field"><label for="fav">My favorite color</label><select id="fav" required><option value="">Choose a color</option>'+''.join(f'<option value="{n}">{e} {n}</option>' for n,e in FAV_OPTS)+'</select></div>')
+rep("${row('Most favorite thing',v(S.fav))}","${row('Favorite color',v(S.fav))}")
+rep("['Most favorite thing',f(S.fav)]","['Favorite color',f(S.fav)]")
+rep("[fav,'most favorite thing','fav']","[fav,'favorite color','fav']")
+rep("if(miss){toast((['ct','sch'].includes(miss[2])","if(miss){toast((['ct','sch','fav'].includes(miss[2])")
+i=s.index('async function gsSave(');j=s.index('function setDriveFolder',i);g=s[i:j]
+def grep_(o,n):
+    global g
+    if g.count(o)!=1: sys.exit('GS COUNT '+o[:60])
+    g=g.replace(o,n)
+grep_("const set=m=>{","const set=m=>{waitMsg(m);")
+grep_("if(KD){KD.busy='drive';KD.prog=set}","waitOpen();if(KD){KD.busy='drive';KD.prog=set}")
+grep_("showNote(m,true);console.warn('Upload problems',failed)}","showNote(m,true);console.warn('Upload problems',failed);waitEnd(false)}")
+grep_("is on its way to the Tiny Star publishing team.`,false)}}","is on its way to the Tiny Star publishing team.`,false);waitEnd(true)}}")
+grep_("showNote(m,true);console.warn(e)}","showNote(m,true);console.warn(e);waitEnd(false)}")
+s=s[:i]+g+s[j:]
+rep("  put('kdp',S.kdp);\n  if(!kdpField('desc')&&window.claude)","  put('kdp',S.kdp);if(isGS())waitOpen();\n  if(!kdpField('desc')&&window.claude)")
+rep("await driveSave(['int','cov'],btn)}","await driveSave(['int','cov'],btn);if(WAITING)waitEnd(false)}")
 open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
 # web version: same page plus the Google Drive bridge
 shim=open('shim.html',encoding='utf-8').read()
