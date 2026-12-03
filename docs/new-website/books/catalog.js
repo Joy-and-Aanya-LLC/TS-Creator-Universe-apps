@@ -3,7 +3,7 @@
    the rest of the book is never uploaded here, so it can't be read for free.
    name: first name + last initial only (passport rule). */
 window.TS_SHOP = {
-  price: 12.99,                       // paperback price shown on every book page (USD)
+  price: 15.99,                       // paperback price shown on every book page (USD)
   stripePaymentLink: '',              // paste the Stripe Payment Link here, e.g. 'https://buy.stripe.com/...'
   orderEmail: 'joy@thetinystar.com'   // used for orders until the Stripe link is added
 };
