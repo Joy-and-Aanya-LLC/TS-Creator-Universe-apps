@@ -148,6 +148,16 @@ p{margin:0}
 .tabbar button[aria-current="page"]{background:var(--gold);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:calc(100% - 32px);text-align:center}
 .note{font-size:13px;color:var(--muted);text-align:center}
+.about{display:flex;flex-direction:column;gap:14px;max-width:520px;width:100%;margin:0 auto;overflow-y:auto;padding:4px 2px 18px}
+.about h3{margin:0 0 6px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:3px solid transparent;border-radius:16px;background:#fff;color:#1b2559;font:inherit;font-weight:800;font-size:16px;padding:8px 12px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.2);display:inline-flex;align-items:center;gap:6px}
+.chips button span{font-size:24px;line-height:1}
+.chips.age button{width:52px;justify-content:center;font-size:20px}
+.chips button[aria-pressed=true]{border-color:var(--gold);background:#fff6d6}
+.chips button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.about input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid #c9cde3}
+.about .two2{display:flex;gap:8px}.about .two2>div{flex:1;min-width:0}
 .mvpage{flex:none;width:min(100%,46vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .mvpage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 .mvchars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
@@ -333,7 +343,7 @@ ${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost
 
 function map(){
   const nk=nextKey();
-  return header('Paper Book')+`<p class="steptag" style="text-align:center">Step 1 of 3 · Paper Book</p><div class="paper stack"><div><h2>${esc(titleText())}</h2><p class="sub">Tap any page to scan it. You can scan in any order and rescan anytime.</p></div>${prog()}<button class="btn btn-white btn-sm" data-act="pdfimport">${I('upload')} A PDF of the whole book</button>
+  return header('Scan')+`<p class="steptag" style="text-align:center">Step 1 of 4 · Scan</p><div class="paper stack"><div><h2>${esc(titleText())}</h2><p class="sub">Tap any page to scan it. You can scan in any order and rescan anytime.</p></div>${prog()}<button class="btn btn-white btn-sm" data-act="pdfimport">${I('upload')} A PDF of the whole book</button>
   <div class="map">
     <span class="cap">Cover</span>${ORDER.slice(0,3).map(spread).join('')}
     <span class="cap">Story</span>${ORDER.slice(3,12).map(spread).join('')}
@@ -342,10 +352,8 @@ function map(){
   </div></div>
   <div class="paper stack" style="gap:10px;margin-top:16px">
     <p style="margin:0;font-weight:700">${count()} of ${CH.length} pages scanned</p>
-    <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish my paper book</button>
-    <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="read" ${count()?'':'disabled'}>${I('book')} See my book</button>${DL?`<button class="btn btn-white btn-sm" style="flex:1" data-act="pdf" ${count()?'':'disabled'}>${I('download')} Save PDF</button>`:''}</div>
   </div>
-  <button class="btn btn-white" data-go="audio" style="margin:16px auto 0;display:flex">Next: Audio Book ${I('right')}</button>`}
+  <button class="btn btn-gold" data-go="read" style="margin:16px auto 0;display:flex" ${count()?'':'disabled'}>Next: Paper Book ${I('right')}</button>`}
 function spread(p){return `<div class="spread">${p.map((k,j)=>{if(!k)return '<div></div>';const side=j?'R':'L';
   if(['cp','b1','b2'].includes(k))return `<div class="tile ${side} t-ts">${k=='cp'?'<span style="font-size:20px">&copy;</span>Copyright':'Blank'}<small>Tiny Star</small></div>`;
   const im=S.pages[k];const lab=STORY.includes(k)?`${k.slice(1)}<br>${k[0]=='w'?'write':'draw'}`:k[0]=='x'?`Extra<br><small>like The End</small>`:NAME[k];
@@ -364,7 +372,7 @@ function bpage(k,num,side){
 function read(){
   const sp=bookSpreads();const i=Math.max(0,Math.min(sp.length-1,S.bp||0));const [l,r]=sp[i];const RB=readBook();const pg=x=>x?RB.indexOf(x)+1:0;
   return header('Paper Book')+`<div class="stack" style="align-items:center">
-  <div style="text-align:center"><p class="steptag">Step 1 of 3 · Paper Book</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1><p style="color:var(--sky)">${S.name?'by '+esc(S.name)+' · ':''}${RB.length} pages</p></div>
+  <div style="text-align:center"><p class="steptag">Step 2 of 4 · Paper Book</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1><p style="color:var(--sky)">${S.name?'by '+esc(S.name)+' · ':''}${RB.length} pages</p></div>
   <div class="bspread">${bpage(l,pg(l),'Lp')}${bpage(r,pg(r),'Rp')}</div>
   <div class="bnav"><button class="navarrow" data-act="flip" data-d="-1" aria-label="Previous pages">${I('left')}</button><span style="font-variant-numeric:tabular-nums;min-width:110px;text-align:center">${i==0?'Back + front cover':i==sp.length-1?'Back cover':`Pages ${pg(l)}–${pg(r)}`}</span><button class="navarrow" data-act="flip" data-d="1" aria-label="Next pages">${I('right')}</button></div>
   <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish</button>
@@ -974,12 +982,12 @@ async function publishBook(btn){
   if(!kdpField('desc')&&window.claude){const label=btn.innerHTML;try{await aiWrite(btn,true)}catch(_){}if(document.body.contains(btn))btn.innerHTML=label}
   await driveSave(['int','cov'],btn)}
 /* ---------- router ---------- */
-const NAV=[['home','Welcome','home'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];
+const NAV=[['map','Scan','scan'],['read','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];
 function books(){
   return header('Authors')+`<div class="stack"><div class="paper stack"><h2>Authors on this device</h2><p class="sub">Tap an author to open their book. Each book is saved separately.</p>
   <div class="blist">${BOOKS.length?BOOKS.map(b=>`<button class="fcard" data-act="openbook" data-id="${esc(b.id)}"><span class="av">${esc((b.name||'?')[0].toUpperCase())}</span><span class="info"><b>${esc((b.name||'New author')+(b.last?' '+b.last:''))}${b.id===BID?' <span class="opentag">open now</span>':''}</b><span class="meta">${esc(b.title||'Untitled book')}${b.city?' · '+esc(b.city):''}${b.state?', '+esc(b.state):''}</span></span>${I('right')}</button>`).join(''):'<p class="sub">No authors yet.</p>'}</div>
   <button class="btn btn-gold" data-act="newbook">${I('plus')} New author</button></div></div>`}
-function render(scroll=true){if(S.screen=='books'&&!BOOKS.length)S.screen='home';app.innerHTML=({home,map,read,books,audio,anim})[S.screen]();tab.innerHTML=`<div class="in">${NAV.map(n=>`<button data-go="${n[0]}" ${(S.screen==='read'?'map':S.screen)==n[0]?'aria-current="page"':''}>${I(n[2])}${n[1]}</button>`).join('')}</div>`;if(scroll)scrollTo({top:0})}
+function render(scroll=true){if(S.screen=='books'&&!BOOKS.length)S.screen='home';app.innerHTML=({home:()=>S.name?home():map(),map,read,books,audio,anim})[S.screen]();tab.innerHTML=`<div class="in">${NAV.map(n=>`<button data-go="${n[0]}" ${(S.screen==='home'?'map':S.screen)==n[0]?'aria-current="page"':''}>${I(n[2])}${n[1]}</button>`).join('')}</div>`;if(scroll)scrollTo({top:0})}
 function go(s){if(S._prev&&!S.name){S.name=S._prev.nm;S.title=S._prev.tl}S._prev=null;S.screen=s;render()}
 
 document.addEventListener('click',e=>{
@@ -997,7 +1005,7 @@ document.addEventListener('click',e=>{
   if(act=='recrop'){SC.step='crop';drawScanner()}
   if(act=='retake'){SC.step='shoot';drawScanner()}
   if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});closeScanner();render(false);
-    const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}
+    const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Next: Paper Book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}
   if(act=='delpage'){const k=SC.k;delete S.pages[k];put('page:'+k,null);closeScanner();render(false);toast('Scan removed')}
   if(act=='flip'){S.bp=Math.max(0,Math.min(bookSpreads().length-1,(S.bp||0)+ +a.dataset.d));render(false)}
   if(act=='pdfOLD'){const miss=CH.filter(k=>!S.pages[k]);if(miss.length){toast(`Scan ${miss.length} more page${miss.length>1?'s':''} first: ${NAME[miss[0]]}`);return}
@@ -1006,7 +1014,7 @@ document.addEventListener('click',e=>{
   if(act=='aiwrite'){aiWrite(a);return}
   if(act=='pdf'){makePdf(a);return}
   if(act=='publish'){publishBook(a);return}
-  if(act=='newbook'){if(S.name)saveBookEntry();BID='b'+Date.now().toString(36);put('@cur',BID);S={screen:'home',name:'',title:'',pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;CLEANED={};rebuild();render();setTimeout(()=>document.getElementById('nm')?.focus(),50)}
+  if(act=='newbook'){if(S.name)saveBookEntry();BID='b'+Date.now().toString(36);put('@cur',BID);S={screen:'map',name:'',title:'',pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;CLEANED={};rebuild();render();}
   if(act=='openbook'){openBook(a.dataset.id)}
   if(act=='addx'){if((S.extra|0)>=5){toast('A book can have up to 5 extra pages.');return}S.extra=Math.min(5,(S.extra|0)+1);rebuild();saveMeta();render(false);toast(`${NAME[EXTRA[EXTRA.length-1]]} added. Tap it to scan.`);if(S.screen=='home')openScanner(EXTRA[EXTRA.length-1])}
   if(act=='delx'){const k=EXTRA[EXTRA.length-1];if(S.pages[k]&&!confirmDel){confirmDel=true;toast('Tap Remove again to delete this page and its scan');setTimeout(()=>confirmDel=false,4000);return}confirmDel=false;delete S.pages[k];put('page:'+k,null);S.extra=Math.max(0,(S.extra|0)-1);rebuild();saveMeta();render(false);toast('Extra page removed')}
@@ -1017,7 +1025,7 @@ document.addEventListener('click',e=>{
   if(act=='kdpfolder'){if(setDriveFolder(document.getElementById('kFolder').value)){KD.drive=null;drawKdp();toast('Folder set')}}
   if(act=='kdpfolderreset'){DRIVE=null;put('@drive',null);drawKdp()}
   if(act=='kdplogo'){S.kdp.logo=a.dataset.p;put('kdp',S.kdp);document.querySelectorAll('[data-act="kdplogo"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==S.kdp.logo));kdpPreviews()}
-  if(act=='edit'){S.editing=true;const keep={nm:S.name,tl:S.title};const v={nm:S.name,ln:S.last,ag:S.age,tl:S.title,ct:S.city,stt:S.state,cty:S.country||'USA',fav:S.fav};S.name='';render(false);for(const id in v){const f=document.getElementById(id);if(f)f.value=v[id]||''}setTownSchool(S.city,S.school);document.getElementById('nm')?.focus();S._prev=keep}
+  if(act=='edit'){aboutMe(null);return;S.editing=true;const keep={nm:S.name,tl:S.title};const v={nm:S.name,ln:S.last,ag:S.age,tl:S.title,ct:S.city,stt:S.state,cty:S.country||'USA',fav:S.fav};S.name='';render(false);for(const id in v){const f=document.getElementById(id);if(f)f.value=v[id]||''}setTownSchool(S.city,S.school);document.getElementById('nm')?.focus();S._prev=keep}
 });
 document.addEventListener('change',e=>{if(!SC)return;if(e.target.id=='camIn'||e.target.id=='libIn')loadFile(e.target.files&&e.target.files[0]);if(e.target.id=='pdfIn'){SC.err='';importPdf(e.target.files&&e.target.files[0])}});
 /* ---------- Town and school dropdowns ---------- */
@@ -1050,7 +1058,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&SC)closeScanner();el
 let confirmDel=false,CLEANED={};rebuild();render();
 function bookData(all,id){const out={};for(const k in all){if(k[0]=='@')continue;const i=k.indexOf('|');if(id){if(i>0&&k.slice(0,i)==id)out[k.slice(i+1)]=all[k]}else if(i<0)out[k]=all[k]}return out}
 function listBooks(all){let L=all['@books'];if(!Array.isArray(L)){L=[];const m=all.meta;if(m&&m.name)L.push({id:'',name:m.name,title:m.title||''})}return L}
-function applyBook(all){S={screen:'home',name:'',title:'',pages:{},bp:0,extra:0};CLEANED={};
+function applyBook(all){S={screen:'map',name:'',title:'',pages:{},bp:0,extra:0};CLEANED={};
 if(all.meta){S.name=all.meta.name||'';S.title=all.meta.title||'';S.extra=all.meta.extra|0;S.city=all.meta.city||'';S.school=all.meta.school||'';S.zip=all.meta.zip||'';S.last=all.meta.last||'';S.age=all.meta.age||'';S.state=all.meta.state||'';S.country=all.meta.country||'';S.fav=all.meta.fav||''}rebuild();if(all.kdp)S.kdp=all.kdp;S.mv={};S.rec={};ANIM=all.anim&&all.anim.video?all.anim:null;Object.keys(all).forEach(k=>{if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];if(k.startsWith('page:')&&['x1','x2'].concat(CH).includes(k.slice(5)))S.pages[k.slice(5)]=all[k]});render(false);
   // one-time cleanup of pages saved before the "perfect page" cleanup existed
   const done=all.cleaned||{};CLEANED=done;const todo=Object.keys(S.pages).filter(k=>done[k]!==2&&!['fc','bc'].includes(k));
@@ -1629,12 +1637,12 @@ function sampleCard(g,t,W,H){const a=Math.min(1,t/.6);g.save();g.globalAlpha=a*.
   g.fillStyle='#DCE4FF';g.font='34px "Baloo 2",Arial,sans-serif';const tt=titleText();g.fillText(tt.length>34?tt.slice(0,32)+'…':tt,W/2,H*.38+230);g.restore()}
 /* ========== Version 4: three steps — Paper Book, Audio Book, Animation ========== */
 let AB=null; // the audiobook made on this screen: {blob,url,drive}
-function stepHead(n,title,sub){return `<div style="text-align:center"><p class="steptag">Step ${n} of 3</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(title)}</h1><p style="color:var(--sky);margin:6px 0 0">${sub}</p></div>`}
+function stepHead(n,title,sub){return `<div style="text-align:center"><p class="steptag">Step ${n} of 4</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(title)}</h1><p style="color:var(--sky);margin:6px 0 0">${sub}</p></div>`}
 function coverThumb(){const k=recPages()[0];return k&&S.pages[k]?`<div class="stepcover"><img src="${S.pages[k]}" alt="Front cover of ${esc(titleText())}"></div>`:''}
 function audio(){
   const P=recPages(),n=recCount();
   return header('Audio Book')+`<div class="stack" style="align-items:center">
-  ${stepHead(2,'Audio Book',`Read each page of <b>${esc(titleText())}</b> out loud.`)}
+  ${stepHead(3,'Audio Book',`Read each page of <b>${esc(titleText())}</b> out loud.`)}
   ${coverThumb()}
   <div class="paper stack" style="gap:10px;width:100%">
     <p style="margin:0;font-weight:700">${n} of ${P.length} pages read</p>
@@ -1658,7 +1666,7 @@ function abLine(st){if(!st)return 'Publishing sends the full audiobook to Tiny S
 function anim(){
   const n=mvCount(),r=recCount();
   return header('Animation')+`<div class="stack" style="align-items:center">
-  ${stepHead(3,'Animation',`Make the characters in <b>${esc(titleText())}</b> move.`)}
+  ${stepHead(4,'Animation',`Make the characters in <b>${esc(titleText())}</b> move.`)}
   ${coverThumb()}
   <div class="paper stack" style="gap:10px;width:100%">
     <p style="margin:0;font-weight:700">1. Choose the moving characters</p>
@@ -1667,7 +1675,7 @@ function anim(){
   </div>
   <div class="paper stack" style="gap:10px;width:100%">
     <p style="margin:0;font-weight:700">2. Make the animation book</p>
-    <p class="sub" style="margin:0">${r?`Uses your voice from the Audio Book (${r} page${r==1?'':'s'} read).`:'Tip: read your book aloud in Step 2 first, so the animation book has your voice.'}</p>
+    <p class="sub" style="margin:0">${r?`Uses your voice from the Audio Book (${r} page${r==1?'':'s'} read).`:'Tip: read your book aloud in Step 3 first, so the animation book has your voice.'}</p>
     <button class="btn btn-gold" data-act="animmake" ${count()?'':'disabled'}>${I('film')} Make my animation book</button>
     ${ANIM&&ANIM.video?`<button class="btn btn-white" data-act="animwatch">${I('play')} Watch my animation book</button>
     <button class="btn btn-white" data-act="animsavebook" style="white-space:nowrap">${I('download')} Save animation book to my device</button>
@@ -1715,6 +1723,41 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(act=='absave'&&AB&&AB.blob)saveBlob(AB.blob,`${fileBase()} - audiobook.wav`);
   if(act=='absend')sendAudiobook();
   if(act=='recdone'){closeRec();if(S.screen!='audio')go('audio')}});
+
+/* ========== "About me" at the end: shown the first time a child publishes or saves ========== */
+const FAVS=[['🎨','Drawing'],['🐶','Animals'],['⚽','Sports'],['🎵','Music'],['📚','Reading'],['🎮','Games'],['🚀','Space'],['💃','Dancing'],['🍕','Food'],['🦖','Dinosaurs'],['🌳','Nature'],['🧸','Toys']];
+let ABOUT=null;
+function aboutMe(then){ABOUT={then,first:S.name||'',last:S.last||'',title:S.title||'',age:S.age||'',fav:S.fav||'',town:S.city||'',school:S.school||''};drawAbout()}
+function drawAbout(){let el=layer.querySelector('.aboutsheet');if(!el){el=document.createElement('div');el.className='scan aboutsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','About me');layer.appendChild(el);document.body.style.overflow='hidden'}
+  const A=ABOUT,ch=(grp,val,label,cur)=>`<button type="button" data-about="${grp}" data-v="${esc(val)}" aria-pressed="${String(cur)===String(val)}">${label}</button>`;
+  const towns=[...TOWNS,'Other'],schools=A.town&&A.town!=='Other'?[...(SCHOOLS[A.town]||[]),'Other']:A.town?['Other']:[];
+  el.innerHTML=`<div class="scan-head"><div style="flex:1"><span class="label" style="color:var(--muted)">Almost done!</span><h2>About me</h2></div><button class="closebtn" data-act="aboutclose" aria-label="Close">${I('x')}</button></div>
+  <div class="about">
+    <div class="two2"><div><h3><label for="abF">First name</label></h3><input id="abF" maxlength="20" autocomplete="off" value="${esc(A.first)}"></div><div><h3><label for="abL">Last name</label></h3><input id="abL" maxlength="30" autocomplete="off" value="${esc(A.last)}"></div></div>
+    <div><h3><label for="abT">Book title</label></h3><input id="abT" maxlength="80" autocomplete="off" value="${esc(A.title)}" placeholder="My Book"></div>
+    <div><h3>How old am I?</h3><div class="chips age" role="group" aria-label="Age">${[5,6,7,8,9,10,11,12].map(n=>ch('age',n,n,A.age)).join('')}</div></div>
+    <div><h3>My favourite thing</h3><div class="chips" role="group" aria-label="Favourite thing">${FAVS.map(([e,t])=>ch('fav',t,`<span aria-hidden="true">${e}</span>${t}`,A.fav)).join('')}</div></div>
+    <div><h3>My town</h3><div class="chips" role="group" aria-label="Town">${towns.map(t=>ch('town',t,esc(t),A.town)).join('')}</div></div>
+    ${schools.length?`<div><h3>My school</h3><div class="chips" role="group" aria-label="School">${schools.map(t=>ch('school',t,esc(t),A.school)).join('')}</div></div>`:''}
+    <button class="btn btn-gold" data-act="aboutdone">${I('check')} Done</button>
+  </div>`}
+function aboutKeepTyping(){const g=id=>(document.getElementById(id)||{}).value;if(!ABOUT)return;ABOUT.first=g('abF')??ABOUT.first;ABOUT.last=g('abL')??ABOUT.last;ABOUT.title=g('abT')??ABOUT.title}
+function closeAbout(){const el=layer.querySelector('.aboutsheet');if(el)el.remove();document.body.style.overflow='';ABOUT=null}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-about]');if(c&&ABOUT){aboutKeepTyping();const g=c.dataset.about,v=c.dataset.v;
+    if(g==='age')ABOUT.age=v;if(g==='fav')ABOUT.fav=v;if(g==='school')ABOUT.school=v;if(g==='town'&&ABOUT.town!==v){ABOUT.town=v;ABOUT.school=SCHOOLS[v]&&SCHOOLS[v].length===1?SCHOOLS[v][0]:''}
+    const y=layer.querySelector('.aboutsheet .about')?.scrollTop||0;drawAbout();const ab=layer.querySelector('.aboutsheet .about');if(ab)ab.scrollTop=y;return}
+  const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
+  if(act==='aboutclose'){closeAbout();return}
+  if(act==='aboutdone'){aboutKeepTyping();const A=ABOUT,f=(A.first||'').trim(),l=(A.last||'').trim();
+    const miss=!f?['first name','abF']:!l?['last name','abL']:!A.age?['age']:!A.fav?['favourite thing']:!A.town?['town']:!A.school?['school']:null;
+    if(miss){toast((miss[1]?'Please type your ':'Please choose your ')+miss[0]);if(miss[1])document.getElementById(miss[1])?.focus();return}
+    S.name=f.split(/\s+/)[0].slice(0,20);S.last=l.slice(0,30);S.age=String(A.age);S.title=(A.title||'').trim().slice(0,80)||S.title||'';S.fav=A.fav;S.city=A.town;S.school=A.school;S.state='MA';S.country='USA';
+    S.kdp=S.kdp||{};const full=(S.name+' '+S.last).trim();if(!S.kdp.author||S.kdp.author==S.kdp._autoAuthor){S.kdp.author=full;S.kdp._autoAuthor=full}S.kdp.age=S.age;put('kdp',S.kdp);
+    saveMeta();saveBookEntry();put('@cur',BID);const then=A.then;closeAbout();render(false);
+    if(then){const b=document.querySelector(`[data-act="${then}"]`);if(b&&!b.disabled)b.click()}}},false);
+/* publishing and saving need the author's name: ask "About me" first, once */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||S.name)return;const act=a.dataset.act;
+  if(['publish','pdf','absend','absave','animmake','animresend','kdp'].includes(act)){e.preventDefault();e.stopImmediatePropagation();aboutMe(act)}},true);
 
 })();
 </script>

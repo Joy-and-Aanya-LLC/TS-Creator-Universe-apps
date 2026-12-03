@@ -50,7 +50,17 @@ rep('<title>Tiny Star Book Scanner</title>','<title>Tiny Star Creator Studio v4<
 rep("const P={home:",
  "const P={mic:'<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>',play:'<path d=\"M7 5l12 7-12 7z\"/>',film:'<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4\"/>',home:")
 # CSS
-css='''.mvpage{flex:none;width:min(100%,46vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+css='''.about{display:flex;flex-direction:column;gap:14px;max-width:520px;width:100%;margin:0 auto;overflow-y:auto;padding:4px 2px 18px}
+.about h3{margin:0 0 6px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:3px solid transparent;border-radius:16px;background:#fff;color:#1b2559;font:inherit;font-weight:800;font-size:16px;padding:8px 12px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.2);display:inline-flex;align-items:center;gap:6px}
+.chips button span{font-size:24px;line-height:1}
+.chips.age button{width:52px;justify-content:center;font-size:20px}
+.chips button[aria-pressed=true]{border-color:var(--gold);background:#fff6d6}
+.chips button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.about input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid #c9cde3}
+.about .two2{display:flex;gap:8px}.about .two2>div{flex:1;min-width:0}
+.mvpage{flex:none;width:min(100%,46vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .mvpage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 .mvchars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .steptag{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
@@ -123,7 +133,7 @@ rep('''  <p class="note">Tiny Star adds the copyright page and ${BOOK.includes('
 rep("Object.keys(all).forEach(k=>{if(k.startsWith('page:')&&",
     "S.rec={};ANIM=all.anim&&all.anim.video?all.anim:null;Object.keys(all).forEach(k=>{if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('page:')&&")
 rep("S={screen:'home',name:'',title:'',pages:{},bp:0,extra:0};CLEANED={};rebuild();render();",
-    "S={screen:'home',name:'',title:'',pages:{},bp:0,extra:0,rec:{}};ANIM=null;CLEANED={};rebuild();render();")
+    "S={screen:'map',name:'',title:'',pages:{},bp:0,extra:0,rec:{}};ANIM=null;CLEANED={};rebuild();render();")
 
 rep("""    <p class="sub">${I('lock')} The app shows only the first name. The full name goes on the book and the publishing sheet.</p>""","")
 rep("['farm','Young author'],['penguin','Young author'],['girls','Young author']]","['farm','Classroom Chao'],['penguin','Sonya and Gigi'],['girls','The Little Girl in The Big Rock Scramble']]")
@@ -136,11 +146,15 @@ s=s[:j]+'\n'+mod+s[j:]
 rep("S.rec={};ANIM=all.anim","S.mv={};S.rec={};ANIM=all.anim")
 rep("if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];","if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];")
 rep("pages:{},bp:0,extra:0,rec:{}};ANIM=null;","pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;")
+rep("function applyBook(all){S={screen:'home',","function applyBook(all){S={screen:'map',")
+rep("toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`","toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Next: Paper Book.`")
+rep("setTimeout(()=>document.getElementById('nm')?.focus(),50)}","}")
+rep("if(act=='edit'){S.editing=true;","if(act=='edit'){aboutMe(null);return;S.editing=true;")
 # three steps: Paper Book, Audio Book, Animation
-rep("const NAV=[['home','Welcome','home'],['map','My Book','map'],['read','Publish','upload']];","const NAV=[['home','Welcome','home'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];")
+rep("const NAV=[['home','Welcome','home'],['map','My Book','map'],['read','Publish','upload']];","const NAV=[['map','Scan','scan'],['read','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];")
 rep(".tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))",".tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))")
-rep("({home,map,read,books})[S.screen]()","({home,map,read,books,audio,anim})[S.screen]()")
-rep("""${S.screen==n[0]?'aria-current="page"':''}""","""${(S.screen==='read'?'map':S.screen)==n[0]?'aria-current="page"':''}""")
+rep("({home,map,read,books})[S.screen]()","({home:()=>S.name?home():map(),map,read,books,audio,anim})[S.screen]()")
+rep("""${S.screen==n[0]?'aria-current="page"':''}""","""${(S.screen==='home'?'map':S.screen)==n[0]?'aria-current="page"':''}""")
 rep("return header('Publish')+","return header('Paper Book')+")
 # extra pages: up to 5, added right before the author page
 rep("NAME.x1='Extra page 1';NAME.x2='Extra page 2';","NAME.x1='Extra page 1';NAME.x2='Extra page 2';NAME.x3='Extra page 3';NAME.x4='Extra page 4';NAME.x5='Extra page 5';")
@@ -153,18 +167,16 @@ rep("""    <span class="cap">The end</span>${ORDER.slice(12).map(spread).join(''
     <p class="note" style="color:var(--ink-soft)">Extra pages go after the story, before the author page.</p>""",
 """    <span class="cap">The end</span><div class="xrow"><div class="row" style="justify-content:center;gap:8px">${EXTRA.length<5?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} Add a page before the author page</button>`:''}${EXTRA.length?`<button class="btn btn-sm" style="color:#b3261e" data-act="delx">Remove ${NAME[EXTRA[EXTRA.length-1]].toLowerCase()}</button>`:''}</div><p class="note" style="color:var(--ink-soft);margin:6px 0 0">${EXTRA.length} of 5 extra pages${EXTRA.length>=5?' (the most a book can have)':' · new pages go before the author page'}</p></div>${ORDER.slice(12).map(spread).join('')}""")
 # Paper Book step = the book map, with Publish right there
-rep("""  return header('My Book')+`<div class="paper stack"><div><h2>${esc(titleText())}</h2>""","""  return header('Paper Book')+`<p class="steptag" style="text-align:center">Step 1 of 3 · Paper Book</p><div class="paper stack"><div><h2>${esc(titleText())}</h2>""")
+rep("""  return header('My Book')+`<div class="paper stack"><div><h2>${esc(titleText())}</h2>""","""  return header('Scan')+`<p class="steptag" style="text-align:center">Step 1 of 4 · Scan</p><div class="paper stack"><div><h2>${esc(titleText())}</h2>""")
 rep("""    <div class="legend"><span><i class="sw" style="background:var(--green)"></i>Scanned</span><span><i class="sw" style="border:3px solid var(--green)"></i>Next</span><span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span><span><i class="sw" style="background:var(--grey-page)"></i>Added by Tiny Star</span></div>
   </div></div>`}""","""    <div class="legend"><span><i class="sw" style="background:var(--green)"></i>Scanned</span><span><i class="sw" style="border:3px solid var(--green)"></i>Next</span><span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span><span><i class="sw" style="background:var(--grey-page)"></i>Added by Tiny Star</span></div>
   </div></div>
   <div class="paper stack" style="gap:10px;margin-top:16px">
     <p style="margin:0;font-weight:700">${count()} of ${CH.length} pages scanned</p>
-    <button class="btn btn-gold" data-act="publish" ${count()?'':'disabled'}>${I('upload')} Publish my paper book</button>
-    <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="read" ${count()?'':'disabled'}>${I('book')} See my book</button>${DL?`<button class="btn btn-white btn-sm" style="flex:1" data-act="pdf" ${count()?'':'disabled'}>${I('download')} Save PDF</button>`:''}</div>
   </div>
-  <button class="btn btn-white" data-go="audio" style="margin:16px auto 0;display:flex">Next: Audio Book ${I('right')}</button>`}""")
+  <button class="btn btn-gold" data-go="read" style="margin:16px auto 0;display:flex" ${count()?'':'disabled'}>Next: Paper Book ${I('right')}</button>`}""")
 
-rep('''<div style="text-align:center"><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''','''<div style="text-align:center"><p class="steptag">Step 1 of 3 · Paper Book</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''')
+rep('''<div style="text-align:center"><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''','''<div style="text-align:center"><p class="steptag">Step 2 of 4 · Paper Book</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1>''')
 rep("${I('book')} Read and publish my book","${I('upload')} Publish my paper book")
 s=s.replace("S.screen=='read'","/^(read|audio|anim)$/.test(S.screen)")
 open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
