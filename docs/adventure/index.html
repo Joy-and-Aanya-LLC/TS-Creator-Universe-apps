@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Author Adventure · Tiny Star</title>
+<meta name="description" content="Tiny Star Creator Studio: 11 missions and 58 stickers on the Young Author adventure map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2A7A;--red:#E8342E;--gold:#FFC530;--gold-d:#E39A00;--cream:#FFF6E0;--line:#F3C766;--green:#2BA84A;--purple:#6B3FD4}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#FFFDF6;color:var(--navy);font-family:"Baloo 2",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom));background:#fff;min-height:100vh;box-shadow:0 0 40px rgba(240,180,60,.18)}
+.head{position:relative}
+.head img{width:100%;display:block}
+.homebtn{position:absolute;left:2.5%;top:2%;width:11%;aspect-ratio:1;border-radius:22%}
+.homebtn:focus-visible,.island:focus-visible,.btn:focus-visible,.nav a:focus-visible,.nav button:focus-visible,.album:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+
+/* progress panel */
+.panel{margin:-4px 12px 6px;border:3px solid var(--line);border-radius:22px;background:var(--cream);display:flex;align-items:center;gap:8px;padding:6px 10px 8px 4px;box-shadow:0 3px 0 #F0C25A}
+.album{flex:0 0 26%;border:0;background:none;padding:0;cursor:pointer}
+.album img{width:100%;display:block}
+.pinfo{flex:1;min-width:0;text-align:center}
+.pinfo .big{margin:0;font-weight:800;font-size:clamp(17px,5vw,23px);line-height:1.1}
+.pinfo .big b{color:var(--red)}
+.pinfo .done{display:inline-block;margin:4px 0;background:#FFEFC2;border-radius:999px;padding:0 14px;font-weight:800;font-size:15px}
+.stars{display:flex;justify-content:center;gap:1px;background:#FFF;border:2px solid var(--line);border-radius:999px;padding:3px 6px}
+.stars i{width:8.4%;aspect-ratio:1;background:url(art/star.webp) center/contain no-repeat;filter:grayscale(1) opacity(.28)}
+.stars i.on{filter:none}
+.who{margin:2px 12px 0;text-align:center;font-size:14px;font-weight:700;color:#6b7280}
+.who button{border:0;background:none;color:var(--purple);font-weight:800;text-decoration:underline;cursor:pointer;padding:4px}
+
+/* map */
+.map{position:relative;margin:4px 0 0}
+.map>img{width:100%;display:block}
+.island{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:40%}
+.pill{position:absolute;transform:translate(-50%,-50%);width:17.5%;height:3.5%;border-radius:999px;background:linear-gradient(#FFF7DD,#FFE7A6);border:2px solid #E4A93B;display:flex;align-items:center;justify-content:center;gap:3px;font-weight:800;font-size:clamp(12px,3.6vw,17px);white-space:nowrap;pointer-events:none;box-shadow:0 2px 0 #C98C1E}
+.pill img{height:72%}
+.pill.full{background:linear-gradient(#E9FBE9,#C7F0C9);border-color:#2BA84A;box-shadow:0 2px 0 #1F7A35}
+.badge{position:absolute;transform:translate(-50%,-50%);width:8.6%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(17px,5vw,25px);pointer-events:none;background:#fff;border:3px solid #F1C24F;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.badge.lock{background:#FFE9A8}
+.badge.ok{background:var(--green);border-color:#fff;color:#fff;font-weight:900}
+.ring{position:absolute;border-radius:50%;pointer-events:none;border:4px solid var(--purple);box-shadow:0 0 0 6px rgba(255,197,48,.55),0 0 24px 8px rgba(255,197,48,.7)}
+.go{position:absolute;z-index:3;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:999px;background:linear-gradient(#FF7A3D,#E8342E);color:#fff;font-weight:800;font-size:clamp(12px,3.4vw,17px);padding:2px 10px 0;box-shadow:0 3px 0 #A3201B;cursor:pointer;white-space:nowrap}
+.yay-banner{position:absolute;left:64%;top:4%;width:20%;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.ring{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,197,48,.35),0 0 34px 12px rgba(255,197,48,.8)}}
+ .go{animation:nudge 1.4s ease-in-out infinite}@keyframes nudge{50%{transform:translate(-50%,-50%) scale(1.08)}}}
+
+/* bottom nav */
+.nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#FFF8E7;border:3px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav a,.nav button{display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;text-decoration:none;color:var(--navy);font-weight:800;font-size:14px;padding:4px 0 2px;border-radius:16px;cursor:pointer}
+.nav img{height:34px}
+.nav .on{background:linear-gradient(#FFD45C,#FFB21E);box-shadow:0 3px 0 #D98A00}
+
+/* sheets */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(27,42,122,.45)}
+.card{width:min(480px,100%);max-height:92vh;overflow:auto;background:var(--cream);border-radius:28px 28px 0 0;border:4px solid var(--c,#F3C766);border-bottom:0;padding:0 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.ctop{position:sticky;top:0;z-index:2;margin:0 -16px 10px;padding:14px 16px 12px;background:var(--c,#F3C766);color:#fff;display:flex;align-items:center;gap:10px;border-radius:22px 22px 0 0}
+.ctop .num{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--red);font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.ctop h2{margin:0;font-size:24px;line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.ctop .x{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.3);color:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.about{margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.3}
+.steps{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.st{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #F3E2B8;border-radius:18px;padding:8px 10px}
+.st.isdone{border-color:#9AD9A6;background:#F2FCF3}
+.chk{flex:none;width:40px;height:40px;border-radius:12px;border:3px solid #E4A93B;background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;cursor:pointer}
+.chk[aria-checked=true]{background:var(--green);border-color:var(--green)}
+.chk.wait{background:#FFE9A8;border-color:#E4A93B;color:var(--navy);font-size:20px}
+.st .tx{flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.2}
+.tag{display:inline-block;margin-top:2px;font-size:13px;font-weight:800;color:#9A5B00;background:#FFEFC2;border-radius:999px;padding:0 8px}
+.tag.wait{background:#FFE0E0;color:#B42318}
+.ctr{flex:none;display:flex;align-items:center;gap:4px}
+.ctr button{width:38px;height:38px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:24px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 3px 0 #43249A}
+.ctr button:disabled{opacity:.3;cursor:default}
+.ctr output{min-width:58px;text-align:center;font-weight:900;font-size:18px;background:#F3EEFF;border-radius:999px;padding:2px 6px}
+.ctr output b{color:var(--purple)}
+.reward{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;margin:4px 0 12px}
+.reward i{width:30px;height:30px;background:url(art/star.webp) center/contain no-repeat;filter:grayscale(1) opacity(.3)}
+.reward i.on{filter:none}
+.reward i.new{filter:none;animation:pop .5s ease-out both}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.reward span{width:100%;text-align:center;font-weight:800;font-size:17px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:999px;padding:12px 16px 10px;font-weight:800;font-size:20px;cursor:pointer;margin-top:8px}
+.btn.gold{background:linear-gradient(#FFD45C,#FFB21E);color:var(--navy);box-shadow:0 4px 0 #D98A00}
+.btn.red{background:linear-gradient(#FF7A3D,#E8342E);color:#fff;box-shadow:0 4px 0 #A3201B}
+.btn.white{background:#fff;color:var(--navy);border:3px solid #F3E2B8;box-shadow:0 3px 0 #E8D3A0}
+.btn.small{font-size:16px;padding:8px 14px 6px}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:14px;font-weight:600;color:#6b7280;text-align:center;margin:8px 0 0}
+.lockmsg{background:#FFE9A8;border-radius:16px;padding:10px 12px;font-weight:700;margin:0 0 10px}
+
+/* album */
+.arow{background:#fff;border:3px solid #F3E2B8;border-radius:18px;padding:8px 10px;margin-bottom:8px}
+.arow h3{margin:0 0 4px;font-size:17px;display:flex;gap:6px;align-items:center}
+.arow h3 small{margin-left:auto;font-size:15px;color:var(--purple)}
+.slots{display:flex;flex-wrap:wrap;gap:3px}
+.slots i{width:28px;height:28px;border-radius:50%;background:#F4F1E8;border:2px dashed #D8CBA6}
+.slots i.on{border:0;background:url(art/star.webp) center/contain no-repeat}
+.slots i.wait{border-color:#E4A93B;background:#FFF3C8}
+.next{background:#F3EEFF;border:3px solid #CDBBF5;border-radius:18px;padding:10px 12px;margin-bottom:10px;font-weight:700}
+
+/* account */
+.fld{display:block;margin:8px 0 0;font-weight:700}
+.fld input{display:block;width:100%;margin-top:4px;font:inherit;font-size:18px;padding:10px 12px;border-radius:14px;border:2px solid #E4CF97;background:#fff}
+.tabs{display:flex;gap:6px;margin:4px 0 6px}
+.tabs button{flex:1;border:3px solid #F3E2B8;background:#fff;border-radius:999px;padding:6px;font-weight:800;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold-d)}
+.kid{display:flex;align-items:center;gap:10px;width:100%;border:3px solid #F3E2B8;background:#fff;border-radius:18px;padding:10px 12px;margin-top:8px;font-weight:800;font-size:19px;cursor:pointer;text-align:left}
+.kid span{width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+.kid[aria-current=true]{border-color:var(--green);background:#F2FCF3}
+.ages{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ages button{width:46px;height:42px;border-radius:12px;border:3px solid #F3E2B8;background:#fff;font-weight:800;font-size:18px;cursor:pointer}
+.ages button[aria-pressed=true]{background:var(--gold);border-color:var(--gold-d)}
+.err{color:#B42318;font-weight:700;margin:6px 0 0}
+
+/* celebration */
+.yay{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
+.yay.out{opacity:0}
+.yay p{position:relative;z-index:2;margin:0;padding:0 12px;text-align:center;font:800 clamp(34px,10vw,58px)/1.05 "Baloo 2",sans-serif;color:#FF7A1A;-webkit-text-stroke:2px #fff;paint-order:stroke;text-shadow:0 5px 0 var(--purple),0 0 30px rgba(255,216,74,.9);animation:yp .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes yp{0%{transform:scale(.2) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
+.yay img{position:absolute;top:-80px;animation:yf linear both}
+@keyframes yf{0%{transform:translate(0,0) rotate(var(--r)) scale(.6);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),110vh) rotate(calc(var(--r) * -4)) scale(1)}}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:95;background:var(--navy);color:#fff;font-weight:700;border-radius:999px;padding:8px 18px;max-width:90vw;text-align:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.yay img{display:none}.yay p{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="head"><img src="art/header.webp" alt="Tiny Star Creator Studio: My Author Adventure"><a class="homebtn" href="../new-website/index.html" aria-label="Tiny Star home"></a></header>
+  <section class="panel" aria-label="My progress">
+    <button class="album" id="albumBtn" aria-label="Open my Sticker Album"><img src="art/album.webp" alt=""></button>
+    <div class="pinfo">
+      <p class="big" id="totals"></p>
+      <span class="done" id="doneTxt"></span>
+      <div class="stars" id="stars" aria-hidden="true"></div>
+    </div>
+  </section>
+  <p class="who" id="who"></p>
+  <main class="map" id="map"><img src="art/map.webp" alt="Adventure road with 11 mission islands, from Start to My Next Book"></main>
+</div>
+<nav class="nav" aria-label="Creator Studio">
+  <button class="on" id="navMap"><img src="art/nav-adventure.webp" alt="">Adventure</button>
+  <a href="../creator-studio-v4/"><img src="art/nav-books.webp" alt="">My Books</a>
+  <button id="navAlbum"><img src="art/nav-stickers.webp" alt="">Stickers</button>
+  <button id="navMe"><img src="art/nav-profile.webp" alt="">Profile</button>
+</nav>
+<div id="layer"></div>
+
+<script src="missions.js"></script>
+<script src="../passport/config.js"></script>
+<script>
+(()=>{
+const M=window.MISSIONS,SP=window.SPOTS,CFG=window.TS_CONFIG||{};
+const MW=887,MH=1162;
+/* Unlock rule: 'started' = an island opens once the island before it has at least one sticker;
+   'complete' = only when the island before it is finished. */
+const UNLOCK='started';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id),layer=$('layer');
+const total=m=>m.steps.reduce((a,s)=>a+(s.n||1),0);
+const ALL=M.reduce((a,m)=>a+total(m),0);
+
+/* ---------- progress: one row per sticker. key "mission.step.unit" → 'done' | 'pending' ---------- */
+let P=new Map();
+const key=(m,s,u)=>`${m}.${s}.${u}`;
+const cnt=(m,s,st)=>{let c=0;const n=M[m-1].steps[s].n||1;for(let u=1;u<=n;u++){const v=P.get(key(m,s,u));if(v&&(!st||v===st))c++}return c};
+const earned=m=>M[m-1].steps.reduce((a,_,s)=>a+cnt(m,s,'done'),0);
+const pending=m=>M[m-1].steps.reduce((a,_,s)=>a+cnt(m,s,'pending'),0);
+const complete=m=>earned(m)===total(M[m-1]);
+const unlocked=m=>m===1||(UNLOCK==='complete'?complete(m-1):earned(m-1)+pending(m-1)>0||complete(m-1));
+const current=()=>{for(const m of M)if(unlocked(m.n)&&!complete(m.n))return m.n;return 0};
+
+/* ---------- saving: this device, or the child's account in Supabase ---------- */
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let SESSION=LS.get('tsAdv.session'),KID=LS.get('tsAdv.kid');
+const cloud=()=>!!(SESSION&&KID&&CFG.supabaseUrl);
+const cacheKey=()=>cloud()?'tsAdv.kid.'+KID.id:'tsAdv.guest';
+function saveCache(){LS.set(cacheKey(),[...P])}
+async function api(path,opt={}){
+  await freshToken();
+  const r=await fetch(CFG.supabaseUrl+path,{...opt,headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+(SESSION?SESSION.access_token:CFG.supabaseAnonKey),'Content-Type':'application/json',...(opt.headers||{})}});
+  if(r.status===401){SESSION=null;LS.del('tsAdv.session');throw new Error('Please sign in again.')}
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||('Could not save ('+r.status+')'))}
+  return r.status===204?null:r.json().catch(()=>null)}
+async function auth(path,body){const r=await fetch(CFG.supabaseUrl+'/auth/v1/'+path,{method:'POST',headers:{apikey:CFG.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||'Sign-in failed');return j}
+function keepSession(j){SESSION={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000,user:{id:j.user.id,email:j.user.email}};LS.set('tsAdv.session',SESSION)}
+async function freshToken(){if(SESSION&&SESSION.expires_at<Date.now()+60000){try{keepSession(await auth('token?grant_type=refresh_token',{refresh_token:SESSION.refresh_token}))}catch(e){SESSION=null;LS.del('tsAdv.session')}}}
+async function loadProgress(){
+  P=new Map(LS.get(cacheKey())||[]);
+  if(!cloud())return;
+  try{const rows=await api(`/rest/v1/mission_progress?child_id=eq.${KID.id}&select=mission,step,unit,status`);
+    P=new Map(rows.map(r=>[key(r.mission,r.step,r.unit),r.status]));saveCache()}
+  catch(e){toast('Showing saved stickers on this device. '+e.message)}}
+async function addRows(rows){ // rows: [m,s,u,status]
+  if(cloud())await api('/rest/v1/mission_progress',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify(rows.map(([m,s,u,st])=>({child_id:KID.id,mission:m,step:s,unit:u,status:st})))});
+  rows.forEach(([m,s,u,st])=>{if(!P.has(key(m,s,u)))P.set(key(m,s,u),st)});saveCache()}
+async function removeRows(m,s,units){
+  if(cloud())await api(`/rest/v1/mission_progress?child_id=eq.${KID.id}&mission=eq.${m}&step=eq.${s}&unit=in.(${units.join(',')})`,{method:'DELETE',headers:{Prefer:'return=minimal'}});
+  units.forEach(u=>P.delete(key(m,s,u)));saveCache()}
+async function confirmPending(m){
+  if(cloud())await api(`/rest/v1/mission_progress?child_id=eq.${KID.id}&mission=eq.${m}&status=eq.pending`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'done'})});
+  for(const [k,v] of P)if(v==='pending'&&k.startsWith(m+'.'))P.set(k,'done');saveCache()}
+
+/* ---------- map ---------- */
+const pct=(v,of)=>(v/of*100).toFixed(2)+'%';
+function drawMap(){
+  const map=$('map');map.querySelectorAll('.dyn').forEach(e=>e.remove());
+  const cur=current();let h='';
+  for(const m of M){const s=SP[m.n],e=earned(m.n),t=total(m),open=unlocked(m.n),done=e===t;
+    const [x0,y0,x1,y1]=s.tap;
+    if(m.n===cur){const cx=(x0+x1)/2,cy=(y0+y1)/2+22,w=(x1-x0)+20,hh=(y1-y0)-10;h+=`<div class="dyn ring" style="left:${pct(cx-w/2,MW)};top:${pct(cy-hh/2,MH)};width:${pct(w,MW)};height:${pct(hh,MH)}"></div>`}
+    h+=`<button class="dyn island" style="left:${pct(x0,MW)};top:${pct(y0,MH)};width:${pct(x1-x0,MW)};height:${pct(y1-y0,MH)}" data-m="${m.n}" aria-label="Mission ${m.n}: ${esc(m.title)}. ${open?`${e} of ${t} stickers`:'Locked'}${done?'. Complete!':''}"></button>`;
+    h+=`<div class="dyn pill${done?' full':''}" style="left:${pct(s.pill[0],MW)};top:${pct(s.pill[1],MH)}"><img src="art/star.webp" alt="">${e}/${t}</div>`;
+    h+=`<div class="dyn badge${open?'':' lock'}${done?' ok':''}" style="left:${pct(s.badge[0],MW)};top:${pct(s.badge[1],MH)}">${done?'✓':open?(pending(m.n)?'⏳':'⭐'):'🔒'}</div>`;
+    if(m.n===cur){const right=(x0+x1)/2>443,cx=m.n===11?690:right?778:100,cy=m.n===11?120:(y0+y1)/2+18;h+=`<button class="dyn go" data-m="${m.n}" style="left:${pct(cx,MW)};top:${pct(cy,MH)}">Continue ›</button>`}}
+  if(M.every(m=>complete(m.n)))h+=`<img class="dyn yay-banner" src="art/you-did-it.webp" alt="You did it!">`;
+  map.insertAdjacentHTML('beforeend',h);
+  const md=M.filter(m=>complete(m.n)).length,st=M.reduce((a,m)=>a+earned(m.n),0);
+  $('totals').innerHTML=`Missions <b>${md}</b>/11 · Stickers <b>${st}</b>/${ALL}`;
+  $('doneTxt').textContent=`${md} / 11 completed`;
+  $('stars').innerHTML=M.map(m=>`<i class="${complete(m.n)?'on':''}"></i>`).join('');
+  $('who').innerHTML=cloud()?`Saving for <b>${esc(KID.first_name)}</b> · <button id="whoBtn">switch</button>`:`Saved on this device · <button id="whoBtn">Save to my account</button>`;
+  $('whoBtn').onclick=openMe;
+}
+$('map').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)openMission(+b.dataset.m)});
+
+/* ---------- sheets ---------- */
+let lastFocus=null;
+function sheet(html,color){lastFocus=document.activeElement;layer.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="card" style="--c:${color||'#F3C766'}">${html}</div></div>`;
+  document.body.style.overflow='hidden';const s=layer.querySelector('.sheet');s.addEventListener('click',e=>{if(e.target===s)closeSheet()});
+  setTimeout(()=>layer.querySelector('.x')?.focus(),30)}
+function closeSheet(){layer.innerHTML='';document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus();setNav('map')}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.innerHTML)closeSheet()});
+const top=(n,title,color)=>`<div class="ctop">${n?`<span class="num">${n}</span>`:''}<h2>${title}</h2><button class="x" aria-label="Close">✕</button></div>`;
+layer.addEventListener('click',e=>{if(e.target.closest('.x'))closeSheet()});
+
+/* ---------- mission card ---------- */
+let D=null; // draft counts for the open mission
+function openMission(n){const m=M[n-1];setNav('map');
+  if(!unlocked(n)){sheet(top(n,esc(m.title))+`<p class="about">${esc(m.about)}</p><p class="lockmsg">🔒 Start Mission ${n-1}: ${esc(M[n-2].title)} first. Then this island opens!</p>`+stepsList(m,true)+rewardRow(m)+`<button class="btn gold" data-open="${n-1}">Go to Mission ${n-1}</button>`,m.color);
+    layer.querySelector('[data-open]').onclick=()=>openMission(n-1);return}
+  D=m.steps.map((s,i)=>cnt(n,i));drawCard(n)}
+function stepsList(m,ro){return `<ul class="steps">${m.steps.map((s,i)=>{const n=s.n||1,have=D&&!ro?D[i]:0,doneC=cnt(m.n,i,'done'),waitC=cnt(m.n,i,'pending');
+  const tag=`${s.p?'<span class="tag">👪 Grown-up checks</span>':''}${waitC?` <span class="tag wait">⏳ Waiting for a grown-up</span>`:''}`;
+  if(n===1){const on=!!have;return `<li class="st${doneC?' isdone':''}"><button class="chk${waitC&&on?' wait':''}" role="checkbox" aria-checked="${on}" data-s="${i}" ${ro?'disabled':''} aria-label="${esc(s.t)}">${on?(waitC?'⏳':'✓'):''}</button><div class="tx">${esc(s.t)}<br>${tag}</div></li>`}
+  return `<li class="st${doneC===n?' isdone':''}"><div class="tx">${esc(s.t)}<br>${tag}</div><div class="ctr"><button data-dec="${i}" aria-label="One less" ${ro||!have?'disabled':''}>−</button><output aria-live="polite"><b>${have}</b>/${n}</output><button data-inc="${i}" aria-label="One more" ${ro||have>=n?'disabled':''}>+</button></div></li>`}).join('')}</ul>`}
+function rewardRow(m,fresh=0){const t=total(m),e=earned(m.n);return `<div class="reward" aria-label="${e} of ${t} stickers"><span>Stickers ${e}/${t}</span>${Array.from({length:t},(_,i)=>`<i class="${i<e?(i>=e-fresh?'new':'on'):''}"></i>`).join('')}</div>`}
+function changed(n){return D.some((v,i)=>v!==cnt(n,i))}
+function drawCard(n,fresh=0){const m=M[n-1],y=layer.querySelector('.card')?.scrollTop||0;
+  sheet(top(n,esc(m.title))+`<p class="about">${esc(m.about)}</p>`+stepsList(m)+rewardRow(m,fresh)+
+    `<button class="btn red" id="didIt" ${changed(n)?'':'disabled'}>⭐ I Did It!</button>`+
+    (pending(n)?`<button class="btn white small" id="grown">👪 Grown-up check</button>`:'')+
+    `<p class="note">${cloud()?`Saved to ${esc(KID.first_name)}'s account.`:'Saved on this device. Sign in (Profile) to keep stickers on any device.'}</p>`,m.color);
+  const c=layer.querySelector('.card');c.scrollTop=y;
+  c.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;D[i]=D[i]?0:1;drawCard(n)});
+  c.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.inc;D[i]=Math.min(m.steps[i].n||1,D[i]+1);drawCard(n)});
+  c.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dec;D[i]=Math.max(0,D[i]-1);drawCard(n)});
+  $('didIt').onclick=()=>commit(n);
+  if($('grown'))$('grown').onclick=()=>grownUp(n,()=>afterSave(n,0))}
+let busy=false;
+async function commit(n){if(busy)return;const m=M[n-1];busy=true;
+  const before=earned(n),wasDone=complete(n);let takeBack=0;
+  m.steps.forEach((s,i)=>{const c=cnt(n,i);if(D[i]<c)takeBack+=c-D[i]});
+  if(takeBack&&!confirm(`Take back ${takeBack} sticker${takeBack>1?'s':''}?`)){busy=false;return}
+  let askGrown=false;
+  try{for(let i=0;i<m.steps.length;i++){const s=m.steps[i],c=cnt(n,i),want=D[i];
+      if(want>c){const rows=[];for(let u=c+1;u<=want;u++)rows.push([n,i,u,s.p?'pending':'done']);await addRows(rows);if(s.p)askGrown=true}
+      else if(want<c){const us=[];for(let u=c;u>want;u--)us.push(u);await removeRows(n,i,us)}}}
+  catch(e){toast(e.message);busy=false;D=m.steps.map((_,i)=>cnt(n,i));drawCard(n);return}
+  busy=false;
+  if(askGrown)grownUp(n,()=>afterSave(n,before,wasDone),()=>afterSave(n,before,wasDone));else afterSave(n,before,wasDone)}
+function afterSave(n,before,wasDone){const m=M[n-1];D=m.steps.map((_,i)=>cnt(n,i));const gain=Math.max(0,earned(n)-before);drawMap();drawCard(n,gain);
+  if(!wasDone&&complete(n)){celebrate(n===11||M.every(x=>complete(x.n))?'You did it!':'Mission complete!',3000)}
+  else if(gain)toast(`+${gain} sticker${gain>1?'s':''}! ⭐`)}
+/* grown-up check: a simple question a young child can't answer quickly */
+function grownUp(n,ok,later){const a=3+Math.floor(Math.random()*7),b=4+Math.floor(Math.random()*6);
+  const box=document.createElement('div');box.className='sheet';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.style.zIndex=60;
+  box.innerHTML=`<div class="card"><div class="ctop" style="background:var(--purple)"><h2>👪 Grown-up check</h2></div><p class="about">Grown-up: did your young author really do this? To confirm, answer:</p>
+   <label class="fld">What is ${a} × ${b}?<input id="gq" inputmode="numeric" autocomplete="off"></label><p class="err" id="gerr" hidden>Not quite. Try again.</p>
+   <button class="btn gold" id="gok">Confirm the stickers</button><button class="btn white small" id="glater">Not now (wait for a grown-up)</button></div>`;
+  document.body.appendChild(box);setTimeout(()=>box.querySelector('#gq').focus(),30);
+  const done=async()=>{if(+box.querySelector('#gq').value!==a*b){box.querySelector('#gerr').hidden=false;return}
+    try{await confirmPending(n)}catch(e){toast(e.message);return}box.remove();ok&&ok()};
+  box.querySelector('#gok').onclick=done;box.querySelector('#gq').onkeydown=e=>{if(e.key==='Enter')done()};
+  box.querySelector('#glater').onclick=()=>{box.remove();(later||(()=>{}))()}}
+
+/* ---------- sticker album ---------- */
+function openAlbum(){setNav('album');const nx=nextSticker(),st=M.reduce((a,m)=>a+earned(m.n),0);
+  sheet(top(0,'📒 My Sticker Album')+`<p class="about" style="text-align:center"><b style="color:var(--red);font-size:26px">${st}</b> of ${ALL} stickers</p>`+
+   (nx?`<div class="next">Next sticker: <b>${esc(nx.t)}</b><br><span style="font-weight:600">Mission ${nx.m}: ${esc(M[nx.m-1].title)}</span><button class="btn gold small" data-open="${nx.m}">Go to Mission ${nx.m}</button></div>`:`<div class="next">🏆 You earned every sticker! You did it!</div>`)+
+   M.map(m=>{const sl=[];m.steps.forEach((s,i)=>{for(let u=1;u<=(s.n||1);u++){const v=P.get(key(m.n,i,u));sl.push(`<i class="${v==='done'?'on':v?'wait':''}" title="${esc(s.t)}"></i>`)}});
+     return `<div class="arow"><h3><span aria-hidden="true">${m.icon}</span>${m.n}. ${esc(m.title)}<small>${earned(m.n)}/${total(m)}</small></h3><div class="slots" aria-hidden="true">${sl.join('')}</div></div>`}).join(''),'#F3C766');
+  layer.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openMission(+b.dataset.open))}
+function nextSticker(){for(const m of M){if(!unlocked(m.n))continue;for(let i=0;i<m.steps.length;i++)if(cnt(m.n,i)<(m.steps[i].n||1))return {m:m.n,t:m.steps[i].t}}return null}
+
+/* ---------- account: a grown-up signs in; each child is a young author ---------- */
+let MODE='in',KIDS=null,NEWAGE='';
+async function openMe(){setNav('me');
+  if(!CFG.supabaseUrl){sheet(top(0,'👤 Profile')+`<p class="about">Accounts are not set up yet. Stickers are saved on this device.</p>`);return}
+  if(!SESSION){drawSignIn();return}
+  try{KIDS=await api('/rest/v1/children?select=id,first_name,last_name,age,slug&order=created_at')}catch(e){if(!SESSION){drawSignIn(e.message);return}KIDS=KIDS||[]}
+  drawKids()}
+function drawSignIn(err){sheet(top(0,'👤 Save my stickers')+`<p class="about">A grown-up signs in. Each child is a young author in the family account, so stickers are safe on any device.</p>
+  <div class="tabs"><button aria-pressed="${MODE==='in'}" data-mode="in">Sign in</button><button aria-pressed="${MODE==='up'}" data-mode="up">New account</button></div>
+  ${MODE==='up'?'<label class="fld">Grown-up\'s name<input id="pn" autocomplete="name"></label>':''}
+  <label class="fld">Email<input id="em" type="email" autocomplete="email"></label>
+  <label class="fld">Password<input id="pw" type="password" autocomplete="${MODE==='up'?'new-password':'current-password'}" minlength="6"></label>
+  ${err?`<p class="err">${esc(err)}</p>`:''}<button class="btn gold" id="go">${MODE==='up'?'Create account':'Sign in'}</button>`);
+  layer.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;drawSignIn()});
+  $('go').onclick=async()=>{const em=$('em').value.trim(),pw=$('pw').value;if(!em||pw.length<6){drawSignIn('Please enter an email and a password of 6 or more letters.');return}
+    try{if(MODE==='up'){const j=await auth('signup',{email:em,password:pw,data:{parent_name:($('pn')?.value||'').trim()}});
+        if(!j.access_token){sheet(top(0,'📧 Check your email')+`<p class="about">We sent a link to <b>${esc(em)}</b>. Click it, then come back and sign in.</p>`);MODE='in';return}keepSession(j)}
+      else keepSession(await auth('token?grant_type=password',{email:em,password:pw}));
+      await api('/rest/v1/families',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({id:SESSION.user.id,parent_name:($('pn')?.value||em.split('@')[0]).trim()||'Parent',email:SESSION.user.email})}).catch(()=>{});
+      openMe()}catch(e){drawSignIn(e.message)}}}
+function drawKids(err){sheet(top(0,'👤 Who is playing?')+
+  (KIDS.length?KIDS.map(k=>`<button class="kid" data-kid="${k.id}" aria-current="${KID&&KID.id===k.id}"><span aria-hidden="true">⭐</span>${esc(k.first_name)} ${esc((k.last_name||'')[0]||'')}.${k.age?` · ${k.age}`:''}</button>`).join(''):`<p class="about">Add your young author to start saving stickers.</p>`)+
+  `<details style="margin-top:12px" ${KIDS.length?'':'open'}><summary style="font-weight:800;cursor:pointer">➕ Add a young author</summary>
+   <label class="fld">First name<input id="kf" maxlength="20" autocomplete="off"></label><label class="fld">Last name<input id="kl" maxlength="30" autocomplete="off"></label>
+   <div class="fld">Age<div class="ages">${[5,6,7,8,9,10,11,12].map(a=>`<button data-age="${a}" aria-pressed="${NEWAGE==a}">${a}</button>`).join('')}</div></div>
+   ${err?`<p class="err">${esc(err)}</p>`:''}<button class="btn gold small" id="addKid">Add</button></details>
+   <button class="btn white small" id="out">Sign out</button><p class="note">Signed in as ${esc(SESSION.user.email)}</p>`);
+  layer.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>pickKid(KIDS.find(k=>k.id===b.dataset.kid)));
+  layer.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{NEWAGE=b.dataset.age;layer.querySelectorAll('[data-age]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('addKid').onclick=async()=>{const f=$('kf').value.trim(),l=$('kl').value.trim();if(!f||!l||!NEWAGE){drawKids('Please add a first name, last name and age.');return}
+    const slug=(f+'-'+l[0]).toLowerCase().normalize('NFD').replace(/[^a-z-]/g,'')+'-'+Math.random().toString(16).slice(2,6);
+    try{const r=await api('/rest/v1/children',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({family_id:SESSION.user.id,first_name:f,last_name:l,age:+NEWAGE,slug})});KIDS.push(r[0]);NEWAGE='';pickKid(r[0])}
+    catch(e){drawKids(e.message)}};
+  $('out').onclick=()=>{SESSION=null;KID=null;LS.del('tsAdv.session');LS.del('tsAdv.kid');closeSheet();loadProgress().then(drawMap)}}
+async function pickKid(k){
+  const guest=new Map(LS.get('tsAdv.guest')||[]);
+  KID={id:k.id,first_name:k.first_name};LS.set('tsAdv.kid',KID);await loadProgress();
+  if(guest.size){const rows=[...guest].filter(([kk])=>!P.has(kk)).map(([kk,v])=>{const [m,s,u]=kk.split('.').map(Number);return [m,s,u,v]});
+    if(rows.length&&confirm(`Move ${rows.length} sticker${rows.length>1?'s':''} saved on this device to ${k.first_name}?`)){try{await addRows(rows);LS.del('tsAdv.guest')}catch(e){toast(e.message)}}}
+  closeSheet();drawMap();toast(`Hi ${k.first_name}! Your stickers are saved to your account.`)}
+
+/* ---------- little helpers ---------- */
+function setNav(w){$('navMap').classList.toggle('on',w==='map');$('navAlbum').classList.toggle('on',w==='album');$('navMe').classList.toggle('on',w==='me')}
+$('navMap').onclick=()=>{if(layer.innerHTML)closeSheet();scrollTo({top:0,behavior:'smooth'})};
+$('navAlbum').onclick=openAlbum;$('albumBtn').onclick=openAlbum;$('navMe').onclick=openMe;
+let tt;function toast(t){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2600)}
+function celebrate(text,ms){const el=document.createElement('div');el.className='yay';el.setAttribute('role','status');let h=`<p>${esc(text)}</p>`;
+  for(let i=0;i<26;i++){const x=Math.random()*100,s=36+Math.random()*48,d=Math.random()*ms*.45,r=Math.random()*60-30,dx=Math.random()*40-20;
+    h+=`<img src="art/${i%2?'flower':'star'}.webp" alt="" style="left:${x.toFixed(1)}%;width:${s.toFixed(0)}px;--r:${r.toFixed(0)}deg;--dx:${dx.toFixed(1)}vw;animation-delay:${d.toFixed(0)}ms;animation-duration:${(ms-d).toFixed(0)}ms">`}
+  el.innerHTML=h;document.body.appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)},ms)}
+
+loadProgress().then(()=>{drawMap();const c=current();if(c>3)setTimeout(()=>document.querySelector(`.island[data-m="${c}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),300)});
+})();
+</script>
+</body>
+</html>
