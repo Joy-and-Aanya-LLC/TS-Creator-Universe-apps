@@ -1,24 +1,25 @@
--- Young Author Adventure: stickers earned on the 11 missions
+-- Young Author Adventure: the 58 badges on the 11 missions
 -- Run once in Supabase: SQL Editor > New query > paste > Run. Safe to run again.
 --
--- One row = one sticker for one child. The primary key stops the same sticker being given twice.
--- Taking a sticker back deletes its row. status 'pending' = waiting for a grown-up to confirm.
+-- One row per child per badge. The primary key means a badge can never be given twice.
+--   steps  = which of the badge's 3 steps are ticked (1 = first, 2 = second, 4 = third; 7 = all three)
+--   status = 'working' (some steps ticked), 'pending' (waiting for a grown-up), 'done' (badge earned)
+-- Taking a badge back sets it to 'working' again.
 
-create table if not exists mission_progress (
+create table if not exists badge_progress (
   child_id uuid not null references children(id) on delete cascade,
-  mission smallint not null check (mission between 1 and 11),
-  step smallint not null check (step between 0 and 20),
-  unit smallint not null check (unit between 1 and 50),     -- 1..10 for "share with 10 readers"
-  status text not null default 'done' check (status in ('done','pending')),
-  created_at timestamptz not null default now(),
-  primary key (child_id, mission, step, unit)
+  badge smallint not null check (badge between 1 and 58),
+  steps smallint not null default 0 check (steps between 0 and 7),
+  status text not null default 'working' check (status in ('working','pending','done')),
+  updated_at timestamptz not null default now(),
+  primary key (child_id, badge)
 );
 
-grant select, insert, update, delete on mission_progress to authenticated;
-alter table mission_progress enable row level security;
+grant select, insert, update, delete on badge_progress to authenticated;
+alter table badge_progress enable row level security;
 
--- A parent sees and changes only their own children's stickers.
-drop policy if exists "parent owns mission progress" on mission_progress;
-create policy "parent owns mission progress" on mission_progress for all
+-- A parent sees and changes only their own children's badges.
+drop policy if exists "parent owns badge progress" on badge_progress;
+create policy "parent owns badge progress" on badge_progress for all
   using (exists (select 1 from children c where c.id = child_id and c.family_id = auth.uid()))
   with check (exists (select 1 from children c where c.id = child_id and c.family_id = auth.uid()));
