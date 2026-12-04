@@ -18,6 +18,11 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* top: progress + badge album */
+.counts{display:flex;gap:8px;margin:0 12px 6px}
+.cnt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--cream);border:3px solid var(--gold);border-radius:18px;padding:6px 4px;box-shadow:0 3px 0 var(--gold-d);font:inherit;color:var(--navy);cursor:default}
+button.cnt{cursor:pointer}
+.cnt .k{font-weight:800;font-size:clamp(12px,3.6vw,15px)}
+.cnt .v{font-weight:900;font-size:clamp(20px,6.4vw,28px);line-height:1;color:var(--red)}
 .top{margin:0 12px 6px;display:flex;align-items:center;gap:10px;background:var(--cream);border:4px solid var(--gold);border-radius:24px;padding:8px 10px;box-shadow:0 4px 0 var(--gold-d)}
 .albumbtn{flex:none;width:74px;border:0;background:none;padding:0;cursor:pointer;text-align:center;font-weight:800;font-size:13px;line-height:1;color:var(--navy)}
 .albumbtn img{width:70px;height:70px;display:block;margin:0 auto 2px}
@@ -25,6 +30,7 @@ button{font:inherit;color:inherit}
 .pinfo h1{margin:0;font-family:"Kaushan Script",cursive;font-weight:400;font-size:clamp(18px,5.4vw,24px);line-height:1.1;color:var(--navy)}
 .pinfo .big{margin:2px 0 4px;font-weight:800;font-size:clamp(16px,4.6vw,20px);line-height:1.1}
 .pinfo .big b{color:var(--red)}
+.pinfo .stk{white-space:nowrap}
 .bar{height:16px;border-radius:999px;background:#fff;border:2px solid var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFD45C,#FF9F1A);border-radius:999px;transition:width .6s}
 .who{margin:4px 12px 0;text-align:center;font-size:14px;font-weight:700;color:#C9D2FF}
@@ -127,9 +133,10 @@ button{font:inherit;color:inherit}
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="app">
-  <section class="top" aria-label="My progress">
-    <button class="albumbtn" id="albumBtn"><img src="art/badges/01.webp" alt="">My Badges</button>
-    <div class="pinfo"><h1>Young Author Adventure</h1><p class="big" id="totals"></p><div class="bar" aria-hidden="true"><i id="barFill"></i></div></div>
+  <section class="counts" aria-label="My progress">
+    <div class="cnt"><span class="k">Missions</span><span class="v" id="cM">0/11</span></div>
+    <div class="cnt"><span class="k">Stickers</span><span class="v" id="cS">0/0</span></div>
+    <button class="cnt" id="albumBtn" aria-label="My badges"><span class="k">Badges</span><span class="v" id="cB">0/58</span></button>
   </section>
   <p class="who" id="who"></p>
   <main class="map" id="map"><img src="art/map.webp" alt="Young Author Adventure Map: a golden road through 11 mission islands, from Start to My Next Book, with 58 badges to earn"></main>
@@ -169,7 +176,7 @@ let P={};
 const got=id=>P[id]&&P[id].st==='done';
 const earned=n=>M[n-1].badges.filter(b=>got(b.id)).length;
 const touched=n=>M[n-1].badges.some(b=>P[b.id]&&(P[b.id].s||P[b.id].st!=='working'));
-const complete=n=>earned(n)===M[n-1].badges.length;
+const complete=n=>earned(n)===M[n-1].badges.length||(n===1&&studioBooks().some(b=>b.paper));
 const unlocked=n=>n===1||(UNLOCK==='complete'?complete(n-1):touched(n-1)||complete(n-1));
 const current=()=>{for(const m of M)if(unlocked(m.n)&&!complete(m.n))return m.n;return 0};
 const bits=s=>(s&1)+(s>>1&1)+(s>>2&1);
@@ -198,11 +205,25 @@ async function saveBadges(list){ // [{id,s,st}]
   if(cloud())await api('/rest/v1/badge_progress?on_conflict=child_id,badge',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(list.map(x=>({child_id:KID.id,badge:x.id,steps:x.s,status:x.st,updated_at:new Date().toISOString()})))});
   list.forEach(x=>{P[x.id]={s:x.s,st:x.st}});saveCache()}
 
+/* ---------- from the Creator Studio: published parts give badges automatically ----------
+   Paper book published  -> Pages Sent 3, and Mission 1 counts as done (its 2 badges are earned by tapping)
+   Audiobook published   -> My Own Voice 4
+   Animation book        -> Story in Motion 5
+   Stickers: one golden star for each page of each published book. */
+function studioBooks(){try{return Object.values(JSON.parse(localStorage.getItem('tsStudio.progress')||'{}'))}catch(e){return[]}}
+function stickers(){const B=studioBooks();return [B.filter(b=>b.paper).reduce((n,b)=>n+(b.pages|0),0),B.reduce((n,b)=>n+(b.pages|0),0)]}
+async function fromStudio(){const B=studioBooks();if(!B.length)return;
+  const want=[];if(B.some(b=>b.paper))want.push(3);if(B.some(b=>b.audio))want.push(4);if(B.some(b=>b.anim))want.push(5);
+  const add=want.filter(id=>!got(id)).map(id=>({id,s:7,st:'done'}));
+  if(!add.length)return;
+  try{await saveBadges(add)}catch(e){add.forEach(x=>{P[x.id]={s:7,st:'done'}});saveCache()}
+  setTimeout(()=>toast(add.length>1?`⭐ ${add.length} new badges from your book!`:'⭐ New badge from your book!'),600)}
+
 /* ---------- map ---------- */
 const pct=(v,of)=>(v/of*100).toFixed(2)+'%';
 function drawMap(){
   const map=$('map');map.querySelectorAll('.dyn').forEach(e=>e.remove());const cur=current();let h='';
-  for(const m of M){const s=m.spot,e=earned(m.n),t=m.badges.length,open=unlocked(m.n),done=e===t,[x0,y0,x1,y1]=s.tap;
+  for(const m of M){const s=m.spot,e=earned(m.n),t=m.badges.length,open=unlocked(m.n),done=complete(m.n),[x0,y0,x1,y1]=s.tap;
     const wait=m.badges.some(b=>P[b.id]&&P[b.id].st==='pending');
     if(m.n===cur)h+=`<div class="dyn ring" style="left:${pct(x0-8,MW)};top:${pct(y0-6,MH)};width:${pct(x1-x0+16,MW)};height:${pct(y1-y0+14,MH)}"></div>`;
     h+=`<button class="dyn island" style="left:${pct(x0,MW)};top:${pct(y0,MH)};width:${pct(x1-x0,MW)};height:${pct(y1-y0,MH)}" data-m="${m.n}" aria-label="Mission ${m.n}: ${esc(m.title)}. ${open?`${e} of ${t} badges`:'Locked'}${done?'. Complete!':''}"></button>`;
@@ -212,7 +233,7 @@ function drawMap(){
   if(M.every(m=>complete(m.n)))h+=`<div class="dyn alldone">YOU DID IT! 🏆</div>`;
   map.insertAdjacentHTML('beforeend',h);
   const md=M.filter(m=>complete(m.n)).length,st=Object.values(P).filter(x=>x.st==='done').length;
-  $('totals').innerHTML=`Missions <b>${md}</b>/11 · Badges <b>${st}</b>/${ALL}`;$('barFill').style.width=(st/ALL*100)+'%';
+  const sk=stickers();$('cM').textContent=md+'/11';$('cS').textContent=sk[0]+'/'+sk[1];$('cB').textContent=st+'/'+ALL;
   $('who').innerHTML=cloud()?`Saving for <b>${esc(KID.first_name)}</b> · <button id="whoBtn">switch</button>`:`Saved on this device · <button id="whoBtn">Save to my account</button>`;
   $('whoBtn').onclick=openMe}
 $('map').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)openMission(+b.dataset.m)});
@@ -329,7 +350,7 @@ function celebrate(text,ms){const el=document.createElement('div');el.className=
     h+=`<b style="left:${x.toFixed(1)}%;--s:${s.toFixed(0)}px;--r:${r.toFixed(0)}deg;--dx:${dx.toFixed(1)}vw;animation-delay:${d.toFixed(0)}ms;animation-duration:${(ms-d).toFixed(0)}ms">${E[i%E.length]}</b>`}
   el.innerHTML=h;document.body.appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)},ms)}
 
-loadProgress().then(()=>{drawMap();const c=current();if(c>3)setTimeout(()=>document.querySelector(`.island[data-m="${c}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),300)});
+loadProgress().then(fromStudio).then(()=>{drawMap();const c=current();if(c>3)setTimeout(()=>document.querySelector(`.island[data-m="${c}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),300)});
 })();
 </script>
 </body>
