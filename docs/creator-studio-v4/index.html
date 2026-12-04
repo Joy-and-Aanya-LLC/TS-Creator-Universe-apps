@@ -352,6 +352,7 @@ function home(){
     <div class="field"><label for="sch">School</label><select id="sch" disabled><option value="">Choose a town first</option></select></div>
     <div class="field" id="schOtherWrap" hidden><label for="schOther">School name</label><input id="schOther" maxlength="60" autocomplete="off" placeholder="Type the school"></div>
     <div class="field"><label for="cty">Country</label><input id="cty" maxlength="40" autocomplete="off" value="USA" required></div>
+    <div class="paper-note" style="border-top:2px dashed rgba(255,201,60,.5);padding-top:10px;display:flex;flex-direction:column;gap:10px"><p class="sub" style="margin:0">For a grown-up: where Tiny Star sends news about this book.</p><div class="field"><label for="pem">Parent email</label><input id="pem" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="parent@example.com" required></div><div class="field"><label for="pph">Parent mobile <span class="sub">(for text messages)</span></label><input id="pph" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(617) 555-0123"></div><label style="display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:14px;line-height:1.35"><input id="psms" type="checkbox" style="width:22px;height:22px;flex:none;margin-top:1px"> Text me about this book (for example, if a page needs fixing). Message and data rates may apply. Reply STOP to stop.</label></div>
     <button class="btn btn-gold">${I('star')} Start my book</button>
 ${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost btn-sm" data-go="books">${I('left')} Back to all authors</button>`:''}</form>`
   :`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
@@ -954,7 +955,7 @@ async function gsSave(kinds,btn){
         done.push(k)}
       catch(e){failed.push({k,code:e&&e.code||'error',msg:(e&&e.message||'').slice(0,160)})}}
     const k=S.kdp||{};
-    try{await gsTry('tsLog',{author:A,title:titleText(),teacher:'',age:k.age||S.age||'',city:S.city||'',school:S.school||'',state:S.state||'',isbn:k.isbn||'',
+    try{await gsTry('tsLog',{...logExtra('Paper book'),author:A,title:titleText(),teacher:'',age:k.age||S.age||'',city:S.city||'',school:S.school||'',state:S.state||'',isbn:k.isbn||'',
       saved:done.map(x=>lab[x]).concat(sheet?['Publishing sheet']:[]).join(', '),failed:failed.map(f=>(lab[f.k]||'Publishing sheet')).join(', '),folderUrl:folder.url,sheetUrl:sheet?sheet.url:''})}catch(_){}
     S.kdp=S.kdp||{};S.kdp.driveUrl=folder.url;put('kdp',S.kdp);
     if(failed.length){const m='Almost there! Part of the book did not send. Tap Publish again to finish.';
@@ -1052,7 +1053,7 @@ document.addEventListener('click',e=>{
   if(act=='kdpfolder'){if(setDriveFolder(document.getElementById('kFolder').value)){KD.drive=null;drawKdp();toast('Folder set')}}
   if(act=='kdpfolderreset'){DRIVE=null;put('@drive',null);drawKdp()}
   if(act=='kdplogo'){S.kdp.logo=a.dataset.p;put('kdp',S.kdp);document.querySelectorAll('[data-act="kdplogo"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==S.kdp.logo));kdpPreviews()}
-  if(act=='edit'){S.editing=true;const keep={nm:S.name,tl:S.title};const v={nm:S.name,ln:S.last,ag:S.age,tl:S.title,ct:S.city,stt:S.state,cty:S.country||'USA',fav:S.fav};S.name='';render(false);for(const id in v){const f=document.getElementById(id);if(f)f.value=v[id]||''}setTownSchool(S.city,S.school);document.getElementById('nm')?.focus();S._prev=keep}
+  if(act=='edit'){S.editing=true;const keep={nm:S.name,tl:S.title};const v={nm:S.name,ln:S.last,ag:S.age,tl:S.title,ct:S.city,stt:S.state,cty:S.country||'USA',fav:S.fav,pem:S.pemail,pph:S.pphone};S.name='';render(false);for(const id in v){const f=document.getElementById(id);if(f)f.value=v[id]||''}{const c=document.getElementById('psms');if(c)c.checked=!!S.psms}setTownSchool(S.city,S.school);document.getElementById('nm')?.focus();S._prev=keep}
 });
 document.addEventListener('change',e=>{if(!SC)return;if(e.target.id=='camIn'||e.target.id=='libIn')loadFile(e.target.files&&e.target.files[0]);if(e.target.id=='pdfIn'){SC.err='';importPdf(e.target.files&&e.target.files[0])}});
 /* ---------- Town and school dropdowns ---------- */
@@ -1073,11 +1074,11 @@ document.addEventListener('change',e=>{const id=e.target.id;
     (v=='__other'?document.getElementById('ctOther'):document.getElementById('sch'))?.focus()}
   if(id=='sch'){syncOther();if(e.target.value=='__other')document.getElementById('schOther')?.focus()}});
 document.addEventListener('submit',e=>{if(e.target.id!='setup')return;e.preventDefault();const g=id=>((document.getElementById(id)||{}).value||'').trim();
-  const fav=g('fav'),n=g('nm'),l=g('ln'),ag=g('ag').replace(/\D/g,''),t=g('tl'),ctSel=g('ct'),ct=ctSel=='__other'?g('ctOther'):ctSel,schSel=g('sch'),sc=schSel=='__other'?g('schOther'):schSel,st=g('stt'),co=g('cty')||'USA';
-  const miss=[[n,'first name','nm'],[l,'last name','ln'],[ag,'age','ag'],[ct,ctSel=='__other'?'town name':'town',ctSel=='__other'?'ctOther':'ct'],[sc,schSel=='__other'?'school name':'school',schSel=='__other'?'schOther':'sch'],[st,'state','stt'],[co,'country','cty'],[fav,'favorite color','fav']].find(x=>!x[0]);
+  const pem=g('pem').toLowerCase(),pph=g('pph'),psms=!!(document.getElementById('psms')||{}).checked,fav=g('fav'),n=g('nm'),l=g('ln'),ag=g('ag').replace(/\D/g,''),t=g('tl'),ctSel=g('ct'),ct=ctSel=='__other'?g('ctOther'):ctSel,schSel=g('sch'),sc=schSel=='__other'?g('schOther'):schSel,st=g('stt'),co=g('cty')||'USA';
+  const miss=[[n,'first name','nm'],[l,'last name','ln'],[ag,'age','ag'],[ct,ctSel=='__other'?'town name':'town',ctSel=='__other'?'ctOther':'ct'],[sc,schSel=='__other'?'school name':'school',schSel=='__other'?'schOther':'sch'],[st,'state','stt'],[co,'country','cty'],[fav,'favorite color','fav'],[pem,'parent email','pem']].find(x=>!x[0]);
   if(miss){toast((['ct','sch','fav'].includes(miss[2])?'Please choose the ':'Please type the ')+miss[1]);document.getElementById(miss[2])?.focus();return}
-  if(+ag<3||+ag>18){toast('Please check the age');document.getElementById('ag')?.focus();return}
-  S.name=n.split(/\s+/)[0].slice(0,20);S.last=l.slice(0,30);S.age=ag;S.title=t;S.city=ct.slice(0,40);S.school=sc.slice(0,60);S.state=st.slice(0,30);S.country=co.slice(0,40);S.fav=fav.slice(0,80);
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pem)){toast('Please check the parent email');document.getElementById('pem')?.focus();return}if(pph&&pph.replace(/\D/g,'').length<10){toast('Please check the mobile number');document.getElementById('pph')?.focus();return}if(+ag<3||+ag>18){toast('Please check the age');document.getElementById('ag')?.focus();return}
+  S.name=n.split(/\s+/)[0].slice(0,20);S.last=l.slice(0,30);S.age=ag;S.title=t;S.city=ct.slice(0,40);S.school=sc.slice(0,60);S.state=st.slice(0,30);S.country=co.slice(0,40);S.fav=fav.slice(0,80);S.pemail=pem.slice(0,120);S.pphone=pph.slice(0,20);S.psms=psms&&!!pph;S.uid=S.uid||newBookId();
   S.kdp=S.kdp||{};const full=(n+' '+l).replace(/\s+/g,' ').trim();if(!S.kdp.author||S.kdp.author==S.kdp._autoAuthor){S.kdp.author=full;S.kdp._autoAuthor=full}S.kdp.age=ag;put('kdp',S.kdp);
   saveMeta();saveBookEntry();put('@cur',BID);S.screen='map';render(false)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&SC)closeScanner();else if(e.key=='Escape'&&KD)closeKdp()});
@@ -1086,14 +1087,17 @@ let confirmDel=false,CLEANED={};rebuild();render();
 function bookData(all,id){const out={};for(const k in all){if(k[0]=='@')continue;const i=k.indexOf('|');if(id){if(i>0&&k.slice(0,i)==id)out[k.slice(i+1)]=all[k]}else if(i<0)out[k]=all[k]}return out}
 function listBooks(all){let L=all['@books'];if(!Array.isArray(L)){L=[];const m=all.meta;if(m&&m.name)L.push({id:'',name:m.name,title:m.title||''})}return L}
 function applyBook(all){S={screen:'home',name:'',title:'',pages:{},bp:0,extra:0};CLEANED={};
-if(all.meta){S.name=all.meta.name||'';S.title=all.meta.title||'';S.extra=all.meta.extra|0;S.city=all.meta.city||'';S.school=all.meta.school||'';S.zip=all.meta.zip||'';S.last=all.meta.last||'';S.age=all.meta.age||'';S.state=all.meta.state||'';S.country=all.meta.country||'';S.fav=all.meta.fav||''}rebuild();if(all.kdp)S.kdp=all.kdp;S.prog=all.prog||{};S.mv={};S.rec={};ANIM=all.anim&&all.anim.video?all.anim:null;Object.keys(all).forEach(k=>{if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];if(k.startsWith('page:')&&['x1','x2'].concat(CH).includes(k.slice(5)))S.pages[k.slice(5)]=all[k]});render(false);
+if(all.meta){S.pemail=all.meta.pemail||'';S.pphone=all.meta.pphone||'';S.psms=!!all.meta.psms;S.uid=all.meta.uid||'';S.name=all.meta.name||'';S.title=all.meta.title||'';S.extra=all.meta.extra|0;S.city=all.meta.city||'';S.school=all.meta.school||'';S.zip=all.meta.zip||'';S.last=all.meta.last||'';S.age=all.meta.age||'';S.state=all.meta.state||'';S.country=all.meta.country||'';S.fav=all.meta.fav||''}rebuild();if(all.kdp)S.kdp=all.kdp;S.prog=all.prog||{};S.mv={};S.rec={};ANIM=all.anim&&all.anim.video?all.anim:null;Object.keys(all).forEach(k=>{if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];if(k.startsWith('page:')&&['x1','x2'].concat(CH).includes(k.slice(5)))S.pages[k.slice(5)]=all[k]});render(false);
   // one-time cleanup of pages saved before the "perfect page" cleanup existed
   const done=all.cleaned||{};CLEANED=done;const todo=Object.keys(S.pages).filter(k=>done[k]!==2&&!['fc','bc'].includes(k));
   if(todo.length){toast(`Cleaning up ${todo.length} page${todo.length>1?'s':''}...`);(async()=>{for(const k of todo){try{const src=S.pages[k];const im=await loadImg(src);const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);perfectPage(c);const u=c.toDataURL('image/jpeg',.9);if(S.pages[k]===src){S.pages[k]=u;await put('page:'+k,u)}done[k]=2;await put('cleaned',done)}catch(_){}await new Promise(r=>setTimeout(r,30))}
     if(!SC&&!KD)render(false);toast('Pages cleaned up')})()}}
 loadAll().then(all=>{if(!all){stored=false;return}if(all['@drive'])DRIVE=all['@drive'];BOOKS=listBooks(all);BID=all['@cur']!=null&&(BOOKS.some(b=>b.id===all['@cur'])||all['@cur']==='')?all['@cur']:(BOOKS[0]?BOOKS[0].id:'');applyBook(bookData(all,BID));if(BOOKS.length>1&&!S.name)render(false)});
 async function openBook(id){const all=await loadAll()||{};BID=id;await put('@cur',id);applyBook(bookData(all,id));S.screen='home';render()}
-function saveMeta(){put('meta',{name:S.name,last:S.last||'',age:S.age||'',title:S.title,extra:S.extra|0,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||'',fav:S.fav||''})}
+function saveMeta(){put('meta',{name:S.name,last:S.last||'',age:S.age||'',title:S.title,extra:S.extra|0,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||'',fav:S.fav||'',pemail:S.pemail||'',pphone:S.pphone||'',psms:!!S.psms,uid:S.uid||''})}
+function newBookId(){try{return crypto.randomUUID()}catch(_){return 'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
+function bookId(){if(!S.uid){S.uid=newBookId();saveMeta()}return S.uid}
+function logExtra(part){return {bookId:bookId(),part:part,parentEmail:S.pemail||'',parentPhone:S.pphone||'',textOk:S.psms?'Yes':'No'}}
 function saveBookEntry(){const e={id:BID,name:S.name,last:S.last||'',title:S.title,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||''};const i=BOOKS.findIndex(b=>b.id===BID);if(i<0)BOOKS.push(e);else BOOKS[i]=e;put('@books',BOOKS)}
 
 /* ========== Tiny Star Creator Studio: read aloud + animation book + audiobook ========== */
@@ -1393,7 +1397,7 @@ async function sendAnim(video,audio,sample){
         for(let i=0;i<n;i++){set('sending:'+Math.round(100*i/n));await gsTry('tsSavePiece',id,i,b64.slice(i*PIECE,(i+1)*PIECE))}
         await gsTry('tsFinishFile',folder.id,id,n,name,b.type)}
       saved.push(kind=='audiobook'?'Audiobook':kind=='animation book'?'Animation book':'Animation sample (50s)')}
-    try{await gsTry('tsLog',{author:A,title:titleText(),teacher:'',age:(S.kdp&&S.kdp.age)||S.age||'',city:S.city||'',school:S.school||'',state:S.state||'',isbn:'',saved:saved.join(', '),failed:'',folderUrl:folder.url,sheetUrl:''})}catch(_){}
+    try{await gsTry('tsLog',{...logExtra('Animation book'),author:A,title:titleText(),teacher:'',age:(S.kdp&&S.kdp.age)||S.age||'',city:S.city||'',school:S.school||'',state:S.state||'',isbn:'',saved:saved.join(', '),failed:'',folderUrl:folder.url,sheetUrl:''})}catch(_){}
     set(saved.length?'ok':'big')}
   catch(e){console.warn(e);set('err')}}
 function driveLine(st){if(!st)return '';if(st=='ok')return `${I('check')} Sent to Tiny Star!`;if(st=='err')return `Could not send it to Tiny Star. <button class="btn btn-white btn-sm" data-act="animresend">Try again</button>`;if(st=='big')return 'This book is too long to send. Save it to your device instead.';
@@ -1740,7 +1744,7 @@ async function sendAudiobook(){if(!AB||!AB.blob)return;const set=st=>{AB.drive=s
     else{const n=Math.ceil(b64.length/PIECE),id=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'-w';
       for(let i=0;i<n;i++){set('sending:'+Math.round(100*i/n));await gsTry('tsSavePiece',id,i,b64.slice(i*PIECE,(i+1)*PIECE))}
       await gsTry('tsFinishFile',folder.id,id,n,name,b.type)}
-    try{await gsTry('tsLog',{author:A,title:titleText(),teacher:'',age:(S.kdp&&S.kdp.age)||S.age||'',city:S.city||'',school:S.school||'',state:S.state||'',isbn:'',saved:'Audiobook',failed:'',folderUrl:folder.url,sheetUrl:''})}catch(_){}
+    try{await gsTry('tsLog',{...logExtra('Audiobook'),author:A,title:titleText(),teacher:'',age:(S.kdp&&S.kdp.age)||S.age||'',city:S.city||'',school:S.school||'',state:S.state||'',isbn:'',saved:'Audiobook',failed:'',folderUrl:folder.url,sheetUrl:''})}catch(_){}
     set('ok')}
   catch(e){console.warn(e);set('err')}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;

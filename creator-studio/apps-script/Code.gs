@@ -264,13 +264,27 @@ function tsSaveSheet(folderId, docTitle, data) {
 
 var LOG_HEADERS_ = ['Published at', 'Author', 'Book title', 'Instructed by', 'Author age', 'Town', 'School', 'State',
   'ISBN', 'Files saved', 'Files not saved', 'Folder', 'Publishing sheet', 'Status (for the publishing team)'];
+// Added Dec 2026 for the Tiny Star review page. Always kept after the columns above, so older rows still line up.
+var REVIEW_HEADERS_ = ['Book ID', 'Part', 'Parent email', 'Parent mobile', 'Text OK', 'Reviewed at', 'Reviewed by', 'Note to parent'];
 var ALL_TAB_ = 'All books';
 
 /** Puts the header row on a new tab. */
 function setupTab_(sh) {
-  sh.getRange(1, 1, 1, LOG_HEADERS_.length).setValues([LOG_HEADERS_]);
+  var head = LOG_HEADERS_.concat(REVIEW_HEADERS_);
+  sh.getRange(1, 1, 1, head.length).setValues([head]);
   sh.setFrozenRows(1);
-  sh.getRange(1, 1, 1, LOG_HEADERS_.length).setFontWeight('bold').setBackground('#fff6e0');
+  sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#fff6e0');
+}
+
+/** Adds the review columns (Book ID, Part, parent contact, review) to a tab that does not have them yet. */
+function reviewCols_(sh) {
+  var n = Math.max(sh.getLastColumn(), 1);
+  var head = sh.getRange(1, 1, 1, n).getValues()[0];
+  if (head.indexOf('Book ID') >= 0) return;
+  var start = head.indexOf('Status (for the publishing team)') + 2;
+  if (start < 2) start = n + 1;
+  sh.getRange(1, start, 1, REVIEW_HEADERS_.length).setValues([REVIEW_HEADERS_])
+    .setFontWeight('bold').setBackground('#fff6e0');
 }
 
 /** Older logs had no School column: add it after City, and call City "Town". */
@@ -321,9 +335,13 @@ function tsLog(row) {
     }
     var values = [new Date(), row.author || '', row.title || '', row.teacher || '', row.age || '',
       row.city || '', row.school || '', row.state || '', row.isbn || '', row.saved || '', row.failed || '',
-      row.folderUrl || '', row.sheetUrl || '', 'New'];
+      row.folderUrl || '', row.sheetUrl || '', 'New',
+      row.bookId || '', row.part || '', row.parentEmail || '', row.parentPhone || '', row.textOk || '', '', '', ''];
+    reviewCols_(all);
     all.appendRow(values);
-    tab_(ss, tabName_(row.city, row.school)).appendRow(values);
+    var schoolTab = tab_(ss, tabName_(row.city, row.school));
+    reviewCols_(schoolTab);
+    schoolTab.appendRow(values);
     return ss.getUrl();
   } finally {
     lock.releaseLock();

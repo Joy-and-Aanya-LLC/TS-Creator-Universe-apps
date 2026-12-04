@@ -26,6 +26,11 @@ Everything runs on the phone: no AI, no server, $0 per book. The moves are saved
 
 It saves to the same Drive folders and Publishing Log as versions 2 and 3 (same Apps Script link).
 
+**Parent details and Book ID (Dec 4, 2026):**
+- The Info form asks for the **parent email** (required), a **parent mobile** (optional) and a tick box to agree to **text messages** about the book.
+- Each book gets a permanent **Book ID**. Every Publish sends the Book ID, the part (Paper book, Audiobook, Animation book) and the parent details to the Publishing Log, for the Tiny Star review page (`review-app/`).
+- Code: `src/patch_review.py`.
+
 **Frozen, do not change:**
 - Version 2 (parents and students): `docs/creator-studio/`
 - Version 3 (phone-size video + share): `docs/creator-studio-v3/`
