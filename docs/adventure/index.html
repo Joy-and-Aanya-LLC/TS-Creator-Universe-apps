@@ -38,6 +38,10 @@ button{font:inherit;color:inherit}
 .map{position:relative;margin:2px 4px 0}
 .map>img{position:relative;z-index:1;width:100%;display:block}
 .map .dyn{z-index:2}
+.livepill{position:absolute;z-index:2;left:43%;top:94.3%;width:21.8%;height:4%;overflow:visible;padding-left:2.2%;border:0;padding:0;background:linear-gradient(#FFEECD,#FFEBB6);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:0;cursor:pointer;font:800 clamp(13px,4vw,21px)/1 "Baloo 2",sans-serif;color:#1B2A7A;white-space:nowrap}
+.livepill b{color:#F26A1B;font-size:1.15em}
+.mispill{display:flex;width:max-content;margin:2px auto 0;align-items:center;gap:0;background:linear-gradient(#FFF5DC,#FFE9B0);border:3px solid #E9A92B;border-radius:999px;padding:2px 18px 0;font:800 clamp(13px,4vw,21px)/1.3 "Baloo 2",sans-serif;color:#1B2A7A;box-shadow:0 3px 0 #C98C1E}
+.mispill b{color:#F26A1B;font-size:1.15em}
 .map .plate{z-index:0;position:absolute;border-radius:28px;background:#FFF6E0;border:3px solid #F3C766;box-shadow:0 4px 0 #E3AE22,0 8px 18px rgba(0,0,0,.35);pointer-events:none}
 .map .plate.cur{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold),0 0 26px 8px rgba(255,197,48,.75)}
 .map .plate.full{background:#EAF9EC;border-color:#7FD08D;box-shadow:0 4px 0 #2BA84A,0 8px 18px rgba(0,0,0,.35)}
@@ -135,13 +139,9 @@ button{font:inherit;color:inherit}
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="app">
-  <section class="top" aria-label="My progress">
-    <button class="albumbtn" id="albumBtn"><img src="art/badges/01.webp" alt="">My Badges</button>
-    <div class="pinfo"><h1>Young Author Adventure</h1><p class="big" id="totals"></p><div class="bar" aria-hidden="true"><i id="barFill"></i></div></div>
-  </section>
   <div class="books" id="books" role="group" aria-label="Which book"></div>
-  <p class="who" id="who"></p>
-  <main class="map" id="map"><img src="art/map.webp" alt="Young Author Adventure Map: a golden road through 11 mission islands, from Start to My Next Book, with 58 badges to earn"></main>
+  <main class="map" id="map"><button class="livepill" id="livePill" aria-label="Open my badges"></button><img src="art/map.webp" alt="Young Author Adventure Map: a golden road through 11 mission islands, from Start to My Next Book, with 58 badges to earn"></main>
+  <p class="mispill" id="misPill"></p>
 </div>
 <nav class="nav" aria-label="Creator Studio steps">
   <a href="../creator-studio-v4/#info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>Info</a>
@@ -227,10 +227,9 @@ function drawMap(){
   if(M.every(m=>complete(m.n)))h+=`<div class="dyn alldone">YOU DID IT! 🏆</div>`;
   map.insertAdjacentHTML('beforeend',h);
   const md=M.filter(m=>complete(m.n)).length,st=Object.values(P).filter(x=>x.st==='done').length;
-  $('totals').innerHTML=`Missions <b>${md}</b>/11 · Badges <b>${st}</b>/${ALL}`;$('barFill').style.width=(st/ALL*100)+'%';
+  $('livePill').innerHTML=`<b>${st}</b>/${ALL}&nbsp;Badges`;$('misPill').innerHTML=`🏁&nbsp;&nbsp;<b>${md}</b>/11&nbsp;Missions`;
   $('books').innerHTML=Array.from({length:NBOOKS},(_,i)=>`<button data-book="${i+1}" aria-pressed="${BOOK===i+1}">📖 Book ${i+1}</button>`).join('')+`<button class="add" data-book="new" aria-label="Start a new book">＋ New book</button>`;
-  $('who').innerHTML=cloud()?`Saving for <b>${esc(KID.first_name)}</b> · <button id="whoBtn">switch</button>`:`Saved on this device · <button id="whoBtn">Save to my account</button>`;
-  $('whoBtn').onclick=openMe}
+}
 $('books').addEventListener('click',async e=>{const b=e.target.closest('[data-book]');if(!b)return;let n=b.dataset.book;
   if(n==='new'){if(!confirm(`Start the adventure for Book ${NBOOKS+1}?`))return;NBOOKS++;LS.set('tsAdv.nbooks.'+owner(),NBOOKS);n=NBOOKS}
   BOOK=+n;LS.set('tsAdv.book.'+owner(),BOOK);await loadProgress();drawMap();scrollTo({top:0,behavior:'smooth'})});
@@ -263,7 +262,7 @@ function drawBadge(id,fresh){const b=BADGE[id],m=M[b.m-1],p=P[id]||{s:0,st:'work
    <ul class="steps">${b.steps.map(([w,t],i)=>{const on=!!(DR&(1<<i));return `<li class="stp${on?' on':''}"><button class="chk" role="checkbox" aria-checked="${on}" data-i="${i}" aria-label="${esc(w)}: ${esc(t)}">${on?'✓':''}</button><div class="tx"><b>${esc(w)}</b>${esc(t)}</div></li>`}).join('')}</ul>
    <button class="btn red" id="didIt" ${DR!==p.s?'':'disabled'}>${DR===7&&!won?'⭐ I Did It!':'Save'}</button>
    ${p.st==='pending'?'<button class="btn white small" id="grown">👪 Grown-up check</button>':''}
-   <p class="note">${cloud()?`Saved to ${esc(KID.first_name)}'s account.`:'Saved on this device. Sign in to keep badges on any device.'}</p>`,m.color);
+   <p class="note">${cloud()?`Saved to ${esc(KID.first_name)}'s account.`:''}</p>`,m.color);
   const c=layer.querySelector('.card');c.scrollTop=y;
   c.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{DR^=1<<(+x.dataset.i);drawBadge(id)});
   $('didIt').onclick=()=>commit(id);
@@ -296,8 +295,8 @@ function grownUp(ok){const a=3+Math.floor(Math.random()*7),b=4+Math.floor(Math.r
 function openAlbum(){const st=Object.values(P).filter(x=>x.st==='done').length,nx=nextBadge();
   sheet(head(0,'🏅 My Badge Album')+`<p class="sub"><b style="color:var(--red);font-size:26px">${st}</b> of ${ALL} badges</p>`+
    (nx?`<div class="next"><img src="${img(nx.id)}" alt=""><div>Next badge: <b>${esc(nx.name)}</b><br><span style="font-weight:600">${esc(nx.heading)} · Mission ${nx.m}</span><button class="btn gold small" data-b="${nx.id}">Show me how</button></div></div>`:`<div class="next">🏆 You earned all 58 badges!</div>`)+
-   M.map(m=>`<h3 class="ah"><i>${m.n}</i>${esc(m.title)}<small>${earned(m.n)}/${m.badges.length}</small></h3><div class="tiles">${m.badges.map(b=>`<button class="tile ${got(b.id)?'on':'off'}" data-b="${b.id}" ${unlocked(m.n)?'':'disabled'} aria-label="${esc(b.name)}${got(b.id)?', earned':''}"><img src="${img(b.id)}" alt="" loading="lazy">${got(b.id)?'<span class="st">✓</span>':''}</button>`).join('')}</div>`).join(''));
-  layer.querySelectorAll('[data-b]').forEach(t=>t.onclick=()=>openBadge(+t.dataset.b))}
+   `<button class="btn white small" id="acctBtn">${cloud()?`👤 Saving for ${esc(KID.first_name)} · switch`:'👤 Save to my account'}</button>`+M.map(m=>`<h3 class="ah"><i>${m.n}</i>${esc(m.title)}<small>${earned(m.n)}/${m.badges.length}</small></h3><div class="tiles">${m.badges.map(b=>`<button class="tile ${got(b.id)?'on':'off'}" data-b="${b.id}" ${unlocked(m.n)?'':'disabled'} aria-label="${esc(b.name)}${got(b.id)?', earned':''}"><img src="${img(b.id)}" alt="" loading="lazy">${got(b.id)?'<span class="st">✓</span>':''}</button>`).join('')}</div>`).join(''));
+  layer.querySelectorAll('[data-b]').forEach(t=>t.onclick=()=>openBadge(+t.dataset.b));$('acctBtn').onclick=openMe}
 function nextBadge(){for(const m of M){if(!unlocked(m.n))continue;const b=m.badges.find(x=>!got(x.id));if(b)return b}return null}
 
 /* ---------- account: a grown-up signs in; each child is a young author ---------- */
@@ -341,7 +340,7 @@ async function pickKid(k){const gn=+(LS.get('tsAdv.nbooks.guest')||1),gkeys=Arra
   closeSheet();drawMap();toast(`Hi ${k.first_name}! Your badges are saved to your account.`)}
 
 /* ---------- little helpers ---------- */
-$('albumBtn').onclick=openAlbum;
+$('livePill').onclick=openAlbum;
 let tt;function toast(t){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2800)}
 function celebrate(text,ms){const el=document.createElement('div');el.className='yay';el.setAttribute('role','status');let h=`<p>${esc(text)}</p>`;const E=['⭐','🌟','🌸','🌼','✨'];
   for(let i=0;i<28;i++){const x=Math.random()*100,s=24+Math.random()*30,d=Math.random()*ms*.45,r=Math.random()*60-30,dx=Math.random()*40-20;
