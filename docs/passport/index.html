@@ -33,6 +33,26 @@ body{position:relative;overflow-x:hidden;background:#06123F;color:var(--navy);fo
 .ps{background-image:url(art/page-stickers.webp)}
 .pb{background-image:url(art/page-book.webp)}
 .pn{background-image:url(art/page-blank.webp)}
+/* stickers + adventure page */
+.rib{left:13%;width:74%;top:1.6%}
+.scards{left:6%;right:6%;top:13.5%;display:grid;grid-template-columns:repeat(3,1fr);gap:2.6cqw}
+.sc{background:var(--bg);border:.6cqw solid var(--c);border-radius:4cqw;padding:1.4cqw 1cqw 1.6cqw;display:flex;flex-direction:column;align-items:center;box-shadow:0 .7cqw 0 rgba(0,0,0,.08)}
+.sc img{width:62%;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 70%);mask-image:radial-gradient(circle,#000 52%,transparent 70%)}
+.sc b{font:400 11cqw/1 "Gochi Hand",cursive;color:var(--orange);text-shadow:0 .4cqw 0 #FFD54A}
+.sc span{font:800 3.6cqw/1.1 "Baloo 2";color:var(--navy)}
+.advh{left:17%;right:17%;top:41.5%;height:5.6%;display:flex;align-items:center;justify-content:center;background:linear-gradient(#FFE6A0,#F7C24B);border:.5cqw solid #E39A00;font:400 7.6cqw/1 "Chewy",cursive;color:#E4541C;letter-spacing:.04em;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)}
+.advt{left:6%;right:6%;top:49.2%;display:flex;justify-content:center;gap:2.4cqw}
+.advt span{background:linear-gradient(#8A45D6,#5E22A8);color:#fff;border-radius:999px;padding:.4cqw 3.2cqw;font:800 4.2cqw/1.3 "Baloo 2";box-shadow:0 .7cqw 0 #3E1678}
+.advt b{color:#FFD83A;font-size:5.2cqw}
+.mrow{left:5%;right:5%;top:55.6%;display:grid;grid-template-columns:repeat(11,1fr);gap:.9cqw}
+.mrow i{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 3.4cqw/1 "Baloo 2";font-style:normal;background:#fff;color:#9AA3C7;border:.5cqw dashed #C9CFE6}
+.mrow i.part{border:.5cqw solid #FFB21E;color:#E4541C;background:#FFF6D6}
+.mrow i.full{border:.5cqw solid #2BA84A;background:#2BA84A;color:#fff}
+.stamps{left:7%;right:7%;top:62.5%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw 2.4cqw}
+.stamps img{width:100%;aspect-ratio:1;object-fit:contain;transform:rotate(var(--r));filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.18))}
+.stamps .more{aspect-ratio:1;border-radius:50%;border:.7cqw dashed #E4541C;display:flex;align-items:center;justify-content:center;font:400 8cqw/1 "Gochi Hand",cursive;color:#E4541C;transform:rotate(-6deg)}
+.advnone{left:10%;right:10%;top:68%;text-align:center;font:400 7cqw/1.25 "Gochi Hand",cursive;color:#8A93C4}
+
 .cv{background:transparent;cursor:pointer}
 .cv img{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%);display:block;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
 .bk{background:linear-gradient(160deg,#9FD4FF,#CDE7FF 45%,#FFE3EF);border-radius:3.5%/2.3%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;text-align:center}
@@ -116,11 +136,12 @@ function drawSky(){const sv=document.getElementById('starfield');let seed=7;cons
 addEventListener('resize',()=>drawSky());
 </script>
 <script src="vendor/page-flip.browser.js"></script>
+<script src="../adventure/missions.js"></script>
 <script src="config.js"></script>
 <script>
 /* ---------- sample data (shown when no ?kid= is given) ---------- */
 const SAMPLE_COVER=(sky1,sky2,moon,emoji)=>`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient></defs><rect width="300" height="300" fill="url(#g)"/><circle cx="230" cy="70" r="38" fill="${moon}"/><path d="M0 240q80-40 150-10t150-10v70H0z" fill="#7BC96F"/><text x="140" y="215" font-size="120" text-anchor="middle">${emoji}</text></svg>`)}`;
-const SAMPLE={slug:'sample',first_name:'Mira',last_initial:'C',age:8,favorite_thing:'drawing cats',portrait:'sample-portrait.jpg',creator_since:2026,sample:true,stickers:{star:46,flower:6,hand:12},
+const SAMPLE={slug:'sample',first_name:'Mira',last_initial:'C',age:8,favorite_thing:'drawing cats',portrait:'sample-portrait.jpg',creator_since:2026,sample:true,adventure_badges:[1,2,3,4,5,6,7,8,9,17,18,19,20,21,22,23,24,25,26,27,28,29],stickers:{star:46,flower:6,hand:12},
   books:[{title:'Bunny Goes to Space',cover:SAMPLE_COVER('#2A1B5E','#5B4AB8','#FFD23F','🐰'),formats:[{kind:'paper',published_at:'2026-11-28'},{kind:'audio',published_at:'2026-11-28'},{kind:'animation',published_at:'2026-11-28'}]},
          {title:'The Rainbow Cat',cover:SAMPLE_COVER('#FFE7A8','#FFC2D6','#FF8FB1','🐱'),formats:[{kind:'paper',published_at:'2026-10-03'},{kind:'audio',published_at:'2026-10-17'}]}]};
 
@@ -164,11 +185,20 @@ function portraitPage(p){
    <div class="abs mrz" aria-hidden="true">${esc(l1)}<br>${esc(l2)}</div>
   </section>`}
 function stickerPage(p){
-  const n=k=>(p.stickers||{})[k]||0;const rot=[-8,5,-3,7,-5];
-  return `<section class="page ps" aria-label="My stickers: ${n('star')} pages created, ${n('flower')} stories shared, ${n('hand')} helpful feedback">
-   ${ROWS.map(([k,img,c,ty,my])=>{const v=n(k),show=Math.min(v,5);
-     return `<div class="abs count" style="top:${ty}%;transform:translateY(-50%)" aria-hidden="true">${v}</div>
-     <div class="abs minis" style="top:${my}%;transform:translateY(-50%);--c:${c}" aria-hidden="true">${Array.from({length:show},(_,i)=>`<span style="background-image:url(art/${img}.webp);--r:${rot[i]}deg"></span>`).join('')}${v>5?`<em>+${v-5}</em>`:''}</div>`}).join('')}
+  /* top half: the three class stickers; bottom half: the Young Author Adventure (11 missions, 58 badges) */
+  const n=k=>(p.stickers||{})[k]||0;
+  const M=window.MISSIONS||[],list=(p.adventure_badges||[]).map(Number),got=new Set(list);
+  const mis=M.map(m=>{const e=m.badges.filter(b=>got.has(b.id)).length;return {n:m.n,e,t:m.badges.length,title:m.title}});
+  const md=mis.filter(x=>x.e===x.t).length,show=list.slice(0,list.length>8?7:8),rot=[-7,5,-3,8,-5,4,-8,6];
+  const cards=[['star','mini-star','Pages','#FFF4C4','#F2B80F'],['flower','mini-flower','Stories','#FFE3E1','#E2474F'],['hand','mini-hand','Feedback','#E1EFFF','#2E8FE0']];
+  return `<section class="page pn" aria-label="My stickers: ${n('star')} pages created, ${n('flower')} stories shared, ${n('hand')} helpful feedback. My adventure: ${md} of 11 missions, ${got.size} of 58 badges">
+   <img class="abs rib" src="art/ribbon-stickers.webp" alt="">
+   <div class="abs scards" aria-hidden="true">${cards.map(([k,img,label,bg,c])=>`<div class="sc" style="--bg:${bg};--c:${c}"><img src="art/${img}.webp" alt=""><b>${n(k)}</b><span>${label}</span></div>`).join('')}</div>
+   <div class="abs advh" aria-hidden="true">My Adventure</div>
+   <div class="abs advt" aria-hidden="true"><span>Missions <b>${md}</b>/11</span><span>Badges <b>${got.size}</b>/58</span></div>
+   <div class="abs mrow" aria-hidden="true">${mis.map(x=>`<i class="${x.e===x.t?'full':x.e?'part':''}" title="${esc(x.title)}">${x.e===x.t?'✓':x.n}</i>`).join('')}</div>
+   ${list.length?`<div class="abs stamps" aria-hidden="true">${show.map((id,i)=>`<img src="../adventure/art/badges/${String(id).padStart(2,'0')}.webp" alt="" style="--r:${rot[i]}deg" loading="lazy">`).join('')}${list.length>show.length?`<div class="more">+${list.length-show.length}</div>`:''}</div>`
+     :`<div class="abs advnone" aria-hidden="true">Start the adventure<br>to earn badges! ⭐</div>`}
   </section>`}
 function bookPage(b,bi){
   return `<section class="page pb" aria-label="Book ${bi+1}: ${esc(b.title)}">
