@@ -27,6 +27,10 @@ button{font:inherit;color:inherit}
 .pinfo .big b{color:var(--red)}
 .bar{height:16px;border-radius:999px;background:#fff;border:2px solid var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFD45C,#FF9F1A);border-radius:999px;transition:width .6s}
+.books{margin:6px 12px 0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.books button{border:3px solid #fff;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:16px;padding:3px 14px 1px;cursor:pointer}
+.books button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.books .add{border-style:dashed;background:none}
 .who{margin:4px 12px 0;text-align:center;font-size:14px;font-weight:700;color:#C9D2FF}
 .who button{border:0;background:none;color:var(--gold);font-weight:800;text-decoration:underline;cursor:pointer;padding:4px}
 
@@ -131,6 +135,7 @@ button{font:inherit;color:inherit}
     <button class="albumbtn" id="albumBtn"><img src="art/badges/01.webp" alt="">My Badges</button>
     <div class="pinfo"><h1>Young Author Adventure</h1><p class="big" id="totals"></p><div class="bar" aria-hidden="true"><i id="barFill"></i></div></div>
   </section>
+  <div class="books" id="books" role="group" aria-label="Which book"></div>
   <p class="who" id="who"></p>
   <main class="map" id="map"><img src="art/map.webp" alt="Young Author Adventure Map: a golden road through 11 mission islands, from Start to My Next Book, with 58 badges to earn"></main>
 </div>
@@ -178,7 +183,10 @@ const bits=s=>(s&1)+(s>>1&1)+(s>>2&1);
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let SESSION=LS.get('tsAdv.session'),KID=LS.get('tsAdv.kid');
 const cloud=()=>!!(SESSION&&KID&&CFG.supabaseUrl);
-const cacheKey=()=>cloud()?'tsAdv.badges.'+KID.id:'tsAdv.badges.guest';
+/* each book has its own adventure: BOOK = 1, 2, 3 … */
+const owner=()=>cloud()?KID.id:'guest';
+let BOOK=+(LS.get('tsAdv.book.'+owner())||1),NBOOKS=+(LS.get('tsAdv.nbooks.'+owner())||1);
+const cacheKey=()=>'tsAdv.badges.'+owner()+(BOOK>1?'.b'+BOOK:'');
 const saveCache=()=>LS.set(cacheKey(),P);
 async function auth(path,body){const r=await fetch(CFG.supabaseUrl+'/auth/v1/'+path,{method:'POST',headers:{apikey:CFG.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||'Sign-in failed');return j}
@@ -189,14 +197,15 @@ async function api(path,opt={}){await freshToken();
   if(r.status===401){SESSION=null;LS.del('tsAdv.session');throw new Error('Please sign in again.')}
   if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||('Could not save ('+r.status+')'))}
   return r.status===204||r.status===201?null:r.json().catch(()=>null)}
-async function loadProgress(){P=LS.get(cacheKey())||{};
+async function loadProgress(){BOOK=+(LS.get('tsAdv.book.'+owner())||1);NBOOKS=Math.max(BOOK,+(LS.get('tsAdv.nbooks.'+owner())||1));P=LS.get(cacheKey())||{};
   if(!cloud())return;
-  try{const rows=await api(`/rest/v1/badge_progress?child_id=eq.${KID.id}&select=badge,steps,status`);P={};rows.forEach(r=>P[r.badge]={s:r.steps,st:r.status});saveCache()}
+  try{const rows=await api(`/rest/v1/badge_progress?child_id=eq.${KID.id}&select=book_no,badge,steps,status`);P={};
+    rows.forEach(r=>{NBOOKS=Math.max(NBOOKS,r.book_no||1);if((r.book_no||1)===BOOK)P[r.badge]={s:r.steps,st:r.status}});LS.set('tsAdv.nbooks.'+owner(),NBOOKS);saveCache()}
   catch(e){toast('Showing badges saved on this device. '+e.message)}}
 /* one row per badge: saving the same badge twice just updates it, so a badge is never given twice */
 async function saveBadges(list){ // [{id,s,st}]
-  if(cloud())await api('/rest/v1/badge_progress?on_conflict=child_id,badge',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(list.map(x=>({child_id:KID.id,badge:x.id,steps:x.s,status:x.st,updated_at:new Date().toISOString()})))});
-  list.forEach(x=>{P[x.id]={s:x.s,st:x.st}});saveCache()}
+  if(cloud())await api('/rest/v1/badge_progress?on_conflict=child_id,book_no,badge',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(list.map(x=>({child_id:KID.id,book_no:x.book||BOOK,badge:x.id,steps:x.s,status:x.st,updated_at:new Date().toISOString()})))});
+  list.forEach(x=>{if((x.book||BOOK)===BOOK)P[x.id]={s:x.s,st:x.st}});saveCache()}
 
 /* ---------- map ---------- */
 const pct=(v,of)=>(v/of*100).toFixed(2)+'%';
@@ -213,8 +222,12 @@ function drawMap(){
   map.insertAdjacentHTML('beforeend',h);
   const md=M.filter(m=>complete(m.n)).length,st=Object.values(P).filter(x=>x.st==='done').length;
   $('totals').innerHTML=`Missions <b>${md}</b>/11 · Badges <b>${st}</b>/${ALL}`;$('barFill').style.width=(st/ALL*100)+'%';
+  $('books').innerHTML=Array.from({length:NBOOKS},(_,i)=>`<button data-book="${i+1}" aria-pressed="${BOOK===i+1}">📖 Book ${i+1}</button>`).join('')+`<button class="add" data-book="new" aria-label="Start a new book">＋ New book</button>`;
   $('who').innerHTML=cloud()?`Saving for <b>${esc(KID.first_name)}</b> · <button id="whoBtn">switch</button>`:`Saved on this device · <button id="whoBtn">Save to my account</button>`;
   $('whoBtn').onclick=openMe}
+$('books').addEventListener('click',async e=>{const b=e.target.closest('[data-book]');if(!b)return;let n=b.dataset.book;
+  if(n==='new'){if(!confirm(`Start the adventure for Book ${NBOOKS+1}?`))return;NBOOKS++;LS.set('tsAdv.nbooks.'+owner(),NBOOKS);n=NBOOKS}
+  BOOK=+n;LS.set('tsAdv.book.'+owner(),BOOK);await loadProgress();drawMap();scrollTo({top:0,behavior:'smooth'})});
 $('map').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)openMission(+b.dataset.m)});
 
 /* ---------- sheets ---------- */
@@ -315,10 +328,10 @@ function drawKids(err){sheet(head(0,'👤 Who is playing?')+
     try{const r=await api('/rest/v1/children',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({family_id:SESSION.user.id,first_name:f,last_name:l,age:+NEWAGE,slug})});KIDS.push(r[0]);NEWAGE='';pickKid(r[0])}
     catch(e){drawKids(e.message)}};
   $('out').onclick=()=>{SESSION=null;KID=null;LS.del('tsAdv.session');LS.del('tsAdv.kid');closeSheet();loadProgress().then(drawMap)}}
-async function pickKid(k){const guest=LS.get('tsAdv.badges.guest')||{};
+async function pickKid(k){const gn=+(LS.get('tsAdv.nbooks.guest')||1),gkeys=Array.from({length:gn},(_,i)=>'tsAdv.badges.guest'+(i?'.b'+(i+1):''));
   KID={id:k.id,first_name:k.first_name};LS.set('tsAdv.kid',KID);await loadProgress();
-  const move=Object.entries(guest).filter(([id,v])=>{const have=P[id];return !have||(v.st==='done'&&have.st!=='done')||(!have.s&&v.s)}).map(([id,v])=>({id:+id,s:v.s,st:v.st}));
-  if(move.length&&confirm(`Move ${move.length} badge${move.length>1?'s':''} saved on this device to ${k.first_name}?`)){try{await saveBadges(move);LS.del('tsAdv.badges.guest')}catch(e){toast(e.message)}}
+  const move=[];gkeys.forEach((key,i)=>Object.entries(LS.get(key)||{}).forEach(([id,v])=>{if(v.s||v.st!=='working')move.push({book:i+1,id:+id,s:v.s,st:v.st})}));
+  if(move.length&&confirm(`Move ${move.length} badge${move.length>1?'s':''} saved on this device to ${k.first_name}?`)){try{await saveBadges(move);gkeys.forEach(x=>LS.del(x));LS.del('tsAdv.nbooks.guest');LS.del('tsAdv.book.guest');await loadProgress()}catch(e){toast(e.message)}}
   closeSheet();drawMap();toast(`Hi ${k.first_name}! Your badges are saved to your account.`)}
 
 /* ---------- little helpers ---------- */

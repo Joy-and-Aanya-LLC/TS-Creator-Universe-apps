@@ -234,7 +234,8 @@ function onPage(i){
 function render(p){
   document.title=`${p.first_name} ${p.last_initial}. · Creator Passport · Tiny Star`;
   /* each book: its book page, then that book's adventure and stickers */
-  const forBook=(b,bi)=>({...p,adventure_badges:b.adventure_badges||(bi===0?p.adventure_badges:[]),stickers:b.stickers||(bi===0?p.stickers:{})});
+  const some=o=>o&&Object.values(o).some(v=>+v>0);
+  const forBook=(b,bi)=>({...p,adventure_badges:b.adventure_badges||(bi===0?p.adventure_badges:[]),stickers:some(b.stickers)?b.stickers:(bi===0?p.stickers:{})});
   const inner=[portraitPage(p),...p.books.flatMap((b,bi)=>[bookPage(b,bi),adventurePage(forBook(b,bi),bi),stickerPage(forBook(b,bi),bi)])];
   if(inner.length%2)inner.push(`<section class="page pn" aria-label="Empty page"><div class="abs soon">Next book<br>coming soon ✨</div></section>`);
   const pages=[`<section class="page cv" data-density="hard" aria-label="Passport cover. Tap to open."><img src="art/cover.webp" alt="Passport, Tiny Star Creator Universe"></section>`,
