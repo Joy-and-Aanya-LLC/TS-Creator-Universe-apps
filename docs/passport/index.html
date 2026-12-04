@@ -49,6 +49,15 @@ body{position:relative;overflow-x:hidden;background:#06123F;color:var(--navy);fo
 .mrow i{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 3.4cqw/1 "Baloo 2";font-style:normal;background:#fff;color:#9AA3C7;border:.5cqw dashed #C9CFE6}
 .mrow i.part{border:.5cqw solid #FFB21E;color:#E4541C;background:#FFF6D6}
 .mrow i.full{border:.5cqw solid #2BA84A;background:#2BA84A;color:#fff}
+.lab{gap:2.4cqw}
+.allb{left:6%;right:6%;top:25.4%;display:grid;grid-template-columns:repeat(8,1fr);gap:1cqw .6cqw}
+.allb img{width:100%;aspect-ratio:1;object-fit:contain;filter:grayscale(1) opacity(.38)}
+.allb img.on{filter:drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.2))}
+.bigcards{left:10%;right:10%;top:14%;bottom:12%;display:flex;flex-direction:column;gap:3.4cqw}
+.bigcards .sc{flex:1;flex-direction:row;gap:4cqw;padding:2cqw 5cqw;justify-content:flex-start}
+.bigcards .sc img{width:27%}
+.bigcards .sc b{font-size:13cqw;min-width:20%;text-align:center}
+.bigcards .sc span{font-size:5cqw}
 .stamps{left:7%;right:7%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw 2.4cqw}
 .stamps img{width:100%;aspect-ratio:1;object-fit:contain;transform:rotate(var(--r));filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.18))}
 .stamps .more{aspect-ratio:1;border-radius:50%;border:.7cqw dashed #E4541C;display:flex;align-items:center;justify-content:center;font:400 8cqw/1 "Gochi Hand",cursive;color:#E4541C;transform:rotate(-6deg)}
@@ -185,22 +194,24 @@ function portraitPage(p){
    </div>
    <div class="abs mrz" aria-hidden="true">${esc(l1)}<br>${esc(l2)}</div>
   </section>`}
-function stickerPage(p){
-  /* top half: the three class stickers; bottom half: the Young Author Adventure (11 missions, 58 badges) */
-  const n=k=>(p.stickers||{})[k]||0;
-  const M=window.MISSIONS||[],list=(p.adventure_badges||[]).map(Number),got=new Set(list);
+function adventurePage(p){
+  /* My Adventure: all 58 badges, earned ones in colour, the rest grey */
+  const M=window.MISSIONS||[],got=new Set((p.adventure_badges||[]).map(Number));
   const mis=M.map(m=>{const e=m.badges.filter(b=>got.has(b.id)).length;return {n:m.n,e,t:m.badges.length,title:m.title}});
-  const md=mis.filter(x=>x.e===x.t).length,show=list.slice(0,list.length>8?7:8),rot=[-7,5,-3,8,-5,4,-8,6];
-  const cards=[['star','mini-star','Pages','#FFF4C4','#F2B80F'],['flower','mini-flower','Stories','#FFE3E1','#E2474F'],['hand','mini-coin','Feedback','#FFF1D6','#E39A00']];
-  return `<section class="page pn" aria-label="My stickers: ${n('star')} pages created, ${n('flower')} stories shared, ${n('hand')} helpful feedback. My adventure: ${md} of 11 missions, ${got.size} of 58 badges">
+  const md=mis.filter(x=>x.e===x.t).length,all=M.flatMap(m=>m.badges);
+  return `<section class="page pn" aria-label="My Adventure: ${md} of 11 missions, ${got.size} of 58 badges">
    <div class="abs ttl" style="top:2.6%" aria-hidden="true">My Adventure</div>
-   <div class="abs lab" style="top:11.2%" aria-hidden="true"><span>Missions <b>${md}</b>/11</span></div>
-   <div class="abs mrow" style="top:16.2%" aria-hidden="true">${mis.map(x=>`<i class="${x.e===x.t?'full':x.e?'part':''}" title="${esc(x.title)}">${x.e===x.t?'✓':x.n}</i>`).join('')}</div>
-   <div class="abs lab" style="top:23.4%" aria-hidden="true"><span>Badges <b>${got.size}</b>/58</span></div>
-   ${list.length?`<div class="abs stamps" style="top:28.6%" aria-hidden="true">${show.map((id,i)=>`<img src="../adventure/art/badges/${String(id).padStart(2,'0')}.webp" alt="" style="--r:${rot[i]}deg" loading="lazy">`).join('')}${list.length>show.length?`<div class="more">+${list.length-show.length}</div>`:''}</div>`
-     :`<div class="abs advnone" style="top:34%" aria-hidden="true">Start the adventure<br>to earn badges! ⭐</div>`}
-   <div class="abs lab" style="top:59.6%" aria-hidden="true"><span>Stickers</span></div>
-   <div class="abs scards" style="top:65%" aria-hidden="true">${cards.map(([k,img,label,bg,c])=>`<div class="sc" style="--bg:${bg};--c:${c}"><img src="art/${img}.webp" alt=""><b>${n(k)}</b><span>${label}</span></div>`).join('')}</div>
+   <div class="abs lab" style="top:11.4%" aria-hidden="true"><span>Missions <b>${md}</b>/11</span><span>Badges <b>${got.size}</b>/58</span></div>
+   <div class="abs mrow" style="top:17.4%" aria-hidden="true">${mis.map(x=>`<i class="${x.e===x.t?'full':x.e?'part':''}" title="${esc(x.title)}">${x.e===x.t?'✓':x.n}</i>`).join('')}</div>
+   <div class="abs allb" aria-hidden="true">${all.map(b=>`<img class="${got.has(b.id)?'on':''}" src="../adventure/art/badges/${String(b.id).padStart(2,'0')}.webp" alt="" title="${esc(b.name)}" loading="lazy">`).join('')}</div>
+  </section>`}
+function stickerPage(p){
+  /* My Stickers: earned while making the book */
+  const n=k=>(p.stickers||{})[k]||0;
+  const cards=[['star','mini-star','Pages','#FFF4C4','#F2B80F'],['flower','mini-flower','Stories','#FFE3E1','#E2474F'],['hand','mini-coin','Feedback','#FFF1D6','#E39A00']];
+  return `<section class="page pn" aria-label="My stickers: ${n('star')} pages, ${n('flower')} stories, ${n('hand')} feedback">
+   <div class="abs ttl" style="top:2.6%" aria-hidden="true">My Stickers</div>
+   <div class="abs bigcards" aria-hidden="true">${cards.map(([k,img,label,bg,c])=>`<div class="sc" style="--bg:${bg};--c:${c}"><img src="art/${img}.webp" alt=""><b>${n(k)}</b><span>${label}</span></div>`).join('')}</div>
   </section>`}
 function bookPage(b,bi){
   return `<section class="page pb" aria-label="Book ${bi+1}: ${esc(b.title)}">
@@ -222,7 +233,7 @@ function onPage(i){
 
 function render(p){
   document.title=`${p.first_name} ${p.last_initial}. · Creator Passport · Tiny Star`;
-  const inner=[portraitPage(p),stickerPage(p),...p.books.map(bookPage)];
+  const inner=[portraitPage(p),adventurePage(p),stickerPage(p),...p.books.map(bookPage)];
   if(inner.length%2)inner.push(`<section class="page pn" aria-label="Empty page"><div class="abs soon">Next book<br>coming soon ✨</div></section>`);
   const pages=[`<section class="page cv" data-density="hard" aria-label="Passport cover. Tap to open."><img src="art/cover.webp" alt="Passport, Tiny Star Creator Universe"></section>`,
     ...inner,
