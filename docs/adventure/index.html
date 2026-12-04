@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#0d1856;--navy:#1B2A7A;--red:#E8342E;--gold:#FFC530;--gold-d:#E39A00;--cream:#FFF6E0;--line:#F3C766;--green:#2BA84A;--purple:#6B3FD4}
+:root{--sky:#0d1856;--navy:#1B2A7A;--red:#E8342E;--gold:#FFC530;--gold-d:#E39A00;--cream:#FFF6E0;--line:#F3C766;--green:#2BA84A;--blue:#24379C}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--sky);color:var(--navy);font-family:"Baloo 2",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -27,12 +27,24 @@ button{font:inherit;color:inherit}
 .pinfo .big b{color:var(--red)}
 .bar{height:16px;border-radius:999px;background:#fff;border:2px solid var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFD45C,#FF9F1A);border-radius:999px;transition:width .6s}
+.books{margin:6px 12px 0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.books button{border:3px solid #fff;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:16px;padding:3px 14px 1px;cursor:pointer}
+.books button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.books .add{border-style:dashed;background:none}
 .who{margin:4px 12px 0;text-align:center;font-size:14px;font-weight:700;color:#C9D2FF}
 .who button{border:0;background:none;color:var(--gold);font-weight:800;text-decoration:underline;cursor:pointer;padding:4px}
 
 /* map */
 .map{position:relative;margin:2px 4px 0}
-.map>img{width:100%;display:block}
+.map>img{position:relative;z-index:1;width:100%;display:block}
+.map .dyn{z-index:2}
+.livepill{position:absolute;z-index:2;left:43%;top:94.3%;width:21.8%;height:4%;overflow:visible;padding-left:2.2%;border:0;padding:0;background:linear-gradient(#FFEECD,#FFEBB6);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:0;cursor:pointer;font:800 clamp(13px,4vw,21px)/1 "Baloo 2",sans-serif;color:#1B2A7A;white-space:nowrap}
+.livepill b{color:#F26A1B;font-size:1.15em}
+.mispill{display:flex;width:max-content;margin:2px auto 0;align-items:center;gap:0;background:linear-gradient(#FFF5DC,#FFE9B0);border:3px solid #E9A92B;border-radius:999px;padding:2px 18px 0;font:800 clamp(13px,4vw,21px)/1.3 "Baloo 2",sans-serif;color:#1B2A7A;box-shadow:0 3px 0 #C98C1E}
+.mispill b{color:#F26A1B;font-size:1.15em}
+.map .plate{z-index:0;position:absolute;border-radius:28px;background:#FFF6E0;border:3px solid #F3C766;box-shadow:0 4px 0 #E3AE22,0 8px 18px rgba(0,0,0,.35);pointer-events:none}
+.map .plate.cur{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold),0 0 26px 8px rgba(255,197,48,.75)}
+.map .plate.full{background:#EAF9EC;border-color:#7FD08D;box-shadow:0 4px 0 #2BA84A,0 8px 18px rgba(0,0,0,.35)}
 .island{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:30%}
 .pill{position:absolute;transform:translate(-50%,-50%);width:13.4%;height:2.4%;border-radius:999px;background:linear-gradient(#FFF7DD,#FFE7A6);border:2px solid #E4A93B;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(11px,3.2vw,15px);white-space:nowrap;pointer-events:none;box-shadow:0 2px 0 #C98C1E}
 .pill.full{background:linear-gradient(#E9FBE9,#C7F0C9);border-color:var(--green);box-shadow:0 2px 0 #1F7A35}
@@ -65,7 +77,7 @@ button{font:inherit;color:inherit}
 .tile img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
 .tile.off img{filter:grayscale(1) opacity(.45)}
 .tile.on{border-color:var(--green);background:#F2FCF3}
-.tile .st{position:absolute;top:4px;right:4px;min-width:26px;height:26px;border-radius:999px;background:var(--purple);color:#FFD84A;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0 6px;border:2px solid #fff}
+.tile .st{position:absolute;top:4px;right:4px;min-width:26px;height:26px;border-radius:999px;background:var(--blue);color:#FFD84A;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0 6px;border:2px solid #fff}
 .tile.on .st{background:var(--green);color:#fff}
 .lockmsg{background:#FFE9A8;border-radius:16px;padding:10px 12px;font-weight:700;margin:0 0 10px}
 /* badge card */
@@ -93,11 +105,11 @@ button{font:inherit;color:inherit}
 .btn:disabled{opacity:.45;cursor:default}
 .note{font-size:14px;font-weight:600;color:#6b7280;text-align:center;margin:8px 0 0}
 /* album */
-.next{background:#F3EEFF;border:3px solid #CDBBF5;border-radius:18px;padding:10px 12px;margin-bottom:10px;font-weight:700;display:flex;gap:10px;align-items:center}
+.next{background:#E8EDFF;border:3px solid #B9C6F5;border-radius:18px;padding:10px 12px;margin-bottom:10px;font-weight:700;display:flex;gap:10px;align-items:center}
 .next img{width:70px;flex:none}
 .next div{flex:1;min-width:0}
 .ah{margin:10px 0 6px;font-size:17px;display:flex;align-items:center;gap:8px}
-.ah small{margin-left:auto;color:var(--purple);font-size:15px}
+.ah small{margin-left:auto;color:var(--blue);font-size:15px}
 .ah i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
 /* account */
 .fld{display:block;margin:8px 0 0;font-weight:700}
@@ -116,7 +128,7 @@ button{font:inherit;color:inherit}
 /* celebration */
 .yay{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
 .yay.out{opacity:0}
-.yay p{position:relative;z-index:2;margin:0;padding:0 12px;text-align:center;font:800 clamp(34px,10vw,58px)/1.05 "Baloo 2",sans-serif;color:#FF7A1A;-webkit-text-stroke:2px #fff;paint-order:stroke;text-shadow:0 5px 0 var(--purple),0 0 30px rgba(255,216,74,.9);animation:yp .6s cubic-bezier(.3,1.6,.5,1) both}
+.yay p{position:relative;z-index:2;margin:0;padding:0 12px;text-align:center;font:800 clamp(34px,10vw,58px)/1.05 "Baloo 2",sans-serif;color:#FF7A1A;-webkit-text-stroke:2px #fff;paint-order:stroke;text-shadow:0 5px 0 var(--blue),0 0 30px rgba(255,216,74,.9);animation:yp .6s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes yp{0%{transform:scale(.2) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
 .yay b{position:absolute;top:-60px;font-size:var(--s);animation:yf linear both}
 @keyframes yf{0%{transform:translate(0,0) rotate(var(--r));opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),110vh) rotate(calc(var(--r) * -4))}}
@@ -127,12 +139,9 @@ button{font:inherit;color:inherit}
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="app">
-  <section class="top" aria-label="My progress">
-    <button class="albumbtn" id="albumBtn"><img src="art/badges/01.webp" alt="">My Badges</button>
-    <div class="pinfo"><h1>Young Author Adventure</h1><p class="big" id="totals"></p><div class="bar" aria-hidden="true"><i id="barFill"></i></div></div>
-  </section>
-  <p class="who" id="who"></p>
-  <main class="map" id="map"><img src="art/map.webp" alt="Young Author Adventure Map: a golden road through 11 mission islands, from Start to My Next Book, with 58 badges to earn"></main>
+  <div class="books" id="books" role="group" aria-label="Which book"></div>
+  <main class="map" id="map"><button class="livepill" id="livePill" aria-label="Open my badges"></button><img src="art/map.webp" alt="Young Author Adventure Map: a golden road through 11 mission islands, from Start to My Next Book, with 58 badges to earn"></main>
+  <p class="mispill" id="misPill"></p>
 </div>
 <nav class="nav" aria-label="Creator Studio steps">
   <a href="../creator-studio-v4/#info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>Info</a>
@@ -178,7 +187,10 @@ const bits=s=>(s&1)+(s>>1&1)+(s>>2&1);
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let SESSION=LS.get('tsAdv.session'),KID=LS.get('tsAdv.kid');
 const cloud=()=>!!(SESSION&&KID&&CFG.supabaseUrl);
-const cacheKey=()=>cloud()?'tsAdv.badges.'+KID.id:'tsAdv.badges.guest';
+/* each book has its own adventure: BOOK = 1, 2, 3 … */
+const owner=()=>cloud()?KID.id:'guest';
+let BOOK=+(LS.get('tsAdv.book.'+owner())||1),NBOOKS=+(LS.get('tsAdv.nbooks.'+owner())||1);
+const cacheKey=()=>'tsAdv.badges.'+owner()+(BOOK>1?'.b'+BOOK:'');
 const saveCache=()=>LS.set(cacheKey(),P);
 async function auth(path,body){const r=await fetch(CFG.supabaseUrl+'/auth/v1/'+path,{method:'POST',headers:{apikey:CFG.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||'Sign-in failed');return j}
@@ -189,14 +201,15 @@ async function api(path,opt={}){await freshToken();
   if(r.status===401){SESSION=null;LS.del('tsAdv.session');throw new Error('Please sign in again.')}
   if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||('Could not save ('+r.status+')'))}
   return r.status===204||r.status===201?null:r.json().catch(()=>null)}
-async function loadProgress(){P=LS.get(cacheKey())||{};
+async function loadProgress(){BOOK=+(LS.get('tsAdv.book.'+owner())||1);NBOOKS=Math.max(BOOK,+(LS.get('tsAdv.nbooks.'+owner())||1));P=LS.get(cacheKey())||{};
   if(!cloud())return;
-  try{const rows=await api(`/rest/v1/badge_progress?child_id=eq.${KID.id}&select=badge,steps,status`);P={};rows.forEach(r=>P[r.badge]={s:r.steps,st:r.status});saveCache()}
+  try{const rows=await api(`/rest/v1/badge_progress?child_id=eq.${KID.id}&select=book_no,badge,steps,status`);P={};
+    rows.forEach(r=>{NBOOKS=Math.max(NBOOKS,r.book_no||1);if((r.book_no||1)===BOOK)P[r.badge]={s:r.steps,st:r.status}});LS.set('tsAdv.nbooks.'+owner(),NBOOKS);saveCache()}
   catch(e){toast('Showing badges saved on this device. '+e.message)}}
 /* one row per badge: saving the same badge twice just updates it, so a badge is never given twice */
 async function saveBadges(list){ // [{id,s,st}]
-  if(cloud())await api('/rest/v1/badge_progress?on_conflict=child_id,badge',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(list.map(x=>({child_id:KID.id,badge:x.id,steps:x.s,status:x.st,updated_at:new Date().toISOString()})))});
-  list.forEach(x=>{P[x.id]={s:x.s,st:x.st}});saveCache()}
+  if(cloud())await api('/rest/v1/badge_progress?on_conflict=child_id,book_no,badge',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(list.map(x=>({child_id:KID.id,book_no:x.book||BOOK,badge:x.id,steps:x.s,status:x.st,updated_at:new Date().toISOString()})))});
+  list.forEach(x=>{if((x.book||BOOK)===BOOK)P[x.id]={s:x.s,st:x.st}});saveCache()}
 
 /* ---------- map ---------- */
 const pct=(v,of)=>(v/of*100).toFixed(2)+'%';
@@ -204,7 +217,9 @@ function drawMap(){
   const map=$('map');map.querySelectorAll('.dyn').forEach(e=>e.remove());const cur=current();let h='';
   for(const m of M){const s=m.spot,e=earned(m.n),t=m.badges.length,open=unlocked(m.n),done=e===t,[x0,y0,x1,y1]=s.tap;
     const wait=m.badges.some(b=>P[b.id]&&P[b.id].st==='pending');
-    if(m.n===cur)h+=`<div class="dyn ring" style="left:${pct(x0-8,MW)};top:${pct(y0-6,MH)};width:${pct(x1-x0+16,MW)};height:${pct(y1-y0+14,MH)}"></div>`;
+    /* one light-yellow card holds the island, its count and its lock/check, so the map shows 11 pieces */
+    const bx0=Math.min(x0,s.badge[0]-34)-8,bx1=Math.max(x1,s.badge[0]+34)+8,by0=Math.min(y0,s.badge[1]-34)-6,by1=Math.max(y1,s.pill[1]+18)+8;
+    h+=`<div class="dyn plate${m.n===cur?' cur':''}${done?' full':''}" style="left:${pct(bx0,MW)};top:${pct(by0,MH)};width:${pct(bx1-bx0,MW)};height:${pct(by1-by0,MH)}"></div>`;
     h+=`<button class="dyn island" style="left:${pct(x0,MW)};top:${pct(y0,MH)};width:${pct(x1-x0,MW)};height:${pct(y1-y0,MH)}" data-m="${m.n}" aria-label="Mission ${m.n}: ${esc(m.title)}. ${open?`${e} of ${t} badges`:'Locked'}${done?'. Complete!':''}"></button>`;
     h+=`<div class="dyn pill${done?' full':''}" style="left:${pct(s.pill[0],MW)};top:${pct(s.pill[1],MH)}">⭐ ${e}/${t}</div>`;
     h+=`<div class="dyn badge${open?'':' lock'}${done?' ok':''}" style="left:${pct(s.badge[0],MW)};top:${pct(s.badge[1],MH)}">${done?'✓':open?(wait?'⏳':'⭐'):'🔒'}</div>`;
@@ -212,9 +227,12 @@ function drawMap(){
   if(M.every(m=>complete(m.n)))h+=`<div class="dyn alldone">YOU DID IT! 🏆</div>`;
   map.insertAdjacentHTML('beforeend',h);
   const md=M.filter(m=>complete(m.n)).length,st=Object.values(P).filter(x=>x.st==='done').length;
-  $('totals').innerHTML=`Missions <b>${md}</b>/11 · Badges <b>${st}</b>/${ALL}`;$('barFill').style.width=(st/ALL*100)+'%';
-  $('who').innerHTML=cloud()?`Saving for <b>${esc(KID.first_name)}</b> · <button id="whoBtn">switch</button>`:`Saved on this device · <button id="whoBtn">Save to my account</button>`;
-  $('whoBtn').onclick=openMe}
+  $('livePill').innerHTML=`<b>${st}</b>/${ALL}&nbsp;Badges`;$('misPill').innerHTML=`🏁&nbsp;&nbsp;<b>${md}</b>/11&nbsp;Missions`;
+  $('books').innerHTML=Array.from({length:NBOOKS},(_,i)=>`<button data-book="${i+1}" aria-pressed="${BOOK===i+1}">📖 Book ${i+1}</button>`).join('')+`<button class="add" data-book="new" aria-label="Start a new book">＋ New book</button>`;
+}
+$('books').addEventListener('click',async e=>{const b=e.target.closest('[data-book]');if(!b)return;let n=b.dataset.book;
+  if(n==='new'){if(!confirm(`Start the adventure for Book ${NBOOKS+1}?`))return;NBOOKS++;LS.set('tsAdv.nbooks.'+owner(),NBOOKS);n=NBOOKS}
+  BOOK=+n;LS.set('tsAdv.book.'+owner(),BOOK);await loadProgress();drawMap();scrollTo({top:0,behavior:'smooth'})});
 $('map').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)openMission(+b.dataset.m)});
 
 /* ---------- sheets ---------- */
@@ -244,7 +262,7 @@ function drawBadge(id,fresh){const b=BADGE[id],m=M[b.m-1],p=P[id]||{s:0,st:'work
    <ul class="steps">${b.steps.map(([w,t],i)=>{const on=!!(DR&(1<<i));return `<li class="stp${on?' on':''}"><button class="chk" role="checkbox" aria-checked="${on}" data-i="${i}" aria-label="${esc(w)}: ${esc(t)}">${on?'✓':''}</button><div class="tx"><b>${esc(w)}</b>${esc(t)}</div></li>`}).join('')}</ul>
    <button class="btn red" id="didIt" ${DR!==p.s?'':'disabled'}>${DR===7&&!won?'⭐ I Did It!':'Save'}</button>
    ${p.st==='pending'?'<button class="btn white small" id="grown">👪 Grown-up check</button>':''}
-   <p class="note">${cloud()?`Saved to ${esc(KID.first_name)}'s account.`:'Saved on this device. Sign in to keep badges on any device.'}</p>`,m.color);
+   <p class="note">${cloud()?`Saved to ${esc(KID.first_name)}'s account.`:''}</p>`,m.color);
   const c=layer.querySelector('.card');c.scrollTop=y;
   c.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{DR^=1<<(+x.dataset.i);drawBadge(id)});
   $('didIt').onclick=()=>commit(id);
@@ -266,7 +284,7 @@ function won(id){const b=BADGE[id],n=b.m,wasComplete=false;DR=7;drawBadge(id,tru
 /* grown-up check: a question young children can't answer quickly */
 function grownUp(ok){const a=3+Math.floor(Math.random()*7),b=4+Math.floor(Math.random()*6);
   const box=document.createElement('div');box.className='sheet gate';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.style.zIndex=60;
-  box.innerHTML=`<div class="card"><div class="ctop" style="background:var(--purple)"><h2>👪 Grown-up check</h2></div><p class="about">Grown-up: did your young author really do all 3 steps? To confirm, answer:</p>
+  box.innerHTML=`<div class="card"><div class="ctop" style="background:var(--blue)"><h2>👪 Grown-up check</h2></div><p class="about">Grown-up: did your young author really do all 3 steps? To confirm, answer:</p>
    <label class="fld">What is ${a} × ${b}?<input id="gq" inputmode="numeric" autocomplete="off"></label><p class="err" id="gerr" hidden>Not quite. Try again.</p>
    <button class="btn gold" id="gok">Confirm the badge</button><button class="btn white small" id="glater">Not now (wait for a grown-up)</button></div>`;
   document.body.appendChild(box);setTimeout(()=>box.querySelector('#gq').focus(),30);
@@ -277,8 +295,8 @@ function grownUp(ok){const a=3+Math.floor(Math.random()*7),b=4+Math.floor(Math.r
 function openAlbum(){const st=Object.values(P).filter(x=>x.st==='done').length,nx=nextBadge();
   sheet(head(0,'🏅 My Badge Album')+`<p class="sub"><b style="color:var(--red);font-size:26px">${st}</b> of ${ALL} badges</p>`+
    (nx?`<div class="next"><img src="${img(nx.id)}" alt=""><div>Next badge: <b>${esc(nx.name)}</b><br><span style="font-weight:600">${esc(nx.heading)} · Mission ${nx.m}</span><button class="btn gold small" data-b="${nx.id}">Show me how</button></div></div>`:`<div class="next">🏆 You earned all 58 badges!</div>`)+
-   M.map(m=>`<h3 class="ah"><i>${m.n}</i>${esc(m.title)}<small>${earned(m.n)}/${m.badges.length}</small></h3><div class="tiles">${m.badges.map(b=>`<button class="tile ${got(b.id)?'on':'off'}" data-b="${b.id}" ${unlocked(m.n)?'':'disabled'} aria-label="${esc(b.name)}${got(b.id)?', earned':''}"><img src="${img(b.id)}" alt="" loading="lazy">${got(b.id)?'<span class="st">✓</span>':''}</button>`).join('')}</div>`).join(''));
-  layer.querySelectorAll('[data-b]').forEach(t=>t.onclick=()=>openBadge(+t.dataset.b))}
+   `<button class="btn white small" id="acctBtn">${cloud()?`👤 Saving for ${esc(KID.first_name)} · switch`:'👤 Save to my account'}</button>`+M.map(m=>`<h3 class="ah"><i>${m.n}</i>${esc(m.title)}<small>${earned(m.n)}/${m.badges.length}</small></h3><div class="tiles">${m.badges.map(b=>`<button class="tile ${got(b.id)?'on':'off'}" data-b="${b.id}" ${unlocked(m.n)?'':'disabled'} aria-label="${esc(b.name)}${got(b.id)?', earned':''}"><img src="${img(b.id)}" alt="" loading="lazy">${got(b.id)?'<span class="st">✓</span>':''}</button>`).join('')}</div>`).join(''));
+  layer.querySelectorAll('[data-b]').forEach(t=>t.onclick=()=>openBadge(+t.dataset.b));$('acctBtn').onclick=openMe}
 function nextBadge(){for(const m of M){if(!unlocked(m.n))continue;const b=m.badges.find(x=>!got(x.id));if(b)return b}return null}
 
 /* ---------- account: a grown-up signs in; each child is a young author ---------- */
@@ -315,14 +333,14 @@ function drawKids(err){sheet(head(0,'👤 Who is playing?')+
     try{const r=await api('/rest/v1/children',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({family_id:SESSION.user.id,first_name:f,last_name:l,age:+NEWAGE,slug})});KIDS.push(r[0]);NEWAGE='';pickKid(r[0])}
     catch(e){drawKids(e.message)}};
   $('out').onclick=()=>{SESSION=null;KID=null;LS.del('tsAdv.session');LS.del('tsAdv.kid');closeSheet();loadProgress().then(drawMap)}}
-async function pickKid(k){const guest=LS.get('tsAdv.badges.guest')||{};
+async function pickKid(k){const gn=+(LS.get('tsAdv.nbooks.guest')||1),gkeys=Array.from({length:gn},(_,i)=>'tsAdv.badges.guest'+(i?'.b'+(i+1):''));
   KID={id:k.id,first_name:k.first_name};LS.set('tsAdv.kid',KID);await loadProgress();
-  const move=Object.entries(guest).filter(([id,v])=>{const have=P[id];return !have||(v.st==='done'&&have.st!=='done')||(!have.s&&v.s)}).map(([id,v])=>({id:+id,s:v.s,st:v.st}));
-  if(move.length&&confirm(`Move ${move.length} badge${move.length>1?'s':''} saved on this device to ${k.first_name}?`)){try{await saveBadges(move);LS.del('tsAdv.badges.guest')}catch(e){toast(e.message)}}
+  const move=[];gkeys.forEach((key,i)=>Object.entries(LS.get(key)||{}).forEach(([id,v])=>{if(v.s||v.st!=='working')move.push({book:i+1,id:+id,s:v.s,st:v.st})}));
+  if(move.length&&confirm(`Move ${move.length} badge${move.length>1?'s':''} saved on this device to ${k.first_name}?`)){try{await saveBadges(move);gkeys.forEach(x=>LS.del(x));LS.del('tsAdv.nbooks.guest');LS.del('tsAdv.book.guest');await loadProgress()}catch(e){toast(e.message)}}
   closeSheet();drawMap();toast(`Hi ${k.first_name}! Your badges are saved to your account.`)}
 
 /* ---------- little helpers ---------- */
-$('albumBtn').onclick=openAlbum;
+$('livePill').onclick=openAlbum;
 let tt;function toast(t){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2800)}
 function celebrate(text,ms){const el=document.createElement('div');el.className='yay';el.setAttribute('role','status');let h=`<p>${esc(text)}</p>`;const E=['⭐','🌟','🌸','🌼','✨'];
   for(let i=0;i<28;i++){const x=Math.random()*100,s=24+Math.random()*30,d=Math.random()*ms*.45,r=Math.random()*60-30,dx=Math.random()*40-20;

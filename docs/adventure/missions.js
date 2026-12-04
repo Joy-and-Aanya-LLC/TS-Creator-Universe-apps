@@ -441,7 +441,7 @@ window.MISSIONS = [
  {
   "n": 6,
   "title": "Meet Your Readers",
-  "color": "#7C3AED",
+  "color": "#2A3FB0",
   "badges": [
    {
     "id": 17,
