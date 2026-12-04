@@ -18,6 +18,11 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* top: progress + badge album */
+.counts{display:flex;gap:8px;margin:0 12px 6px}
+.cnt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--cream);border:3px solid var(--gold);border-radius:18px;padding:6px 4px;box-shadow:0 3px 0 var(--gold-d);font:inherit;color:var(--navy);cursor:default}
+button.cnt{cursor:pointer}
+.cnt .k{font-weight:800;font-size:clamp(12px,3.6vw,15px)}
+.cnt .v{font-weight:900;font-size:clamp(20px,6.4vw,28px);line-height:1;color:var(--red)}
 .top{margin:0 12px 6px;display:flex;align-items:center;gap:10px;background:var(--cream);border:4px solid var(--gold);border-radius:24px;padding:8px 10px;box-shadow:0 4px 0 var(--gold-d)}
 .albumbtn{flex:none;width:74px;border:0;background:none;padding:0;cursor:pointer;text-align:center;font-weight:800;font-size:13px;line-height:1;color:var(--navy)}
 .albumbtn img{width:70px;height:70px;display:block;margin:0 auto 2px}
@@ -128,9 +133,10 @@ button{font:inherit;color:inherit}
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="app">
-  <section class="top" aria-label="My progress">
-    <button class="albumbtn" id="albumBtn"><img src="art/badges/01.webp" alt="">My Badges</button>
-    <div class="pinfo"><h1>Young Author Adventure</h1><p class="big" id="totals"></p><div class="bar" aria-hidden="true"><i id="barFill"></i></div></div>
+  <section class="counts" aria-label="My progress">
+    <div class="cnt"><span class="k">Missions</span><span class="v" id="cM">0/11</span></div>
+    <div class="cnt"><span class="k">Stickers</span><span class="v" id="cS">0/0</span></div>
+    <button class="cnt" id="albumBtn" aria-label="My badges"><span class="k">Badges</span><span class="v" id="cB">0/58</span></button>
   </section>
   <p class="who" id="who"></p>
   <main class="map" id="map"><img src="art/map.webp" alt="Young Author Adventure Map: a golden road through 11 mission islands, from Start to My Next Book, with 58 badges to earn"></main>
@@ -170,7 +176,7 @@ let P={};
 const got=id=>P[id]&&P[id].st==='done';
 const earned=n=>M[n-1].badges.filter(b=>got(b.id)).length;
 const touched=n=>M[n-1].badges.some(b=>P[b.id]&&(P[b.id].s||P[b.id].st!=='working'));
-const complete=n=>earned(n)===M[n-1].badges.length;
+const complete=n=>earned(n)===M[n-1].badges.length||(n===1&&studioBooks().some(b=>b.paper));
 const unlocked=n=>n===1||(UNLOCK==='complete'?complete(n-1):touched(n-1)||complete(n-1));
 const current=()=>{for(const m of M)if(unlocked(m.n)&&!complete(m.n))return m.n;return 0};
 const bits=s=>(s&1)+(s>>1&1)+(s>>2&1);
@@ -200,24 +206,24 @@ async function saveBadges(list){ // [{id,s,st}]
   list.forEach(x=>{P[x.id]={s:x.s,st:x.st}});saveCache()}
 
 /* ---------- from the Creator Studio: published parts give badges automatically ----------
-   Paper book published  -> Mission 1 (Story Spark 1, Story Ready 2) + Pages Sent 3
+   Paper book published  -> Pages Sent 3, and Mission 1 counts as done (its 2 badges are earned by tapping)
    Audiobook published   -> My Own Voice 4
    Animation book        -> Story in Motion 5
    Stickers: one golden star for each page of each published book. */
 function studioBooks(){try{return Object.values(JSON.parse(localStorage.getItem('tsStudio.progress')||'{}'))}catch(e){return[]}}
-function stickers(){return studioBooks().filter(b=>b.paper).reduce((n,b)=>n+(b.pages|0),0)}
+function stickers(){const B=studioBooks();return [B.filter(b=>b.paper).reduce((n,b)=>n+(b.pages|0),0),B.reduce((n,b)=>n+(b.pages|0),0)]}
 async function fromStudio(){const B=studioBooks();if(!B.length)return;
-  const want=[];if(B.some(b=>b.paper))want.push(1,2,3);if(B.some(b=>b.audio))want.push(4);if(B.some(b=>b.anim))want.push(5);
+  const want=[];if(B.some(b=>b.paper))want.push(3);if(B.some(b=>b.audio))want.push(4);if(B.some(b=>b.anim))want.push(5);
   const add=want.filter(id=>!got(id)).map(id=>({id,s:7,st:'done'}));
   if(!add.length)return;
   try{await saveBadges(add)}catch(e){add.forEach(x=>{P[x.id]={s:7,st:'done'}});saveCache()}
-  setTimeout(()=>celebrate(add.length>1?`${add.length} new badges from your book!`:'New badge from your book!',3000),600)}
+  setTimeout(()=>toast(add.length>1?`⭐ ${add.length} new badges from your book!`:'⭐ New badge from your book!'),600)}
 
 /* ---------- map ---------- */
 const pct=(v,of)=>(v/of*100).toFixed(2)+'%';
 function drawMap(){
   const map=$('map');map.querySelectorAll('.dyn').forEach(e=>e.remove());const cur=current();let h='';
-  for(const m of M){const s=m.spot,e=earned(m.n),t=m.badges.length,open=unlocked(m.n),done=e===t,[x0,y0,x1,y1]=s.tap;
+  for(const m of M){const s=m.spot,e=earned(m.n),t=m.badges.length,open=unlocked(m.n),done=complete(m.n),[x0,y0,x1,y1]=s.tap;
     const wait=m.badges.some(b=>P[b.id]&&P[b.id].st==='pending');
     if(m.n===cur)h+=`<div class="dyn ring" style="left:${pct(x0-8,MW)};top:${pct(y0-6,MH)};width:${pct(x1-x0+16,MW)};height:${pct(y1-y0+14,MH)}"></div>`;
     h+=`<button class="dyn island" style="left:${pct(x0,MW)};top:${pct(y0,MH)};width:${pct(x1-x0,MW)};height:${pct(y1-y0,MH)}" data-m="${m.n}" aria-label="Mission ${m.n}: ${esc(m.title)}. ${open?`${e} of ${t} badges`:'Locked'}${done?'. Complete!':''}"></button>`;
@@ -227,7 +233,7 @@ function drawMap(){
   if(M.every(m=>complete(m.n)))h+=`<div class="dyn alldone">YOU DID IT! 🏆</div>`;
   map.insertAdjacentHTML('beforeend',h);
   const md=M.filter(m=>complete(m.n)).length,st=Object.values(P).filter(x=>x.st==='done').length;
-  const sk=stickers();$('totals').innerHTML=`Missions <b>${md}</b>/11 · Badges <b>${st}</b>/${ALL}`+(sk?`<span class="stk"> · Stickers <b>${sk}</b></span>`:'');$('barFill').style.width=(st/ALL*100)+'%';
+  const sk=stickers();$('cM').textContent=md+'/11';$('cS').textContent=sk[0]+'/'+sk[1];$('cB').textContent=st+'/'+ALL;
   $('who').innerHTML=cloud()?`Saving for <b>${esc(KID.first_name)}</b> · <button id="whoBtn">switch</button>`:`Saved on this device · <button id="whoBtn">Save to my account</button>`;
   $('whoBtn').onclick=openMe}
 $('map').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)openMission(+b.dataset.m)});
