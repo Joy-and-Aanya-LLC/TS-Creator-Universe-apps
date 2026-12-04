@@ -223,6 +223,7 @@ s=s[:i]+g+s[j:]
 rep("  put('kdp',S.kdp);\n  if(!kdpField('desc')&&window.claude)","  put('kdp',S.kdp);if(isGS())waitOpen();\n  if(!kdpField('desc')&&window.claude)")
 rep("await driveSave(['int','cov'],btn)}","await driveSave(['int','cov'],btn);if(WAITING)waitEnd(false)}")
 exec(open('patch_page.py',encoding='utf-8').read())
+exec(open('patch_review.py',encoding='utf-8').read())
 open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
 # web version: same page plus the Google Drive bridge
 shim=open('shim.html',encoding='utf-8').read()
