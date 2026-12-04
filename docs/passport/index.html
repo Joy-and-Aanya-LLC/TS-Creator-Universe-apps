@@ -34,13 +34,13 @@ body{position:relative;overflow-x:hidden;background:#06123F;color:var(--navy);fo
 .pb{background-image:url(art/page-book.webp)}
 .pn{background-image:url(art/page-blank.webp)}
 /* stickers + adventure page */
-.rib{left:13%;width:74%;top:1.6%}
 .scards{left:6%;right:6%;top:13.5%;display:grid;grid-template-columns:repeat(3,1fr);gap:2.6cqw}
 .sc{background:var(--bg);border:.6cqw solid var(--c);border-radius:4cqw;padding:1.4cqw 1cqw 1.6cqw;display:flex;flex-direction:column;align-items:center;box-shadow:0 .7cqw 0 rgba(0,0,0,.08)}
 .sc img{width:62%;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 70%);mask-image:radial-gradient(circle,#000 52%,transparent 70%)}
 .sc b{font:400 11cqw/1 "Gochi Hand",cursive;color:var(--orange);text-shadow:0 .4cqw 0 #FFD54A}
 .sc span{font:800 3.6cqw/1.1 "Baloo 2";color:var(--navy)}
-.advh{left:17%;right:17%;top:41.5%;height:5.6%;display:flex;align-items:center;justify-content:center;background:linear-gradient(#FFE6A0,#F7C24B);border:.5cqw solid #E39A00;font:400 7.6cqw/1 "Chewy",cursive;color:#E4541C;letter-spacing:.04em;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)}
+.ttl{left:8%;right:8%;text-align:center;font:400 9cqw/1.1 "Chewy",cursive;color:#E4541C;letter-spacing:.03em}
+.ttl::after{content:"";display:block;width:34%;height:1cqw;margin:1.2cqw auto 0;border-radius:999px;background:#FFC530}
 .advt{left:6%;right:6%;top:49.2%;display:flex;justify-content:center;gap:2.4cqw}
 .advt span{background:linear-gradient(#8A45D6,#5E22A8);color:#fff;border-radius:999px;padding:.4cqw 3.2cqw;font:800 4.2cqw/1.3 "Baloo 2";box-shadow:0 .7cqw 0 #3E1678}
 .advt b{color:#FFD83A;font-size:5.2cqw}
@@ -192,9 +192,9 @@ function stickerPage(p){
   const md=mis.filter(x=>x.e===x.t).length,show=list.slice(0,list.length>8?7:8),rot=[-7,5,-3,8,-5,4,-8,6];
   const cards=[['star','mini-star','Pages','#FFF4C4','#F2B80F'],['flower','mini-flower','Stories','#FFE3E1','#E2474F'],['hand','mini-hand','Feedback','#E1EFFF','#2E8FE0']];
   return `<section class="page pn" aria-label="My stickers: ${n('star')} pages created, ${n('flower')} stories shared, ${n('hand')} helpful feedback. My adventure: ${md} of 11 missions, ${got.size} of 58 badges">
-   <img class="abs rib" src="art/ribbon-stickers.webp" alt="">
+   <div class="abs ttl" style="top:3.2%" aria-hidden="true">My Stickers</div>
    <div class="abs scards" aria-hidden="true">${cards.map(([k,img,label,bg,c])=>`<div class="sc" style="--bg:${bg};--c:${c}"><img src="art/${img}.webp" alt=""><b>${n(k)}</b><span>${label}</span></div>`).join('')}</div>
-   <div class="abs advh" aria-hidden="true">My Adventure</div>
+   <div class="abs ttl" style="top:39.6%" aria-hidden="true">My Adventure</div>
    <div class="abs advt" aria-hidden="true"><span>Missions <b>${md}</b>/11</span><span>Badges <b>${got.size}</b>/58</span></div>
    <div class="abs mrow" aria-hidden="true">${mis.map(x=>`<i class="${x.e===x.t?'full':x.e?'part':''}" title="${esc(x.title)}">${x.e===x.t?'✓':x.n}</i>`).join('')}</div>
    ${list.length?`<div class="abs stamps" aria-hidden="true">${show.map((id,i)=>`<img src="../adventure/art/badges/${String(id).padStart(2,'0')}.webp" alt="" style="--r:${rot[i]}deg" loading="lazy">`).join('')}${list.length>show.length?`<div class="more">+${list.length-show.length}</div>`:''}</div>`
