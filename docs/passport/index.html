@@ -153,7 +153,7 @@ addEventListener('resize',()=>drawSky());
 const SAMPLE_COVER=(sky1,sky2,moon,emoji)=>`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient></defs><rect width="300" height="300" fill="url(#g)"/><circle cx="230" cy="70" r="38" fill="${moon}"/><path d="M0 240q80-40 150-10t150-10v70H0z" fill="#7BC96F"/><text x="140" y="215" font-size="120" text-anchor="middle">${emoji}</text></svg>`)}`;
 const SAMPLE={slug:'sample',first_name:'Mira',last_initial:'C',age:8,favorite_thing:'drawing cats',portrait:'sample-portrait.jpg',creator_since:2026,sample:true,adventure_badges:[1,2,3,4,5,6,7,8,9,17,18,19,20,21,22,23,24,25,26,27,28,29],stickers:{star:46,flower:6,hand:12},
   books:[{title:'Bunny Goes to Space',cover:SAMPLE_COVER('#2A1B5E','#5B4AB8','#FFD23F','🐰'),formats:[{kind:'paper',published_at:'2026-11-28'},{kind:'audio',published_at:'2026-11-28'},{kind:'animation',published_at:'2026-11-28'}]},
-         {title:'The Rainbow Cat',cover:SAMPLE_COVER('#FFE7A8','#FFC2D6','#FF8FB1','🐱'),formats:[{kind:'paper',published_at:'2026-10-03'},{kind:'audio',published_at:'2026-10-17'}]}]};
+         {title:'The Rainbow Cat',adventure_badges:[1,2,3],stickers:{star:23,flower:2,hand:3},cover:SAMPLE_COVER('#FFE7A8','#FFC2D6','#FF8FB1','🐱'),formats:[{kind:'paper',published_at:'2026-10-03'},{kind:'audio',published_at:'2026-10-17'}]}]};
 
 /* ---------- data: Supabase when configured, otherwise the sample ---------- */
 const CFG=window.TS_CONFIG||{};
@@ -194,23 +194,23 @@ function portraitPage(p){
    </div>
    <div class="abs mrz" aria-hidden="true">${esc(l1)}<br>${esc(l2)}</div>
   </section>`}
-function adventurePage(p){
+function adventurePage(p,bi=0){
   /* My Adventure: all 58 badges, earned ones in colour, the rest grey */
-  const M=window.MISSIONS||[],got=new Set((p.adventure_badges||[]).map(Number));
+  const M=window.MISSIONS||[],got=new Set((p.adventure_badges||[]).map(Number)),bk=`Book ${bi+1}`;
   const mis=M.map(m=>{const e=m.badges.filter(b=>got.has(b.id)).length;return {n:m.n,e,t:m.badges.length,title:m.title}});
   const md=mis.filter(x=>x.e===x.t).length,all=M.flatMap(m=>m.badges);
-  return `<section class="page pn" aria-label="My Adventure: ${md} of 11 missions, ${got.size} of 58 badges">
-   <div class="abs ttl" style="top:2.6%" aria-hidden="true">My Adventure</div>
+  return `<section class="page pn" aria-label="${bk} Adventure: ${md} of 11 missions, ${got.size} of 58 badges">
+   <div class="abs ttl" style="top:2.6%" aria-hidden="true">${bk} Adventure</div>
    <div class="abs lab" style="top:11.4%" aria-hidden="true"><span>Missions <b>${md}</b>/11</span><span>Badges <b>${got.size}</b>/58</span></div>
    <div class="abs mrow" style="top:17.4%" aria-hidden="true">${mis.map(x=>`<i class="${x.e===x.t?'full':x.e?'part':''}" title="${esc(x.title)}">${x.e===x.t?'✓':x.n}</i>`).join('')}</div>
    <div class="abs allb" aria-hidden="true">${all.map(b=>`<img class="${got.has(b.id)?'on':''}" src="../adventure/art/badges/${String(b.id).padStart(2,'0')}.webp" alt="" title="${esc(b.name)}" loading="lazy">`).join('')}</div>
   </section>`}
-function stickerPage(p){
+function stickerPage(p,bi=0){
   /* My Stickers: earned while making the book */
   const n=k=>(p.stickers||{})[k]||0;
   const cards=[['star','mini-star','Pages','#FFF4C4','#F2B80F'],['flower','mini-flower','Stories','#FFE3E1','#E2474F'],['hand','mini-coin','Feedback','#FFF1D6','#E39A00']];
-  return `<section class="page pn" aria-label="My stickers: ${n('star')} pages, ${n('flower')} stories, ${n('hand')} feedback">
-   <div class="abs ttl" style="top:2.6%" aria-hidden="true">My Stickers</div>
+  return `<section class="page pn" aria-label="Book ${bi+1} stickers: ${n('star')} pages, ${n('flower')} stories, ${n('hand')} feedback">
+   <div class="abs ttl" style="top:2.6%" aria-hidden="true">Book ${bi+1} Stickers</div>
    <div class="abs bigcards" aria-hidden="true">${cards.map(([k,img,label,bg,c])=>`<div class="sc" style="--bg:${bg};--c:${c}"><img src="art/${img}.webp" alt=""><b>${n(k)}</b><span>${label}</span></div>`).join('')}</div>
   </section>`}
 function bookPage(b,bi){
@@ -233,7 +233,9 @@ function onPage(i){
 
 function render(p){
   document.title=`${p.first_name} ${p.last_initial}. · Creator Passport · Tiny Star`;
-  const inner=[portraitPage(p),adventurePage(p),stickerPage(p),...p.books.map(bookPage)];
+  /* each book: its book page, then that book's adventure and stickers */
+  const forBook=(b,bi)=>({...p,adventure_badges:b.adventure_badges||(bi===0?p.adventure_badges:[]),stickers:b.stickers||(bi===0?p.stickers:{})});
+  const inner=[portraitPage(p),...p.books.flatMap((b,bi)=>[bookPage(b,bi),adventurePage(forBook(b,bi),bi),stickerPage(forBook(b,bi),bi)])];
   if(inner.length%2)inner.push(`<section class="page pn" aria-label="Empty page"><div class="abs soon">Next book<br>coming soon ✨</div></section>`);
   const pages=[`<section class="page cv" data-density="hard" aria-label="Passport cover. Tap to open."><img src="art/cover.webp" alt="Passport, Tiny Star Creator Universe"></section>`,
     ...inner,
