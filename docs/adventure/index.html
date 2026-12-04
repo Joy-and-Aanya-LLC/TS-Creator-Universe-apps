@@ -227,8 +227,7 @@ function drawMap(){
     const wait=m.badges.some(b=>P[b.id]&&P[b.id].st==='pending');
     if(m.n===cur)h+=`<div class="dyn ring" style="left:${pct(x0-8,MW)};top:${pct(y0-6,MH)};width:${pct(x1-x0+16,MW)};height:${pct(y1-y0+14,MH)}"></div>`;
     h+=`<button class="dyn island" style="left:${pct(x0,MW)};top:${pct(y0,MH)};width:${pct(x1-x0,MW)};height:${pct(y1-y0,MH)}" data-m="${m.n}" aria-label="Mission ${m.n}: ${esc(m.title)}. ${open?`${e} of ${t} badges`:'Locked'}${done?'. Complete!':''}"></button>`;
-    h+=`<div class="dyn pill${done?' full':''}" style="left:${pct(s.pill[0],MW)};top:${pct(s.pill[1],MH)}">⭐ ${e}/${t}</div>`;
-    h+=`<div class="dyn badge${open?'':' lock'}${done?' ok':''}" style="left:${pct(s.badge[0],MW)};top:${pct(s.badge[1],MH)}">${done?'✓':open?(wait?'⏳':'⭐'):'🔒'}</div>`;
+    h+=`<div class="dyn pill${done?' full':''}" style="left:${pct(s.pill[0],MW)};top:${pct(s.pill[1],MH)}">${done?'✓':wait?'⏳':'⭐'} ${e}/${t}</div>`;
     if(m.n===cur){const right=(x0+x1)/2>MW/2,cx=m.n===11?(x1+80):right?Math.min(x1+20,MW-70):Math.max(x0-20,70);h+=`<button class="dyn go" data-m="${m.n}" style="left:${pct(cx,MW)};top:${pct(m.n===11?(y0+y1)/2:y1+22,MH)}">Continue ›</button>`}}
   if(M.every(m=>complete(m.n)))h+=`<div class="dyn alldone">YOU DID IT! 🏆</div>`;
   map.insertAdjacentHTML('beforeend',h);
