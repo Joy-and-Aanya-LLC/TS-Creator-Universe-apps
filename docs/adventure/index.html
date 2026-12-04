@@ -8,12 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#041350;--navy:#1B2A7A;--red:#E8342E;--gold:#FFC530;--gold-d:#E39A00;--cream:#FFF6E0;--line:#F3C766;--green:#2BA84A;--purple:#6B3FD4}
+:root{--sky:#0d1856;--navy:#1B2A7A;--red:#E8342E;--gold:#FFC530;--gold-d:#E39A00;--cream:#FFF6E0;--line:#F3C766;--green:#2BA84A;--purple:#6B3FD4}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--sky);color:var(--navy);font-family:"Baloo 2",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
-.app{max-width:500px;margin:0 auto;padding:12px 0 calc(100px + env(safe-area-inset-bottom))}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:radial-gradient(120% 70% at 50% 0%,#2a3fb0 0%,#18287f 35%,#0d1856 75%)}
+.app{position:relative;z-index:1;max-width:500px;margin:0 auto;padding:12px 0 calc(100px + env(safe-area-inset-bottom))}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* top: progress + badge album */
@@ -124,6 +125,7 @@ button{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="app">
   <section class="top" aria-label="My progress">
     <button class="albumbtn" id="albumBtn"><img src="art/badges/01.webp" alt="">My Badges</button>
@@ -145,6 +147,13 @@ button{font:inherit;color:inherit}
 <script src="../passport/config.js"></script>
 <script>
 (()=>{
+/* the same starry sky as Creator Studio */
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');
+function sky(){const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);
+  let seed=7;const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  for(let i=0;i<Math.round(innerWidth*innerHeight/2600);i++){cx.fillStyle=`rgba(255,240,210,${.3+r()*.6})`;cx.beginPath();cx.arc(r()*innerWidth,r()*innerHeight,r()*1.6+.3,0,7);cx.fill()}
+  for(let i=0;i<12;i++){const x=r()*innerWidth,y=r()*innerHeight,s=5+r()*7;cx.save();cx.translate(x,y);cx.fillStyle='rgba(255,210,90,.85)';cx.shadowColor='#ffc93c';cx.shadowBlur=10;cx.beginPath();for(let j=0;j<10;j++){const a=j*Math.PI/5-Math.PI/2,rr=j%2?s*.42:s;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.fill();cx.restore()}}
+sky();addEventListener('resize',sky);
 const M=window.MISSIONS,CFG=window.TS_CONFIG||{};
 const MW=980,MH=1365,ALL=58;
 /* Unlock rule: 'started' = an island opens once the island before it has at least one ticked step;
