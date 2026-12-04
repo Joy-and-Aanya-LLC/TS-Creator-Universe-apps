@@ -41,6 +41,10 @@ mrep('<p class="sharettl">Share my animation book</p>','<p class="sharettl">${(A
 mod=mod+'\n'+open('motion.js',encoding='utf-8').read()+'\n'+open('stages.js',encoding='utf-8').read()
 import base64
 mod=mod+'\nconst COVER_IMG="data:image/jpeg;base64,'+base64.b64encode(open('cover.jpg','rb').read()).decode()+'";\n'+open('extra.js',encoding='utf-8').read()
+exec(open('patch_mod.py',encoding='utf-8').read())
+mod=mod.replace("if(AB&&AB.url)URL.revokeObjectURL(AB.url);AB={blob,url:URL.createObjectURL(blob),drive:'',n:recCount()}}","if(AB&&AB.url)URL.revokeObjectURL(AB.url);AB={blob,url:URL.createObjectURL(blob),drive:'',n:recCount()};if(S.screen=='audio')render(false);celebrate(2000);return}",1)
+mod=mod.replace("Save audiobook to my device</button>\n      <button class=\"btn btn-gold\" data-act=\"absend\"","Save my audiobook to my device</button>\n      <button class=\"btn btn-gold\" data-act=\"absend\"",1)
+mod=mod+'\nconst STAR_IMG="data:image/webp;base64,'+base64.b64encode(open('mini-star.webp','rb').read()).decode()+'",FLOWER_IMG="data:image/webp;base64,'+base64.b64encode(open('mini-flower.webp','rb').read()).decode()+'";\n'+open('steps2.js',encoding='utf-8').read()
 def rep(o,n,cnt=1):
     global s
     c=s.count(o)
@@ -218,6 +222,7 @@ grep_("showNote(m,true);console.warn(e)}","showNote(m,true);console.warn(e);wait
 s=s[:i]+g+s[j:]
 rep("  put('kdp',S.kdp);\n  if(!kdpField('desc')&&window.claude)","  put('kdp',S.kdp);if(isGS())waitOpen();\n  if(!kdpField('desc')&&window.claude)")
 rep("await driveSave(['int','cov'],btn)}","await driveSave(['int','cov'],btn);if(WAITING)waitEnd(false)}")
+exec(open('patch_page.py',encoding='utf-8').read())
 open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
 # web version: same page plus the Google Drive bridge
 shim=open('shim.html',encoding='utf-8').read()
