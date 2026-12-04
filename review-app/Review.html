@@ -126,7 +126,7 @@ function act(b,a,note){
   var btns=document.querySelectorAll('#acts button');Array.prototype.forEach.call(btns,function(x){x.disabled=true});
   $('result').innerHTML='<p class="msg">Saving…</p>';
   google.script.run.withSuccessHandler(function(r){
-    var t=a==='approve'?'Approved. The Publishing Log is updated.':'Sent back. The Publishing Log is updated.<br>Email: '+esc(r.sent.email)+'<br>Text: '+esc(r.sent.text);
+    var t=a==='approve'?'Approved. The Publishing Log is updated.<br>Website: '+esc(r.web):'Sent back. The Publishing Log is updated.<br>Email: '+esc(r.sent.email)+'<br>Text: '+esc(r.sent.text)+'<br>Website: '+esc(r.web);
     $('result').innerHTML='<p class="msg">'+t+'</p>';
     b.status=r.status;b.note=note;
     if(SHOW==='waiting'){BOOKS=BOOKS.filter(function(x){return x.key!==b.key})}

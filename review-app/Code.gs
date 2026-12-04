@@ -18,6 +18,12 @@
  *   REPLY_TO       the email parents reply to, e.g. "hello@thetinystar.com"
  *   STUDIO_URL     the Creator Studio link put in the notice, e.g. the v4 GitHub Pages link
  *   TWILIO_SID, TWILIO_TOKEN, TWILIO_FROM   (optional) for text messages; TWILIO_FROM like "+16175550123"
+ *   LIBRARY_ID     set by setupCheck: the "Tiny Star Website Library" sheet the website reads
+ *
+ * Approve also puts the book on the website: its reader PDF, audiobook and animation book are
+ * shared "anyone with the link can view", and one row goes into the Website Library sheet
+ * (title, first name + last initial, age, file IDs). Nothing else from the Publishing Log is public.
+ * Send back takes the book off the website again.
  */
 
 var ALL_TAB = 'All books';
@@ -154,6 +160,7 @@ function decide(key, action, note) {
         if (ix.note >= 0) sh.getRange(row, ix.note + 1).setValue(action === 'sendback' ? note : '');
         if (sh.getName() === s.all.getName()) book = {
           author: String(get_(r, ix, 'author')), title: String(get_(r, ix, 'title')),
+          age: String(get_(r, ix, 'age')), folder: String(get_(r, ix, 'folder') || (book && book.folder) || ''),
           email: String(get_(r, ix, 'email') || (book && book.email) || ''),
           phone: String(get_(r, ix, 'phone') || (book && book.phone) || ''),
           textOk: String(get_(r, ix, 'textOk') || (book && book.textOk) || '') };
@@ -163,9 +170,66 @@ function decide(key, action, note) {
     lock.releaseLock();
   }
   if (!book) throw new Error('This book was not found in the Publishing Log. Please reload.');
-  var sent = { email: '', text: '' };
+  var sent = { email: '', text: '' }, web = '';
+  try {
+    web = action === 'approve' ? libraryAdd_(key, book) : libraryRemove_(key);
+  } catch (e) { web = 'not updated: ' + e.message; }
   if (action === 'sendback') sent = notifyParent_(book, note);
-  return { status: status, sent: sent };
+  return { status: status, sent: sent, web: web };
+}
+
+/* ---------------- the website library ---------------- */
+
+var LIB_TAB = 'Library';
+var LIB_HEAD = ['Book ID', 'Title', 'Author', 'Age', 'Approved', 'Book PDF', 'Audiobook', 'Animation book', 'Animation sample'];
+
+function library_() {
+  var id = prop_('LIBRARY_ID');
+  if (!id) throw new Error('the Website Library is not set up (run setupCheck)');
+  var ss = SpreadsheetApp.openById(id);
+  var sh = ss.getSheetByName(LIB_TAB);
+  if (!sh) { sh = ss.getSheets()[0]; sh.setName(LIB_TAB); }
+  if (sh.getLastRow() === 0) sh.appendRow(LIB_HEAD);
+  return sh;
+}
+
+/** "Mira Chen" -> "Mira C." (the website never shows a child's full name). */
+function shortName_(full) {
+  var p = String(full || '').trim().split(/\s+/);
+  return p.length > 1 ? p[0] + ' ' + p[p.length - 1].charAt(0).toUpperCase() + '.' : (p[0] || 'Young author');
+}
+
+function share_(id) {
+  if (!id) return '';
+  DriveApp.getFileById(id).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return id;
+}
+
+function libraryAdd_(key, book) {
+  var f = getFiles(book.folder, book.author, book.title);
+  var pdf = (f.paper.filter(function (x) { return / - book\.pdf$/i.test(x.name); })[0] || f.paper[0] || {}).id;
+  var audio = (f.audio[0] || {}).id;
+  var anim = (f.animation.filter(function (x) { return !/sample/i.test(x.name); })[0] || {}).id;
+  var sample = (f.animation.filter(function (x) { return /sample/i.test(x.name); })[0] || {}).id;
+  if (!pdf && !audio && !anim) return 'not on the website: no book files found in Drive';
+  var row = [key, book.title, shortName_(book.author), book.age, new Date(), share_(pdf), share_(audio), share_(anim), share_(sample)];
+  var sh = library_(), v = sh.getDataRange().getValues();
+  for (var i = 1; i < v.length; i++) if (v[i][0] === key) { sh.getRange(i + 1, 1, 1, row.length).setValues([row]); return 'updated on the website'; }
+  sh.appendRow(row);
+  return 'now on the website';
+}
+
+function libraryRemove_(key) {
+  var sh = library_(), v = sh.getDataRange().getValues();
+  for (var i = v.length - 1; i >= 1; i--) {
+    if (v[i][0] !== key) continue;
+    [5, 6, 7, 8].forEach(function (c) {
+      if (v[i][c]) try { DriveApp.getFileById(v[i][c]).setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE); } catch (e) {}
+    });
+    sh.deleteRow(i + 1);
+    return 'taken off the website';
+  }
+  return 'was not on the website';
 }
 
 /* ---------------- notices to the parent ---------------- */
@@ -235,5 +299,15 @@ function setupCheck() {
   Logger.log('Text messages: ' + (prop_('TWILIO_SID') && prop_('TWILIO_TOKEN') && prop_('TWILIO_FROM') ? 'set' : 'not set (email only)'));
   var s = sheet_();
   Logger.log('Publishing Log OK: ' + s.ss.getName() + ' / ' + s.all.getName());
+  if (!prop_('LIBRARY_ID')) {
+    var lib = SpreadsheetApp.create('Tiny Star Website Library');
+    DriveApp.getFileById(lib.getId()).moveTo(DriveApp.getFileById(s.ss.getId()).getParents().next());
+    PropertiesService.getScriptProperties().setProperty('LIBRARY_ID', lib.getId());
+  }
+  var libFile = DriveApp.getFileById(prop_('LIBRARY_ID'));
+  libFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);   // the website reads it
+  library_();
+  Logger.log('Website Library: ' + libFile.getUrl());
+  Logger.log('>>> Put this ID in docs/library/config.js: ' + libFile.getId());
   Logger.log('Email quota left today: ' + MailApp.getRemainingDailyQuota());
 }
