@@ -33,3 +33,7 @@ function road(){const W=320,step=86,H=40+step*10+50;const pts=[];
 /* back to other steps from the animation sheet */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act="animgo"]');if(!a)return;const to=a.dataset.to;
   if(AN&&AN.url)URL.revokeObjectURL(AN.url);AN=null;layer.querySelector('.animsheet')?.remove();document.body.style.overflow='';go(to)});
+
+/* links from the Adventure map's bottom bar: #info, #paper, #audio, #anim */
+(()=>{const H={'#info':'home','#paper':'map','#audio':'audio','#anim':'anim'}[location.hash];if(!H)return;
+  let n=0;const t=setInterval(()=>{n++;if(document.querySelector('.tabbar')||n>40){clearInterval(t);document.querySelector('.covergo')?.click();go(H);history.replaceState(null,'',location.pathname)}},100)})();
