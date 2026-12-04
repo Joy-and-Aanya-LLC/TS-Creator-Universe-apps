@@ -25,6 +25,7 @@ button{font:inherit;color:inherit}
 .pinfo h1{margin:0;font-family:"Kaushan Script",cursive;font-weight:400;font-size:clamp(18px,5.4vw,24px);line-height:1.1;color:var(--navy)}
 .pinfo .big{margin:2px 0 4px;font-weight:800;font-size:clamp(16px,4.6vw,20px);line-height:1.1}
 .pinfo .big b{color:var(--red)}
+.pinfo .stk{white-space:nowrap}
 .bar{height:16px;border-radius:999px;background:#fff;border:2px solid var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFD45C,#FF9F1A);border-radius:999px;transition:width .6s}
 .who{margin:4px 12px 0;text-align:center;font-size:14px;font-weight:700;color:#C9D2FF}
@@ -198,6 +199,20 @@ async function saveBadges(list){ // [{id,s,st}]
   if(cloud())await api('/rest/v1/badge_progress?on_conflict=child_id,badge',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(list.map(x=>({child_id:KID.id,badge:x.id,steps:x.s,status:x.st,updated_at:new Date().toISOString()})))});
   list.forEach(x=>{P[x.id]={s:x.s,st:x.st}});saveCache()}
 
+/* ---------- from the Creator Studio: published parts give badges automatically ----------
+   Paper book published  -> Mission 1 (Story Spark 1, Story Ready 2) + Pages Sent 3
+   Audiobook published   -> My Own Voice 4
+   Animation book        -> Story in Motion 5
+   Stickers: one golden star for each page of each published book. */
+function studioBooks(){try{return Object.values(JSON.parse(localStorage.getItem('tsStudio.progress')||'{}'))}catch(e){return[]}}
+function stickers(){return studioBooks().filter(b=>b.paper).reduce((n,b)=>n+(b.pages|0),0)}
+async function fromStudio(){const B=studioBooks();if(!B.length)return;
+  const want=[];if(B.some(b=>b.paper))want.push(1,2,3);if(B.some(b=>b.audio))want.push(4);if(B.some(b=>b.anim))want.push(5);
+  const add=want.filter(id=>!got(id)).map(id=>({id,s:7,st:'done'}));
+  if(!add.length)return;
+  try{await saveBadges(add)}catch(e){add.forEach(x=>{P[x.id]={s:7,st:'done'}});saveCache()}
+  setTimeout(()=>celebrate(add.length>1?`${add.length} new badges from your book!`:'New badge from your book!',3000),600)}
+
 /* ---------- map ---------- */
 const pct=(v,of)=>(v/of*100).toFixed(2)+'%';
 function drawMap(){
@@ -212,7 +227,7 @@ function drawMap(){
   if(M.every(m=>complete(m.n)))h+=`<div class="dyn alldone">YOU DID IT! 🏆</div>`;
   map.insertAdjacentHTML('beforeend',h);
   const md=M.filter(m=>complete(m.n)).length,st=Object.values(P).filter(x=>x.st==='done').length;
-  $('totals').innerHTML=`Missions <b>${md}</b>/11 · Badges <b>${st}</b>/${ALL}`;$('barFill').style.width=(st/ALL*100)+'%';
+  const sk=stickers();$('totals').innerHTML=`Missions <b>${md}</b>/11 · Badges <b>${st}</b>/${ALL}`+(sk?`<span class="stk"> · Stickers <b>${sk}</b></span>`:'');$('barFill').style.width=(st/ALL*100)+'%';
   $('who').innerHTML=cloud()?`Saving for <b>${esc(KID.first_name)}</b> · <button id="whoBtn">switch</button>`:`Saved on this device · <button id="whoBtn">Save to my account</button>`;
   $('whoBtn').onclick=openMe}
 $('map').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)openMission(+b.dataset.m)});
@@ -329,7 +344,7 @@ function celebrate(text,ms){const el=document.createElement('div');el.className=
     h+=`<b style="left:${x.toFixed(1)}%;--s:${s.toFixed(0)}px;--r:${r.toFixed(0)}deg;--dx:${dx.toFixed(1)}vw;animation-delay:${d.toFixed(0)}ms;animation-duration:${(ms-d).toFixed(0)}ms">${E[i%E.length]}</b>`}
   el.innerHTML=h;document.body.appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)},ms)}
 
-loadProgress().then(()=>{drawMap();const c=current();if(c>3)setTimeout(()=>document.querySelector(`.island[data-m="${c}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),300)});
+loadProgress().then(fromStudio).then(()=>{drawMap();const c=current();if(c>3)setTimeout(()=>document.querySelector(`.island[data-m="${c}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),300)});
 })();
 </script>
 </body>

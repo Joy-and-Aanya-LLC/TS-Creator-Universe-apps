@@ -1097,7 +1097,9 @@ async function openBook(id){const all=await loadAll()||{};BID=id;await put('@cur
 function saveMeta(){put('meta',{name:S.name,last:S.last||'',age:S.age||'',title:S.title,extra:S.extra|0,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||'',fav:S.fav||'',pemail:S.pemail||'',pphone:S.pphone||'',psms:!!S.psms,uid:S.uid||''})}
 function newBookId(){try{return crypto.randomUUID()}catch(_){return 'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
 function bookId(){if(!S.uid){S.uid=newBookId();saveMeta()}return S.uid}
-function logExtra(part){return {bookId:bookId(),part:part,parentEmail:S.pemail||'',parentPhone:S.pphone||'',textOk:S.psms?'Yes':'No'}}
+function logExtra(part){advDone(part);return {bookId:bookId(),part:part,parentEmail:S.pemail||'',parentPhone:S.pphone||'',textOk:S.psms?'Yes':'No'}}
+/* Young Author Adventure: each published part of each book, read by ../adventure/ on this device */
+function advDone(part){try{const k='tsStudio.progress',all=JSON.parse(localStorage.getItem(k)||'{}'),id=bookId(),b=all[id]||{};b.title=titleText();b.pages=count();b[part=='Paper book'?'paper':part=='Audiobook'?'audio':'anim']=Date.now();if(part=='Animation book'&&!b.audio)b.audio=Date.now();all[id]=b;localStorage.setItem(k,JSON.stringify(all))}catch(_){}}
 function saveBookEntry(){const e={id:BID,name:S.name,last:S.last||'',title:S.title,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||''};const i=BOOKS.findIndex(b=>b.id===BID);if(i<0)BOOKS.push(e);else BOOKS[i]=e;put('@books',BOOKS)}
 
 /* ========== Tiny Star Creator Studio: read aloud + animation book + audiobook ========== */

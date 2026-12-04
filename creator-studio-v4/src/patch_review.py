@@ -28,7 +28,12 @@ rep("country:S.country||'',zip:S.zip||'',fav:S.fav||''})}",
     "country:S.country||'',zip:S.zip||'',fav:S.fav||'',pemail:S.pemail||'',pphone:S.pphone||'',psms:!!S.psms,uid:S.uid||''})}"
     "\nfunction newBookId(){try{return crypto.randomUUID()}catch(_){return 'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}"
     "\nfunction bookId(){if(!S.uid){S.uid=newBookId();saveMeta()}return S.uid}"
-    "\nfunction logExtra(part){return {bookId:bookId(),part:part,parentEmail:S.pemail||'',parentPhone:S.pphone||'',textOk:S.psms?'Yes':'No'}}")
+    "\nfunction logExtra(part){advDone(part);return {bookId:bookId(),part:part,parentEmail:S.pemail||'',parentPhone:S.pphone||'',textOk:S.psms?'Yes':'No'}}"
+    "\n/* Young Author Adventure: each published part of each book, read by ../adventure/ on this device */"
+    "\nfunction advDone(part){try{const k='tsStudio.progress',all=JSON.parse(localStorage.getItem(k)||'{}'),id=bookId(),b=all[id]||{};"
+    "b.title=titleText();b.pages=count();b[part=='Paper book'?'paper':part=='Audiobook'?'audio':'anim']=Date.now();"
+    "if(part=='Animation book'&&!b.audio)b.audio=Date.now();"   # the animation pass also makes and sends the audiobook
+    "all[id]=b;localStorage.setItem(k,JSON.stringify(all))}catch(_){}}")
 rep("if(all.meta){S.name=all.meta.name||'';",
     "if(all.meta){S.pemail=all.meta.pemail||'';S.pphone=all.meta.pphone||'';S.psms=!!all.meta.psms;S.uid=all.meta.uid||'';S.name=all.meta.name||'';")
 
