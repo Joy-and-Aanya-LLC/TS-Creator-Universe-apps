@@ -33,6 +33,13 @@ Emails are sent from the reviewer's own Google account with the name "Tiny Star"
 
 Texts go through Twilio. Before they work in the US: create a Twilio account, register the Tiny Star brand and campaign for **A2P 10DLC** (takes days to weeks), buy a number, then add the three Twilio properties. Until then the page sends email only and says "text messages are not set up yet". Texts are sent only when the parent ticked "Text me about this book" in the Creator Studio, and every text ends with "Reply STOP to stop texts."
 
+## The website library (Approve puts the book on the website)
+
+- **Approve** shares the book's reader PDF, audiobook and animation book as "anyone with the link can view" and adds one row to the **Tiny Star Website Library** sheet: title, first name + last initial, age, and those file IDs. **Send back** removes the row and makes the files private again.
+- `setupCheck` creates that sheet next to the Publishing Log, shares it "anyone with the link can view", and prints its ID. Put the ID in `docs/new-website/library-config.js` (`sheetId`). Reviewers need edit access to that sheet too.
+- The website page is `docs/new-website/library.html` ("Read" in the menu). With no `sheetId` it shows sample covers.
+- Files play through Google Drive's viewer for now; animation videos move to Google Cloud Storage once the Google Cloud credits are confirmed.
+
 ## Next
 
 - Approve also puts the book on the website: needs the Creator Studio to save web copies (page pictures, MP3, video on a video service) into Supabase with the same Book ID.
