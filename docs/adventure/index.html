@@ -36,7 +36,11 @@ button{font:inherit;color:inherit}
 
 /* map */
 .map{position:relative;margin:2px 4px 0}
-.map>img{width:100%;display:block}
+.map>img{position:relative;z-index:1;width:100%;display:block}
+.map .dyn{z-index:2}
+.map .plate{z-index:0;position:absolute;border-radius:28px;background:#FFF6E0;border:3px solid #F3C766;box-shadow:0 4px 0 #E3AE22,0 8px 18px rgba(0,0,0,.35);pointer-events:none}
+.map .plate.cur{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold),0 0 26px 8px rgba(255,197,48,.75)}
+.map .plate.full{background:#EAF9EC;border-color:#7FD08D;box-shadow:0 4px 0 #2BA84A,0 8px 18px rgba(0,0,0,.35)}
 .island{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:30%}
 .pill{position:absolute;transform:translate(-50%,-50%);width:13.4%;height:2.4%;border-radius:999px;background:linear-gradient(#FFF7DD,#FFE7A6);border:2px solid #E4A93B;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(11px,3.2vw,15px);white-space:nowrap;pointer-events:none;box-shadow:0 2px 0 #C98C1E}
 .pill.full{background:linear-gradient(#E9FBE9,#C7F0C9);border-color:var(--green);box-shadow:0 2px 0 #1F7A35}
@@ -213,7 +217,9 @@ function drawMap(){
   const map=$('map');map.querySelectorAll('.dyn').forEach(e=>e.remove());const cur=current();let h='';
   for(const m of M){const s=m.spot,e=earned(m.n),t=m.badges.length,open=unlocked(m.n),done=e===t,[x0,y0,x1,y1]=s.tap;
     const wait=m.badges.some(b=>P[b.id]&&P[b.id].st==='pending');
-    if(m.n===cur)h+=`<div class="dyn ring" style="left:${pct(x0-8,MW)};top:${pct(y0-6,MH)};width:${pct(x1-x0+16,MW)};height:${pct(y1-y0+14,MH)}"></div>`;
+    /* one light-yellow card holds the island, its count and its lock/check, so the map shows 11 pieces */
+    const bx0=Math.min(x0,s.badge[0]-34)-8,bx1=Math.max(x1,s.badge[0]+34)+8,by0=Math.min(y0,s.badge[1]-34)-6,by1=Math.max(y1,s.pill[1]+18)+8;
+    h+=`<div class="dyn plate${m.n===cur?' cur':''}${done?' full':''}" style="left:${pct(bx0,MW)};top:${pct(by0,MH)};width:${pct(bx1-bx0,MW)};height:${pct(by1-by0,MH)}"></div>`;
     h+=`<button class="dyn island" style="left:${pct(x0,MW)};top:${pct(y0,MH)};width:${pct(x1-x0,MW)};height:${pct(y1-y0,MH)}" data-m="${m.n}" aria-label="Mission ${m.n}: ${esc(m.title)}. ${open?`${e} of ${t} badges`:'Locked'}${done?'. Complete!':''}"></button>`;
     h+=`<div class="dyn pill${done?' full':''}" style="left:${pct(s.pill[0],MW)};top:${pct(s.pill[1],MH)}">⭐ ${e}/${t}</div>`;
     h+=`<div class="dyn badge${open?'':' lock'}${done?' ok':''}" style="left:${pct(s.badge[0],MW)};top:${pct(s.badge[1],MH)}">${done?'✓':open?(wait?'⏳':'⭐'):'🔒'}</div>`;
