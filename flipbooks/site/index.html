@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books · Tiny Star</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/flipbook.css">
+</head>
+<body>
+<main class="shelf">
+  <h1 class="ribbon hd">Tiny Star Books</h1>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+fetch('books/index.json').then(function (r) { return r.json(); }).then(function (list) {
+  var g = document.getElementById('grid');
+  list.forEach(function (b) {
+    var a = document.createElement('a');
+    a.className = 'card';
+    a.href = 'flipbook.html?book=' + encodeURIComponent(b.id);
+    var img = new Image(); img.src = 'books/' + b.id + '/cover.webp'; img.alt = ''; img.loading = 'lazy';
+    var t = document.createElement('b'); t.className = 'hd'; t.textContent = b.title;
+    var by = document.createElement('span'); by.textContent = b.author;
+    var go = document.createElement('span'); go.className = 'go'; go.textContent = '▶ Read';
+    a.append(img, t, by, go);
+    g.appendChild(a);
+  });
+});
+</script>
+</body>
+</html>
