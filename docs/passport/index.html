@@ -159,6 +159,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmtDate=d=>{if(!d)return '';const t=new Date(String(d).length===10?d+'T12:00:00':d);return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
 /* a friendly passport number made from the web name, e.g. TS-482913 (decoration only, not an ID) */
 const passNo=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return 'TS-'+String(h%1000000).padStart(6,'0')};
+/* the name shown: the parent's chosen display name, or first name + last initial when there is one */
+const shownName=p=>p.display_name||(p.first_name+(p.last_initial?' '+p.last_initial+'.':''));
 const mrzName=s=>String(s||'').toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'');
 
 /* ---------- pages (positions are measured on Maya's 1060×1590 page pictures) ---------- */
@@ -176,7 +178,7 @@ function portraitPage(p){
      <div><div class="lbl">Books</div><div class="val">${p.books.length}</div></div>
    </div>
    <div class="abs fields">
-     <div class="wide"><div class="lbl">Name</div><div class="val big">${esc(p.first_name)} ${esc(p.last_initial)}.</div></div>
+     <div class="wide"><div class="lbl">Name</div><div class="val big">${esc(shownName(p))}</div></div>
      ${p.age?`<div><div class="lbl">Age</div><div class="val">${esc(p.age)}</div></div>`:''}
      <div><div class="lbl">Job</div><div class="val">Young Author</div></div>
      ${p.favorite_thing?`<div class="wide"><div class="lbl">I love</div><div class="val">${esc(p.favorite_thing)}</div></div>`:''}
@@ -219,7 +221,7 @@ function onPage(i){
   document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i>=flip.getPageCount()-1}
 
 function render(p){
-  document.title=`${p.first_name} ${p.last_initial}. · Creator Passport · Tiny Star`;
+  document.title=`${shownName(p)} · Creator Passport · Tiny Star`;
   const inner=[portraitPage(p),stickerPage(p),...p.books.map(bookPage)];
   if(inner.length%2)inner.push(`<section class="page pn" aria-label="Empty page"><div class="abs soon">Next book<br>coming soon ✨</div></section>`);
   const pages=[`<section class="page cv" data-density="hard" aria-label="Passport cover. Tap to open."><img src="art/cover.webp" alt="Passport, Tiny Star Creator Universe"></section>`,
@@ -231,7 +233,7 @@ function render(p){
   <div class="stage"><div id="book">${pages.join('')}</div></div>
   <button type="button" class="hint" id="openBtn">Tap to open ✨</button>
   <nav class="nav" aria-label="Turn pages"><button type="button" id="prev" aria-label="Previous page">‹</button><div class="dots">${'<i></i>'.repeat(pages.length)}</div><button type="button" id="next" aria-label="Next page">›</button></nav>
-  <p class="vh">${esc(p.first_name)} ${esc(p.last_initial)}., young author${p.age?`, age ${esc(p.age)}`:''}.</p>`;
+  <p class="vh">${esc(shownName(p))}, young author${p.age?`, age ${esc(p.age)}`:''}.</p>`;
   const maxH=Math.max(380,innerHeight-200);
   flip=new St.PageFlip(document.getElementById('book'),{width:400,height:600,size:'stretch',minWidth:220,maxWidth:Math.round(maxH/1.5),minHeight:330,maxHeight:maxH,
     showCover:true,usePortrait:true,drawShadow:true,maxShadowOpacity:.5,flippingTime:900,mobileScrollSupport:true,disableFlipByClick:true,swipeDistance:25});
