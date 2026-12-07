@@ -34,10 +34,14 @@ answers the publishing and passport consents for each child, and can turn text m
    If a build step is added later, move both values into GitHub Secrets / environment variables (`SUPABASE_URL`, `SUPABASE_ANON_KEY`).
 3. **Auth settings** (Supabase > Authentication):
    - Sign In / Providers > Email: on. "Confirm email" can stay on; the magic link confirms it.
-   - URL Configuration > Site URL: the production site, e.g. `https://thetinystar.com` (to confirm).
-   - URL Configuration > Redirect URLs: add every address of the account page, e.g.
-     `https://thetinystar.com/account.html`, `https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/new-website/account.html`
+   - URL Configuration > Site URL: for now the GitHub Pages site,
+     `https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/new-website/`.
+   - URL Configuration > Redirect URLs: add every address of the account page. Now:
+     `https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/new-website/account.html`
      and, for testing on a laptop, `http://localhost:8000/new-website/account.html`.
+   - **When www.thetinystar.com switches from the old site to this one** (production domain, confirmed Dec 7, 2026):
+     add the account page's address on that domain (e.g. `https://www.thetinystar.com/account.html`) to Redirect URLs,
+     and change Site URL to `https://www.thetinystar.com`. Until then, sign-in links from www.thetinystar.com won't work.
    - Emails > SMTP: Supabase's built-in email sends only a few emails an hour. Add the chosen email service's SMTP before launch.
    - Email template "Magic Link": keep it short and warm; it must not name a child.
 4. **Interim switch.** `docs/new-website/site-config.js`: set `accountsLive: false` and `familyFormUrl` to the Google Form to send the
