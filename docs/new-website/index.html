@@ -73,7 +73,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff7a
 
 <!-- ========== OPENING: complete approved cover art, 6 seconds ========== -->
 <template data-if="showIntro">
-<div class="sky" role="dialog" aria-label="Welcome to Tiny Star Creator Universe" style="position: fixed; inset: 0; z-index: 50; overflow: hidden">
+<style>@keyframes tsGone{to{opacity:0;visibility:hidden;pointer-events:none}}</style><div class="sky" role="dialog" aria-label="Welcome to Tiny Star Creator Universe" style="position: fixed; inset: 0; z-index: 50; overflow: hidden; animation: tsGone .6s ease 4s forwards">
   <div style="position: absolute; inset: 0; animation: tsArtOut .45s ease-in 2.4s forwards">
     <picture>
       <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/adc82848d2d7d8e0c09e456c74058bed.jpg">
