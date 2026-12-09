@@ -1,0 +1,199 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-28T23:30:00Z"
+  },
+  "title": "Tiny Star Creator Universe — New Website",
+  "launch": {
+    "view": "focused",
+    "file": "Main.dc.html"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 3500,
+      "title": "Homepage with 6-second opening",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SchoolProgram.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 4300,
+      "title": "School Program — Young Author Lab",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Programs.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 3200,
+      "title": "Programs — overview, dates & tuition",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CreatorStudio.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 4700,
+      "title": "Creator Studio — registration",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomeProgram.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Home Program — registration",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "OnlineProgram.dc.html": {
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 3400,
+      "title": "Online Program — registration",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CreatorStudioRegister.dc.html": {
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 3000,
+      "title": "Creator Studio — registration form",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SchoolProgramRegister.dc.html": {
+      "x": 10640,
+      "y": 0,
+      "w": 1440,
+      "h": 3000,
+      "title": "School Program — registration",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomeProgramRegister.dc.html": {
+      "x": 12160,
+      "y": 0,
+      "w": 1440,
+      "h": 3000,
+      "title": "Home Program — registration",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "OnlineProgramRegister.dc.html": {
+      "x": 13680,
+      "y": 0,
+      "w": 1440,
+      "h": 3000,
+      "title": "Online Program — registration",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ParentPermissions.dc.html": {
+      "x": 15200,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Tiny Star Parent Permissions",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "PublishingAgreement.dc.html": {
+      "x": 16720,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Tiny Star Publishing & Royalties Agreement",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "PrivacyPolicy.dc.html": {
+      "x": 18240,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Tiny Star Privacy Policy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ParentsPrivacyNotice.dc.html": {
+      "x": 19760,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Parents’ Privacy Notice",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "About.dc.html": {
+      "x": 21280,
+      "y": 0,
+      "w": 1440,
+      "h": 2800,
+      "title": "About Tiny Star",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Explore.dc.html": {
+      "x": 22800,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Explore — all books",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AuthorVera.dc.html": {
+      "x": 24320,
+      "y": 0,
+      "w": 1440,
+      "h": 2400,
+      "title": "Young Author page — Vera M.",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ParentAccount.dc.html": {
+      "x": 25840,
+      "y": 0,
+      "w": 1440,
+      "h": 1700,
+      "title": "Parent Log In & Sign Up",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Explore.dc.html",
+    "SchoolProgram.dc.html",
+    "Programs.dc.html",
+    "CreatorStudio.dc.html",
+    "HomeProgram.dc.html",
+    "OnlineProgram.dc.html",
+    "CreatorStudioRegister.dc.html",
+    "SchoolProgramRegister.dc.html",
+    "HomeProgramRegister.dc.html",
+    "OnlineProgramRegister.dc.html",
+    "ParentPermissions.dc.html",
+    "PublishingAgreement.dc.html",
+    "PrivacyPolicy.dc.html",
+    "ParentsPrivacyNotice.dc.html",
+    "About.dc.html",
+    "AuthorVera.dc.html",
+    "ParentAccount.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}
