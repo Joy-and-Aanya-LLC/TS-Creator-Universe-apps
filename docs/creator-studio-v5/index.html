@@ -152,7 +152,7 @@ p{margin:0}
 .tabbar button[aria-current="page"]{background:var(--gold);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:calc(100% - 32px);text-align:center}
 .note{font-size:13px;color:var(--muted);text-align:center}
-.mvpage{flex:none;width:min(100%,46vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.mvpage{flex:none;width:min(100%,60vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .mvpage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 .mvchars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .steptag{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
@@ -1064,6 +1064,7 @@ document.addEventListener('click',e=>{
   if(act=='mode'){SC.mode=a.dataset.m;drawScanner()}
   if(act=='recrop'){SC.step='crop';drawScanner()}
   if(act=='retake'){SC.step='shoot';drawScanner()}
+  if(act=='mvzoom'&&MS){MS.zoom=MS.zoom?0:1;MS.zo=null;drawMove();return}
   if(act=='pickmove'){if(SC.drawing)return;SC.move=a.dataset.m;SC.char=SC.char||'yellow';SC.act=SC.char=='purple'?'wave':'hop';SC.stage=2;drawScanner()}
   if(act=='selfdraw'){SC.drawing=!SC.drawing;if(SC.drawing)SC.loop=null;else if(!SC.loop){SC.noAuto=0}drawScanner()}
   if(act=='pickchar'){SC.char=a.dataset.c;SC.act=SC.char=='purple'?'wave':'hop';SC.stage=2;drawScanner()}
@@ -1698,7 +1699,7 @@ function drawMove(){
     <div class="recdots" aria-hidden="true">${P.map((x,j)=>`<span class="${mvOf(x).length?'on':''}${j==MS.i?' cur':''}"></span>`).join('')}</div>
     <div class="recctl" style="gap:14px">
       <button class="navarrow" data-act="mvgo" data-d="-1" aria-label="Previous page" ${MS.i==0?'disabled':''}>${I('left')}</button>
-      <p class="rechint" style="flex:1;max-width:300px">${L.length>=MV_MAX||sel?'':`<span class="btn btn-gold" style="pointer-events:none;font-size:17px;min-height:46px;padding:0 18px;white-space:nowrap">👆 Draw around a character</span>`}</p>
+      <p class="rechint" style="flex:1;max-width:300px">${L.length>=MV_MAX||sel?'':`<span style="display:inline-flex;gap:8px;align-items:center"><button class="btn ${MS.zoom?'btn-gold':'btn-white'} icobtn" data-act="mvzoom" aria-label="Zoom in" aria-pressed="${!!MS.zoom}" style="width:46px;height:46px;font-size:22px">🔍</button><span class="btn btn-gold" style="pointer-events:none;font-size:17px;min-height:46px;padding:0 18px;white-space:nowrap">👆 Draw around a character</span></span>`}</p>
       <button class="navarrow" data-act="mvgo" data-d="1" aria-label="Next page" ${MS.i>=P.length-1?'disabled':''}>${I('right')}</button>
     </div>
     ${sel?`<div class="stack" style="gap:8px">
@@ -1709,7 +1710,7 @@ function drawMove(){
     </div>
   </div>`;
   const rb=el.querySelector('.recbody');if(rb)rb.scrollTop=keep;
-  MS.cv=el.querySelector('#mvCanvas');mvPointer(MS.cv);cancelAnimationFrame(MS.raf);MS.raf=requestAnimationFrame(mvTick)}
+  MS.cv=el.querySelector('#mvCanvas');if(MS.zoom==2&&MS.zo){MS.cv.style.transformOrigin=(MS.zo[0]*100)+'% '+(MS.zo[1]*100)+'%';MS.cv.style.transform='scale(2.2)'}mvPointer(MS.cv);cancelAnimationFrame(MS.raf);MS.raf=requestAnimationFrame(mvTick)}
 function mvTick(){if(!MS||!MS.cv)return;const cv=MS.cv,g=cv.getContext('2d'),S2=cv.width,k=recPages()[MS.i];
   g.fillStyle='#fff';g.fillRect(0,0,S2,S2);
   if(MS.img){const t=(performance.now()-MS.t0)/1000-.3;let pg=MS.img;try{pg=pageAt(k,MS.img,t)}catch(e){console.warn(e)}g.drawImage(pg,0,0,S2,S2)}
@@ -1726,11 +1727,12 @@ function mvPointer(cv){
   const end=e=>{if(!MS||!MS.pts)return;const pts=MS.pts;MS.pts=null;
     let a=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];a+=p[0]*q[1]-q[0]*p[1]}a=Math.abs(a)/2;
     // a tap selects the character under the finger
+    if((pts.length<6||a<.0015)&&MS.zoom==1){MS.zoom=2;MS.zo=pts[0];drawMove();return}
     if(pts.length<6||a<.0015){const p=pts[0],k=recPages()[MS.i],L=mvOf(k);for(let j=L.length-1;j>=0;j--)if(inPoly(p,L[j].pts)){MS.sel=j;drawMove();return}
       if(pts.length>=6)toast('Draw a bigger loop around the character.');return}
     const k=recPages()[MS.i],L=mvOf(k).slice(),r=v=>Math.round(v*1000)/1000;
-    L.push({pts:pts.map(p=>[r(p[0]),r(p[1])]),m:MOVES[L.length%MOVES.length][0]});
-    mvSave(k,L);MS.sel=L.length-1;MS.t0=performance.now();
+    L.push({pts:pts.map(p=>[r(p[0]),r(p[1])]),m:KID_MOVES[L.length%KID_MOVES.length]});
+    mvSave(k,L);MS.sel=L.length-1;MS.t0=performance.now();MS.zoom=0;
     if(MS.img){const C=mvCut(k,MS.img);if(C&&C.sp.length<L.length){L.pop();mvSave(k,L);MS.sel=L.length-1;toast('Nothing to move there. Draw the loop around the drawing.')}}
     drawMove()};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)}
