@@ -47,6 +47,7 @@ p{margin:0}
 .btn-green{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-deep)}
 .btn-sm{min-height:42px;font-size:15px;padding:0 16px}
 .icobtn{width:64px;height:64px;min-height:0;padding:0;border-radius:50%;font-size:0;flex:none}.icobtn svg{width:30px;height:30px}.icobtn.big{width:82px;height:82px}.icobtn.big svg{width:42px;height:42px}
+.roundbtn{width:82px;height:82px;min-height:0;padding:0;border-radius:50%;font-size:34px;line-height:1;flex:none}
 @keyframes tsStandA{0%{opacity:1}50%{opacity:0}100%{opacity:1}}@keyframes tsJumpA{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .top{display:flex;align-items:center;gap:10px;padding-block:6px 14px}
@@ -452,10 +453,10 @@ function drawScanner(){
     const cards=[['yellow',window.BUNNY_WAND],['purple',window.BUNNY_PWAVE]];
     const pick=`<div style="position:relative;width:min(100%,300px);margin-top:26px">${pg?`<img src="${pg}" alt="Your page" style="width:100%;border-radius:16px;display:block">`:''}${st>=2&&fr.length?`<div style="position:absolute;left:50%;top:-54px;margin-left:-45px;width:90px;display:grid;${st>=3?'':'animation:tsBob 2.4s ease-in-out infinite'}">${fr.map(([u,an])=>`<img src="${u||''}" alt="" style="grid-area:1/1;width:90px;height:auto;${an&&st<3?'animation:'+an+' .9s steps(1,end) infinite':''}">`).join('')}</div>`:''}${st==1?`<div style="position:absolute;right:-8px;top:-34px;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 4px 12px rgba(20,30,80,.2);font-size:24px;letter-spacing:3px;white-space:nowrap">1 👆⭕ &nbsp;2 🐰 &nbsp;3 ⬆️⬇️</div>`:''}</div>`;
     let now='';
-    if(st==0)now=`<div style="display:flex;align-items:center;justify-content:center;gap:18px"><img src="${window.BUNNY_PWAVE||''}" alt="" style="width:90px;height:auto;animation:tsBob 2.4s ease-in-out infinite"><button class="btn btn-gold" data-act="nextstage" aria-label="Next" style="font-size:34px">▶️</button></div>`;
+    if(st==0)now=`<div style="display:flex;align-items:center;justify-content:center;gap:18px"><img src="${window.BUNNY_PWAVE||''}" alt="" style="width:90px;height:auto;animation:tsBob 2.4s ease-in-out infinite"><button class="btn btn-gold roundbtn" data-act="nextstage" aria-label="Next">▶️</button></div>`;
     else if(st==1)now=`<div style="display:flex;gap:16px;justify-content:center;margin-top:14px">${cards.map(([c,u])=>`<button class="tile" data-act="pickchar" data-c="${c}" aria-label="${c} bunny" style="width:130px;height:130px;background:#fff;border:4px solid #fff;border-radius:24px;box-shadow:0 6px 16px rgba(20,30,80,.22);padding:8px"><img src="${u||''}" alt="" style="width:100%;height:auto"></button>`).join('')}</div>`;
-    else if(st==2)now=`<button class="btn btn-gold" data-act="recnow" aria-label="Record the story" style="font-size:34px">🎙️</button>`;
-    else if(st==3)now=`<button class="btn btn-gold" data-act="asksave" aria-label="Save" style="font-size:34px">☁️</button>`;
+    else if(st==2)now=`<button class="btn btn-gold roundbtn" data-act="recnow" aria-label="Record the story">🎙️</button>`;
+    else if(st==3)now=`<button class="btn btn-gold roundbtn" data-act="asksave" aria-label="Save">☁️</button>`;
     else now=`<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center"><label style="font-size:40px;cursor:pointer" aria-label="Child photo">📷<input type="file" accept="image/*" style="display:none"></label><label style="font-size:34px" aria-label="Parent email">✉️<input type="email" style="display:block;margin:6px auto 0;padding:8px;border-radius:12px;border:2px solid #cfd3df;font-size:15px;width:190px"></label><label style="font-size:34px" aria-label="Parent phone">📱<input type="tel" style="display:block;margin:6px auto 0;padding:8px;border-radius:12px;border:2px solid #cfd3df;font-size:15px;width:190px"></label></div><button class="btn btn-gold" data-act="regdone" aria-label="Done" style="font-size:30px;margin-top:10px">✔️</button>`;
     body=`<div class="camwrap" style="text-align:center;gap:16px">${pick}${now}</div>`}
   if(SC.step=='busy')body=`<div class="busy"><div class="spin"></div><p>${esc(SC.msg||'Scanning...')}</p></div>`;
