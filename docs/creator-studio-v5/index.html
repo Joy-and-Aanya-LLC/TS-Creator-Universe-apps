@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fdf6e3;color:#16236b}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <script>
 /* Tiny Star Creator Studio (web version): runs on its own page so the microphone works.
    Saving to Google Drive still goes through the Apps Script web app (doPost). */
@@ -16,7 +16,7 @@ window.google.script={get run(){let ok=()=>{},fail=()=>{};
 </script>
 <title>Tiny Star Creator Studio v5</title><meta name="claude:search" content="Tiny Star Creator Studio v5, a kids' book app: a child scans book pages, makes animation and recorded read-along books, and works toward a published book. Other names: Creator Studio, one-page scan prototype.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Patrick+Hand&family=Gochi+Hand&family=Nunito+Sans:wght@700&family=Lobster+Two:ital,wght@1,700&family=Nunito:wght@800&family=Grandstander:wght@700&family=Dancing+Script:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Patrick+Hand&family=Gochi+Hand&family=Nunito+Sans:wght@700&family=Lobster+Two:ital,wght@1,700&family=Nunito:wght@800&family=Grandstander:wght@700&family=Caveat:wght@400..700&display=swap">
 <style>
 /* Layout: phone-first single column on a starry night sky; cream paper panels; bottom tab bar. Deliberately one night theme. */
 :root{
@@ -263,7 +263,7 @@ p{margin:0}
 .two{display:grid;gap:16px}
 @media (min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}#stars i{position:absolute;width:10px;height:10px;background:#ffd25e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);box-shadow:0 0 18px 4px rgba(255,210,94,.9);animation:tsTw 2.4s ease-in-out infinite}@keyframes tsTw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}</style>
+#stars{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}#stars i{position:absolute;width:10px;height:10px;background:#ffd25e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);box-shadow:0 0 18px 4px rgba(255,210,94,.9);animation:tsTw 2.4s ease-in-out infinite}@keyframes tsTw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}@keyframes tsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}</style>
 
 <canvas id="sky" aria-hidden="true"></canvas>
 <main class="app" id="app"></main>
@@ -341,7 +341,7 @@ function home(){
   const setup=!S.name;
   return header()+`<div class="two"><div class="stack">
   ${setup&&BOOKS.filter(b=>b.id!==BID&&b.name).length?`<button class="btn btn-gold" data-go="books">${I('left')} Back to all authors (${BOOKS.filter(b=>b.id!==BID&&b.name).length})</button>`:''}
-  ${setup?`<div class="stack" style="align-items:center"><button class="tile" data-act="scan" data-k="${nk}" aria-label="Scan one page of your kid's drawing" style="width:min(100%,460px);aspect-ratio:1/1;background:#cfd3df;border:0;border-radius:16px;color:#2b3154;font-size:34px;font-weight:700;line-height:1.15;padding:12px;box-shadow:0 8px 22px rgba(20,30,80,.22)">${I('scan')}<span>Scan one page<br>of your child's drawing</span></button></div>`:`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
+  ${setup?`<div class="stack" style="align-items:center"><button class="tile" data-act="scan" data-k="${nk}" aria-label="Scan one page of your kid's drawing" style="width:min(100%,460px);aspect-ratio:1/1;background:#cfd3df;border:6px solid #fff;border-radius:32px;animation:tsBob 2.4s ease-in-out infinite;color:#2b3154;font-size:34px;font-weight:700;line-height:1.15;padding:12px;box-shadow:0 8px 22px rgba(20,30,80,.22)">${I('scan')}<span>Scan one page<br>of your child's drawing</span></button></div>`:`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
   <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="books">${I('home')} All authors</button><button class="btn btn-gold btn-sm" style="flex:1" data-act="newbook">${I('plus')} New author</button></div>`}
   ${setup?'':`<div class="featured"><div class="bob">${cover?planet(cover,220):`<div class="planet" style="--s:220px"><div class="pl-empty">Scan your front cover to make your planet!</div></div>`}</div>
   <span class="plabel">${esc(titleText())}</span></div>`}
