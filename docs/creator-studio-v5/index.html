@@ -1711,7 +1711,7 @@ function openMove(i){const P=recPages();if(!P.length){toast('Scan some pages fir
   if(RS)closeRec();
   MS={i:i||0,sel:mvOf(P[i||0]).length?0:-1,pts:null,t0:performance.now(),raf:0,img:null,cv:null};mvLoad();drawMove()}
 function mvLoad(){const k=recPages()[MS.i];MS.img=null;loadImg(S.pages[k]).then(im=>{if(MS&&recPages()[MS.i]===k){MS.img=im}}).catch(()=>{})}
-function closeMove(){if(!MS)return;MV_LAST=MS.i;cancelAnimationFrame(MS.raf);MS=null;layer.querySelector('.mvsheet')?.remove();document.body.style.overflow='';if(SC&&SC.step=='guide'&&(SC.stage||0)==1){SC.stage=2;drawScanner();document.body.style.overflow='hidden'}if(/^(read|audio|anim)$/.test(S.screen))render(false)}
+function closeMove(){if(!MS)return;MV_LAST=MS.i;cancelAnimationFrame(MS.raf);MS=null;layer.querySelector('.mvsheet')?.remove();document.body.style.overflow='';if(SC&&SC.step=='guide'&&(SC.stage||0)==1){SC.stage=2;drawScanner();document.body.style.overflow='hidden';openRec()}if(/^(read|audio|anim)$/.test(S.screen))render(false)}
 function drawMove(){
   let el=layer.querySelector('.mvsheet');
   if(!el){el=document.createElement('div');el.className='scan mvsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Make characters move');layer.appendChild(el)}
@@ -1730,7 +1730,7 @@ function drawMove(){
       <div class="mvmoves">${MOVES.filter(m=>KID_MOVES.includes(m[0])).map(m=>`<button class="mvmove${sel.m==m[0]?' on':''}" data-act="mvset" data-m="${m[0]}" aria-pressed="${sel.m==m[0]}"><span aria-hidden="true">${m[1]}</span>${m[2]}</button>`).join('')}</div>
     </div>`:''}
     <div class="stack" style="gap:10px">
-      <div style="display:flex;gap:16px;justify-content:center">${sel?`<button class="btn btn-white icobtn" data-act="mvdel" aria-label="Remove this one">${I('x')}</button>`:''}<button class="btn btn-green icobtn" data-act="mvdone" aria-label="Done">${I('check')}</button></div>
+      <div style="display:flex;gap:16px;justify-content:center">${sel?`<button class="btn btn-white icobtn" data-act="mvdel" aria-label="Remove this one">${I('x')}</button>`:''}<button class="btn btn-green icobtn" data-act="mvdone" aria-label="Done">${I('check')}</button><div aria-hidden="true" style="position:relative;width:90px;flex:none;align-self:flex-end;transform:scaleX(-1)"><img src="${window.BUNNY_WAND||''}" alt="" style="display:block;width:100%;height:auto;animation:tsStandA 1.6s steps(1,end) infinite"><img src="${window.BUNNY_JUMP||''}" alt="" style="position:absolute;left:0;top:0;width:100%;height:auto;animation:tsJumpA 1.6s steps(1,end) infinite"></div></div>
     </div>
   </div>`;
   const rb=el.querySelector('.recbody');if(rb)rb.scrollTop=keep;
