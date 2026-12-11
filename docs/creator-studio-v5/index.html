@@ -48,6 +48,7 @@ p{margin:0}
 .btn-sm{min-height:42px;font-size:15px;padding:0 16px}
 .icobtn{width:64px;height:64px;min-height:0;padding:0;border-radius:50%;font-size:0;flex:none}.icobtn svg{width:30px;height:30px}.icobtn.big{width:82px;height:82px}.icobtn.big svg{width:42px;height:42px}
 .roundbtn{width:82px;height:82px;min-height:0;padding:0;border-radius:50%;font-size:34px;line-height:1;flex:none}
+@keyframes tsLoopDash{to{stroke-dashoffset:-10}}
 @keyframes tsStandA{0%{opacity:1}50%{opacity:0}100%{opacity:1}}@keyframes tsJumpA{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .top{display:flex;align-items:center;gap:10px;padding-block:6px 14px}
@@ -451,10 +452,10 @@ function drawScanner(){
   if(SC.step=='guide'){foot='';const pg=S.pages[SC.savedK];const st=SC.stage||0;
     const fr=SC.act=='hop'?[[window.BUNNY_WAND,'tsHopA'],[window.BUNNY_JUMP,'tsHopB']]:(SC.act=='wave'?[[window.BUNNY_PWAVE,'']]:(SC.act=='pose'?[[window.BUNNY_PPOSE,'']]:[]));
     const cards=[['yellow',window.BUNNY_WAND],['purple',window.BUNNY_PWAVE]];
-    const pick=`<div style="position:relative;width:min(100%,300px);margin-top:26px">${pg?`<img src="${pg}" alt="Your page" style="width:100%;border-radius:16px;display:block">`:''}${st>=2&&fr.length?`<div style="position:absolute;left:50%;top:-54px;margin-left:-45px;width:90px;display:grid;${st>=3?'':'animation:tsBob 2.4s ease-in-out infinite'}">${fr.map(([u,an])=>`<img src="${u||''}" alt="" style="grid-area:1/1;width:90px;height:auto;${an&&st<3?'animation:'+an+' .9s steps(1,end) infinite':''}">`).join('')}</div>`:''}</div>`;
+    const moving=st>=2&&mvOf(SC.savedK).length>0;const loopSvg=st==1&&SC.loop&&!SC.drawing?`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><polygon points="${SC.loop.map(q=>(q[0]*100).toFixed(1)+','+(q[1]*100).toFixed(1)).join(' ')}" fill="rgba(255,201,60,.12)" stroke="#ffc93c" stroke-width="1.4" stroke-dasharray="3 2" style="animation:tsLoopDash 1s linear infinite"/></svg>`:'';const pick=`<div style="position:relative;width:min(100%,300px);margin-top:26px">${pg?(moving?`<canvas id="gAnim" width="600" height="600" aria-label="Your page moving" style="width:100%;border-radius:16px;display:block;background:#fff"></canvas>`:`<img src="${pg}" alt="Your page" style="width:100%;border-radius:16px;display:block">`):''}${loopSvg}${st==1&&SC.drawing?`<canvas id="gDraw" width="600" height="600" aria-label="Draw a loop around your character" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair"></canvas>`:''}${!moving&&st>=2&&fr.length?`<div style="position:absolute;left:50%;top:-54px;margin-left:-45px;width:90px;display:grid;${st>=3?'':'animation:tsBob 2.4s ease-in-out infinite'}">${fr.map(([u,an])=>`<img src="${u||''}" alt="" style="grid-area:1/1;width:90px;height:auto;${an&&st<3?'animation:'+an+' .9s steps(1,end) infinite':''}">`).join('')}</div>`:''}</div>`;
     let now='';
     if(st==0)now=`<div style="display:flex;align-items:center;justify-content:center;gap:24px;width:100%;margin-top:6px"><div style="width:90px;height:90px;display:flex;align-items:flex-end;justify-content:center"><img src="${window.BUNNY_PWAVE||''}" alt="" style="width:90px;height:auto;animation:tsBob 2.4s ease-in-out infinite"></div><button class="btn btn-gold roundbtn" data-act="nextstage" aria-label="Next">▶️</button></div>`;
-    else if(st==1)now=`<div style="display:flex;gap:10px;justify-content:center;align-items:center"><span class="roundbtn" style="background:#fff;color:#16236b;box-shadow:0 4px 0 #c7cff4;font-size:22px;width:82px;height:82px;display:flex;align-items:center;justify-content:center"><span style="display:flex;align-items:center;gap:2px"><span style="font-size:18px;font-weight:800">1</span><svg width="52" height="52" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="#16236b" stroke-width="3" stroke-dasharray="6 4"/><text x="30" y="40" font-size="26" text-anchor="middle">👆</text></svg></span></span><span class="roundbtn" style="background:#fff;color:#16236b;box-shadow:0 4px 0 #c7cff4;font-size:22px;width:82px;height:82px;display:flex;align-items:center;justify-content:center">2 🐰</span><span class="roundbtn" style="background:#fff;color:#16236b;box-shadow:0 4px 0 #c7cff4;font-size:22px;width:82px;height:82px;display:flex;align-items:center;justify-content:center">3 ⬆️⬇️</span></div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:320px">${MOVES.map(([m,e,n])=>`<button class="roundbtn" data-act="pickmove" data-m="${m}" aria-label="${n}" style="background:#fff;box-shadow:0 4px 0 #c7cff4;width:64px;height:64px;font-size:28px">${e}</button>`).join('')}</div>`;
+    else if(st==1)now='';
     else if(st==2)now=`<button class="btn btn-gold roundbtn" data-act="recnow" aria-label="Record the story">🎙️</button>`;
     else if(st==3)now=`<button class="btn btn-gold roundbtn" data-act="asksave" aria-label="Save">☁️</button>`;
     else now=`<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center"><label style="font-size:40px;cursor:pointer" aria-label="Child photo">📷<input type="file" accept="image/*" style="display:none"></label><label style="font-size:34px" aria-label="Parent email">✉️<input type="email" style="display:block;margin:6px auto 0;padding:8px;border-radius:12px;border:2px solid #cfd3df;font-size:15px;width:190px"></label><label style="font-size:34px" aria-label="Parent phone">📱<input type="tel" style="display:block;margin:6px auto 0;padding:8px;border-radius:12px;border:2px solid #cfd3df;font-size:15px;width:190px"></label></div><button class="btn btn-gold" data-act="regdone" aria-label="Done" style="font-size:30px;margin-top:10px">✔️</button>`;
@@ -468,6 +469,7 @@ function drawScanner(){
   el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"></div><button class="closebtn" data-act="closescan" aria-label="Close scanner">${I('x')}</button></div>
   <div class="stage">${body}</div>${foot?`<div class="scan-foot" style="margin-top:${SC.step=='crop'?4:12}px;position:sticky;bottom:0;background:#0a1240;padding:8px 0;z-index:2">${foot}</div>`:''}`;
   if(SC.step=='crop')setupCrop();
+  if(SC.step=='guide')guideAfter();
   
   if(SC.step=='shoot'){const b=el.querySelector('#camIn');b&&b.focus({preventScroll:true})}}
 
@@ -629,6 +631,23 @@ function rotate(){const s=SC.src;const c=document.createElement('canvas');c.widt
 /* ---------- PDF ---------- */
 let DL=null;
 try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d;if(d&&/^(read|audio|anim)$/.test(S.screen))render(false)}).catch(()=>{});else DL={save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}}catch(_){}
+/* guide page helpers: auto loop, finger loop, moving page */
+let G_RAF=0;
+function guideAfter(){cancelAnimationFrame(G_RAF);const st=SC.stage||0,k=SC.savedK,pg=S.pages[k];if(!pg)return;
+  if(st==1&&!SC.loop&&!SC.finding&&!SC.drawing&&!SC.noAuto){SC.finding=1;loadImg(pg).then(im=>{SC.finding=0;SC.loop=autoFind(im);if(!SC.loop)SC.noAuto=1;if(SC.step=='guide'&&(SC.stage||0)==1)drawScanner()}).catch(()=>{SC.finding=0;SC.noAuto=1})}
+  const dc=document.getElementById('gDraw');
+  if(dc){const g=dc.getContext('2d');let pts=null;const at=e=>{const r=dc.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]};
+    const paint=()=>{g.clearRect(0,0,600,600);if(!pts||pts.length<2)return;g.strokeStyle='#ffc93c';g.lineWidth=7;g.setLineDash([14,9]);g.lineCap='round';g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0]*600,q[1]*600):g.moveTo(q[0]*600,q[1]*600));g.stroke()};
+    dc.onpointerdown=e=>{e.preventDefault();dc.setPointerCapture(e.pointerId);pts=[at(e)];paint()};
+    dc.onpointermove=e=>{if(!pts)return;const q=at(e),l=pts[pts.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.006){pts.push(q);paint()}};
+    dc.onpointerup=dc.onpointercancel=()=>{if(!pts)return;const ok=pts.length>8;if(ok){SC.loop=pts;SC.drawing=false;drawScanner()}else{pts=null;paint()}}}
+  const ac=document.getElementById('gAnim');
+  if(ac){loadImg(pg).then(im=>{const g=ac.getContext('2d'),t0=performance.now();
+    const tick=()=>{if(!document.body.contains(ac))return;const t=(performance.now()-t0)/1000,fr=pageAt(k,im,t);g.fillStyle='#fff';g.fillRect(0,0,600,600);g.drawImage(fr,0,0,600,600);G_RAF=requestAnimationFrame(tick)};tick()}).catch(()=>{})}}
+function guideMove(){const k=SC.savedK,P=recPages();let i=P.indexOf(k);if(i<0)i=0;
+  const go=()=>{openMove(i);const el=layer.querySelector('.mvsheet');if(el)el.style.zIndex=61};
+  if(mvOf(k).length||!S.pages[k]){go();return}
+  loadImg(S.pages[k]).then(im=>{let pts=null;try{pts=autoFind(im)}catch(e){}if(pts)mvSave(k,[{pts,m:'hop'}]);go()}).catch(go)}
 function loadImg(u){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
 async function makePdf(btn){
   if(!window.jspdf){toast('The PDF tool did not load. Check your connection and reload.');return}
@@ -1038,21 +1057,22 @@ document.addEventListener('click',e=>{
   if(act=='pdfsee'){closeScanner();go('map')}
   if(act=='rot')rotate();
   if(act=='resetcorners'){SC.corners=findPage(SC.src);drawScanner()}
-  if(act=='confirmcrop'){SC.step='busy';SC.msg='Saving your page...';drawScanner();setTimeout(()=>{try{warp();SC.mode='scan';const k=SC.k,url=SC.outScan;S.pages[k]=url;CLEANED[k]=2;put('cleaned',CLEANED);put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=0;SC.savedK=k;drawScanner();render(false);const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
+  if(act=='confirmcrop'){SC.step='busy';SC.msg='Saving your page...';drawScanner();setTimeout(()=>{try{warp();SC.mode='scan';const k=SC.k,url=SC.outScan;S.pages[k]=url;CLEANED[k]=2;put('cleaned',CLEANED);put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=0;SC.loop=null;SC.move=null;SC.drawing=false;SC.noAuto=0;SC.finding=0;SC.savedK=k;drawScanner();render(false);const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
   if(act=='auto'){SC.corners=findPage(SC.src);drawScanner()}
   if(act=='whole'){const s=SC.src;SC.corners=[[0,0],[s.width,0],[s.width,s.height],[0,s.height]];drawScanner()}
   if(act=='docrop'){SC.step='busy';SC.msg='Flattening your page...';drawScanner();setTimeout(()=>{try{warp();SC.step='result'}catch(err){SC.step='crop';toast("Couldn't flatten that page. Adjust the corners and try again.")}drawScanner()},30)}
   if(act=='mode'){SC.mode=a.dataset.m;drawScanner()}
   if(act=='recrop'){SC.step='crop';drawScanner()}
   if(act=='retake'){SC.step='shoot';drawScanner()}
-  if(act=='pickmove'){SC.move=a.dataset.m;SC.char=SC.char||'yellow';SC.act=SC.char=='purple'?'wave':'hop';SC.stage=2;drawScanner()}
+  if(act=='pickmove'){if(SC.drawing)return;SC.move=a.dataset.m;SC.char=SC.char||'yellow';SC.act=SC.char=='purple'?'wave':'hop';SC.stage=2;drawScanner()}
+  if(act=='selfdraw'){SC.drawing=!SC.drawing;if(SC.drawing)SC.loop=null;else if(!SC.loop){SC.noAuto=0}drawScanner()}
   if(act=='pickchar'){SC.char=a.dataset.c;SC.act=SC.char=='purple'?'wave':'hop';SC.stage=2;drawScanner()}
-  if(act=='nextstage'){SC.stage=(SC.stage||0)+1;drawScanner()}
+  if(act=='nextstage'){SC.stage=(SC.stage||0)+1;drawScanner();if(SC.stage==1)guideMove()}
   if(act=='asksave'){SC.stage=4;drawScanner()}
   if(act=='regdone'){closeScanner();render(false)}
   if(act=='recnow'){openRec()}
   if(act=='recskip'){closeScanner();render(false)}
-  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=0;SC.savedK=k;drawScanner();render(false);
+  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=0;SC.loop=null;SC.move=null;SC.drawing=false;SC.noAuto=0;SC.finding=0;SC.savedK=k;drawScanner();render(false);
     const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}
   if(act=='delpage'){const k=SC.k;delete S.pages[k];put('page:'+k,null);closeScanner();render(false);toast('Scan removed')}
   if(act=='flip'){S.bp=Math.max(0,Math.min(bookSpreads().length-1,(S.bp||0)+ +a.dataset.d));render(false)}
@@ -1506,6 +1526,43 @@ const mvOf=k=>((S.mv||{})[k])||[];
 const mvCount=()=>recPages().reduce((a,k)=>a+mvOf(k).length,0);
 function mvSave(k,list){S.mv=S.mv||{};if(list.length)S.mv[k]=list;else delete S.mv[k];delete MVC[k];put('mv:'+k,list.length?list:null)}
 
+/* ---------- auto-find the main character (no AI: biggest coloured shape that isn't background) ----------
+   Background colours = colours that cover much of the page's outer band (paper, painted sky, ground strip).
+   Ink = pixels far from every background colour. The biggest connected ink shape that isn't a page-wide
+   strip is taken as the main character; the loop is an oval around it, in page units 0..1. */
+function autoFind(img){
+  const N=160,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);g.drawImage(img,0,0,N,N);
+  const d=g.getImageData(0,0,N,N).data,band=Math.round(N*.1),cl=[];
+  const dist=(p,r,gg,b)=>{const dr=d[p]-r,dg=d[p+1]-gg,db=d[p+2]-b;return Math.sqrt(dr*dr*.3+dg*dg*.59+db*db*.11)*1.6};
+  // big colours of the outer band = paper / painted sky / ground
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(x>=band&&y>=band&&x<N-band&&y<N-band)continue;const p=(y*N+x)*4;let best=null,bd=40;
+    for(const k of cl){const dd=dist(p,k.r/k.n,k.g/k.n,k.b/k.n);if(dd<bd){bd=dd;best=k}}
+    if(!best){best={r:0,g:0,b:0,n:0};cl.push(best)}best.r+=d[p];best.g+=d[p+1];best.b+=d[p+2];best.n++}
+  const tot=cl.reduce((a,k)=>a+k.n,0),bg=cl.filter(k=>k.n>tot*.12).map(k=>[k.r/k.n,k.g/k.n,k.b/k.n]);
+  bg.push([255,255,255]);
+  const ink=new Uint8Array(N*N);
+  for(let i=0;i<N*N;i++){const p=i*4;let far=true;for(const b of bg){if(dist(p,b[0],b[1],b[2])<48){far=false;break}}ink[i]=far?1:0}
+  // rows that are mostly "ink" are a painted strip (ground, grass): drop pixels there that match the strip colour
+  for(let y=0;y<N;y++){let n=0,r=[],gg=[],b=[];for(let x=0;x<N;x++){const i=y*N+x;if(ink[i]){n++;r.push(d[i*4]);gg.push(d[i*4+1]);b.push(d[i*4+2])}}
+    if(n<N*.6)continue;const md=a=>{a.sort((p,q)=>p-q);return a[a.length>>1]},R=md(r),G=md(gg),B=md(b);
+    for(let x=0;x<N;x++){const i=y*N+x;if(ink[i]&&dist(i*4,R,G,B)<45)ink[i]=0}}
+  // join near bits (a face and its eyes) with a 2px grow
+  const m=new Uint8Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(!ink[y*N+x])continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<N&&Y<N)m[Y*N+X]=1}}
+  const lab=new Int32Array(N*N);let best=null,id=0;
+  for(let i=0;i<N*N;i++){if(!m[i]||lab[i])continue;id++;const st=[i];lab[i]=id;let n=0,x0=N,y0=N,x1=0,y1=0,dark=0;
+    while(st.length){const j=st.pop(),x=j%N,y=(j/N)|0;n++;if(ink[j]&&d[j*4]+d[j*4+1]+d[j*4+2]<240)dark++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      for(const k of [j-1,j+1,j-N,j+N]){if(k<0||k>=N*N||lab[k]||!m[k])continue;if(Math.abs((k%N)-x)>1)continue;lab[k]=id;st.push(k)}}
+    const w=x1-x0+1,h=y1-y0+1;
+    if(n<N*N*.004)continue;                 // specks
+    if(w>N*.85||h>N*.85)continue;            // page-wide strips (ground, sky, frame)
+    if(dark<Math.max(15,n*.04))continue;     // no dark outline: crayon texture in the sky, not a character
+    // a character: big, with dark outlines, not a solid block
+    const score=n*(1+3*Math.min(1,dark/n*4))*(w*h<N*N*.5?1:.3);
+    if(!best||score>best.s)best={s:score,x0,y0,x1,y1}}
+  if(!best)return null;
+  const cx=(best.x0+best.x1+1)/2/N,cy=(best.y0+best.y1+1)/2/N,rx=Math.min(.48,(best.x1-best.x0+1)/2/N*1.22+.02),ry=Math.min(.48,(best.y1-best.y0+1)/2/N*1.22+.02),pts=[];
+  for(let a=0;a<24;a++){const t=a/24*Math.PI*2;pts.push([Math.max(.005,Math.min(.995,cx+rx*Math.cos(t))),Math.max(.005,Math.min(.995,cy+ry*Math.sin(t)))])}
+  return pts}
 /* ---------- cut-out ---------- */
 const MVC={}; // cache per page: {sig, N, bg, sp:[{c,x,y,w,h,m}]}
 function polyMask(pts,N){const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.fillStyle='#000';g.beginPath();
@@ -1620,7 +1677,7 @@ function openMove(i){const P=recPages();if(!P.length){toast('Scan some pages fir
   if(RS)closeRec();
   MS={i:i||0,sel:mvOf(P[i||0]).length?0:-1,pts:null,t0:performance.now(),raf:0,img:null,cv:null};mvLoad();drawMove()}
 function mvLoad(){const k=recPages()[MS.i];MS.img=null;loadImg(S.pages[k]).then(im=>{if(MS&&recPages()[MS.i]===k){MS.img=im}}).catch(()=>{})}
-function closeMove(){if(!MS)return;MV_LAST=MS.i;cancelAnimationFrame(MS.raf);MS=null;layer.querySelector('.mvsheet')?.remove();document.body.style.overflow='';if(/^(read|audio|anim)$/.test(S.screen))render(false)}
+function closeMove(){if(!MS)return;MV_LAST=MS.i;cancelAnimationFrame(MS.raf);MS=null;layer.querySelector('.mvsheet')?.remove();document.body.style.overflow='';if(SC&&SC.step=='guide'&&(SC.stage||0)==1){SC.stage=2;drawScanner();document.body.style.overflow='hidden'}if(/^(read|audio|anim)$/.test(S.screen))render(false)}
 function drawMove(){
   let el=layer.querySelector('.mvsheet');
   if(!el){el=document.createElement('div');el.className='scan mvsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Make characters move');layer.appendChild(el)}
