@@ -464,7 +464,7 @@ function drawScanner(){
     foot=`<div class="seg" role="group" aria-label="Look"><button data-act="mode" data-m="scan" aria-pressed="${SC.mode=='scan'}">Clean scan</button><button data-act="mode" data-m="orig" aria-pressed="${SC.mode=='orig'}">Original</button></div>
       <div class="row" style="justify-content:center;width:100%"><button class="btn btn-white btn-sm" data-act="recrop">${I('crop')} Adjust corners</button><button class="btn btn-white btn-sm" data-act="retake">${I('camera')} Retake</button><button class="btn btn-green" data-act="savepage">${I('check')} Save page</button></div>`}
   el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"><span class="label" style="color:var(--muted)">${k?'Scan page':'Scanned PDF'}</span><h2>${k?NAME[k]:'Upload my whole book'}</h2></div><button class="closebtn" data-act="closescan" aria-label="Close scanner">${I('x')}</button></div>
-  <div class="stage">${body}</div>${SC.step=='crop'?'<p class="hint">Drag the yellow corners onto the corners of the page.</p>':''}${foot?`<div class="scan-foot">${foot}</div>`:''}`;
+  <div class="stage">${body}</div>${foot?`<div class="scan-foot">${foot}</div>`:''}`;
   if(SC.step=='crop')setupCrop();
   
   if(SC.step=='shoot'){const b=el.querySelector('#camIn');b&&b.focus({preventScroll:true})}}
