@@ -16,7 +16,7 @@ window.google.script={get run(){let ok=()=>{},fail=()=>{};
 </script>
 <title>Tiny Star Creator Studio v5</title><meta name="claude:search" content="Tiny Star Creator Studio v5, a kids' book app: a child scans book pages, makes animation and recorded read-along books, and works toward a published book. Other names: Creator Studio, one-page scan prototype.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Patrick+Hand&family=Gochi+Hand&family=Nunito+Sans:wght@700&family=Lobster+Two:ital,wght@1,700&family=Nunito:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Patrick+Hand&family=Gochi+Hand&family=Nunito+Sans:wght@700&family=Lobster+Two:ital,wght@1,700&family=Nunito:wght@800&family=Grandstander:wght@700&family=Dancing+Script:wght@700&display=swap">
 <style>
 /* Layout: phone-first single column on a starry night sky; cream paper panels; bottom tab bar. Deliberately one night theme. */
 :root{
@@ -263,7 +263,7 @@ p{margin:0}
 .two{display:grid;gap:16px}
 @media (min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}#stars i{position:absolute;width:10px;height:10px;background:#ffd25e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);box-shadow:0 0 12px #ffd25e;animation:tsTw 2.4s ease-in-out infinite}@keyframes tsTw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}</style>
+#stars{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}#stars i{position:absolute;width:10px;height:10px;background:#ffd25e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);box-shadow:0 0 18px 4px rgba(255,210,94,.9);animation:tsTw 2.4s ease-in-out infinite}@keyframes tsTw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}</style>
 
 <canvas id="sky" aria-hidden="true"></canvas>
 <main class="app" id="app"></main>
@@ -331,7 +331,7 @@ const nextKey=()=>CH.find(k=>!S.pages[k]);
 const app=document.getElementById('app'),tab=document.getElementById('tabbar'),layer=document.getElementById('layer');
 const planet=(img,s,ring=true)=>`<div class="planet" style="--s:${s}px"><div class="pl-img" style="background-image:url('${img}')"></div>${ring?'<span class="ring"></span>':''}</div>`;
 const prog=()=>`<div class="prog" role="img" style="grid-template-columns:repeat(${CH.length},minmax(0,1fr))" aria-label="${count()} of ${CH.length} pages scanned">${CH.map((_,i)=>`<i class="${i<count()?'on':''}"></i>`).join('')}</div>`;
-const header=t=>`<header class="top" style="background:rgba(255,255,255,.96);border:2px solid #ffd36b;border-radius:999px;box-shadow:0 0 22px rgba(255,220,140,.75);padding:6px 14px 6px 10px;margin-top:8px"><img src="${IMG.logo}" alt="Tiny Star" style="width:44px;height:auto"><span style="display:flex;flex-direction:column;line-height:1;white-space:nowrap"><span style="font-family:'Lobster Two',cursive;font-style:italic;font-weight:700;font-size:26px;color:#d38b00;text-shadow:0 1px 0 #8a5300">${t||'Tiny Star'}${t?'':'<span style="font-family:Nunito,sans-serif;font-style:normal;font-size:11px;vertical-align:top;text-shadow:none;color:#1b2a6b">&trade;</span>'}</span>${t?'':'<span style="margin-top:5px;font-weight:800;font-size:13px;color:#1b2a6b">Creativity to Confidence</span>'}</span><span class="sp"></span>${BOOKS.filter(b=>b.name).length>1&&S.screen!='books'?`<button class="chip" data-go="books" style="border:0;cursor:pointer;margin-right:6px">Authors</button>`:''}</header>`;
+const header=t=>`<header class="top" style="background:transparent;border:0;box-shadow:none;padding:4px 0 10px"><img src="${IMG.logo}" alt="Tiny Star" style="width:64px;height:auto"><span style="display:flex;flex-direction:column;line-height:1.05;white-space:nowrap"><span style="font-family:'Grandstander','Nunito',sans-serif;font-weight:700;font-size:30px;color:#16236b">${t||'Tiny Star Creator Universe'}</span>${t?'':'<span style="font-family:\'Dancing Script\',cursive;font-weight:700;font-size:24px;color:#e0a526;margin-top:2px">Creativity to Confidence</span>'}</span><span class="sp"></span>${BOOKS.filter(b=>b.name).length>1&&S.screen!='books'?`<button class="chip" data-go="books" style="border:0;cursor:pointer;margin-right:6px">Authors</button>`:''}</header>`;
 const titleText=()=>S.title||'My Book';
 let tt;function toast(m){layer.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;layer.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2600)}
 
@@ -1832,4 +1832,4 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act="animg
 })();
 </script>
 
-<div id="stars" aria-hidden="true"></div><script>(function(){const b=document.getElementById("stars");for(let i=0;i<34;i++){const e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.top=(Math.random()*100)+"%";e.style.animationDelay=(-Math.random()*2.4)+"s";e.style.width=e.style.height=(6+Math.random()*10)+"px";b.appendChild(e)}})();</script></body></html>
+<div id="stars" aria-hidden="true"></div><script>(function(){const b=document.getElementById("stars");for(let i=0;i<46;i++){const e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.top=(Math.random()*100)+"%";e.style.animationDelay=(-Math.random()*2.4)+"s";e.style.width=e.style.height=(9+Math.random()*12)+"px";b.appendChild(e)}})();</script></body></html>
