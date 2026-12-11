@@ -463,7 +463,7 @@ function drawScanner(){
   if(SC.step=='result'){body=`<img class="result" src="${SC.mode=='scan'?SC.outScan:SC.outOrig}" alt="Scanned page">`;
     foot=`<div class="seg" role="group" aria-label="Look"><button data-act="mode" data-m="scan" aria-pressed="${SC.mode=='scan'}">Clean scan</button><button data-act="mode" data-m="orig" aria-pressed="${SC.mode=='orig'}">Original</button></div>
       <div class="row" style="justify-content:center;width:100%"><button class="btn btn-white btn-sm" data-act="recrop">${I('crop')} Adjust corners</button><button class="btn btn-white btn-sm" data-act="retake">${I('camera')} Retake</button><button class="btn btn-green" data-act="savepage">${I('check')} Save page</button></div>`}
-  el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1">${SC.step=='crop'?'':`<span class="label" style="color:var(--muted)">${k?'Scan page':'Scanned PDF'}</span><h2>${k?NAME[k]:'Upload my whole book'}</h2>`}</div><button class="closebtn" data-act="closescan" aria-label="Close scanner">${I('x')}</button></div>
+  el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"></div><button class="closebtn" data-act="closescan" aria-label="Close scanner">${I('x')}</button></div>
   <div class="stage">${body}</div>${foot?`<div class="scan-foot" style="margin-top:${SC.step=='crop'?4:12}px;position:sticky;bottom:0;background:#0a1240;padding:8px 0;z-index:2">${foot}</div>`:''}`;
   if(SC.step=='crop')setupCrop();
   
