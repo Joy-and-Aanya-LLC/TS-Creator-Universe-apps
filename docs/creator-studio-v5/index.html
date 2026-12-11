@@ -341,21 +341,7 @@ function home(){
   const setup=!S.name;
   return header()+`<div class="two"><div class="stack">
   ${setup&&BOOKS.filter(b=>b.id!==BID&&b.name).length?`<button class="btn btn-gold" data-go="books">${I('left')} Back to all authors (${BOOKS.filter(b=>b.id!==BID&&b.name).length})</button>`:''}
-  ${setup?`<form class="paper stack" id="setup"><h2>Welcome, young author!</h2><p class="sub">Let's put your story into Tiny Star Creator Universe.</p>
-    <div class="row" style="gap:10px;align-items:flex-end"><div class="field" style="flex:1;min-width:130px"><label for="nm">First name</label><input id="nm" maxlength="20" autocomplete="off" placeholder="Mira" required></div>
-    <div class="field" style="flex:1;min-width:130px"><label for="ln">Last name</label><input id="ln" maxlength="30" autocomplete="off" placeholder="Chen" required></div></div>
-    <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:nowrap"><div class="field" style="flex:0 0 86px;width:86px;min-width:0"><label for="ag">Age</label><input id="ag" maxlength="2" inputmode="numeric" autocomplete="off" placeholder="8" required></div><div class="field" style="flex:1;min-width:0"><label for="fav">My favorite color</label><select id="fav" required><option value="">Choose a color</option><option value="Red">🔴 Red</option><option value="Orange">🟠 Orange</option><option value="Yellow">🟡 Yellow</option><option value="Green">🟢 Green</option><option value="Blue">🔵 Blue</option><option value="Purple">🟣 Purple</option><option value="Pink">💗 Pink</option><option value="Brown">🟤 Brown</option><option value="Black">⚫ Black</option><option value="White">⚪ White</option><option value="Gold">⭐ Gold</option><option value="Rainbow">🌈 Rainbow</option></select></div></div>
-    <div class="field"><label for="tl">Book title</label><input id="tl" maxlength="80" autocomplete="off" placeholder="A Little Girl in A Big Rock Scramble"></div>
-    <div class="row" style="gap:10px;align-items:flex-end"><div class="field" style="flex:2;min-width:130px"><label for="ct">Town</label><select id="ct"><option value="">Choose a town</option>${TOWNS.map(t=>`<option>${esc(t)}</option>`).join('')}<option value="__other">Other</option></select></div>
-    <div class="field" style="flex:1;min-width:90px"><label for="stt">State</label><input id="stt" maxlength="30" autocomplete="off" placeholder="MA" value="MA" required></div></div>
-    <div class="field" id="ctOtherWrap" hidden><label for="ctOther">Town name</label><input id="ctOther" maxlength="40" autocomplete="off" placeholder="Type the town"></div>
-    <div class="field"><label for="sch">School</label><select id="sch" disabled><option value="">Choose a town first</option></select></div>
-    <div class="field" id="schOtherWrap" hidden><label for="schOther">School name</label><input id="schOther" maxlength="60" autocomplete="off" placeholder="Type the school"></div>
-    <div class="field"><label for="cty">Country</label><input id="cty" maxlength="40" autocomplete="off" value="USA" required></div>
-    <div class="paper-note" style="border-top:2px dashed rgba(255,201,60,.5);padding-top:10px;display:flex;flex-direction:column;gap:10px"><p class="sub" style="margin:0">For a grown-up: where Tiny Star sends news about this book.</p><div class="field"><label for="pem">Parent email</label><input id="pem" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="parent@example.com" required></div><div class="field"><label for="pph">Parent mobile <span class="sub">(for text messages)</span></label><input id="pph" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(617) 555-0123"></div><label style="display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:14px;line-height:1.35"><input id="psms" type="checkbox" style="width:22px;height:22px;flex:none;margin-top:1px"> Text me about this book (for example, if a page needs fixing). Message and data rates may apply. Reply STOP to stop.</label></div>
-    <button class="btn btn-gold">${I('star')} Start my book</button>
-${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost btn-sm" data-go="books">${I('left')} Back to all authors</button>`:''}</form>`
-  :`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
+  ${setup?`<div class="paper stack"><h2>Scan your first page</h2><p class="sub">Start with your front cover. We'll ask about you later, when your book is ready to save.</p><button class="btn btn-gold" data-act="scan" data-k="${nk}">${I('scan')} Scan the first page</button></div>`:`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
   <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="books">${I('home')} All authors</button><button class="btn btn-gold btn-sm" style="flex:1" data-act="newbook">${I('plus')} New author</button></div>`}
   ${setup?'':`<div class="featured"><div class="bob">${cover?planet(cover,220):`<div class="planet" style="--s:220px"><div class="pl-empty">Scan your front cover to make your planet!</div></div>`}</div>
   <span class="plabel">${esc(titleText())}</span></div>`}
@@ -1021,9 +1007,9 @@ function go(s){if(s=='adventure'){location.href='../adventure/';return}if(s=='re
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
-  if(act=='scan'){if(!S.name){toast('Type your first name first');document.getElementById('nm')?.focus();return}openScanner(a.dataset.k)}
+  if(act=='scan'){openScanner(a.dataset.k)}
   if(act=='closescan')closeScanner();
-  if(act=='pdfimport'){if(!S.name){toast('Type your first name first');return}openPdfImport()}
+  if(act=='pdfimport'){openPdfImport()}
   if(act=='pdfsee'){closeScanner();go('map')}
   if(act=='rot')rotate();
   if(act=='auto'){SC.corners=findPage(SC.src);drawScanner()}
