@@ -1204,7 +1204,7 @@ function drawRec(){
     </div>
     ${RS.busyFile||busy?`<p class="rechint">${RS.busyFile?'…':mm(RS.sec)}</p>`:''}
     ${has&&!busy?`<div class="row" style="justify-content:center;gap:16px"><button class="btn btn-white icobtn" data-act="recplay" aria-label="Listen">${I('play')}</button><button class="btn btn-white icobtn" data-act="recdel" aria-label="Not good, record again">${I('x')}</button></div>`:''}
-    <div style="display:flex;justify-content:center"><button class="btn btn-green icobtn" data-act="recdone" aria-label="Done" ${busy?'disabled':''}>${I('check')}</button></div>
+    ${has&&!busy?`<div style="display:flex;justify-content:center"><button class="btn btn-green" data-act="recdone" style="font-size:18px;min-height:56px;padding:0 24px">${I('check')} Save my audiobook</button></div>`:''}
   </div>`}
 async function recStart(){
   stopPlayer();RS.err='';
