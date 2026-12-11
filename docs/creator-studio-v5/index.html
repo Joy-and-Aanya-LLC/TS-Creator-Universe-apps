@@ -1579,7 +1579,7 @@ function mvCut(k,img){
     let lx0=N,ly0=N,lx1=-1,ly1=-1;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(inP[y*N+x]){if(x<lx0)lx0=x;if(x>lx1)lx1=x;if(y<ly0)ly0=y;if(y>ly1)ly1=y}
     if(lx1<0)continue;
     // work in the loop's box plus a margin, so bits of the character just outside the loop can join it
-    const mg=Math.round(.35*Math.max(lx1-lx0,ly1-ly0))+3;
+    const mg=Math.round(.12*Math.max(lx1-lx0,ly1-ly0))+3; // small: a neighbour's arm that reaches far out of the loop stays behind
     const x0=Math.max(0,lx0-mg),y0=Math.max(0,ly0-mg),x1=Math.min(N-1,lx1+mg),y1=Math.min(N-1,ly1+mg);
     const W=x1-x0+1,H=y1-y0+1,at=(x,y)=>(y*N+x)*4,G2=i=>((i/W)|0)*N+(i%W)+y0*N+x0;
     // paper colour = median colour just inside the loop's edge
@@ -1588,6 +1588,11 @@ function mvCut(k,img){
     const med=a=>{a.sort((p,q)=>p-q);return a[a.length>>1]||255};const pr=med(R),pg=med(G),pb=med(B);
     const isInk=gi=>{const p=gi*4;return Math.max(Math.abs(src[p]-pr),Math.abs(src[p+1]-pg),Math.abs(src[p+2]-pb))>48};
     const loop=new Uint8Array(W*H),inkA=new Uint8Array(W*H);for(let i=0;i<W*H;i++){const gi=G2(i);loop[i]=inP[gi];inkA[i]=isInk(gi)?1:0}
+    // background strips (ground, grass, sea) that run across the whole page stay on the page, even inside the loop
+    for(let y=0;y<H;y++){const gy=y+y0;let n=0,out=0;const R2=[],G3=[],B2=[];
+      for(let x=0;x<N;x+=2){const gi=gy*N+x;if(inP[gi])continue;out++;if(isInk(gi)){n++;const p=gi*4;R2.push(src[p]);G3.push(src[p+1]);B2.push(src[p+2])}}
+      if(!out||n<out*.6)continue;const md=a=>{a.sort((p,q)=>p-q);return a[a.length>>1]},cr=md(R2),cg=md(G3),cb=md(B2);
+      for(let x=0;x<W;x++){const i=y*W+x;if(!inkA[i])continue;const p=G2(i)*4;if(Math.max(Math.abs(src[p]-cr),Math.abs(src[p+1]-cg),Math.abs(src[p+2]-cb))<58)inkA[i]=0}}
     const reg=loop.slice(),away=new Uint8Array(W*H),q2=[];
     // flood the ink outside the loop from where it touches the inside; same=colour to match or null
     const outFlood=(start,same)=>{const seenO=new Set([start]),st=[start];let esc=false;
