@@ -1198,7 +1198,7 @@ function drawRec(){
     <div class="recctl">
       <button class="navarrow" data-act="recgo" data-d="-1" aria-label="Previous page" ${RS.i==0||busy?'disabled':''}>${I('left')}</button>
       ${busy?`<button class="recbtn stop" data-act="recstop" aria-label="Stop recording"><span class="sq"></span></button>`
-            :MIC_BLOCKED?`<label class="recbtn" aria-label="${has?'Record this page again':'Record this page'}">${I(TOUCH?'camera':'upload')}<input type="file" id="recCam" data-k="${k}" accept="${TOUCH?'video/*':'audio/*,video/*'}" ${TOUCH?'capture="user"':''}></label>`
+            :MIC_BLOCKED?`<label class="recbtn" aria-label="${has?'Record this page again':'Record this page'}">${I('mic')}<input type="file" id="recCam" data-k="${k}" accept="${TOUCH?'video/*':'audio/*,video/*'}" ${TOUCH?'capture="user"':''}></label>`
             :`<button class="recbtn" data-act="recstart" aria-label="${has?'Record this page again':'Record this page'}">${I('mic')}</button>`}
       <button class="navarrow" data-act="recgo" data-d="1" aria-label="Next page" ${RS.i>=P.length-1||busy?'disabled':''}>${I('right')}</button>
     </div>
