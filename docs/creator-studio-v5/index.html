@@ -441,7 +441,7 @@ function drawScanner(){
       <p style="color:var(--sky)">${ok?'Your whole book is in. Take a look and rescan any page that needs it.':SC.n<CH.length?`Your PDF has ${SC.n} pages. This book has ${CH.length}, so scan the missing pages in My Book.`:`Your PDF has ${SC.n} pages. We used the first ${CH.length}. Check the order in My Book.`}</p>
       <button class="btn btn-gold" data-act="pdfsee">${I('book')} See my book</button></div>`}
   if(SC.step=='shoot'){
-    body=`<div class="camwrap">${S.pages[k]?`<img src="${S.pages[k]}" alt="Current scan" style="width:150px;border-radius:8px;background:#fff">`:`<div class="planet" style="--s:120px"><div class="pl-empty" style="font-size:18px">${I('scan')}</div></div>`}
+    body=`<div class="camwrap">${S.pages[k]?`<img src="${S.pages[k]}" alt="Current scan" style="width:150px;height:150px;object-fit:cover;border-radius:8px;background:#fff">`:`<div class="planet" style="--s:120px"><div class="pl-empty" style="font-size:18px">${I('scan')}</div></div>`}
       <div class="pics" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0">${PIC_GOOD}${PIC_SHADOW}</div>
       <label class="btn btn-gold filebtn" for="camIn" style="min-width:240px">${I('camera')} Open camera<input id="camIn" type="file" accept="image/*" capture="environment"></label>
       <label class="btn btn-white filebtn" for="libIn" style="min-width:240px">${I('image')} Choose a photo<input id="libIn" type="file" accept="image/*"></label>
