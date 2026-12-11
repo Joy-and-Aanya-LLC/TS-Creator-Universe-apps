@@ -464,7 +464,7 @@ function drawScanner(){
     foot=`<div class="seg" role="group" aria-label="Look"><button data-act="mode" data-m="scan" aria-pressed="${SC.mode=='scan'}">Clean scan</button><button data-act="mode" data-m="orig" aria-pressed="${SC.mode=='orig'}">Original</button></div>
       <div class="row" style="justify-content:center;width:100%"><button class="btn btn-white btn-sm" data-act="recrop">${I('crop')} Adjust corners</button><button class="btn btn-white btn-sm" data-act="retake">${I('camera')} Retake</button><button class="btn btn-green" data-act="savepage">${I('check')} Save page</button></div>`}
   el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1">${SC.step=='crop'?'':`<span class="label" style="color:var(--muted)">${k?'Scan page':'Scanned PDF'}</span><h2>${k?NAME[k]:'Upload my whole book'}</h2>`}</div><button class="closebtn" data-act="closescan" aria-label="Close scanner">${I('x')}</button></div>
-  <div class="stage">${body}</div>${foot?`<div class="scan-foot">${foot}</div>`:''}`;
+  <div class="stage">${body}</div>${foot?`<div class="scan-foot" style="margin-top:${SC.step=='crop'?4:12}px">${foot}</div>`:''}`;
   if(SC.step=='crop')setupCrop();
   
   if(SC.step=='shoot'){const b=el.querySelector('#camIn');b&&b.focus({preventScroll:true})}}
@@ -602,6 +602,13 @@ function setupCrop(){
   const up=()=>{drag=-1};cvs.addEventListener('pointerup',up);cvs.addEventListener('pointercancel',up);
   cvs.tabIndex=0;cvs.addEventListener('keydown',e=>{const step=src.width/100;const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!dir)return;e.preventDefault();const i=SC.kc||0;const c=SC.corners[i];SC.corners[i]=[c[0]+dir[0]*step,c[1]+dir[1]*step];draw()})}
 
+/* keep the child's drawing inside the yellow safe frame (white margin kept) */
+function fitInSafe(cv){const W=cv.width,H=cv.height,g=cv.getContext('2d');const d=g.getImageData(0,0,W,H).data;const m=Math.round(W*.02);let x0=W,y0=H,x1=-1,y1=-1;
+  for(let y=m;y<H-m;y+=4)for(let x=m;x<W-m;x+=4){const i=(y*W+x)*4;if((d[i]+d[i+1]+d[i+2])/3<200){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0)return;const lo=W*.059,hi=W*.941;if(x0>=lo&&x1<=hi&&y0>=lo&&y1<=hi)return;
+  const mx=W/2,my=H/2;let f=1;if(x0<lo)f=Math.min(f,(mx-lo)/Math.max(1,mx-x0));if(x1>hi)f=Math.min(f,(hi-mx)/Math.max(1,x1-mx));if(y0<lo)f=Math.min(f,(my-lo)/Math.max(1,my-y0));if(y1>hi)f=Math.min(f,(hi-my)/Math.max(1,y1-my));
+  const t=document.createElement('canvas');t.width=W;t.height=H;t.getContext('2d').drawImage(cv,0,0);
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.save();g.translate(mx,my);g.scale(f,f);g.drawImage(t,-mx,-my);g.restore()}
 /* perspective warp to a square page + clean-scan filter */
 function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];const p=A[i][i]||1e-12;for(let r=i+1;r<n;r++){const f=A[r][i]/p;for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}const x=new Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/(A[i][i]||1e-12)}return x}
 function homography(from,to){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=from[i],[u,v]=to[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}const h=solve(A,b);return[...h,1]}
@@ -613,7 +620,7 @@ function warp(){
   for(let y=0;y<S2;y++){for(let x=0;x<S2;x++){const w=H[6]*x+H[7]*y+1;let sx=(H[0]*x+H[1]*y+H[2])/w,sy=(H[3]*x+H[4]*y+H[5])/w;
     sx=Math.max(0,Math.min(SW-1.001,sx));sy=Math.max(0,Math.min(SH-1.001,sy));const x0=sx|0,y0=sy|0,fx=sx-x0,fy=sy-y0;const i00=(y0*SW+x0)*4,i10=i00+4,i01=i00+SW*4,i11=i01+4;const oi=(y*S2+x)*4;
     for(let ch=0;ch<3;ch++){o[oi+ch]=(sd[i00+ch]*(1-fx)+sd[i10+ch]*fx)*(1-fy)+(sd[i01+ch]*(1-fx)+sd[i11+ch]*fx)*fy}o[oi+3]=255}}
-  og.putImageData(od,0,0);SC.outOrig=oc.toDataURL('image/jpeg',.88);
+  og.putImageData(od,0,0);fitInSafe(oc);SC.outOrig=oc.toDataURL('image/jpeg',.88);
   perfectPage(oc);SC.outScan=oc.toDataURL('image/jpeg',.9)}
 function rotate(){const s=SC.src;const c=document.createElement('canvas');c.width=s.height;c.height=s.width;const g=c.getContext('2d');g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(s,0,0);SC.src=c;SC.corners=findPage(c);drawScanner()}
 
