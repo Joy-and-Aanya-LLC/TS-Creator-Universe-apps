@@ -1057,7 +1057,7 @@ document.addEventListener('click',e=>{
   if(act=='pdfsee'){closeScanner();go('map')}
   if(act=='rot')rotate();
   if(act=='resetcorners'){SC.corners=findPage(SC.src);drawScanner()}
-  if(act=='confirmcrop'){SC.step='busy';SC.msg='Saving your page...';drawScanner();setTimeout(()=>{try{warp();SC.mode='scan';const k=SC.k,url=SC.outScan;S.pages[k]=url;CLEANED[k]=2;put('cleaned',CLEANED);put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=0;SC.loop=null;SC.move=null;SC.drawing=false;SC.noAuto=0;SC.finding=0;SC.savedK=k;drawScanner();render(false);const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
+  if(act=='confirmcrop'){SC.step='busy';SC.msg='Saving your page...';drawScanner();setTimeout(()=>{try{warp();SC.mode='scan';const k=SC.k,url=SC.outScan;S.pages[k]=url;CLEANED[k]=2;put('cleaned',CLEANED);put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=1;SC.loop=null;SC.move=null;SC.drawing=false;SC.noAuto=0;SC.finding=0;SC.savedK=k;drawScanner();render(false);guideMove();const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
   if(act=='auto'){SC.corners=findPage(SC.src);drawScanner()}
   if(act=='whole'){const s=SC.src;SC.corners=[[0,0],[s.width,0],[s.width,s.height],[0,s.height]];drawScanner()}
   if(act=='docrop'){SC.step='busy';SC.msg='Flattening your page...';drawScanner();setTimeout(()=>{try{warp();SC.step='result'}catch(err){SC.step='crop';toast("Couldn't flatten that page. Adjust the corners and try again.")}drawScanner()},30)}
@@ -1072,7 +1072,7 @@ document.addEventListener('click',e=>{
   if(act=='regdone'){closeScanner();render(false)}
   if(act=='recnow'){openRec()}
   if(act=='recskip'){closeScanner();render(false)}
-  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=0;SC.loop=null;SC.move=null;SC.drawing=false;SC.noAuto=0;SC.finding=0;SC.savedK=k;drawScanner();render(false);
+  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=1;SC.loop=null;SC.move=null;SC.drawing=false;SC.noAuto=0;SC.finding=0;SC.savedK=k;drawScanner();render(false);guideMove();
     const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}
   if(act=='delpage'){const k=SC.k;delete S.pages[k];put('page:'+k,null);closeScanner();render(false);toast('Scan removed')}
   if(act=='flip'){S.bp=Math.max(0,Math.min(bookSpreads().length-1,(S.bp||0)+ +a.dataset.d));render(false)}
@@ -1593,7 +1593,7 @@ function mvCut(k,img){
     const outFlood=(start,same)=>{const seenO=new Set([start]),st=[start];let esc=false;
       while(st.length){const i=st.pop(),x=i%W,y=(i/W)|0;if(x==0||y==0||x==W-1||y==H-1){esc=true;break}
         for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const j=(y+dy)*W+x+dx;if(seenO.has(j)||loop[j]||!inkA[j])continue;
-          if(same){const p=G2(j)*4;if(Math.max(Math.abs(src[p]-same[0]),Math.abs(src[p+1]-same[1]),Math.abs(src[p+2]-same[2]))>=70)continue}
+          if(same){const p=G2(j)*4;if(Math.max(Math.abs(src[p]-same[0]),Math.abs(src[p+1]-same[1]),Math.abs(src[p+2]-same[2]))>=32)continue}
           seenO.add(j);st.push(j)}}
       if(esc){for(const k of seenO)(same?escS:escN)[k]=1;return null}return seenO};
     const doneO=new Uint8Array(W*H),escN=new Uint8Array(W*H),escS=new Uint8Array(W*H);
@@ -1609,7 +1609,7 @@ function mvCut(k,img){
     {let inkN=0;for(let i=0;i<W*H;i++)inkN+=ink[i];
       while(q2.length){const [li,cr,cg,cb]=q2.pop(),x=li%W,y=(li/W)|0;
         for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const lj=Y*W+X;if(!ink[lj]||away[lj])continue;
-          const r=G2(lj)*4;if(Math.max(Math.abs(src[r]-cr),Math.abs(src[r+1]-cg),Math.abs(src[r+2]-cb))<70){away[lj]=1;q2.push([lj,cr,cg,cb])}}}
+          const r=G2(lj)*4;if(Math.max(Math.abs(src[r]-cr),Math.abs(src[r+1]-cg),Math.abs(src[r+2]-cb))<32){away[lj]=1;q2.push([lj,cr,cg,cb])}}}
       let n=0;for(let i=0;i<W*H;i++)n+=away[i]&&ink[i];
       if(inkN-n>Math.max(40,inkN*.05))for(let i=0;i<W*H;i++)if(away[i])ink[i]=0}
     // close tiny gaps in the outline (2px) so the inside of a face moves with it
@@ -1692,9 +1692,7 @@ function drawMove(){
       <p class="rechint" style="flex:1;max-width:300px">${L.length>=MV_MAX?'This page has lots of moving characters! Tap ✕ to remove one.':sel?'Pick a move below, or tap ✕ to remove it. Draw another loop to add one more.':`<span class="btn btn-gold" style="pointer-events:none;font-size:17px;min-height:46px;padding:0 18px;white-space:nowrap">👆 Draw around a character</span>`}</p>
       <button class="navarrow" data-act="mvgo" data-d="1" aria-label="Next page" ${MS.i>=P.length-1?'disabled':''}>${I('right')}</button>
     </div>
-    ${L.length?`<div class="mvchars" role="group" aria-label="Characters on this page">${L.map((c,j)=>`<span class="mvchipw"><button class="mvchip${j==MS.sel?' on':''}" data-act="mvsel" data-j="${j}" aria-pressed="${j==MS.sel}">${j+1}. ${MOVE_NAME[c.m]||''}</button><button class="mvx" data-act="mvdel" data-j="${j}" aria-label="Remove character ${j+1}">${I('x')}</button></span>`).join('')}</div>`:''}
-    ${sel?`<div class="paper stack" style="gap:8px">
-      <p style="margin:0;font-weight:700">How does character ${MS.sel+1} move?</p>
+    ${sel?`<div class="stack" style="gap:8px">
       <div class="mvmoves">${MOVES.map(m=>`<button class="mvmove${sel.m==m[0]?' on':''}" data-act="mvset" data-m="${m[0]}" aria-pressed="${sel.m==m[0]}"><span aria-hidden="true">${m[1]}</span>${m[2]}</button>`).join('')}</div>
     </div>`:''}
     <div class="stack" style="gap:10px">
