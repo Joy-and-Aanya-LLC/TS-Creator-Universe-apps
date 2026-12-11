@@ -1172,10 +1172,9 @@ function drawRec(){
   document.body.style.overflow='hidden';
   const P=recPages(),k=P[RS.i],has=!!recOf(k),n=recCount(),busy=!!RS.rec;
   const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-  el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"><span class="label" style="color:var(--muted)">Read aloud</span><h2>${esc(titleText())}</h2></div><button class="closebtn" data-act="recclose" aria-label="Close">${I('x')}</button></div>
+  el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"></div><button class="closebtn" data-act="recclose" aria-label="Close">${I('x')}</button></div>
   <div class="recbody">
     <div class="recpage${busy?' live':''}"><img src="${S.pages[k]}" alt="${esc(NAME[k]||'Page')}"></div>
-    <p class="recwho">Page ${RS.i+1} of ${P.length} · ${esc(NAME[k]||'')}${has&&!busy?` <span class="recok">${I('check')} Read</span>`:''}</p>
     <div class="recdots" aria-hidden="true">${P.map((x,j)=>`<span class="${recOf(x)?'on':''}${j==RS.i?' cur':''}"></span>`).join('')}</div>
     ${RS.err?`<p class="recerr">${esc(RS.err)}</p>`:''}
     <div class="recctl">
@@ -1185,13 +1184,9 @@ function drawRec(){
             :`<button class="recbtn" data-act="recstart" aria-label="${has?'Record this page again':'Record this page'}">${I('mic')}</button>`}
       <button class="navarrow" data-act="recgo" data-d="1" aria-label="Next page" ${RS.i>=P.length-1||busy?'disabled':''}>${I('right')}</button>
     </div>
-    <p class="rechint">${RS.busyFile?'Getting your voice ready...':busy?`Recording ${mm(RS.sec)} · tap the square when you finish the page`:MIC_BLOCKED?(TOUCH?(has?'Tap the red button to read this page again.':'Tap the red button. The camera opens: press record, read this page out loud, then stop and tap Use Video.'):'Choose a recording of this page (a voice memo or a video).'):has?'Tap the microphone to read this page again.':'Tap the microphone, then read this page out loud.'}</p>
-    ${has&&!busy?`<div class="row" style="justify-content:center"><button class="btn btn-white btn-sm" data-act="recplay">${I('play')} Listen</button></div>`:''}
-    ${MIC_BLOCKED&&!TOUCH?'':`<label class="recfile">${MIC_BLOCKED?'Have a voice memo instead?':'Microphone not working?'} <span>Choose a recording for this page</span><input type="file" accept="audio/*,video/*" data-k="${k}" id="recFile"></label>`}
-    <div class="paper stack" style="gap:10px">
-      <p style="margin:0;font-weight:700">${n} of ${P.length} pages read</p>
-      <button class="btn btn-gold" data-act="recdone" ${busy?'disabled':''}>${I('check')} Done reading</button>
-    </div>
+    ${RS.busyFile||busy?`<p class="rechint">${RS.busyFile?'…':mm(RS.sec)}</p>`:''}
+    ${has&&!busy?`<div class="row" style="justify-content:center"><button class="btn btn-white icobtn" data-act="recplay" aria-label="Listen">${I('play')}</button></div>`:''}
+    <div style="display:flex;justify-content:center"><button class="btn btn-green icobtn" data-act="recdone" aria-label="Done" ${busy?'disabled':''}>${I('check')}</button></div>
   </div>`}
 async function recStart(){
   stopPlayer();RS.err='';
