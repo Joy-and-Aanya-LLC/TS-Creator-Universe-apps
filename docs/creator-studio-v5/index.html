@@ -1643,11 +1643,11 @@ function mvCut(k,img){
     // body = the lines, plus paper fully enclosed by them (like the inside of a face)
     const body=new Uint8Array(W*H);let cnt=0;for(let i=0;i<W*H;i++){if(reg[i]&&(ink[i]||!seen[i])){const sc=stripC[(i/W)|0];if(sc){const p=G2(i)*4;if(Math.max(Math.abs(src[p]-sc[0]),Math.abs(src[p+1]-sc[1]),Math.abs(src[p+2]-sc[2]))<70)continue}body[i]=1;cnt++}}
     // keep the main character only: the biggest connected piece, plus pieces that are big too; bits of a neighbour that poke into the loop are dropped
-    {const lab=new Int32Array(W*H),sz=[0];let id=0;
-      for(let i=0;i<W*H;i++){if(!body[i]||lab[i])continue;id++;let n=0;const st=[i];lab[i]=id;
-        while(st.length){const j=st.pop(),x=j%W,y=(j/W)|0;n++;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const k2=Y*W+X;if(body[k2]&&!lab[k2]){lab[k2]=id;st.push(k2)}}}
-        sz.push(n)}
-      const big=Math.max(...sz);cnt=0;for(let i=0;i<W*H;i++){if(body[i]&&sz[lab[i]]<big*.25)body[i]=0;else if(body[i])cnt++}}
+    {const lab=new Int32Array(W*H),sz=[0],pokes=[0];let id=0;
+      for(let i=0;i<W*H;i++){if(!body[i]||lab[i])continue;id++;let n=0,po=0;const st=[i];lab[i]=id;
+        while(st.length){const j=st.pop(),x=j%W,y=(j/W)|0;n++;if(!loop[j])po=1;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const k2=Y*W+X;if(body[k2]&&!lab[k2]){lab[k2]=id;st.push(k2)}}}
+        sz.push(n);pokes.push(po)}
+      const big=Math.max(...sz);cnt=0;for(let i=0;i<W*H;i++){if(body[i]&&sz[lab[i]]<big*.25&&pokes[lab[i]])body[i]=0;else if(body[i])cnt++}}
     if(cnt<30)continue;
     // grow 1px for soft edges
     const grown=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!body[y*W+x])continue;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<W&&Y<H)grown[Y*W+X]=1}}
