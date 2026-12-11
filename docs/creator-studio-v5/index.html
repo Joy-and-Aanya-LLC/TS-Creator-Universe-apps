@@ -1686,7 +1686,6 @@ function drawMove(){
   el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"><span class="label" style="color:var(--muted)">Make characters move</span><h2>${esc(titleText())}</h2></div><button class="closebtn" data-act="mvclose" aria-label="Close">${I('x')}</button></div>
   <div class="recbody">
     <div class="mvpage"><canvas id="mvCanvas" width="640" height="640" aria-label="Page ${MS.i+1}. Draw a loop around a character to make it move."></canvas></div>
-    <p class="recwho">Page ${MS.i+1} of ${P.length} · ${esc(NAME[k]||'')}</p>
     <div class="recdots" aria-hidden="true">${P.map((x,j)=>`<span class="${mvOf(x).length?'on':''}${j==MS.i?' cur':''}"></span>`).join('')}</div>
     <div class="recctl" style="gap:14px">
       <button class="navarrow" data-act="mvgo" data-d="-1" aria-label="Previous page" ${MS.i==0?'disabled':''}>${I('left')}</button>
@@ -1698,7 +1697,7 @@ function drawMove(){
       <p style="margin:0;font-weight:700">How does character ${MS.sel+1} move?</p>
       <div class="mvmoves">${MOVES.map(m=>`<button class="mvmove${sel.m==m[0]?' on':''}" data-act="mvset" data-m="${m[0]}" aria-pressed="${sel.m==m[0]}"><span aria-hidden="true">${m[1]}</span>${m[2]}</button>`).join('')}</div>
     </div>`:''}
-    <div class="paper stack" style="gap:10px">
+    <div class="stack" style="gap:10px">
       <div class="mvbtns">${sel?`<button class="btn btn-red" data-act="mvdel">${I('x')} Cancel selection</button>`:''}<button class="btn btn-gold" data-act="mvdone">${I('check')} All pages done</button></div>
     </div>
   </div>`;
