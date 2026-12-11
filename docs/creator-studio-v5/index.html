@@ -426,6 +426,10 @@ async function importPdf(file){
 let SC=null;
 function openScanner(k){SC={k,step:'shoot',img:null,corners:null,mode:'scan',out:null};drawScanner()}
 function closeScanner(){SC=null;layer.querySelector('.scan')?.remove();document.body.style.overflow=''}
+const PIC_BASE='<svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="120" height="100" rx="12" fill="#ffffff" stroke="#cfd3df" stroke-width="3"/>';
+  const PIC_GOOD=PIC_BASE+'<rect x="12" y="10" width="96" height="72" rx="4" fill="#ffffff" stroke="#16236b" stroke-width="3"/><rect x="20" y="18" width="80" height="56" fill="none" stroke="#f6c15a" stroke-width="4" stroke-dasharray="6 4"/><circle cx="100" cy="88" r="12" fill="#2bb673"/><path d="M94 88 l4 4 l8 -9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  const PIC_SHADOW=PIC_BASE+'<rect x="12" y="10" width="96" height="72" rx="4" fill="#ffffff" stroke="#16236b" stroke-width="3" transform="rotate(-8 60 46)"/><path d="M12 70 Q50 40 108 82 L108 90 L12 90 Z" fill="#8a8fa3" opacity=".55"/><circle cx="100" cy="88" r="12" fill="#e5484d"/><path d="M94 82 l12 12 M106 82 l-12 12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  const PIC_EDGE=PIC_BASE+'<rect x="-14" y="10" width="100" height="72" rx="4" fill="#ffffff" stroke="#16236b" stroke-width="3"/><rect x="-14" y="18" width="30" height="56" fill="#e5484d" opacity=".25"/><circle cx="100" cy="88" r="12" fill="#e5484d"/><path d="M94 82 l12 12 M106 82 l-12 12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>';
 function drawScanner(){
   let el=layer.querySelector('.scan');if(!el){el=document.createElement('div');el.className='scan';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');layer.appendChild(el)}
   document.body.style.overflow='hidden';
@@ -438,7 +442,7 @@ function drawScanner(){
       <button class="btn btn-gold" data-act="pdfsee">${I('book')} See my book</button></div>`}
   if(SC.step=='shoot'){
     body=`<div class="camwrap">${S.pages[k]?`<img src="${S.pages[k]}" alt="Current scan" style="width:150px;border-radius:8px;background:#fff">`:`<div class="planet" style="--s:120px"><div class="pl-empty" style="font-size:18px">${I('scan')}</div></div>`}
-      <ul class="tips">${k=='bc'?`<li>${I('crop')}Back cover: leave the bottom third empty. Amazon prints the barcode there.</li>`:''}<li>${I('flat')}Lay the page flat on a plain table.</li><li>${I('sun')}Use bright light, no shadows.</li><li>${I('crop')}Fit the whole page in the photo.</li></ul>
+      <div class="pics" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0">${PIC_GOOD}${PIC_SHADOW}${PIC_EDGE}</div>
       <label class="btn btn-gold filebtn" for="camIn">${I('camera')} Open camera<input id="camIn" type="file" accept="image/*" capture="environment"></label>
       <label class="btn btn-white btn-sm filebtn" for="libIn">${I('image')} Choose a photo instead<input id="libIn" type="file" accept="image/*"></label>
       ${S.pages[k]?`<button class="btn btn-sm" style="color:#ffb3b3" data-act="delpage">Remove this scan</button>`:''}</div>`}
