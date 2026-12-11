@@ -1187,7 +1187,7 @@ function drawRec(){
       <button class="navarrow" data-act="recgo" data-d="1" aria-label="Next page" ${RS.i>=P.length-1||busy?'disabled':''}>${I('right')}</button>
     </div>
     ${RS.busyFile||busy?`<p class="rechint">${RS.busyFile?'…':mm(RS.sec)}</p>`:''}
-    ${has&&!busy?`<div class="row" style="justify-content:center"><button class="btn btn-white icobtn" data-act="recplay" aria-label="Listen">${I('play')}</button></div>`:''}
+    ${has&&!busy?`<div class="row" style="justify-content:center;gap:16px"><button class="btn btn-white icobtn" data-act="recplay" aria-label="Listen">${I('play')}</button><button class="btn btn-white icobtn" data-act="recdel" aria-label="Not good, record again">${I('x')}</button></div>`:''}
     <div style="display:flex;justify-content:center"><button class="btn btn-green icobtn" data-act="recdone" aria-label="Done" ${busy?'disabled':''}>${I('check')}</button></div>
   </div>`}
 async function recStart(){
@@ -1497,6 +1497,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(act=='recstart')recStart();
   if(act=='recstop')recStop();
   if(act=='recplay')recPlay();
+  if(act=='recdel'&&RS){stopPlayer();const k=recPages()[RS.i];if(S.rec)delete S.rec[k];put('rec:'+k,null);drawRec()}
   if(act=='recgo'&&RS&&!RS.rec){stopPlayer();RS.err='';RS.i=Math.max(0,Math.min(recPages().length-1,RS.i+ +a.dataset.d));drawRec()}
   if(act=='animmake')makeAnim();
   if(act=='animclose')closeAnim();
@@ -1640,18 +1641,19 @@ function mvCut(k,img){
     for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const li=(y+sy0)*W+x+sx0;if(!grown[li])continue;const p=at(x+sx0+x0,y+sy0+y0),o=(y*sw+x)*4;
       sd.data[o]=src[p];sd.data[o+1]=src[p+1];sd.data[o+2]=src[p+2];sd.data[o+3]=body[li]?255:150}
     sg.putImageData(sd,0,0);
-    // fill the paper behind it: onion-peel from the edges, then soften
     const hole=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!grown[y*W+x])continue;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<W&&Y<H)hole[Y*W+X]=1}}
-    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(x==0||y==0||x==W-1||y==H-1)hole[y*W+x]=0;
-    let front=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(hole[i]&&(!hole[i-1]||!hole[i+1]||!hole[i-W]||!hole[i+W]))front.push(i)}
-    while(front.length){const done=[];for(const i of front){if(!hole[i])continue;let r=0,g=0,b=0,n=0;const x=i%W,y=(i/W)|0;
-        for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const j=(y+dy)*W+x+dx;if(hole[j])continue;const p=at(x+dx+x0,y+dy+y0);r+=D[p];g+=D[p+1];b+=D[p+2];n++}
-        if(n){const p=at(x+x0,y+y0);D[p]=r/n;D[p+1]=g/n;D[p+2]=b/n;done.push(i)}}
-      if(!done.length)break;for(const i of done)hole[i]=2;
-      const nx=new Set();for(const i of done){hole[i]=0;const x=i%W,y=(i/W)|0;for(const j of [i-1,i+1,i-W,i+W]){const X=j%W,Y=(j/W)|0;if(X>0&&Y>0&&X<W-1&&Y<H-1&&hole[j]===1)nx.add(j)}}
-      front=[...nx]}
-    for(let pass=0;pass<3;pass++)for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(!grown[y*W+x])continue;const p=at(x+x0,y+y0);
-      for(let c=0;c<3;c++)D[p+c]=(D[at(x+x0-1,y+y0)+c]+D[at(x+x0+1,y+y0)+c]+D[at(x+x0,y+y0-1)+c]+D[at(x+x0,y+y0+1)+c])/4}
+    // rebuild the page behind it row by row: mirror the paper just left and right of the gap into it and blend,
+    // so painted sky, crayon streaks and the ground carry on through instead of a blurry patch
+    {const isH=(X,Y)=>{const x=X-x0,y=Y-y0;return x>=0&&y>=0&&x<W&&y<H&&hole[y*W+x]};
+      const ok=(X,Y)=>X>=0&&X<N&&Y>=0&&Y<N&&!isH(X,Y);
+      const pick=(X,Y,step)=>{for(let t=0;t<40;t++){if(ok(X,Y))return at(X,Y);X+=step}return -1};
+      for(let y=0;y<H;y++){const Y=y+y0;let x=0;
+        while(x<W){if(!hole[y*W+x]){x++;continue}const a=x;while(x<W&&hole[y*W+x])x++;const b=x-1,L=b-a+1;
+          for(let xi=a;xi<=b;xi++){const d=xi-a,e=b-xi;
+            const pl=pick(x0+a-1-d,Y,-1),pr=pick(x0+b+1+e,Y,1),q=at(xi+x0,Y);
+            if(pl<0&&pr<0){let p2=-1;for(let k=1;k<N&&p2<0;k++){if(ok(xi+x0,Y-k))p2=at(xi+x0,Y-k);else if(ok(xi+x0,Y+k))p2=at(xi+x0,Y+k)}if(p2>=0){D[q]=D[p2];D[q+1]=D[p2+1];D[q+2]=D[p2+2]}continue}
+            const w=pl<0?1:pr<0?0:(d+.5)/(L+1);
+            for(let c=0;c<3;c++)D[q+c]=(pl<0?0:D[pl+c]*(1-w))+(pr<0?0:D[pr+c]*w)}}}}
     sp.push({c:sc,x:x0+sx0,y:y0+sy0,w:sw,h:sh,m:mv.m||'hop'})}
   bg.putImageData(id,0,0);
   const pc=document.createElement('canvas');pc.width=pc.height=N;
