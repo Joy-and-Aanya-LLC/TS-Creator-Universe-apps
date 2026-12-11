@@ -243,7 +243,7 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.wait .waithand,.waitrocket,.covergo{animation:none}.waitrocket{left:40%}}
 .yay{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
 .yay.out{opacity:0}
-.yaytxt{position:relative;z-index:2;margin:0;padding:0 10px;text-align:center;font:800 clamp(32px,9.5vw,64px)/1.05 "Baloo 2",sans-serif;color:#ff7a1a;-webkit-text-stroke:2px #fff;paint-order:stroke;text-shadow:0 5px 0 #6b3fd4,0 0 30px rgba(255,216,74,.9);animation:yaypop .6s cubic-bezier(.3,1.6,.5,1) both}
+.yaytxt{position:relative;z-index:2;margin:0;padding:0 10px;text-align:center;font:800 clamp(32px,9.5vw,64px)/1.05 "Baloo 2",sans-serif;color:#ff7a1a;-webkit-text-stroke:2px #fff;paint-order:stroke;text-shadow:0 5px 0 #16236b,0 0 30px rgba(255,216,74,.9);animation:yaypop .6s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes yaypop{0%{transform:scale(.2) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
 .yay img{position:absolute;top:-80px;animation-name:yayfall;animation-timing-function:ease-in;animation-fill-mode:both}
 @keyframes yayfall{0%{transform:translate(0,0) rotate(var(--r)) scale(.6);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),110vh) rotate(calc(var(--r) * -4)) scale(1);opacity:1}}
@@ -1340,12 +1340,17 @@ function drawQR(g,qx,qy,sz){try{const q=qrcode(0,'M');q.addData('https://thetiny
   g.save();g.globalAlpha=1;g.fillStyle='#fff';rrect(g,qx-6,qy-6,sz+12,sz+12,14);g.fill();g.fillStyle='#16236b';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))g.fillRect(qx+(c+1)*cell,qy+(r+1)*cell,Math.ceil(cell),Math.ceil(cell));g.restore()}catch(e){console.warn('qr',e)}}
 function endCard(g,t,AW,AH){const BN=BUNNY||{};const gr=g.createRadialGradient(AW/2,0,40,AW/2,AH*.4,AW);gr.addColorStop(0,'#2a3fb0');gr.addColorStop(.55,'#18287f');gr.addColorStop(1,'#0d1856');g.fillStyle=gr;g.fillRect(0,0,AW,AH);
-  g.globalAlpha=Math.min(1,t/.8);g.textAlign='center';g.fillStyle='#ffc93c';g.font='72px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.fillText('The End',AW/2,AH*.2);
-  g.fillStyle='#fff';g.font='34px "Patrick Hand","Comic Sans MS",cursive';wrapText(g,titleText(),AW/2,AH*.34,AW-120,40);
-  if(S.name){g.font='30px "Patrick Hand","Comic Sans MS",cursive';g.fillStyle='#dce4ff';g.fillText('by '+((kdpField('author')||S.name)),AW/2,AH*.48)}
-  g.fillStyle='#ffc93c';g.font='22px "Baloo 2",Arial,sans-serif';g.fillText('Made with Tiny Star Creator Studio',AW/2,AH*.94);drawQR(g,AW-150,AH*.6,120);g.fillStyle='#ffc93c';g.font='bold 18px "Baloo 2",Arial,sans-serif';g.fillText('TheTinyStar.com',AW-90,AH*.6+150);g.globalAlpha=1;
-  if(BN.sign){const h=AH>AW?250:170,bob=Math.abs(Math.sin(t*2.6))*8,x=AW/2,y=AH*.89-bob;drawSprite(g,BN.sign,x,y,h,.03*Math.sin(t*2.2),1,Math.min(1,t/.6));
+  const P=AH>AW;g.globalAlpha=Math.min(1,t/.8);g.textAlign='center';g.textBaseline='alphabetic';
+  // big bunny with the Tiny Star sign at the top
+  if(BN.sign){const h=P?330:190,bob=Math.abs(Math.sin(t*2.6))*8,x=AW/2,y=(P?AH*.29:AH*.3)-bob;drawSprite(g,BN.sign,x,y,h,.03*Math.sin(t*2.2),1,Math.min(1,t/.6));
     const w=h*BN.sign.width/BN.sign.height;g.save();g.translate(x,y);g.rotate(.03*Math.sin(t*2.2));g.globalAlpha=Math.min(1,t/.6);g.fillStyle='#5a3d2b';g.font='bold '+Math.round(h*.153)+'px "Patrick Hand","Comic Sans MS",cursive';g.textAlign='center';g.textBaseline='middle';g.fillText('Tiny Star',(.51-.5)*w,-h*(1-.83));g.restore()}
+  g.textAlign='center';g.textBaseline='alphabetic';g.globalAlpha=Math.min(1,t/.8);
+  g.fillStyle='#ffc93c';g.font=(P?54:34)+'px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.fillText('Creativity to Confidence',AW/2,P?AH*.36:AH*.4);
+  g.fillStyle='#fff';g.font=(P?40:26)+'px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';wrapText(g,"Bring your child's drawing and writing to life",AW/2,P?AH*.41:AH*.47,AW-80,P?46:30);
+  g.fillStyle='#ffc93c';g.font=(P?46:30)+'px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.fillText('Try it free!',AW/2,P?AH*.49:AH*.56);
+  {const q=P?360:170,qy=P?AH*.515:AH*.59;drawQR(g,AW/2-q/2,qy,q);
+    g.fillStyle='#ffc93c';g.font='bold '+(P?42:26)+'px "Baloo 2",Arial,sans-serif';g.fillText('TheTinyStar.com',AW/2,qy+q+(P?66:40))}
+  g.globalAlpha=1;
   for(let i=0;i<14;i++){const a=i*2.4+t*.6,r=AW*.42;g.fillStyle='rgba(255,201,60,'+(.35+.35*Math.sin(t*3+i))+')';g.beginPath();g.arc(AW/2+Math.cos(a)*r,AH*.45+Math.sin(a)*r*.75,3+i%3,0,7);g.fill()}}
 function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function star5(g,x,y,r){g.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,rr=k%2?r*.45:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()}
@@ -1355,12 +1360,12 @@ function phoneBg(){const c=document.createElement('canvas');c.width=VW;c.height=
   g.fillStyle='#ffc93c';[[56,80,20],[656,114,12],[662,1056,20],[90,1220,9],[630,1236,7]].forEach(a=>star5(g,...a));
   g.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<26;i++){const x=(i*263)%VW,y=(i*157)%VH;if(y>PY-20&&y<PY+PS+20)continue;g.beginPath();g.arc(x,y,1.2+(i%3)*.6,0,7);g.fill()}
   const title=titleText();g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#ffc93c';g.shadowColor='rgba(255,201,60,.35)';g.shadowBlur=14;
-  const face='bold #px "Baloo 2","Arial Rounded MT Bold",Arial,sans-serif';g.font=face.replace('#',58);
-  if(g.measureText(title).width<=VW-80)g.fillText(title,VW/2,150);
-  else{const z=fitFont(g,title,(VW-80)*2,52,face);g.font=face.replace('#',Math.min(z,46));wrapText(g,title,VW/2,120,VW-80,50)}
+  const face='#px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.font=face.replace('#',80);
+  if(g.measureText(title).width<=VW-80)g.fillText(title,VW/2,160);
+  else{const z=fitFont(g,title,(VW-80)*2,52,face);g.font=face.replace('#',Math.min(z,62));wrapText(g,title,VW/2,120,VW-80,50)}
   g.shadowBlur=0;
   const who=(kdpField('author')||((S.name||'')+' '+(S.last||'')).trim()),age=(S.kdp&&S.kdp.age)||S.age||'';
-  if(who){g.fillStyle='#dce4ff';g.font='30px "Baloo 2",Arial,sans-serif';g.fillText('by '+who+(age?'  ·  age '+age:''),VW/2,222)}
+  if(who){g.fillStyle='#dce4ff';g.font='40px "Patrick Hand","Comic Sans MS",cursive';g.fillText('by '+who+(age?'  ·  age '+age:''),VW/2,222)}
   g.fillStyle='rgba(0,0,0,.35)';rrect(g,PX-12,PY-12+8,PS+24,PS+24,30);g.fill();
   g.fillStyle='#9b7e45';rrect(g,PX-12,PY-12,PS+24,PS+24,30);g.fill();
   g.textAlign='left';g.fillStyle='#ffc93c';g.font='bold 40px "Baloo 2",Arial,sans-serif';g.fillText('Tiny Star',236,1090);
@@ -1371,6 +1376,7 @@ function phoneFrame(g,bg,pc,t,BN){g.drawImage(bg,0,0);g.save();rrect(g,PX,PY,PS,
   if(BN&&BN.read)drawSprite(g,BN.read,130,1180-Math.abs(Math.sin(t*2.2))*6,150,.03*Math.sin(t*1.7),1,1)}
 function wrapText(g,s,x,y,maxW,lh){const words=String(s).split(' ');let line='',yy=y;for(const w of words){const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){g.fillText(line,x,yy);line=w;yy+=lh}else line=t}g.fillText(line,x,yy)}
 async function makeAnim(){
+  try{await Promise.all([document.fonts.load('80px "Gochi Hand"'),document.fonts.load('40px "Patrick Hand"')])}catch(_){}
   if(RS)closeRec();
   const P=recPages();if(!P.length)return;
   const AC=window.AudioContext||window.webkitAudioContext;
