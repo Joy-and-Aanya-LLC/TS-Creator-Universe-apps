@@ -442,6 +442,7 @@ function drawScanner(){
       <label class="btn btn-gold filebtn" for="camIn">${I('camera')} Open camera<input id="camIn" type="file" accept="image/*" capture="environment"></label>
       <label class="btn btn-white btn-sm filebtn" for="libIn">${I('image')} Choose a photo instead<input id="libIn" type="file" accept="image/*"></label>
       ${S.pages[k]?`<button class="btn btn-sm" style="color:#ffb3b3" data-act="delpage">Remove this scan</button>`:''}</div>`}
+  if(SC.step=='recprompt'){foot='';body=`<div class="camwrap" style="text-align:center;gap:14px"><div class="planet" style="--s:120px">${S.pages[SC.savedK]?`<div class="pl-img" style="background-image:url('${S.pages[SC.savedK]}')"></div>`:''}</div><h2 style="margin:0">Now tell the story!</h2><p class="sub" style="margin:0">Record yourself reading this page out loud.</p><button class="btn btn-gold" data-act="recnow">Record</button><button class="btn btn-white btn-sm" data-act="recskip">Later</button></div>`}
   if(SC.step=='busy')body=`<div class="busy"><div class="spin"></div><p>${esc(SC.msg||'Scanning...')}</p></div>`;
   if(SC.step=='crop'){body=`<canvas id="cropCv" aria-label="Drag the four yellow corners to the page corners"></canvas>`;
     foot=`<button class="btn btn-white btn-sm" data-act="rot">${I('rotate')} Rotate</button><button class="btn btn-white btn-sm" data-act="auto">${I('crop')} Auto find page</button><button class="btn btn-white btn-sm" data-act="whole">${I('image')} Whole photo</button><button class="btn btn-gold" data-act="docrop">${I('check')} Looks good</button>`}
@@ -1018,7 +1019,9 @@ document.addEventListener('click',e=>{
   if(act=='mode'){SC.mode=a.dataset.m;drawScanner()}
   if(act=='recrop'){SC.step='crop';drawScanner()}
   if(act=='retake'){SC.step='shoot';drawScanner()}
-  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});closeScanner();render(false);
+  if(act=='recnow'){const k=SC.savedK;closeScanner();openRec()}
+  if(act=='recskip'){closeScanner();render(false)}
+  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='recprompt';SC.savedK=k;drawScanner();render(false);
     const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}
   if(act=='delpage'){const k=SC.k;delete S.pages[k];put('page:'+k,null);closeScanner();render(false);toast('Scan removed')}
   if(act=='flip'){S.bp=Math.max(0,Math.min(bookSpreads().length-1,(S.bp||0)+ +a.dataset.d));render(false)}
