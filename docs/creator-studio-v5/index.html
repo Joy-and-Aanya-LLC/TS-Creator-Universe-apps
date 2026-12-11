@@ -337,7 +337,7 @@ const nextKey=()=>CH.find(k=>!S.pages[k]);
 const app=document.getElementById('app'),tab=document.getElementById('tabbar'),layer=document.getElementById('layer');
 const planet=(img,s,ring=true)=>`<div class="planet" style="--s:${s}px"><div class="pl-img" style="background-image:url('${img}')"></div>${ring?'<span class="ring"></span>':''}</div>`;
 const prog=()=>`<div class="prog" role="img" style="grid-template-columns:repeat(${CH.length},minmax(0,1fr))" aria-label="${count()} of ${CH.length} pages scanned">${CH.map((_,i)=>`<i class="${i<count()?'on':''}"></i>`).join('')}</div>`;
-const header=t=>`<header class="top" style="background:transparent;border:0;box-shadow:none;padding:4px 0 6px"><img src="${IMG.logo}" alt="Tiny Star" style="width:72px;height:auto;animation:tsBob 3s ease-in-out infinite, tsGlow 1.4s ease-in-out infinite"><span style="display:flex;flex-direction:column;line-height:1.05;min-width:0"><span style="font-family:'Grandstander','Nunito',sans-serif;font-weight:700;font-size:25px;line-height:1.1;color:#16236b;text-shadow:2px 3px 0 #ffe08a">${t||''}</span></span><span class="sp"></span></header>`;
+const header=t=>`<header class="top" style="background:transparent;border:0;box-shadow:none;padding:4px 0 6px"><img src="${IMG.logo}" alt="Tiny Star" style="width:72px;height:auto;animation:tsBob 3s ease-in-out infinite, tsGlow 1.4s ease-in-out infinite"><span class="sp"></span></header>`;
 const titleText=()=>S.title||'My Book';
 let tt;function toast(m){layer.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;layer.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2600)}
 
@@ -1057,7 +1057,8 @@ function books(){
   return header('Authors')+`<div class="stack"><div class="paper stack"><h2>Authors on this device</h2><p class="sub">Tap an author to open their book. Each book is saved separately.</p>
   <div class="blist">${BOOKS.length?BOOKS.map(b=>`<button class="fcard" data-act="openbook" data-id="${esc(b.id)}"><span class="av">${esc((b.name||'?')[0].toUpperCase())}</span><span class="info"><b>${esc((b.name||'New author')+(b.last?' '+b.last:''))}${b.id===BID?' <span class="opentag">open now</span>':''}</b><span class="meta">${esc(b.title||'Untitled book')}${b.city?' · '+esc(b.city):''}${b.state?', '+esc(b.state):''}</span></span>${I('right')}</button>`).join(''):'<p class="sub">No authors yet.</p>'}</div>
   <button class="btn btn-gold" data-act="newbook">${I('plus')} New author</button></div></div>`}
-function render(scroll=true){if(S.screen=='books'&&!BOOKS.length)S.screen='home';app.innerHTML=({home,map,read,books,audio,anim})[S.screen]();tab.innerHTML=`<div class="in">${NAV.map(n=>`<button data-go="${n[0]}" ${(S.screen==='read'?'map':S.screen)==n[0]?'aria-current="page"':''}>${I(n[2])}${n[1]}</button>`).join('')}</div>`;if(scroll)scrollTo({top:0})}
+function render(scroll=true){S.screen='home'; // one-page app: the only screen is Scan
+app.innerHTML=({home,map,read,books,audio,anim})[S.screen]();tab.innerHTML=`<div class="in">${NAV.map(n=>`<button data-go="${n[0]}" ${(S.screen==='read'?'map':S.screen)==n[0]?'aria-current="page"':''}>${I(n[2])}${n[1]}</button>`).join('')}</div>`;if(scroll)scrollTo({top:0})}
 function go(s){if(s=='adventure'){location.href='../adventure/';return}if(s=='read')setProg('read');if(S._prev&&!S.name){S.name=S._prev.nm;S.title=S._prev.tl}S._prev=null;S.screen=s;render()}
 
 document.addEventListener('click',e=>{
