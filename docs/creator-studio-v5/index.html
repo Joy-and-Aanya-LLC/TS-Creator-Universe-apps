@@ -444,7 +444,7 @@ function drawScanner(){
     body=`<div class="camwrap">${S.pages[k]?`<img src="${S.pages[k]}" alt="Current scan" style="width:150px;border-radius:8px;background:#fff">`:`<div class="planet" style="--s:120px"><div class="pl-empty" style="font-size:18px">${I('scan')}</div></div>`}
       <div class="pics" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0">${PIC_GOOD}${PIC_SHADOW}</div>
       <label class="btn btn-gold filebtn" for="camIn">${I('camera')} Open camera<input id="camIn" type="file" accept="image/*" capture="environment"></label>
-      <label class="btn btn-white btn-sm filebtn" for="libIn">${I('image')} Choose a photo instead<input id="libIn" type="file" accept="image/*"></label>
+      <label class="btn btn-white btn-sm filebtn" for="libIn">${I('image')} Choose a photo<input id="libIn" type="file" accept="image/*"></label>
       ${S.pages[k]?`<button class="btn btn-sm" style="color:#ffb3b3" data-act="delpage">Remove this scan</button>`:''}</div>`}
   if(SC.step=='guide'){foot='';const pg=S.pages[SC.savedK];const st=SC.stage||0;
     const fr=SC.act=='hop'?[[window.BUNNY_WAND,'tsHopA'],[window.BUNNY_JUMP,'tsHopB']]:(SC.act=='wave'?[[window.BUNNY_PWAVE,'']]:(SC.act=='pose'?[[window.BUNNY_PPOSE,'']]:[]));
