@@ -47,6 +47,7 @@ p{margin:0}
 .btn-green{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-deep)}
 .btn-sm{min-height:42px;font-size:15px;padding:0 16px}
 .icobtn{width:64px;height:64px;min-height:0;padding:0;border-radius:50%;font-size:0;flex:none}.icobtn svg{width:30px;height:30px}.icobtn.big{width:82px;height:82px}.icobtn.big svg{width:42px;height:42px}
+@keyframes tsStandA{0%{opacity:1}50%{opacity:0}100%{opacity:1}}@keyframes tsJumpA{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .top{display:flex;align-items:center;gap:10px;padding-block:6px 14px}
 .top img{width:48px;height:48px}
@@ -459,7 +460,7 @@ function drawScanner(){
     body=`<div class="camwrap" style="text-align:center;gap:16px">${pick}${now}<button class="btn btn-white btn-sm" data-act="recskip" aria-label="Later" style="font-size:22px">✖️</button></div>`}
   if(SC.step=='busy')body=`<div class="busy"><div class="spin"></div><p>${esc(SC.msg||'Scanning...')}</p></div>`;
   if(SC.step=='crop'){body=`<div style="position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto"><canvas id="cropCv" aria-label="Drag the four yellow corners to the page corners" style="display:block;width:auto;max-width:100%;max-height:58vh;height:auto"></canvas><div style="position:absolute;inset:5.9%;border:4px dashed #f6c15a;border-radius:6px;pointer-events:none"></div></div>`;
-    foot=`<button class="btn btn-white icobtn" data-act="rot" aria-label="Rotate">${I('rotate')}</button><button class="btn btn-white icobtn" data-act="retake" aria-label="Retake photo">${I('camera')}</button><button class="btn btn-green icobtn" data-act="confirmcrop" aria-label="Done: crop and save this page">${I('check')}</button><img src="${window.BUNNY_JUMP||''}" alt="" aria-hidden="true" style="position:absolute;right:4px;bottom:10px;width:72px;height:auto;animation:tsHopA .9s steps(2,end) infinite">`}
+    foot=`<button class="btn btn-white icobtn" data-act="rot" aria-label="Rotate">${I('rotate')}</button><button class="btn btn-white icobtn" data-act="retake" aria-label="Retake photo">${I('camera')}</button><button class="btn btn-green icobtn" data-act="confirmcrop" aria-label="Done: crop and save this page">${I('check')}</button><div aria-hidden="true" style="position:absolute;right:4px;bottom:10px;width:72px;transform:scaleX(-1)"><img src="${window.BUNNY_WAND||''}" alt="" style="display:block;width:100%;height:auto;animation:tsStandA 1.6s steps(1,end) infinite"><img src="${window.BUNNY_JUMP||''}" alt="" style="position:absolute;left:0;top:0;width:100%;height:auto;animation:tsJumpA 1.6s steps(1,end) infinite"></div>`}
   if(SC.step=='result'){body=`<img class="result" src="${SC.mode=='scan'?SC.outScan:SC.outOrig}" alt="Scanned page">`;
     foot=`<div class="seg" role="group" aria-label="Look"><button data-act="mode" data-m="scan" aria-pressed="${SC.mode=='scan'}">Clean scan</button><button data-act="mode" data-m="orig" aria-pressed="${SC.mode=='orig'}">Original</button></div>
       <div class="row" style="justify-content:center;width:100%"><button class="btn btn-white btn-sm" data-act="recrop">${I('crop')} Adjust corners</button><button class="btn btn-white btn-sm" data-act="retake">${I('camera')} Retake</button><button class="btn btn-green" data-act="savepage">${I('check')} Save page</button></div>`}
