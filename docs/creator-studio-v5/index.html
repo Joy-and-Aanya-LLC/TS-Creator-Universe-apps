@@ -459,7 +459,7 @@ function drawScanner(){
     body=`<div class="camwrap" style="text-align:center;gap:16px">${pick}${now}<button class="btn btn-white btn-sm" data-act="recskip" aria-label="Later" style="font-size:22px">✖️</button></div>`}
   if(SC.step=='busy')body=`<div class="busy"><div class="spin"></div><p>${esc(SC.msg||'Scanning...')}</p></div>`;
   if(SC.step=='crop'){body=`<div style="position:relative;display:inline-block;max-width:100%"><canvas id="cropCv" aria-label="Drag the four yellow corners to the page corners"></canvas><div style="position:absolute;inset:5.9%;border:4px dashed #f6c15a;border-radius:6px;pointer-events:none"></div></div>`;
-    foot=`<button class="btn btn-white btn-sm" data-act="rot">${I('rotate')} Rotate</button><button class="btn btn-green" data-act="confirmcrop" aria-label="Looks right, flatten page" style="min-width:84px">${I('check')}</button>`}
+    foot=`<button class="btn btn-white btn-sm" data-act="rot">${I('rotate')} Rotate</button><button class="btn btn-green" data-act="confirmcrop" aria-label="Done: crop and save this page" style="min-width:84px">${I('check')}</button>`}
   if(SC.step=='result'){body=`<img class="result" src="${SC.mode=='scan'?SC.outScan:SC.outOrig}" alt="Scanned page">`;
     foot=`<div class="seg" role="group" aria-label="Look"><button data-act="mode" data-m="scan" aria-pressed="${SC.mode=='scan'}">Clean scan</button><button data-act="mode" data-m="orig" aria-pressed="${SC.mode=='orig'}">Original</button></div>
       <div class="row" style="justify-content:center;width:100%"><button class="btn btn-white btn-sm" data-act="recrop">${I('crop')} Adjust corners</button><button class="btn btn-white btn-sm" data-act="retake">${I('camera')} Retake</button><button class="btn btn-green" data-act="savepage">${I('check')} Save page</button></div>`}
@@ -1028,7 +1028,7 @@ document.addEventListener('click',e=>{
   if(act=='pdfimport'){openPdfImport()}
   if(act=='pdfsee'){closeScanner();go('map')}
   if(act=='rot')rotate();
-  if(act=='confirmcrop'){SC.step='busy';SC.msg='Flattening your page...';drawScanner();setTimeout(()=>{try{warp();SC.step='result'}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.")}drawScanner()},30)}
+  if(act=='confirmcrop'){SC.step='busy';SC.msg='Saving your page...';drawScanner();setTimeout(()=>{try{warp();SC.mode='scan';const k=SC.k,url=SC.outScan;S.pages[k]=url;CLEANED[k]=2;put('cleaned',CLEANED);put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=0;SC.savedK=k;drawScanner();render(false);const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
   if(act=='auto'){SC.corners=findPage(SC.src);drawScanner()}
   if(act=='whole'){const s=SC.src;SC.corners=[[0,0],[s.width,0],[s.width,s.height],[0,s.height]];drawScanner()}
   if(act=='docrop'){SC.step='busy';SC.msg='Flattening your page...';drawScanner();setTimeout(()=>{try{warp();SC.step='result'}catch(err){SC.step='crop';toast("Couldn't flatten that page. Adjust the corners and try again.")}drawScanner()},30)}
