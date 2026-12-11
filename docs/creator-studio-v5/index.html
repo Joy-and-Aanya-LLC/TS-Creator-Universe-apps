@@ -1699,9 +1699,7 @@ function drawMove(){
       <div class="mvmoves">${MOVES.map(m=>`<button class="mvmove${sel.m==m[0]?' on':''}" data-act="mvset" data-m="${m[0]}" aria-pressed="${sel.m==m[0]}"><span aria-hidden="true">${m[1]}</span>${m[2]}</button>`).join('')}</div>
     </div>`:''}
     <div class="paper stack" style="gap:10px">
-      <p style="margin:0;font-weight:700">${mvCount()} moving character${mvCount()==1?'':'s'} in your book</p>
       <div class="mvbtns">${sel?`<button class="btn btn-red" data-act="mvdel">${I('x')} Cancel selection</button>`:''}<button class="btn btn-gold" data-act="mvdone">${I('check')} All pages done</button></div>
-      <p class="sub" style="margin:0">Use the arrows to go to the next page. Pages you skip stay still. Draw the loop loosely: only the drawing inside moves, the paper stays.</p>
     </div>
   </div>`;
   const rb=el.querySelector('.recbody');if(rb)rb.scrollTop=keep;
