@@ -1516,6 +1516,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(RS)closeRec();els
 const MOVES=[
   ['hop','🐰','Hop'],['jump','🦘','Jump'],['sway','🌿','Sway'],['dance','💃','Dance'],['walk','🚶','Walk'],
   ['fly','🐦','Fly'],['float','🎈','Float'],['shiver','🥶','Shiver'],['grow','💓','Grow'],['spin','🌀','Spin']];
+const KID_MOVES=['hop','jump','sway','walk']; // few, easy choices for young kids
 const MOVE_NAME=Object.fromEntries(MOVES.map(m=>[m[0],m[1]+' '+m[2]]));
 const MV_MAX=6;               // characters per page
 const mvOf=k=>((S.mv||{})[k])||[];
@@ -1701,7 +1702,7 @@ function drawMove(){
       <button class="navarrow" data-act="mvgo" data-d="1" aria-label="Next page" ${MS.i>=P.length-1?'disabled':''}>${I('right')}</button>
     </div>
     ${sel?`<div class="stack" style="gap:8px">
-      <div class="mvmoves">${MOVES.map(m=>`<button class="mvmove${sel.m==m[0]?' on':''}" data-act="mvset" data-m="${m[0]}" aria-pressed="${sel.m==m[0]}"><span aria-hidden="true">${m[1]}</span>${m[2]}</button>`).join('')}</div>
+      <div class="mvmoves">${MOVES.filter(m=>KID_MOVES.includes(m[0])).map(m=>`<button class="mvmove${sel.m==m[0]?' on':''}" data-act="mvset" data-m="${m[0]}" aria-pressed="${sel.m==m[0]}"><span aria-hidden="true">${m[1]}</span>${m[2]}</button>`).join('')}</div>
     </div>`:''}
     <div class="stack" style="gap:10px">
       <div style="display:flex;gap:16px;justify-content:center">${sel?`<button class="btn btn-white icobtn" data-act="mvdel" aria-label="Remove this one">${I('x')}</button>`:''}<button class="btn btn-green icobtn" data-act="mvdone" aria-label="Done">${I('check')}</button></div>
