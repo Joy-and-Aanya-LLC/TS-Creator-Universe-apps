@@ -1175,6 +1175,7 @@ function drawRec(){
   el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"></div><button class="closebtn" data-act="recclose" aria-label="Close">${I('x')}</button></div>
   <div class="recbody">
     <div class="recpage${busy?' live':''}"><img src="${S.pages[k]}" alt="${esc(NAME[k]||'Page')}"></div>
+    <p class="recwho" style="font-size:22px;font-weight:800">${RS.i+1} / ${P.length}</p>
     <div class="recdots" aria-hidden="true">${P.map((x,j)=>`<span class="${recOf(x)?'on':''}${j==RS.i?' cur':''}"></span>`).join('')}</div>
     ${RS.err?`<p class="recerr">${esc(RS.err)}</p>`:''}
     <div class="recctl">
