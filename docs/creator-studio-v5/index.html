@@ -445,11 +445,12 @@ function drawScanner(){
   if(SC.step=='guide'){foot='';const pg=S.pages[SC.savedK];const st=SC.stage||0;
     const fr=SC.act=='hop'?[[window.BUNNY_WAND,'tsHopA'],[window.BUNNY_JUMP,'tsHopB']]:(SC.act=='wave'?[[window.BUNNY_PWAVE,'']]:(SC.act=='pose'?[[window.BUNNY_PPOSE,'']]:[]));
     const cards=[['yellow',window.BUNNY_WAND],['purple',window.BUNNY_PWAVE]];
-    const pick=`<div style="position:relative;width:min(100%,300px);margin-top:26px">${pg?`<img src="${pg}" alt="Your page" style="width:100%;border-radius:16px;display:block">`:''}${st>=1&&fr.length?`<div style="position:absolute;left:50%;top:-54px;margin-left:-45px;width:90px;display:grid;${st>=2?'':'animation:tsBob 2.4s ease-in-out infinite'}">${fr.map(([u,an])=>`<img src="${u||''}" alt="" style="grid-area:1/1;width:90px;height:auto;${an&&st<2?'animation:'+an+' .9s steps(1,end) infinite':''}">`).join('')}</div>`:''}${st==0?`<img src="${window.BUNNY_PPOSE||''}" alt="" style="position:absolute;left:-24px;bottom:-16px;width:110px;height:auto"><div style="position:absolute;right:-8px;top:-34px;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 4px 12px rgba(20,30,80,.2);font-size:26px;letter-spacing:4px">✏️ ➡️ 🐰</div>`:''}</div>`;
+    const pick=`<div style="position:relative;width:min(100%,300px);margin-top:26px">${pg?`<img src="${pg}" alt="Your page" style="width:100%;border-radius:16px;display:block">`:''}${st>=2&&fr.length?`<div style="position:absolute;left:50%;top:-54px;margin-left:-45px;width:90px;display:grid;${st>=3?'':'animation:tsBob 2.4s ease-in-out infinite'}">${fr.map(([u,an])=>`<img src="${u||''}" alt="" style="grid-area:1/1;width:90px;height:auto;${an&&st<3?'animation:'+an+' .9s steps(1,end) infinite':''}">`).join('')}</div>`:''}${st==1?`<img src="${window.BUNNY_PPOSE||''}" alt="" style="position:absolute;left:-24px;bottom:-16px;width:110px;height:auto"><div style="position:absolute;right:-8px;top:-34px;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 4px 12px rgba(20,30,80,.2);font-size:26px;letter-spacing:4px">✏️ ➡️ 🐰</div>`:''}</div>`;
     let now='';
-    if(st==0)now=`<div style="display:flex;gap:16px;justify-content:center;margin-top:14px">${cards.map(([c,u])=>`<button class="tile" data-act="pickchar" data-c="${c}" aria-label="${c} bunny" style="width:130px;height:130px;background:#fff;border:4px solid #fff;border-radius:24px;box-shadow:0 6px 16px rgba(20,30,80,.22);padding:8px"><img src="${u||''}" alt="" style="width:100%;height:auto"></button>`).join('')}</div>`;
-    else if(st==1)now=`<button class="btn btn-gold" data-act="recnow" aria-label="Record the story" style="font-size:34px">🎙️</button>`;
-    else if(st==2)now=`<button class="btn btn-gold" data-act="asksave" aria-label="Save" style="font-size:34px">☁️</button>`;
+    if(st==0)now=`<div style="font-size:60px;line-height:1">⭐</div><img src="${window.BUNNY_PWAVE||''}" alt="" style="width:150px;height:auto"><button class="btn btn-gold" data-act="nextstage" aria-label="Next" style="font-size:34px">▶️</button>`;
+    else if(st==1)now=`<div style="display:flex;gap:16px;justify-content:center;margin-top:14px">${cards.map(([c,u])=>`<button class="tile" data-act="pickchar" data-c="${c}" aria-label="${c} bunny" style="width:130px;height:130px;background:#fff;border:4px solid #fff;border-radius:24px;box-shadow:0 6px 16px rgba(20,30,80,.22);padding:8px"><img src="${u||''}" alt="" style="width:100%;height:auto"></button>`).join('')}</div>`;
+    else if(st==2)now=`<button class="btn btn-gold" data-act="recnow" aria-label="Record the story" style="font-size:34px">🎙️</button>`;
+    else if(st==3)now=`<button class="btn btn-gold" data-act="asksave" aria-label="Save" style="font-size:34px">☁️</button>`;
     else now=`<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center"><label style="font-size:40px;cursor:pointer" aria-label="Child photo">📷<input type="file" accept="image/*" style="display:none"></label><label style="font-size:34px" aria-label="Parent email">✉️<input type="email" style="display:block;margin:6px auto 0;padding:8px;border-radius:12px;border:2px solid #cfd3df;font-size:15px;width:190px"></label><label style="font-size:34px" aria-label="Parent phone">📱<input type="tel" style="display:block;margin:6px auto 0;padding:8px;border-radius:12px;border:2px solid #cfd3df;font-size:15px;width:190px"></label></div><button class="btn btn-gold" data-act="regdone" aria-label="Done" style="font-size:30px;margin-top:10px">✔️</button>`;
     body=`<div class="camwrap" style="text-align:center;gap:16px">${pick}${now}<button class="btn btn-white btn-sm" data-act="recskip" aria-label="Later" style="font-size:22px">✖️</button></div>`}
   if(SC.step=='busy')body=`<div class="busy"><div class="spin"></div><p>${esc(SC.msg||'Scanning...')}</p></div>`;
@@ -1029,9 +1030,9 @@ document.addEventListener('click',e=>{
   if(act=='mode'){SC.mode=a.dataset.m;drawScanner()}
   if(act=='recrop'){SC.step='crop';drawScanner()}
   if(act=='retake'){SC.step='shoot';drawScanner()}
-  if(act=='pickchar'){SC.char=a.dataset.c;SC.act=SC.char=='purple'?'wave':'hop';SC.stage=1;drawScanner()}
+  if(act=='pickchar'){SC.char=a.dataset.c;SC.act=SC.char=='purple'?'wave':'hop';SC.stage=2;drawScanner()}
   if(act=='nextstage'){SC.stage=(SC.stage||0)+1;drawScanner()}
-  if(act=='asksave'){SC.stage=2;drawScanner()}
+  if(act=='asksave'){SC.stage=4;drawScanner()}
   if(act=='regdone'){closeScanner();render(false)}
   if(act=='recnow'){openRec()}
   if(act=='recskip'){closeScanner();render(false)}
@@ -1128,7 +1129,7 @@ let ANIM=null; // last finished animation book {video,audio} (blobs)
 function openRec(){const P=recPages();if(!P.length){toast('Scan some pages first, then read them aloud.');return}
   const first=P.findIndex(k=>!recOf(k));RS={i:first<0?0:first,rec:null,sec:0,timer:null,stream:null,player:null,err:''};drawRec()}
 function stopPlayer(){if(RS&&RS.player){try{RS.player.pause()}catch(_){}URL.revokeObjectURL(RS.player.src);RS.player=null}}
-function closeRec(){if(!RS)return;if(RS.rec)try{RS.rec.stop()}catch(_){}stopPlayer();clearInterval(RS.timer);if(RS.stream)RS.stream.getTracks().forEach(t=>t.stop());RS=null;layer.querySelector('.recsheet')?.remove();document.body.style.overflow='';if(typeof SC!=='undefined'&&SC&&SC.step=='guide'&&(SC.stage||0)<2){SC.stage=2;drawScanner()}if(/^(read|audio|anim)$/.test(S.screen))render(false)}
+function closeRec(){if(!RS)return;if(RS.rec)try{RS.rec.stop()}catch(_){}stopPlayer();clearInterval(RS.timer);if(RS.stream)RS.stream.getTracks().forEach(t=>t.stop());RS=null;layer.querySelector('.recsheet')?.remove();document.body.style.overflow='';if(typeof SC!=='undefined'&&SC&&SC.step=='guide'&&(SC.stage||0)<3){SC.stage=3;drawScanner()}if(/^(read|audio|anim)$/.test(S.screen))render(false)}
 function drawRec(){
   let el=layer.querySelector('.recsheet');
   if(!el){el=document.createElement('div');el.className='scan recsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Read aloud');layer.appendChild(el)}
