@@ -457,7 +457,7 @@ function drawScanner(){
     if(st==0)now=`<div style="display:flex;align-items:center;justify-content:center;gap:24px;width:100%;margin-top:6px"><div style="width:90px;height:90px;display:flex;align-items:flex-end;justify-content:center"><img src="${window.BUNNY_PWAVE||''}" alt="" style="width:90px;height:auto;animation:tsBob 2.4s ease-in-out infinite"></div><button class="btn btn-gold roundbtn" data-act="nextstage" aria-label="Next">▶️</button></div>`;
     else if(st==1)now='';
     else if(st==2)now=`<button class="btn btn-gold roundbtn" data-act="recnow" aria-label="Record the story">🎙️</button>`;
-    else if(st==3)now=`<button class="btn btn-gold" data-act="asksave" style="font-size:17px;min-height:52px;padding:0 20px;white-space:nowrap">☁️ Save to your child's profile</button>`;
+    else if(st==3)now=`<div style="display:flex;flex-direction:column;gap:12px;align-items:center"><button class="btn btn-gold" data-act="asksave" style="font-size:17px;min-height:52px;padding:0 20px;white-space:nowrap">☁️ Save to your child's profile page</button><button class="btn btn-white" data-act="animmake" style="font-size:17px;min-height:52px;padding:0 20px;white-space:nowrap">📲 Save to your device</button></div>`;
     else now=`<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center"><label style="font-size:40px;cursor:pointer" aria-label="Child photo">📷<input type="file" accept="image/*" style="display:none"></label><label style="font-size:34px" aria-label="Parent email">✉️<input type="email" style="display:block;margin:6px auto 0;padding:8px;border-radius:12px;border:2px solid #cfd3df;font-size:15px;width:190px"></label><label style="font-size:34px" aria-label="Parent phone">📱<input type="tel" style="display:block;margin:6px auto 0;padding:8px;border-radius:12px;border:2px solid #cfd3df;font-size:15px;width:190px"></label></div><button class="btn btn-green icobtn" data-act="regdone" aria-label="Done" style="margin-top:10px">${I('check')}</button>`;
     body=`<div class="camwrap" style="text-align:center;gap:16px">${pick}${now}</div>`}
   if(SC.step=='busy')body=`<div class="busy"><div class="spin"></div><p>${esc(SC.msg||'Scanning...')}</p></div>`;
@@ -1343,7 +1343,7 @@ function phoneBg(){const c=document.createElement('canvas');c.width=VW;c.height=
   g.fillStyle='rgba(0,0,0,.35)';rrect(g,PX-12,PY-12+8,PS+24,PS+24,30);g.fill();
   g.fillStyle='#9b7e45';rrect(g,PX-12,PY-12,PS+24,PS+24,30);g.fill();
   g.textAlign='left';g.fillStyle='#ffc93c';g.font='bold 40px "Baloo 2",Arial,sans-serif';g.fillText('Tiny Star',236,1090);
-  g.fillStyle='#fff';g.font='34px "Baloo 2",Arial,sans-serif';g.fillText('Made by a young author ✨',236,1136);
+  g.fillStyle='#fff';g.font='34px "Baloo 2",Arial,sans-serif';g.fillText('Made by a young author ✨',236,1136);g.fillStyle='#ffc93c';g.font='bold 30px "Baloo 2",Arial,sans-serif';g.fillText('TheTinyStar.com',236,1176);
   return c}
 function phoneFrame(g,bg,pc,t,BN){g.drawImage(bg,0,0);g.save();rrect(g,PX,PY,PS,PS,20);g.clip();g.drawImage(pc,PX,PY,PS,PS);g.restore();
   if(BN&&BN.read)drawSprite(g,BN.read,130,1180-Math.abs(Math.sin(t*2.2))*6,150,.03*Math.sin(t*1.7),1,1)}
