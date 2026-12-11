@@ -51,6 +51,7 @@ p{margin:0}
 .icobtn{width:64px;height:64px;min-height:0;padding:0;border-radius:50%;font-size:0;flex:none}.icobtn svg{width:30px;height:30px}.icobtn.big{width:82px;height:82px}.icobtn.big svg{width:42px;height:42px}
 .roundbtn{width:82px;height:82px;min-height:0;padding:0;border-radius:50%;font-size:34px;line-height:1;flex:none}
 @keyframes tsLoopDash{to{stroke-dashoffset:-10}}
+@keyframes tsWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
 @keyframes tsStandA{0%{opacity:1}50%{opacity:0}100%{opacity:1}}@keyframes tsJumpA{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .top{display:flex;align-items:center;gap:10px;padding-block:6px 14px}
@@ -654,8 +655,8 @@ function guideAfter(){cancelAnimationFrame(G_RAF);const st=SC.stage||0,k=SC.save
     const tick=()=>{if(!document.body.contains(ac))return;const t=(performance.now()-t0)/1000,fr=pageAt(k,im,t);g.fillStyle='#fff';g.fillRect(0,0,600,600);g.drawImage(fr,0,0,600,600);G_RAF=requestAnimationFrame(tick)};tick()}).catch(()=>{})}}
 function guideMove(){const k=SC.savedK,P=recPages();let i=P.indexOf(k);if(i<0)i=0;
   const go=()=>{openMove(i);const el=layer.querySelector('.mvsheet');if(el)el.style.zIndex=61};
-  if(mvOf(k).length||!S.pages[k]){go();return}
-  loadImg(S.pages[k]).then(im=>{let pts=null;try{pts=autoFind(im)}catch(e){}if(pts)mvSave(k,[{pts,m:'hop'}]);go()}).catch(go)}
+  if(mvOf(k).length)mvSave(k,[]);
+  go()} // the child draws the loop first; the moves appear after it
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.prof||typeof SC=='undefined'||!SC)return;SC.prof=SC.prof||{};const f=t.dataset.prof;
   if(f=='photo'){const fl=t.files&&t.files[0];if(!fl)return;loadImg(URL.createObjectURL(fl)).then(im=>{const c=document.createElement('canvas'),z=240,sc=Math.max(z/im.width,z/im.height);c.width=c.height=z;c.getContext('2d').drawImage(im,(z-im.width*sc)/2,(z-im.height*sc)/2,im.width*sc,im.height*sc);SC.prof.photo=c.toDataURL('image/jpeg',.85);drawScanner()});return}
   SC.prof[f]=t.type=='checkbox'?t.checked:t.value;const b=document.querySelector('.profform [data-act=regdone]');const P2=SC.prof;if(b)b.disabled=!(P2.first&&P2.year&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(P2.email||'')&&P2.agree)});
@@ -1192,19 +1193,19 @@ function drawRec(){
   el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"></div><button class="closebtn" data-act="recclose" aria-label="Close">${I('x')}</button></div>
   <div class="recbody">
     <div class="recpage${busy?' live':''}"><img src="${S.pages[k]}" alt="${esc(NAME[k]||'Page')}"></div>
-    <p class="recwho" style="font-size:22px;font-weight:800">${RS.i+1} / ${P.length}</p>
-    <div class="recdots" aria-hidden="true">${P.map((x,j)=>`<span class="${recOf(x)?'on':''}${j==RS.i?' cur':''}"></span>`).join('')}</div>
+    ${P.length<2?'':`<p class="recwho" style="font-size:22px;font-weight:800">${RS.i+1} / ${P.length}</p>`}
+    <div class="recdots" aria-hidden="true" style="${P.length<2?'display:none':''}">${P.map((x,j)=>`<span class="${recOf(x)?'on':''}${j==RS.i?' cur':''}"></span>`).join('')}</div>
     ${RS.err?`<p class="recerr">${esc(RS.err)}</p>`:''}
     <div class="recctl">
-      <button class="navarrow" data-act="recgo" data-d="-1" aria-label="Previous page" ${RS.i==0||busy?'disabled':''}>${I('left')}</button>
+      <button class="navarrow" data-act="recgo" data-d="-1" style="${P.length<2?'display:none':''}" aria-label="Previous page" ${RS.i==0||busy?'disabled':''}>${I('left')}</button>
       ${busy?`<button class="recbtn stop" data-act="recstop" aria-label="Stop recording"><span class="sq"></span></button>`
             :MIC_BLOCKED?`<label class="recbtn" aria-label="${has?'Record this page again':'Record this page'}">${I('mic')}<input type="file" id="recCam" data-k="${k}" accept="${TOUCH?'video/*':'audio/*,video/*'}" ${TOUCH?'capture="user"':''}></label>`
             :`<button class="recbtn" data-act="recstart" aria-label="${has?'Record this page again':'Record this page'}">${I('mic')}</button>`}
-      <button class="navarrow" data-act="recgo" data-d="1" aria-label="Next page" ${RS.i>=P.length-1||busy?'disabled':''}>${I('right')}</button>
+      <button class="navarrow" data-act="recgo" data-d="1" style="${P.length<2?'display:none':''}" aria-label="Next page" ${RS.i>=P.length-1||busy?'disabled':''}>${I('right')}</button>
     </div>
     ${RS.busyFile||busy?`<p class="rechint">${RS.busyFile?'…':mm(RS.sec)}</p>`:''}
-    ${has&&!busy?`<div class="row" style="justify-content:center;gap:16px"><button class="btn btn-white icobtn" data-act="recplay" aria-label="Listen">${I('play')}</button><button class="btn btn-white icobtn" data-act="recdel" aria-label="Not good, record again">${I('x')}</button></div>`:''}
-    ${has&&!busy?`<div style="display:flex;justify-content:center"><button class="btn btn-green" data-act="recdone" style="font-size:18px;min-height:56px;padding:0 24px">${I('check')} Save my audiobook</button></div>`:''}
+    <div class="row" style="justify-content:center;gap:16px;${has&&!busy?'':'opacity:.35;pointer-events:none'}"><button class="btn btn-white icobtn" data-act="recplay" aria-label="Listen" ${has&&!busy?'':'disabled'}>${I('play')}</button><button class="btn btn-white icobtn" data-act="recdel" aria-label="Not good, record again" ${has&&!busy?'':'disabled'} style="${RS.delAsk?'background:#ff5a5f;color:#fff;animation:tsWiggle .4s ease-in-out infinite':''}">${I('x')}</button></div>
+    <div style="display:flex;justify-content:center;${has&&!busy?'':'opacity:.35;pointer-events:none'}"><button class="btn btn-green" data-act="recdone" ${has&&!busy?'':'disabled'} style="font-size:18px;min-height:56px;padding:0 24px">${I('check')} Save my audiobook</button></div>
   </div>`}
 async function recStart(){
   stopPlayer();RS.err='';
@@ -1519,7 +1520,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(act=='recstart')recStart();
   if(act=='recstop')recStop();
   if(act=='recplay')recPlay();
-  if(act=='recdel'&&RS){stopPlayer();const k=recPages()[RS.i];if(S.rec)delete S.rec[k];put('rec:'+k,null);drawRec()}
+  if(act=='recdel'&&RS){if(!RS.delAsk){RS.delAsk=1;drawRec();clearTimeout(RS.delT);RS.delT=setTimeout(()=>{if(RS){RS.delAsk=0;drawRec()}},3000);return}RS.delAsk=0;clearTimeout(RS.delT);stopPlayer();const k=recPages()[RS.i];if(S.rec)delete S.rec[k];put('rec:'+k,null);drawRec()}
   if(act=='recgo'&&RS&&!RS.rec){stopPlayer();RS.err='';RS.i=Math.max(0,Math.min(recPages().length-1,RS.i+ +a.dataset.d));drawRec()}
   if(act=='animmake')makeAnim();
   if(act=='animclose')closeAnim();
@@ -1720,11 +1721,11 @@ function drawMove(){
   el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"></div><button class="closebtn" data-act="mvclose" aria-label="Close">${I('x')}</button></div>
   <div class="recbody">
     <div class="mvpage"><canvas id="mvCanvas" width="640" height="640" aria-label="Page ${MS.i+1}. Draw a loop around a character to make it move."></canvas></div>
-    <div class="recdots" aria-hidden="true">${P.map((x,j)=>`<span class="${mvOf(x).length?'on':''}${j==MS.i?' cur':''}"></span>`).join('')}</div>
+    <div class="recdots" aria-hidden="true" style="${P.length<2?'display:none':''}">${P.map((x,j)=>`<span class="${mvOf(x).length?'on':''}${j==MS.i?' cur':''}"></span>`).join('')}</div>
     <div class="recctl" style="gap:14px">
-      <button class="navarrow" data-act="mvgo" data-d="-1" aria-label="Previous page" ${MS.i==0?'disabled':''}>${I('left')}</button>
+      <button class="navarrow" data-act="mvgo" data-d="-1" style="${P.length<2?'display:none':''}" aria-label="Previous page" ${MS.i==0?'disabled':''}>${I('left')}</button>
       <p class="rechint" style="flex:1;max-width:300px">${L.length>=MV_MAX||sel?'':`<span style="display:inline-flex;gap:8px;align-items:center"><button class="btn ${MS.zoom?'btn-gold':'btn-white'} icobtn" data-act="mvzoom" aria-label="Zoom in" aria-pressed="${!!MS.zoom}" style="width:46px;height:46px;font-size:22px">🔍</button><span class="btn btn-gold" style="pointer-events:none;font-size:17px;min-height:46px;padding:0 18px;white-space:nowrap">👆 Draw around a character</span></span>`}</p>
-      <button class="navarrow" data-act="mvgo" data-d="1" aria-label="Next page" ${MS.i>=P.length-1?'disabled':''}>${I('right')}</button>
+      <button class="navarrow" data-act="mvgo" data-d="1" style="${P.length<2?'display:none':''}" aria-label="Next page" ${MS.i>=P.length-1?'disabled':''}>${I('right')}</button>
     </div>
     ${sel?`<div class="stack" style="gap:8px">
       <div class="mvmoves">${MOVES.filter(m=>KID_MOVES.includes(m[0])).map(m=>`<button class="mvmove${sel.m==m[0]?' on':''}" data-act="mvset" data-m="${m[0]}" aria-pressed="${sel.m==m[0]}"><span aria-hidden="true">${m[1]}</span>${m[2]}</button>`).join('')}</div>
