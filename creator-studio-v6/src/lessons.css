@@ -150,3 +150,8 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .tsx .tsex{max-width:528px;width:calc(100% - 32px);margin:10px auto 8px;flex:0 0 auto}
 .tsx .tsex .lesexwin img{max-height:30vh}
 @media (max-height:700px){.tsx .tsex .lesexwin img{max-height:24vh}}
+/* one step at a time (Dec 16 2:35 PM) */
+.lesticks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 2px}
+.lesticks span{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#3d8b3d;background:#eaf7e6;border-radius:999px;padding:4px 10px}
+.lesticks i svg{width:14px;height:14px}
+.lesmapbtn{align-self:center;min-width:140px}

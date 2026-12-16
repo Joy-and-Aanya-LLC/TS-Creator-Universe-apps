@@ -36,7 +36,6 @@ function lesTasks(n){
   const sc=P.filter(k=>S.pages[k]);
   return [
     {id:'scan',e:'📷',t:`Scan my pages ${sc.length}/${P.length}`,done:sc.length==P.length,act:'lesscan'},
-    {id:'save',e:'💾',t:'Save to author profile',done:!!S.name&&lesTicked('save'+n),act:'lesprof'},
     {id:'rec',e:'🎤',t:'Create audio page',done:sc.length==P.length&&P.every(k=>recOf(k)),act:'lesrec',off:!sc.length},
     {id:'anim',e:'✨',t:'Create animation page',done:lesTicked('vid'+n)||P.some(k=>S.pages[k]&&mvOf(k).length),act:'lesanim',off:!sc.length}];
 }
@@ -64,7 +63,7 @@ function lessons(){
 function lesson(){
   const n=LES_N,P=LES_PAGES[n],T=lesTasks(n),done=T.every(t=>t.done),L=LS();
   if(done&&!(L.yay||{})[n]){L.yay=L.yay||{};L.yay[n]=Date.now();put('lessons',L);setTimeout(()=>celebrate(2600),250)}
-  const say=LES_SHOW[lesKey(n)]||BUN_SAY[lesKey(n)];
+  const nx=n?lesNext(n):'';const say=(nx&&LES_STEP_SAY[nx])||(done&&n?`Lesson ${n+1} done!`:'')||LES_SHOW[lesKey(n)]||BUN_SAY[lesKey(n)];
   /* all of this lesson's pages are scanned: Star Bunny says to read them out loud (once) */
   if(n>0&&n<7&&P.every(k=>S.pages[k])&&!P.every(k=>recOf(k))&&!(L.ask||{})['r'+n]){L.ask=L.ask||{};L.ask['r'+n]=1;put('lessons',L);setTimeout(()=>lesAsk('recnow'),700)}
   return header('Lesson '+(n+1))+`<div class="stack lesbox" style="--c:${LES_COL[n]}">
@@ -74,11 +73,11 @@ function lesson(){
     <div class="lesbubble"><p class="${say.length>60?'long':''}">${esc(say)}</p></div>
     <button class="lesrep les1rep" data-act="${n?'lesteach':'les1say'}" aria-label="Hear Star Bunny">${BUN_SPK}</button>
   </div>
-  ${lesExHTML(n)}
-  ${P.some(k=>S.pages[k])?`<div class="lespages">${P.filter(k=>S.pages[k]).map(k=>`<button class="lespage on" data-act="lespage" data-k="${k}" aria-label="${esc(lesPageName(k))}, scanned. Tap to scan again"><img src="${S.pages[k]}" alt=""><span class="lesok sm">${I('check')}</span></button>`).join('')}</div>`:''}
-  <div class="lestasks">${T.map(t=>`<button class="lestask${t.done?' done':''}${t.off?' off':''}${t.id==lesNext(n)?' next':''}" data-act="${t.act}" ${t.to?`data-to="${t.to}"`:''} ${t.sheet?`data-sheet="${t.sheet}"`:''} data-id="${t.id}"><span class="lesemo" aria-hidden="true">${t.e}</span><span class="lestxt">${esc(t.t)}</span><span class="lescheck" aria-label="${t.done?'done':'not done yet'}">${t.done?I('check'):''}</span></button>`).join('')}</div>
-  <button class="lesfoot" data-act="exmap" aria-label="My book map">${lesPill()}${lesDots(n)}<span class="lesmapic" aria-hidden="true">🗺️</span></button>
-  ${(done||lesTicked('vid'+n))&&n<7?`<button class="btn btn-gold" data-act="lesopen" data-n="${n+1}">Lesson ${n+2} ${I('right')}</button>`:''}
+  ${n?'':lesExHTML(n)}
+  ${(!n||nx=='scan')&&P.some(k=>S.pages[k])?`<div class="lespages">${P.filter(k=>S.pages[k]).map(k=>`<button class="lespage on" data-act="lespage" data-k="${k}" aria-label="${esc(lesPageName(k))}, scanned. Tap to scan again"><img src="${S.pages[k]}" alt=""><span class="lesok sm">${I('check')}</span></button>`).join('')}</div>`:''}
+  ${n?lesOneStep(n,T,nx):`<div class="lestasks">${T.map(t=>`<button class="lestask${t.done?' done':''}${t.off?' off':''}${t.id==lesNext(n)?' next':''}" data-act="${t.act}" ${t.to?`data-to="${t.to}"`:''} ${t.sheet?`data-sheet="${t.sheet}"`:''} data-id="${t.id}"><span class="lesemo" aria-hidden="true">${t.e}</span><span class="lestxt">${esc(t.t)}</span><span class="lescheck" aria-label="${t.done?'done':'not done yet'}">${t.done?I('check'):''}</span></button>`).join('')}</div>`}
+  ${!n||(nx!='scan'&&n<7)?`<button class="btn btn-white lesmapbtn" data-act="exmap">🗺️ My Book Map</button>`:''}
+  ${n&&(done||lesTicked('vid'+n))&&n<7?`<button class="btn btn-gold" data-act="lesopen" data-n="${n+1}">Lesson ${n+2} ${I('right')}</button>`:''}
   </div>`}
 
 /* pop-up cards: Welcome, Story Map, author talk, video, photo */
@@ -170,8 +169,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
 /* ========== Dec 16 2026 (Joy, 8:26-8:32): page examples, read aloud + video in each lesson, the book map ========== */
 /* Examples of each page type, shown under Star Bunny while she talks. One at a time: swipe, or tap for the next one.
    Files are in examples/ next to index.html. (Lessons 5-7 examples wait for Joy's OK.) */
-/* only the examples that are in examples/ show; the rest (front cover, author page, back cover, Joy's slides) wait to be added */
+/* only the examples that are in examples/ show */
 const EX_HAVE={'story-draw':'story-1','story-write':'story-2','story-both':'story-3','dedication':'dedication-1','title':'title-1'};
+/* the other 14 (covers, author pages, back covers, Joy's slides; names blurred) wait to be added: list them here once they're in examples/ */
 const exHave=L=>(L||[]).map(f=>EX_HAVE[f]).filter(Boolean);
 const EX_STORY=['story-draw','story-write','story-both'];
 const LES_EX={1:EX_STORY,2:['dedication',...EX_STORY],3:['title',...EX_STORY],4:EX_STORY,5:EX_STORY,6:EX_STORY,7:[]};
@@ -188,17 +188,33 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act="exnex
 
 /* Lessons 2-8 open like Lesson 1: Star Bunny teaches on the big screen, one part at a time, the examples on screen
    while she talks; the last part asks the child to draw and write. Then the lesson page (Scan, read aloud, video). */
-const LES_TEACH={
-  1:[['les2','STORY PAGES · WHO','🧒',['story-draw','story-write']],['les2draw','DRAW YOUR CHARACTER','🖍️',['story-draw','story-both']],['les2write','WRITE ABOUT THEM','✏️',['story-write','story-both']]],
-  2:[['les3','DEDICATION PAGE','💛',['dedication-slide','dedication']],['les3story','STORY PAGES · WHEN + WHERE','🏡',['story-draw','story-write']]],
-  3:[['les4','FULL TITLE PAGE','📗',['title-slide-2','title','title-slide']],['les4story','STORY PAGES · DOING','🎈',['story-draw','story-write']]],
-  4:[['les5','FRONT COVER','📕',['cover-slide','cover','cover-slide-2']],['les5story','STORY PAGES · PROBLEM','😮',['story-draw','story-write']]],
-  5:[['les6','ABOUT THE AUTHOR','🙋',['author-slide','author','author-2']],['les6story','STORY PAGES · 3 TRIES','💡',['story-draw','story-write']]],
-  6:[['les7','BACK COVER','📘',['back-slide','back','back-slide-2']],['les7story','STORY PAGES · AHA','🌟',['story-draw','story-write']]],
-  7:[['les8','PUBLISH MY BOOK','🚀',['cover','back']],['les8talk','MY AUTHOR TALK','🎤',null]]};
-function lesTeach(n){const S8=LES_TEACH[n];if(!S8)return;
-  tsOpen({name:'Lesson '+(n+1),wait:0,steps:S8.map(([key,label,emo,ex],i)=>({key,label,emo,ex,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I did it!')})),
-    done:()=>{if(S.screen=='lesson')render(false)},close:()=>{if(S.screen=='lesson')render(false)}})}
+/* Lessons 2-8 (Joy, Dec 16 2:31 PM): a warm hello and what we make today, then Star Bunny teaches each page,
+   one screen per page with its examples, and only then "I did it!" and the lesson page (Scan, read aloud, video). */
+const LES_INTRO={1:['pages 1, 2, 3'],2:['dedication + pages 4, 5, 6'],3:['title page + pages 7, 8, 9'],4:['front cover + pages 10, 11, 12'],
+  5:['about the author + pages 13, 14, 15'],6:['back cover + pages 16, 17, 18'],7:['publish my book']};
+const LES_SPECIAL={de:['DEDICATION PAGE','💛',['dedication-slide','dedication']],ti:['FULL TITLE PAGE','📗',['title-slide-2','title','title-slide']],
+  fc:['FRONT COVER','📕',['cover-slide','cover','cover-slide-2']],au:['ABOUT THE AUTHOR','🙋',['author-slide','author','author-2']],bc:['BACK COVER','📘',['back-slide','back','back-slide-2']]};
+/* the child's pick in Lesson 2: 1 = write on one page, draw on the next; 2 = draw and write on the same page */
+const lesMode=()=>(LS().mode)||1;
+function lesSetMode(m){const L=LS();L.mode=m;put('lessons',L)}
+const EX_OPT1=['story-write','story-draw'],EX_OPT2=['story-both','story-slide','story-slide-2'];
+function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESSON '+(n+1)+' · '+what).toUpperCase(),'👋',null]];
+  if(n==1){L.push(['les2how','HOW TO MAKE STORY PAGES','✏️',null],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
+  const m=lesMode();
+  LES_PAGES[n].forEach(k=>{if(LES_SPECIAL[k]){const [lab,emo,e]=LES_SPECIAL[k];L.push(['les'+(n+1)+k,lab,emo,e]);return}
+    const p=STORY.indexOf(k)+1,w=k[0]=='w';
+    if(m==2)L.push(['pg'+p+'b',`PAGE ${p} · DRAW + WRITE`,'🎨',EX_OPT2]);
+    else L.push(['pg'+p,`PAGE ${p} · ${w?'WRITING':'DRAWING'}`,w?'✏️':'🖍️',w?['story-write']:['story-draw']])});
+  if(n==7)L.push(['les8talk','MY AUTHOR TALK','🎤',null]);
+  return L}
+const lesTeachEnd=()=>{if(S.screen=='lesson')render(false)};
+function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
+  const steps=S8.map(([key,label,emo,ex],i)=>({key,label,emo,ex,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
+  /* Lesson 2: after Option 1 and Option 2 (one screen each), the child picks; then only that option's examples */
+  if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,steps:[{key:'les2go'+m,label:m==1?'OPTION 1 · WRITE, THEN DRAW':'OPTION 2 · DRAW + WRITE',emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'I finished'}],done:lesTeachEnd,close:lesTeachEnd})};
+    steps[steps.length-1].btn='Next';
+    steps.push({key:'les2pick',label:'TELL ME YOUR DECISION','emo':'🤔',color:LES_COL[1],btns:[['1️⃣ Option 1',()=>pick(1)],['2️⃣ Option 2',()=>pick(2)]]})}
+  tsOpen({name:'Lesson '+(n+1),wait:0,steps,done:lesTeachEnd,close:lesTeachEnd})}
 /* open a lesson: Lesson 1 talks on its page; Lessons 2-8 start with the teaching */
 function lesStart(n){LES_N=n;go('lesson');if(n>0)lesTeach(n);else lesSay(true)}
 /* in a lesson, the scanner says which story page it is (not "Story 1", which read like Lesson 1) */
@@ -207,8 +223,10 @@ const _drawScanner=drawScanner;
 drawScanner=function(){_drawScanner();if(S.screen!='lesson'||!SC||!STORY.includes(SC.k))return;const h=layer.querySelector('.scan h2');if(h)h.textContent=lesPageName(SC.k)};
 
 /* the next thing to do in a lesson glows: Scan, then read aloud, then the video, then save */
-function lesNext(n){if(n<1||n>6)return '';const T=lesTasks(n),by=id=>T.find(t=>t.id==id);
-  for(const id of ['scan','rec','anim','save']){const t=by(id);if(t&&!t.done&&!t.off)return id}return ''}
+function lesNext(n){if(n<1)return '';const t=lesTasks(n).find(t=>!t.done);return t?t.id:''}
+/* what Star Bunny says on the lesson page: only the one next step */
+const LES_STEP_SAY={scan:'Now scan your pages!',rec:'Now read your pages out loud!',anim:"Now let's make your video!",
+  l8review:'Look at every page of your book!',l8check:'Check your audio and animation!',l8pub:'Publish your book!',l8talk:'Practice your author talk!',l8photo:'Take a photo with Star Bunny!'};
 
 /* Star Bunny, big: "Now read your pages out loud!" / "Now let's make your video!" */
 function lesAsk(key){if(S.screen!='lesson'||document.querySelector('.tsx,.scan'))return;
@@ -278,3 +296,8 @@ if(S.screen==='lessons')render();
 {const m=location.search.match(/[?&]lesson=([1-8])\b/);
   if(LES_PREVIEW&&m){LES_N=+m[1]-1;lesDemo();HASH_GO='lesson';go('lesson');if(LES_N)setTimeout(()=>lesTeach(LES_N),700)}
   else if(!/^#(info|paper|audio|anim)$/.test(location.hash))welcomeOpen()}
+
+/* Lessons 2-8 (Joy, Dec 16 2:35 PM): one step at a time. Finished steps are small ticks; only the next step is a button. */
+function lesOneStep(n,T,nx){const t=T.find(x=>x.id==nx);
+  return `${T.some(x=>x.done)?`<div class="lesticks">${T.filter(x=>x.done).map(x=>`<span><i aria-hidden="true">${I('check')}</i>${esc(x.t)}</span>`).join('')}</div>`:''}
+  ${t?`<div class="lestasks"><button class="lestask next" data-act="${t.act}" ${t.to?`data-to="${t.to}"`:''} ${t.sheet?`data-sheet="${t.sheet}"`:''} data-id="${t.id}"><span class="lesemo" aria-hidden="true">${t.e}</span><span class="lestxt">${esc(t.t)}</span></button></div>`:''}`}
