@@ -200,3 +200,12 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .lescard.lesbigbun .lesbubble p.long{font-size:21px}
 .lescard.lesbigbun .les1rep{position:absolute;right:0;bottom:0}
 @media (max-height:700px){.lescard.lesbigbun .les1bun{height:30vh}.lescard.lesbigbun .les1bun .bun{width:32vh}}
+/* "Listen to your story" screen (Joy, Dec 16 5:49 PM): Audio button, the book map right here, red frame = this lesson's pages */
+.lescard .lesaudio{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;margin:6px auto 0;min-width:190px;height:64px;padding:0 26px;border:0;border-radius:40px;background:#2f9df4;color:#fff;font:800 26px/1 "Baloo 2",sans-serif;box-shadow:0 5px 0 #1d6fc0;cursor:pointer}
+.lescard .lesaudio span{font-size:30px}
+.lescard .lesaudio:active{transform:translateY(3px);box-shadow:0 2px 0 #1d6fc0}
+.leslisten .lescard.lesbigbun .lesbubble{padding:0 8px}
+.leslisten .lescard.lesbigbun{gap:8px}
+.lesbox .bminline{margin-top:4px}
+.bmgrp .spread.bmred{outline:4px solid #e8262b;outline-offset:3px;border-radius:6px}
+.lescard .les1bun[data-act]{cursor:pointer}
