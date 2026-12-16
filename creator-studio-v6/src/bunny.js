@@ -8,7 +8,7 @@
    The app finds them by itself; the mouth then follows the recording. */
 const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
   ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now'],
-  ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],
+  ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],['waiting','72-waiting'],
   ['les3de','36-lesson3-dedication'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
   ...Array.from({length:15},(_,i)=>['pg'+(i+4),(42+i)+'-page-'+String(i+4).padStart(2,'0')]),...Array.from({length:15},(_,i)=>['pg'+(i+4)+'b',(57+i)+'-page-'+String(i+4).padStart(2,'0')+'-draw-write'])];
 const BUN_MP3={};
@@ -28,8 +28,9 @@ const BUN_SAY={
   les2opt1:"Option 1: write on one page, and draw on the next page. Writing on the left, drawing on the right. Your story needs only 9 sentences. Look at these examples.",
   les2opt2:"Option 2: draw and write on the same page. Your story has 18 pages, one sentence on each page. Look at these examples.",
   les2pick:"Which one do you like, Option 1 or Option 2? Tell me your decision!",
-  les2go1:"Great choice! Write on one page, and draw on the next page. It's your turn to create! Make pages 1, 2 and 3. Tap I finished when you are done.",
-  les2go2:"Great choice! Draw and write on the same page. It's your turn to create! Make pages 1, 2 and 3. Tap I finished when you are done.",
+  waiting:"When you finish, click I finished, and we will move forward. I'm waiting for you!",
+  les2go1:"Great choice! Write on one page, and draw on the next page. It's your turn to create! Make pages 1, 2 and 3.",
+  les2go2:"Great choice! Draw and write on the same page. It's your turn to create! Make pages 1, 2 and 3.",
   les3de:"First, your dedication page. Who do you love? Who do you want to give your book to? Write: This book is dedicated to my mom. You can draw a little picture too!",
   les4ti:"First, your full title page. Write your book title and your full name, and draw a picture. No page number on this page!",
   les5fc:"First, your front cover. Write your book title and your full name. Draw a big picture, and color the whole background. No page number!",
@@ -214,7 +215,7 @@ function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;con
   el.style.setProperty('--c',st.color||'#ff9330');
   el.innerHTML=`<div class="tstop"><button class="tsxbtn" data-act="tsclose" aria-label="Close">${I('x')}</button><div class="tsbar" aria-hidden="true"><span style="width:${n>1?((TS.i+1)/n*100):0}%"></span></div>${n>1?`<span class="tscount">${TS.i+1}/${n}</span>`:''}</div>
   <div class="tsstage${st.label?' withq':''}${st.quiet?' quiet':''}" data-act="tssay">${st.quiet&&TS.sil?tsTimerHTML():''}<i class="tw" style="left:8%;top:10%"></i><i class="tw" style="left:86%;top:16%;animation-delay:.8s"></i><i class="tw" style="left:80%;top:60%;animation-delay:1.5s"></i><i class="tw" style="left:10%;top:56%;animation-delay:2.1s"></i><i class="tw" style="left:48%;top:4%;animation-delay:1.1s"></i>
-    <div class="tsbun">${bunHTML('ts')}</div>
+    ${st.quiet&&TS.sil?`<img class="tsmed" src="bunny-meditating.webp" alt="Star Bunny creating in silence">`:`<div class="tsbun">${bunHTML('ts')}</div>`}
     <button class="tstap" data-act="tssay" aria-label="Hear Star Bunny" hidden>${BUN_SPK}</button>
   </div>
   ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.mins?`<ol class="tsrules"><li>Create without talking or making any noise.</li><li>If you want to say or ask something, write it down on a note.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,'tsex',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
@@ -230,9 +231,10 @@ function tsSay(auto){if(!TS)return;const el=document.querySelector('.tsx');if(!e
   el.querySelector('.tstap').hidden=true;el.classList.remove('needtap');
   if(TS.i===0&&!st.label)bunWave('ts');
   bunTalk('ts',st.key,{onWord:(i,m)=>{if(st.tries&&BUNT){const k=BUNT.toks.filter(t=>t.w==='Try'&&t.i<=i).length;document.querySelectorAll('.tstries span').forEach((c,j)=>c.classList.toggle('on',j<k))}if(bar&&n==1)bar.style.width=Math.round((i+1)/m*100)+'%';tsCaption(i);if(/^(uh|oh)$/i.test(BUNT&&BUNT.toks[i]?BUNT.toks[i].w:''))bunEyes('ts','surprised');else if(i>0&&BUNT&&/^(uh|oh)$/i.test(BUNT.toks[i-1].w))setTimeout(()=>bunEyes('ts','open'),400)},
-    onEnd:()=>{if(st.tries)document.querySelectorAll('.tstries span').forEach(c=>c.classList.add('on'));if(bar&&n==1)bar.style.width='100%';const c=document.querySelector('.tscap');if(c)c.querySelectorAll('span').forEach(s=>s.classList.remove('on'));bunHappy('ts');bunHop('ts',14,1);if(TS&&TS.i===0&&!st.label)bunWave('ts')},
+    onEnd:()=>{if(st.tries)document.querySelectorAll('.tstries span').forEach(c=>c.classList.add('on'));if(bar&&n==1)bar.style.width='100%';const c=document.querySelector('.tscap');if(c)c.querySelectorAll('span').forEach(s=>s.classList.remove('on'));bunHappy('ts');bunHop('ts',14,1);if(TS&&TS.i===0&&!st.label)bunWave('ts');if(st.then&&TS&&TS.steps[TS.i]===st)setTimeout(()=>{if(TS&&TS.steps[TS.i]===st&&!BUNT)bunTalk('ts',st.then,{onWord:i=>tsCaption(i)})},500)},
     onFail:()=>{if(!auto)return;/* the phone wants a tap before the voice can play */
       const t=document.querySelector('.tsx .tstap');if(t){t.hidden=false;document.querySelector('.tsx').classList.add('needtap')}bunStop();return false}})}
+document.addEventListener('pointerdown',e=>{if(!TS||!document.querySelector('.tsx.needtap'))return;if(!e.target.closest('.tsx')||e.target.closest('button'))return;tsSay(false)},true);
 function tsClose(quiet){bunStop();tsSilEnd();document.querySelector('.tsx')?.remove();document.body.style.overflow='';const T=TS;TS=null;if(!quiet&&T&&T.close)T.close()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!TS)return;const act=a.dataset.act;
   if(act=='tssay'){if(a.classList.contains('tsstage')&&BUNT)return;tsSay(false)}
@@ -244,7 +246,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
     if(TS.i<TS.steps.length-1){TS.i++;tsDraw();if(TS.step)TS.step(TS.i);tsSay(false)}else{const T=TS;bunStop();tsClose(true);if(T.done)T.done()}}});
 
 /* Create in Silence: the child picks 5, 7 or 10 minutes; Star Bunny stays quiet on Try 1, 2, 3 and I did it */
-function tsSilStart(m){tsSilEnd();if(!TS)return;const show=bunRM.matches?0:3200;TS.sil={total:m*60,end:Date.now()+show+m*60000};TS.silT=setInterval(tsTick,250);if(show)setTimeout(bunShow,120)}
+function tsSilStart(m){tsSilEnd();if(!TS)return;const show=0;TS.sil={total:m*60,end:Date.now()+show+m*60000};TS.silT=setInterval(tsTick,250);if(show)setTimeout(bunShow,120)}
 /* a silent little show before the quiet work: hop, spin, wave the star, sparkles */
 function bunShow(){if(!document.querySelector('.tsx .tsstage.quiet'))return;const st=document.querySelector('.tsx .tsstage');
   bunEyes('ts','happy_closed');bunMouth('ts','E');bunHop('ts',18,2);
