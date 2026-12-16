@@ -224,8 +224,8 @@ function bmOpen(){const cur=RS&&LES_REC?recPages()[RS.i]:(LES_PAGES[LES_N]||[]).
   const el=document.createElement('div');el.className='lessheet bmsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','My book map');
   el.innerHTML=`<div class="lessheetin bmin"><button class="closebtn lesx" data-act="bmclose" aria-label="Close">${I('x')}</button><h2 class="lesh">🗺️ My Book Map</h2>
     <div class="bmlegend"><span>🎤 Read aloud</span><span>⭐ You are here</span></div>
-    ${!(RS&&LES_REC)&&LES_N>0&&LES_N<7&&lesTicked('vid'+LES_N)?`<button class="btn btn-gold bmbig" data-act="bmnext">Lesson ${LES_N+2} ${I('right')}</button>`:''}
-    <div class="map bmmap">${groups.map((G,g)=>G?`<div class="bmgrp" style="--bg:${BM_GROUPS[g][1]};--fg:${BM_GROUPS[g][2]}"><span class="cap">${BM_GROUPS[g][0]}</span>${G.map(p=>`<div class="spread">${p.map((k,j)=>bmTile(k,j,cur)).join('')}</div>`).join('')}</div>`:'').join('')}</div></div>`;
+    <div class="map bmmap">${groups.map((G,g)=>G?`<div class="bmgrp" style="--bg:${BM_GROUPS[g][1]};--fg:${BM_GROUPS[g][2]}"><span class="cap">${BM_GROUPS[g][0]}</span>${G.map(p=>`<div class="spread">${p.map((k,j)=>bmTile(k,j,cur)).join('')}</div>`).join('')}</div>`:'').join('')}</div>
+${!(RS&&LES_REC)&&LES_N>0&&LES_N<7&&lesTicked('vid'+LES_N)?`<button class="btn btn-gold bmbig" data-act="bmnext">Lesson ${LES_N+2} ${I('right')}</button>`:''}</div>`;
   layer.appendChild(el);document.body.style.overflow='hidden';setTimeout(()=>el.querySelector('.bmnow')?.scrollIntoView({block:'center'}),60)}
 function bmClose(){layer.querySelector('.bmsheet')?.remove();if(!layer.querySelector('.scan'))document.body.style.overflow=''}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;

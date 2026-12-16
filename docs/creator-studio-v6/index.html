@@ -379,7 +379,8 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .scan.lesy .anbar{background:#efe6c8}
 .bmbig{width:100%;min-height:58px;font-size:20px}
 /* book map */
-.bmsheet{background:#fff6d6;padding:0}
+.bmsheet{background:#fff6d6;padding:0;align-items:flex-start}
+.bmsheet [data-act=bmnext]{position:sticky;bottom:14px;z-index:3;margin-top:14px;box-shadow:0 8px 22px rgba(32,47,90,.25)}
 .bmsheet .bmin{width:100%;max-width:520px;max-height:none;min-height:100%;border:0;border-radius:0;box-shadow:none;background:#fff6d6;padding-bottom:24px}
 .bmlegend{display:flex;justify-content:center;gap:14px;font-size:14px;font-weight:700;color:#3a4a7a;margin:-2px 0 10px}
 .bmmap{gap:8px;margin-top:10px}
@@ -2616,8 +2617,8 @@ function bmOpen(){const cur=RS&&LES_REC?recPages()[RS.i]:(LES_PAGES[LES_N]||[]).
   const el=document.createElement('div');el.className='lessheet bmsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','My book map');
   el.innerHTML=`<div class="lessheetin bmin"><button class="closebtn lesx" data-act="bmclose" aria-label="Close">${I('x')}</button><h2 class="lesh">🗺️ My Book Map</h2>
     <div class="bmlegend"><span>🎤 Read aloud</span><span>⭐ You are here</span></div>
-    ${!(RS&&LES_REC)&&LES_N>0&&LES_N<7&&lesTicked('vid'+LES_N)?`<button class="btn btn-gold bmbig" data-act="bmnext">Lesson ${LES_N+2} ${I('right')}</button>`:''}
-    <div class="map bmmap">${groups.map((G,g)=>G?`<div class="bmgrp" style="--bg:${BM_GROUPS[g][1]};--fg:${BM_GROUPS[g][2]}"><span class="cap">${BM_GROUPS[g][0]}</span>${G.map(p=>`<div class="spread">${p.map((k,j)=>bmTile(k,j,cur)).join('')}</div>`).join('')}</div>`:'').join('')}</div></div>`;
+    <div class="map bmmap">${groups.map((G,g)=>G?`<div class="bmgrp" style="--bg:${BM_GROUPS[g][1]};--fg:${BM_GROUPS[g][2]}"><span class="cap">${BM_GROUPS[g][0]}</span>${G.map(p=>`<div class="spread">${p.map((k,j)=>bmTile(k,j,cur)).join('')}</div>`).join('')}</div>`:'').join('')}</div>
+${!(RS&&LES_REC)&&LES_N>0&&LES_N<7&&lesTicked('vid'+LES_N)?`<button class="btn btn-gold bmbig" data-act="bmnext">Lesson ${LES_N+2} ${I('right')}</button>`:''}</div>`;
   layer.appendChild(el);document.body.style.overflow='hidden';setTimeout(()=>el.querySelector('.bmnow')?.scrollIntoView({block:'center'}),60)}
 function bmClose(){layer.querySelector('.bmsheet')?.remove();if(!layer.querySelector('.scan'))document.body.style.overflow=''}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;
