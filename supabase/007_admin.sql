@@ -1,5 +1,5 @@
 -- Tiny Star website admin (后台): seasonal banners, page edits, visit counts, member overview
--- Run once AFTER 005_parent_signup.sql: SQL Editor > New query > paste > Run.
+-- Applied to Supabase on 2026-12-16 (migrations 007_admin, 007b). Safe to run again: SQL Editor > New query > paste > Run.
 -- Additive only: no existing table, row or rule is changed. Safe to run again.
 --
 -- What it adds
@@ -176,7 +176,7 @@ begin
         from books b join children c on c.id = b.child_id order by b.created_at desc limit 100) x)
   );
 end $$;
-revoke all on function admin_members() from public;
+revoke all on function admin_members() from public, anon;
 grant execute on function admin_members() to authenticated;
 
 -- ---------- pictures for banners and page edits ----------
