@@ -80,3 +80,7 @@
 .lesbox .lescard .lesbubble p{color:#202f5a}
 /* Audio Book / Animation cards: keep width:100% cards inside the phone screen */
 .paper{box-sizing:border-box}
+/* Lesson 1: talking bunny on the lesson page */
+.lescard .les1bun{width:112px;height:auto;flex:none;filter:none}
+.lescard .les1bun .bun{width:112px}
+.les1rep.pulse{animation:tspulse 1.1s ease-in-out infinite}

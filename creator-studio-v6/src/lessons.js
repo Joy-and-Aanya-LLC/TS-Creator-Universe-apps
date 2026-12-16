@@ -6,7 +6,7 @@ const LES_PAGES=[[],STORY.slice(0,3),['de',...STORY.slice(3,6)],['ti',...STORY.s
 const LES_GOAL=[0,3,7,11,15,19,23,23];
 const LES_COL=['#f4b52e','#ff9330','#f477a6','#a88bea','#5fb3ef','#86c784','#f7826e','#ffb31a'];
 const LES_BUNNY=['welcome','writing','drawing','teaching','drawing','writing','pointing','storytelling'];
-const LES_SAY=["Let's start creating!",'Pages 1, 2, 3!','Dedication + pages 4, 5, 6!','Title page + pages 7, 8, 9!','Front cover + pages 10, 11, 12!','About the Author + pages 13, 14, 15!','Back cover + pages 16, 17, 18!','I am a published author!'];
+const LES_SAY=["Let's make Lesson 1!",'Pages 1, 2, 3!','Dedication + pages 4, 5, 6!','Title page + pages 7, 8, 9!','Front cover + pages 10, 11, 12!','About the Author + pages 13, 14, 15!','Back cover + pages 16, 17, 18!','I am a published author!'];
 const LES_END='Congratulations, young creator! You turned your imagination into a real book. You are an author. You are a creator!';
 const LES_SHORT={fc:'Front cover',ti:'Title page',de:'Dedication',au:'About me',bc:'Back cover'};
 const lesLab=k=>LES_SHORT[k]||String(STORY.indexOf(k)+1);
@@ -19,9 +19,8 @@ let LES_N=0,LES_BACK=false; // the open lesson (0-7); go back to it after signin
 function lesTasks(n){
   const P=LES_PAGES[n];
   if(n==0)return [
-    {id:'l1welcome',e:'👋',t:'Welcome',done:lesTicked('l1welcome'),act:'leswel'},
     {id:'l1map',e:'🗺️',t:'Story Map',done:lesTicked('l1map'),act:'lesmap'},
-    {id:'l1sign',e:'👨‍👩‍👧',t:'Grown-up sign up',done:!!S.name,act:'lessign'}];
+    ...(lesTicked('l1map')?[{id:'l1sign',e:'👨‍👩‍👧',t:'Grown-up sign up',done:!!S.name,act:'lessign'}]:[])];
   if(n==7)return [
     {id:'l8review',e:'📖',t:'Review my book',done:lesTicked('l8review'),act:'lesgo',to:'read'},
     {id:'l8check',e:'🎧',t:'Check audio & animation',done:lesTicked('l8check'),act:'lesgo',to:'anim'},
@@ -58,12 +57,13 @@ function lessons(){
 function lesson(){
   const n=LES_N,P=LES_PAGES[n],T=lesTasks(n),done=T.every(t=>t.done),L=LS();
   if(done&&!(L.yay||{})[n]){L.yay=L.yay||{};L.yay[n]=Date.now();put('lessons',L);setTimeout(()=>celebrate(2600),250)}
-  const say=done?(n==7?LES_END:`Lesson ${n+1} done!`):LES_SAY[n];
+  const say=done?(n==7?LES_END:`Lesson ${n+1} done!`):(n==0&&lesTicked('l1map')?'Great story map! Now a grown-up signs up.':LES_SAY[n]);
   return header('Lesson '+(n+1))+`<div class="stack lesbox" style="--c:${LES_COL[n]}">
   <div class="lestop"><button class="closebtn lesback" data-go="lessons" aria-label="All lessons">${I('left')}</button><img class="lesbig" src="${LES_IMG['bar'+(n+1)]}" alt="Lesson ${n+1}"><span class="lessp"></span></div>
   <div class="lescard">
-    <img class="lesbun" src="${LES_IMG['bunny-'+(done?'celebration':LES_BUNNY[n])]}" alt="Star Bunny">
+    ${n==0&&!done?`<div class="lesbun les1bun">${bunHTML('l1')}</div>`:`<img class="lesbun" src="${LES_IMG['bunny-'+(done?'celebration':LES_BUNNY[n])]}" alt="Star Bunny">`}
     <div class="lesbubble"><p class="${say.length>60?'long':''}">${esc(say)}</p></div>
+    ${n==0&&!done?`<button class="lesrep les1rep" data-act="les1say" aria-label="Hear Star Bunny">${BUN_SPK}</button>`:''}
   </div>
   ${P.length?`<div class="lespages">${P.map(k=>{const im=S.pages[k],sp=!!LES_SHORT[k];
     return `<button class="lespage${im?' on':''}${sp?' sp':''}" data-act="lespage" data-k="${k}" aria-label="${esc(NAME[k])}${im?', scanned':', tap to scan'}">${im?`<img src="${im}" alt=""><span class="lesok sm">${I('check')}</span>`:`<span class="lesnum">${esc(lesLab(k))}</span>`}${im&&!sp?`<span class="lestag">${esc(lesLab(k))}</span>`:''}</button>`}).join('')}</div>`:''}
@@ -139,7 +139,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(act=='mvdone'){e.stopImmediatePropagation();closeMove();render(false)}},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if((act=='recclose'||act=='mvclose')&&lesHere())render(false);
-  if(act=='lesopen'){LES_N=+a.dataset.n;go('lesson')}
+  if(act=='lesopen'){LES_N=+a.dataset.n;go('lesson');if(LES_N==0)les1Say(true)}
   if(act=='leswel')tsOpen({name:'Welcome',steps:[{key:'welcome',btn:"Let's go!",color:LES_COL[0]}],done:()=>{lesTick('l1welcome');render(false)}});
   if(act=='lesphoto')lesPhotoOpen();
   if(act=='lesmap')storyMapOpen();
