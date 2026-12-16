@@ -234,9 +234,17 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if(a.dataset.act=='exmapdone'){closeAnim();if(!AN)celebrate(3000,()=>bmOpen())}
   if(a.dataset.act=='bmnext'){const n=LES_N+1;bmClose();if(layer.querySelector('.recsheet'))closeRec();LES_N=n;go('lesson');lesSay(true)}});
 
+/* Preview only (?preview=1&lesson=N&demo=pages or demo=rec): fills this lesson's pages with sample pictures
+   (and short silent recordings) in memory, so the whole lesson can be checked without scanning or a microphone */
+function lesDemo(){const d=(location.search.match(/[?&]demo=(pages|rec)\b/)||[])[1];if(!d)return;
+  const P=LES_PAGES[LES_N]||[],ex=LES_EX[LES_N]||['story-1','story-2'];P.forEach((k,i)=>{S.pages[k]='examples/'+ex[i%ex.length]+'.webp'});
+  if(d=='rec'){const n=8000,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+    w(0,'RIFF');b.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,16000,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,n*2,true);
+    S.rec=S.rec||{};P.forEach(k=>{S.rec[k]=new Blob([b.buffer],{type:'audio/wav'})})}
+  toast(d=='rec'?'Preview: sample pages and recordings':'Preview: sample pages')}
 /* v6: the app opens on Lessons, so the first paint waits until the lesson code above is defined */
 if(S.screen==='lessons')render();
 /* v6: Star Bunny's Welcome screen every time the app opens (not when an Adventure link opens a step) */
 {const m=location.search.match(/[?&]lesson=([1-8])\b/);
-  if(LES_PREVIEW&&m){LES_N=+m[1]-1;HASH_GO='lesson';go('lesson')}
+  if(LES_PREVIEW&&m){LES_N=+m[1]-1;lesDemo();HASH_GO='lesson';go('lesson')}
   else if(!/^#(info|paper|audio|anim)$/.test(location.hash))welcomeOpen()}

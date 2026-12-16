@@ -102,7 +102,7 @@ body:has(.lesbox) .top .logo-word{color:#202f5a;text-shadow:none}
 .lesexlab{position:absolute;left:14px;top:14px;z-index:2;background:var(--c,var(--gold));color:#fff;font:800 13px/1 "Baloo 2",sans-serif;padding:6px 10px;border-radius:99px;letter-spacing:.02em}
 .lesexwin{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .lesexwin::-webkit-scrollbar{display:none}
-.lesexwin img{flex:0 0 100%;width:100%;max-height:44vh;object-fit:contain;scroll-snap-align:center;background:#fff;cursor:pointer;display:block}
+.lesexwin img{flex:0 0 100%;width:100%;max-height:34vh;object-fit:contain;scroll-snap-align:center;background:#fff;cursor:pointer;display:block}
 .lesexdots{display:flex;justify-content:center;gap:7px;padding:8px 0 2px}
 .lesexdots i{width:9px;height:9px;border-radius:50%;background:#e3dcc4}
 .lesexdots i.on{background:var(--c,var(--gold));transform:scale(1.25)}
