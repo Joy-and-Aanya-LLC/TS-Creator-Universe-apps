@@ -149,3 +149,12 @@
 /* two choices side by side: left and right (the animation step) */
 .tsbtns.tsrow{flex-direction:row;align-items:stretch}
 .tsbtns.tsrow .tsgo{flex:1 1 0;height:auto;min-height:84px;min-width:0;flex-direction:column;gap:2px;padding:10px 8px;font-size:20px;line-height:1.15;white-space:normal;text-align:center}
+/* one play/pause button for Star Bunny (Joy, Dec 16 5:52 PM) */
+.bunpp svg{width:26px;height:26px}
+.bunpp.on{background:#ff9330;box-shadow:0 4px 0 #c96a12}
+.tsplay .tspp{flex:none;width:52px;height:52px;border-radius:50%;border:4px solid #fff;background:#2f9df4;color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #1d6fc0;cursor:pointer;padding:0}
+.tsplay .tspp.on{background:#ff9330;box-shadow:0 4px 0 #c96a12}
+.tsplay .tspp:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tsplay .tspp:focus-visible,.bunpp:focus-visible{outline:4px solid #ffc531;outline-offset:3px}
+.tsx.needtap .tspp{animation:tspulse 1.4s ease-in-out infinite}
+@media (max-height:700px){.tsplay .tspp{width:46px;height:46px}}

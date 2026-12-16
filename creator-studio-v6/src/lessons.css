@@ -209,3 +209,11 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .lesbox .bminline{margin-top:4px}
 .bmgrp .spread.bmred{outline:4px solid #e8262b;outline-offset:3px;border-radius:6px}
 .lescard .les1bun[data-act]{cursor:pointer}
+/* the map under "Listen to your story": small, three spreads to a row, so the red frame shows without much scrolling */
+.bminline .bmgrp{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 8px;padding:6px 8px 10px}
+.bminline .bmgrp .cap{flex:0 0 100%;text-align:center;font-size:14px}
+.bminline .bmgrp .spread{flex:0 0 calc(33.3% - 8px);max-width:150px}
+.bminline .bmgrp .tile{font-size:10px}
+.bminline .bmgrp .t-ts{font-size:9px}
+.bminline .bmgrp .badge.bmmic{width:16px;height:16px;font-size:9px;right:2px;bottom:2px}
+.bminline .bmgrp .spread.bmred{outline-width:3px;outline-offset:2px}

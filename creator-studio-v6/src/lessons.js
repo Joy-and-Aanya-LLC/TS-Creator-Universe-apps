@@ -53,7 +53,7 @@ function lessons(){
   return header('Lessons')+`<div class="stack lesbox">
   <div class="leshero">${bunHTML('les')}
     <div class="lesbubble"><p>${allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`}</p>${lesPill()}</div>
-    <button class="lesrep" data-act="lesintro" aria-label="Hear Star Bunny">${BUN_SPK}</button>
+    ${bunPPHTML('les','lesintro','lesrep')}
   </div>
   ${lesSteps()}
   ${!lesIntroDone()||LES_TALK?`${!lesIntroDone()?(setTimeout(()=>lesIntroMaybe(false),0),''):''}<button class="lesskip" data-act="lesskip">Skip ${I('right')}</button></div>`:`${lesDots(null)}
@@ -73,7 +73,7 @@ function lesson(){
   <div class="lescard${n?' lesbigbun':''}">
     <div class="lesbun les1bun" data-act="les1say">${bunHTML('l1')}</div>
     <div class="lesbubble"><p class="${say.length>60?'long':''}">${esc(say)}</p></div>
-    ${lisn?`<button class="lesaudio" data-act="lesrec" aria-label="Audio: read your pages and listen to your story"><span aria-hidden="true">🎧</span>Audio</button>`:`<button class="lesrep les1rep" data-act="les1say" aria-label="Hear Star Bunny again">${BUN_SPK}</button>`}
+    ${lisn?`<button class="lesaudio" data-act="lesrec" aria-label="Audio: read your pages and listen to your story"><span aria-hidden="true">🎧</span>Audio</button>`:bunPPHTML('l1','les1say','lesrep les1rep')}
   </div>
   ${n?'':lesExHTML(n)}
   ${(!n||nx=='scan')&&P.some(k=>S.pages[k])?`<div class="lespages">${P.filter(k=>S.pages[k]).map(k=>`<button class="lespage on" data-act="lespage" data-k="${k}" aria-label="${esc(lesPageName(k))}, scanned. Tap to scan again"><img src="${S.pages[k]}" alt=""><span class="lesok sm">${I('check')}</span></button>`).join('')}</div>`:''}

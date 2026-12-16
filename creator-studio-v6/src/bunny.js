@@ -100,6 +100,13 @@ const BUN_MAP=[['who','WHO','🧒',['boy','girl','bunny','fox','tall','tiny','bi
 const BUN_MAPCOL=['#f4b52e','#ff9330','#f477a6','#2f9df4','#f7826e','#ffb31a','#2f9df4','#5fb3ef','#3cb371','#86c784','#ffb31a','#ff9330'];
 const BUN_STEPS=[['✏️','Draw & write','draw','#ff9330'],['📷','Scan & send','scan','#2f9df4'],['🎤','Record','record','#f477a6'],['✨','Animate','animation','#3cb371']];
 const BUN_SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+/* one play/pause button for Star Bunny on every screen (Joy, Dec 16 5:52 PM): pause shows while she talks; tap to pause, tap to go on, tap again when she is done to hear it again */
+const BUN_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C8.9 3.9 8 4.4 8 5.2z" fill="currentColor"/></svg>';
+const BUN_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.4" height="15" rx="1.4" fill="currentColor"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.4" fill="currentColor"/></svg>';
+let BUN_PAUSED=null;
+const bunPPOn=who=>!!(typeof BUNT!=='undefined'&&BUNT&&BUNT.who===who);
+function bunPPHTML(who,act,cls){const on=bunPPOn(who);return `<button class="bunpp${cls?' '+cls:''}${on?' on':''}" data-who="${who}" data-act="${act}" aria-label="${on?'Pause Star Bunny':'Play Star Bunny'}">${on?BUN_PAUSE:BUN_PLAY}</button>`}
+function bunPPSync(){document.querySelectorAll('.bunpp').forEach(b=>{const on=bunPPOn(b.dataset.who);if(b.dataset.on===String(on))return;b.dataset.on=on;b.classList.toggle('on',on);b.innerHTML=on?BUN_PAUSE:BUN_PLAY;b.setAttribute('aria-label',on?'Pause Star Bunny':'Play Star Bunny')})}
 
 /* very old browsers have no element.animate: the bunny then just stands still */
 if(!Element.prototype.animate)Element.prototype.animate=function(){return {cancel(){},finish(){}}};
@@ -157,16 +164,16 @@ function bunVoice(){const L=BUNV.filter(v=>v.lang&&v.lang.replace('_','-').toLow
 /* one talk at a time. T = {id,who,key,toks,onWord,onEnd,onFail} */
 let BUNT=null,BUN_RUN=0,BUN_AUDIO=null,BUN_CTX=null,BUN_RAF=0,BUN_MT=[];
 function bunClearMouth(){BUN_MT.forEach(clearTimeout);BUN_MT=[]}
-function bunWord(T,tok,d){if(BUNT!==T)return;bunClearMouth();const sh=bunShapes(tok.w),st=Math.max(55,d/sh.length);
+function bunWord(T,tok,d){if(BUNT!==T)return;T.cur=tok.i;bunClearMouth();const sh=bunShapes(tok.w),st=Math.max(55,d/sh.length);
   sh.forEach((s,i)=>BUN_MT.push(setTimeout(()=>bunMouth(T.who,s),i*st)));
   BUN_MT.push(setTimeout(()=>bunMouth(T.who,'MBP'),sh.length*st),setTimeout(()=>bunMouth(T.who,'rest'),sh.length*st+260));
   if(Math.random()<.16)bunAnim(T.who,'.bn-head',[{transform:'none'},{transform:'translateY(1%) rotate(1.5deg)'},{transform:'none'}],{duration:500});
   if(T.onWord)T.onWord(tok.i,T.toks.length)}
-function bunStop(){BUN_RUN++;const T=BUNT;BUNT=null;bunClearMouth();cancelAnimationFrame(BUN_RAF);
+function bunStop(){BUN_RUN++;BUN_PAUSED=null;const T=BUNT;BUNT=null;bunClearMouth();cancelAnimationFrame(BUN_RAF);
   try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(_){}
   if(BUN_AUDIO){try{BUN_AUDIO.pause()}catch(_){}BUN_AUDIO=null}
-  if(T){bunMouth(T.who,'rest');bunAll(T.who).forEach(b=>b.classList.remove('talking'))}}
-function bunEnd(T){if(BUNT!==T)return;BUNT=null;bunClearMouth();cancelAnimationFrame(BUN_RAF);bunMouth(T.who,'rest');bunAll(T.who).forEach(b=>b.classList.remove('talking'));bunNod(T.who);if(T.onEnd)T.onEnd()}
+  if(T){bunMouth(T.who,'rest');bunAll(T.who).forEach(b=>b.classList.remove('talking'))}bunPPSync()}
+function bunEnd(T){if(BUNT!==T)return;BUNT=null;bunClearMouth();cancelAnimationFrame(BUN_RAF);bunMouth(T.who,'rest');bunAll(T.who).forEach(b=>b.classList.remove('talking'));bunNod(T.who);bunPPSync();if(T.onEnd)T.onEnd()}
 /* silent = move the mouth with no sound (when the phone would not let the voice start) */
 function bunTimed(T,from,untilEnd){let i=from;
   const step=()=>{if(BUNT!==T)return;if(i>=T.toks.length){if(untilEnd)setTimeout(()=>bunEnd(T),300);else{i=Math.max(0,T.toks.length-4)}return}
@@ -174,7 +181,7 @@ function bunTimed(T,from,untilEnd){let i=from;
   T.timer=true;step()}
 function bunTalk(who,key,o={}){
   bunStop();const text=BUN_SAY[key]||'',toks=bunTokens(text);
-  const T={id:++BUN_RUN,who,key,text,toks,...o};BUNT=T;
+  const T={id:++BUN_RUN,who,key,text,toks,...o,o};BUNT=T;bunPPSync();
   bunAll(who).forEach(b=>b.classList.add('talking'));bunEyes(who,'open');
   const from=Math.max(0,Math.min(text.length,o.from||0)),f0=Math.max(0,toks.findIndex(t=>t.s>=from));T.f0=f0;
   if(BUN_MP3[key])return bunMp3(T,BUN_MP3[key]);
@@ -199,7 +206,7 @@ async function bunMp3(T,src){
   try{if(BUN_CTX&&BUN_CTX.state!=='running')await BUN_CTX.resume()}catch(_){}
   const a=bunEl();a.onended=null;a.src=src;BUN_AUDIO=a;const an=BUN_AN;
   try{await a.play()}catch(_){if(BUN_AUDIO===a)BUN_AUDIO=null;bunFail(T);return T}
-  if(T.f0){const go=()=>{if(BUN_AUDIO===a&&a.duration)a.currentTime=T.f0/T.toks.length*a.duration};if(a.duration)go();else a.addEventListener('loadedmetadata',go,{once:true})}
+  if(T.f0||T.at){const go=()=>{if(BUN_AUDIO===a&&a.duration)a.currentTime=T.at?Math.min(T.at,a.duration-.05):T.f0/T.toks.length*a.duration};if(a.duration)go();else a.addEventListener('loadedmetadata',go,{once:true})}
   const td=new Float32Array(1024),fd=new Uint8Array(512);let peak=.05,quiet=0,last='rest',lastT=0;
   const loop=t=>{if(BUNT!==T||BUN_AUDIO!==a)return;
     if(an){an.getFloatTimeDomainData(td);an.getByteFrequencyData(fd);let s=0;for(const x of td)s+=x*x;const rms=Math.sqrt(s/td.length);peak=Math.max(peak*.996,rms,.02);const lv=rms/peak;
@@ -207,7 +214,7 @@ async function bunMp3(T,src){
       let sh;if(lv<.14){quiet++;sh=quiet>10?'rest':'MBP'}else{quiet=0;sh=lv>.72?(hz>2200?'E':'A'):lv>.42?(hz<1300?'O':'A'):(hz>2600?'FV':'O')}
       if(sh!==last&&t-lastT>75){bunMouth(T.who,sh);last=sh;lastT=t}}
     else bunMouth(T.who,Math.floor(t/120)%2?'A':'O');
-    if(T.onWord&&a.duration)T.onWord(Math.min(T.toks.length-1,Math.floor(a.currentTime/a.duration*T.toks.length)),T.toks.length);
+    if(a.duration){T.cur=Math.min(T.toks.length-1,Math.floor(a.currentTime/a.duration*T.toks.length));if(T.onWord)T.onWord(T.cur,T.toks.length)}
     BUN_RAF=requestAnimationFrame(loop)};
   BUN_RAF=requestAnimationFrame(loop);
   a.onended=()=>{if(BUN_AUDIO===a){BUN_AUDIO=null;bunEnd(T)}};
@@ -223,12 +230,11 @@ function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;con
   el.innerHTML=`<div class="tstop"><button class="tsxbtn" data-act="tsclose" aria-label="Close">${I('x')}</button><div class="tsbar" aria-hidden="true"><span style="width:${n>1?((TS.i+1)/n*100):0}%"></span></div>${n>1?`<span class="tscount">${TS.i+1}/${n}</span>`:''}</div>
   <div class="tsstage${st.label?' withq':''}${st.quiet?' quiet':''}${!TS.half&&st.ex&&st.ex.includes('page-guide')?' small':''}" data-act="tssay">${st.quiet&&TS.sil?tsTimerHTML():''}<i class="tw" style="left:8%;top:10%"></i><i class="tw" style="left:86%;top:16%;animation-delay:.8s"></i><i class="tw" style="left:80%;top:60%;animation-delay:1.5s"></i><i class="tw" style="left:10%;top:56%;animation-delay:2.1s"></i><i class="tw" style="left:48%;top:4%;animation-delay:1.1s"></i>
     ${st.quiet&&TS.sil?`<img class="tsmed" src="bunny-meditating.webp" alt="Star Bunny creating in silence">`:`<div class="tsbun">${bunHTML('ts')}</div>`}
-    <button class="tstap" data-act="tssay" aria-label="Hear Star Bunny" hidden>${BUN_SPK}</button>
   </div>
   ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.rules?`<ol class="tsrules">${st.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:''}${st.mins?`<ol class="tsrules"><li>No talking.</li><li>Want to talk? Write it down.</li><li>Keep creating until the timer is up.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,st.ex.includes('page-guide')?'tsex guide':'tsex',st.color):''}${st.ex2?lesExGal(st.ex2,'tsex tsex2',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
   ${st.quiet?'':tsPlayHTML(st)}
-  <div class="tsfoot">${st.quiet?'':`<button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button>`}${st.btns?`<div class="tsbtns${st.row?' tsrow':''}">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
-  bunMouth('ts','rest');bunEyes('ts','open');tsPhase(false);tsTick()}
+  <div class="tsfoot">${st.btns?`<div class="tsbtns${st.row?' tsrow':''}">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
+  bunMouth('ts','rest');bunEyes('ts','open');tsPhase(false);tsTick();bunPPSync()}
 /* lessons (Joy, Dec 16 4:39 PM): Star Bunny talks big, half body; when she gets to the example, the example comes up big and she gets small */
 function tsPhase(show){const el=document.querySelector('.tsx');if(!el||!TS)return;const st=TS.steps[TS.i],on=!!TS.half&&!st.quiet&&!st.mins,has=!!(st.ex||st.ex2||st.rules);
   el.classList.toggle('tstalk',on&&!(show&&has));el.classList.toggle('tsshow',on&&show&&has)}
@@ -239,20 +245,20 @@ function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)re
   if(el.dataset.s!=String(a)){el.dataset.s=a;let h='',p=a;T.toks.filter(t=>t.s>=a&&t.e<=e).forEach(t=>{h+=esc(tx.slice(p,t.s))+`<span data-i="${t.i}">${esc(tx.slice(t.s,t.e))}</span>`;p=t.e});el.innerHTML=h+esc(tx.slice(p,e))}
   el.querySelectorAll('span').forEach(s=>s.classList.toggle('on',+s.dataset.i===i))}
 function tsSay(auto,from){if(!TS)return;from=from||0;const el=document.querySelector('.tsx');if(!el)return;if(TS.steps[TS.i].quiet)return;const st=TS.steps[TS.i],n=TS.steps.length,base=TS.i/n,bar=el.querySelector('.tsbar span');
-  el.querySelector('.tstap').hidden=true;el.classList.remove('needtap');
+  el.classList.remove('needtap');
   if(TS.i===0&&!st.label&&!from)bunWave('ts');
   tsPhase(false);tsPlayAt(from?Math.max(0,BUN_SAY[st.key]?bunTokens(BUN_SAY[st.key]).findIndex(t=>t.s>=from):0):0,0);
   bunTalk('ts',st.key,{from,onWord:(i,m)=>{tsPlayAt(i,m);if(TS&&TS.steps[TS.i]===st&&BUNT){const a=BUNT.toks[i],b=BUNT.toks[i+1];if(a&&b&&/^(these|like)$/i.test(a.w)&&/^(examples?|this)$/i.test(b.w))tsPhase(true)}if(st.tries&&BUNT){const k=BUNT.toks.filter(t=>t.w==='Try'&&t.i<=i).length;document.querySelectorAll('.tstries span').forEach((c,j)=>c.classList.toggle('on',j<k))}if(bar&&n==1)bar.style.width=Math.round((i+1)/m*100)+'%';tsCaption(i);if(/^(uh|oh)$/i.test(BUNT&&BUNT.toks[i]?BUNT.toks[i].w:''))bunEyes('ts','surprised');else if(i>0&&BUNT&&/^(uh|oh)$/i.test(BUNT.toks[i-1].w))setTimeout(()=>bunEyes('ts','open'),400)},
     onEnd:()=>{if(TS&&TS.steps[TS.i]===st){tsPhase(true);tsPlayAt(-1,0)}if(st.tries)document.querySelectorAll('.tstries span').forEach(c=>c.classList.add('on'));if(bar&&n==1)bar.style.width='100%';const c=document.querySelector('.tscap');if(c)c.querySelectorAll('span').forEach(s=>s.classList.remove('on'));bunHappy('ts');bunHop('ts',14,1);if(TS&&TS.i===0&&!st.label)bunWave('ts');if(st.then&&TS&&TS.steps[TS.i]===st)setTimeout(()=>{if(TS&&TS.steps[TS.i]===st&&!BUNT)bunTalk('ts',st.then,{onWord:i=>tsCaption(i)})},500)},
     onFail:()=>{if(!auto)return;/* the phone wants a tap before the voice can play */
-      const t=document.querySelector('.tsx .tstap');if(t){t.hidden=false;document.querySelector('.tsx').classList.add('needtap')}bunStop();return false}})}
+      document.querySelector('.tsx')?.classList.add('needtap');bunStop();return false}})}
 document.addEventListener('pointerdown',e=>{if(!TS||!document.querySelector('.tsx.needtap'))return;if(!e.target.closest('.tsx')||e.target.closest('button'))return;tsSay(false)},true);
 /* the play bar (Joy, Dec 16 4:42 PM): drag it back to hear a part again, or tap back one sentence.
    With the browser voice it jumps to the start of a sentence; with Aanya's recordings it goes to the exact spot. */
 const tsSents=t=>{const r=[0],re=/(?<!\b\d)[.!?:]\s+(?=[A-Z0-9])/g;let m;while(m=re.exec(t))r.push(m.index+m[0].length);return r};
 function tsPlayHTML(st){const t=BUN_SAY[st.key];if(!t)return '';const k=bunTokens(t),n=k.length||1;
   const ticks=tsSents(t).slice(1).map(c=>{const i=k.findIndex(x=>x.s>=c);return i<0?'':`<i style="left:${(i/n*100).toFixed(1)}%"></i>`}).join('');
-  return `<div class="tsplay"><button class="tsback" data-act="tsback" aria-label="Back one sentence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+  return `<div class="tsplay">${bunPPHTML('ts','tssay','tspp')}
   <div class="tsseek" role="slider" tabindex="0" aria-label="Where Star Bunny is in what she says" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="tstrack">${ticks}<span class="tsfill"></span></div><b class="tsknob"></b></div></div>`}
 let TS_W=-1;
 function tsPlayAt(i,m){const sk=document.querySelector('.tsx .tsseek');if(!sk||!TS)return;const t=BUN_SAY[TS.steps[TS.i].key]||'',n=bunTokens(t).length||1;
@@ -334,7 +340,7 @@ function lesIntro(){if(S.screen!=='lessons')return;LES_TALK=true;LES_SEG=0;rende
 function lesIntroMaybe(now){if(S.screen!=='lessons'||LES_TALK||TS||lesIntroDone())return;if(now)lesIntro();else setTimeout(()=>{if(S.screen==='lessons'&&!LES_TALK&&!TS&&!lesIntroDone())lesIntro()},400)}
 function lesIntroSkip(){bunStop();LES_TALK=false;LES_SEG=4;const L=LS();if(!L.intro){L.intro=Date.now();put('lessons',L)}render(false)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
-  if(act=='lesintro'){if(LES_TALK&&BUNT){return}if(lesIntroDone()){LES_SEG=0;lesSeg(0);LES_TALK=false;bunTalk('les','lessons',{onWord:i=>{const T0=BUNT?BUNT.toks:[];let n=0;BUN_STEPS.forEach(s=>{const k=T0.findIndex(t=>t.w.toLowerCase()===s[2]);if(k>=0&&i>=k)n++});lesSeg(n)},onEnd:()=>{lesSeg(4);bunHappy('les')}})}else lesIntro()}
+  if(act=='lesintro'){if(BUNT&&BUNT.who==='les')return;if(lesIntroDone()){LES_TALK=false;bunTalk('les',lesDone(7)?'lesauthor':'lesgo'+lesNow(),{onEnd:()=>bunHappy('les')})}else lesIntro()}
   if(act=='lesskip')lesIntroSkip()});
 /* leaving the Lessons page stops the bunny */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-act="lesopen"]');if(g&&BUNT&&BUNT.who==='les'){bunStop();if(LES_TALK){LES_TALK=false}}},true);
@@ -353,3 +359,12 @@ function lesSay(auto){const b=document.querySelector('.les1rep');if(!document.qu
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act=='les1say'){if(BUNT&&BUNT.who==='l1')return;lesSay(false)}});
 /* leaving a lesson page, or starting a task there, stops the bunny there */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-act^="les"]');if(g&&g.dataset.act!=='les1say'&&BUNT&&BUNT.who==='l1')bunStop()},true);
+
+/* the play/pause button (and tapping Star Bunny on a lesson page) pauses her and goes on from the same word */
+function bunWhere(){try{return S.screen+'|'+(S.screen==='lesson'?LES_N:'')+'|'+(TS?(TS.name||'')+':'+TS.i:'')}catch(_){return ''}}
+function bunPause(){const T=BUNT;if(!T)return;const at=BUN_AUDIO&&BUN_AUDIO.duration?BUN_AUDIO.currentTime:0,tk=T.toks[T.cur!=null?T.cur:(T.f0||0)];
+  const P={who:T.who,key:T.key,o:T.o||{},from:tk?tk.s:0,at,where:bunWhere()};bunStop();BUN_PAUSED=P;bunPPSync()}
+function bunResume(){const P=BUN_PAUSED;BUN_PAUSED=null;if(!P)return;const o={...P.o};delete o.o;bunTalk(P.who,P.key,{...o,from:P.from,at:P.at})}
+document.addEventListener('click',e=>{const b=e.target.closest('.bunpp,.les1bun');if(!b)return;const who=b.dataset.who||'l1';
+  if(BUNT&&BUNT.who===who){e.stopImmediatePropagation();e.preventDefault();bunPause();return}
+  if(BUN_PAUSED&&BUN_PAUSED.who===who){if(BUN_PAUSED.where===bunWhere()){e.stopImmediatePropagation();e.preventDefault();bunResume();return}BUN_PAUSED=null}},true);
