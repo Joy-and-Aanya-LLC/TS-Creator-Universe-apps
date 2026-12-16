@@ -1,0 +1,200 @@
+/* ========== Dec 16 2026 (v6): Star Bunny talks (layered art, moving mouth) ==========
+   - Welcome screen when the app opens (one big talking bunny, "Let's start!").
+   - Story Map: one question per screen, the bunny explains it, "I did it!" moves on.
+   - Lessons page: the bunny tells the 4 things in every lesson before the lesson buttons show.
+   Voice: the browser's own voice for now. To use a recorded voice later, put the MP3 next to
+   index.html and write its file name in BUN_MP3 below (e.g. welcome:'bunny-welcome.mp3');
+   the mouth then follows the recording. */
+const BUN_MP3={welcome:'',lessons:'',who:'',when:'',where:'',doing:'',problem:'',tries:'',try1:'',try2:'',try3:'',aha:''};
+const BUN_SAY={
+  welcome:"Hi, young creator! I'm Star Bunny. Welcome to Tiny Star! Together, we will turn your ideas into a real book. Let's start!",
+  lessons:"You will make your own 23-page storybook in 8 lessons! In every lesson, you will do 4 things. Draw and write your pages. Scan and send them. Record your voice. And make your animation!",
+  who:"Who is in your story? Is it a boy or a girl? A bunny or a fox? How tall are they? What does their face look like? Big eyes? What color is their hair? What color is their skin? In my story, there are three little bunnies: Amy, Eva, and Josie! Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw your character! Now it's your time to write.",
+  when:"When does your story happen? Is it spring, summer, autumn, or winter? Is it in the morning, at noon, in the afternoon, in the evening, or at midnight? What time is it? 7:30? 2 p.m.? 12:45? In my story, it is 3:40 in the afternoon. Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
+  where:"Where does your story happen? At school, in Room 101, or in the gym? In the woods? What is the name of the woods? On an island? What is the name of the island? What does it look like? In my story, the bunnies are in classroom 101. Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw the place! Now it's your time to write.",
+  doing:"What are your characters doing? Are they playing a game? Going on a trip? Baking a cake? In my story, Amy, Eva, and Josie are learning to write stories. Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
+  problem:"Uh oh! Every story needs a problem. What goes wrong? Did something get lost? Did something break? Is someone scared, sad, or stuck? In my story, suddenly, all the crayons and markers disappear! Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
+  tries:"Now your characters try to fix the problem. They try three times! The first two tries do not work. The third try works! Listen to my story. Try 1: Amy, Eva, and Josie look in every corner of the classroom. No crayons! Oh no, it did not work. Try 2: They go to find the teacher. But the teacher is not there, and nobody can help. Oh no, it did not work again! Try 3: They find a stool with a hole in it. A bunny hole! They hop inside, and they find lots and lots of crayons, markers, and stickers! Hooray, it worked! Now it's your turn.",
+  try1:"Now write your Try 1. What is the first thing your characters try? Oh no, it does not work! What goes wrong? Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
+  try2:"Now write your Try 2. What do your characters try next? Who could help them? Oh no, it does not work again! Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
+  try3:"Now write your Try 3. What do your characters try this time? Hooray, it works! How is the problem fixed? How does everyone feel? Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
+  aha:"Aha! What did you learn from your story? In my story, the bunnies learned: don't give up, keep trying! What did your characters learn? To be kind? To be brave? To help a friend? Here are some words to help you. Write your aha moment on your paper. If you don't know how to write it, draw it! Now it's your time to write."};
+const BUN_MAP=[['who','WHO','🧒',['boy','girl','bunny','fox','tall','tiny','big eyes','curly hair','brave','kind']],
+  ['when','WHEN','🕒',['spring','summer','autumn','winter','morning','noon','evening','midnight','3:40']],
+  ['where','WHERE','🏡',['school','Room 101','gym','woods','island','sunny','dark','tall trees','sandy beach','quiet']],
+  ['doing','WHAT ARE THEY DOING?','🎈',['playing','learning','baking','reading','swimming','exploring','building','dancing']],
+  ['problem','PROBLEM','😮',['lost','broken','stuck','scared','sad','disappear','a big storm','missing']],
+  ['tries','3 TRIES','💡',null,'Now my turn!'],
+  ['try1','TRY 1','1️⃣',['looked','searched','every corner','not there','oh no!','it did not work']],
+  ['try2','TRY 2','2️⃣',['asked','a friend','the teacher','nobody','again','oh no!']],
+  ['try3','TRY 3','3️⃣',['found','a secret door','a hole','hopped','lots and lots','hooray!','it worked!']],
+  ['aha','AHA MOMENT','🌟',["don't give up",'keep trying','be kind','be brave','help a friend','work together']]];
+/* Tiny Star colours, no purple */
+const BUN_MAPCOL=['#f4b52e','#ff9330','#f477a6','#2f9df4','#f7826e','#ffb31a','#5fb3ef','#3cb371','#86c784','#ff9330'];
+const BUN_STEPS=[['✏️','Draw & write','draw','#ff9330'],['📷','Scan & send','scan','#2f9df4'],['🎤','Record','record','#f477a6'],['✨','Animate','animation','#3cb371']];
+const BUN_SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+/* very old browsers have no element.animate: the bunny then just stands still */
+if(!Element.prototype.animate)Element.prototype.animate=function(){return {cancel(){},finish(){}}};
+/* the art: one blob URL per layer, made once */
+const BUN_SRC={};
+for(const k in BUN_ART){try{const b=atob(BUN_ART[k].d.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);BUN_SRC[k]=URL.createObjectURL(new Blob([u],{type:'image/webp'}))}catch(_){BUN_SRC[k]=BUN_ART[k].d}}
+function bunImg(k,cls,data,origin){const p=BUN_ART[k];
+  return `<img src="${BUN_SRC[k]}" alt=""${cls?` class="${cls}"`:''}${data?` data-k="${data}"`:''} style="left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%${origin?`;transform-origin:${origin}`:''}">`}
+function bunHTML(who){
+  return `<div class="bun" data-who="${who}" role="img" aria-label="Star Bunny"><div class="bn-g bn-jump"><div class="bn-g bn-breath">
+  ${bunImg('cape','bn-cape')}${bunImg('feet_pair')}${bunImg('torso_star')}
+  <div class="bn-g bn-head">
+    <div class="bn-g bn-earLp" style="transform-origin:35.6% 35.7%">${bunImg('ear_left','bn-earL','','50% 95%')}</div>
+    <div class="bn-g bn-earRp" style="transform-origin:56.3% 35.7%">${bunImg('ear_right_floppy','bn-earR','','12% 92%')}</div>
+    ${bunImg('head_blank')}
+    <div class="bn-g bn-eyes" style="transform-origin:49.8% 47.96%">${['open','half_closed','happy_closed','surprised'].map(k=>bunImg('eyes_'+k,'',k)).join('')}</div>
+    <div class="bn-g bn-mouth">${['rest','MBP','A','E','O','FV'].map(k=>bunImg('mouth_'+k,'',k)).join('')}</div>
+  </div>
+  ${bunImg('arm_left','bn-armL','','25% 95%')}${bunImg('arm_right','bn-armR','','75% 95%')}
+  </div></div></div>`}
+
+/* moving the bunny (every copy with that name on the page, so a re-render mid-talk is fine) */
+const bunAll=who=>[...document.querySelectorAll(`.bun[data-who="${who}"]`)];
+const bunRM=matchMedia('(prefers-reduced-motion: reduce)');
+function bunMouth(who,m){bunAll(who).forEach(b=>b.querySelectorAll('.bn-mouth img').forEach(e=>e.style.visibility=e.dataset.k===m?'visible':'hidden'))}
+function bunEyes(who,m){bunAll(who).forEach(b=>b.querySelectorAll('.bn-eyes img').forEach(e=>e.style.visibility=e.dataset.k===m?'visible':'hidden'))}
+function bunAnim(who,sel,k,o){if(bunRM.matches)return;bunAll(who).forEach(b=>{const e=b.querySelector(sel);if(e)e.animate(k,o)})}
+function bunWave(who){if(bunRM.matches)return;[['.bn-armL',-1],['.bn-armR',1]].forEach(([s,d])=>bunAnim(who,s,[{transform:'none'},{transform:`rotate(${-22*d}deg)`},{transform:`rotate(${8*d}deg)`},{transform:`rotate(${-22*d}deg)`},{transform:`rotate(${8*d}deg)`},{transform:'none'}],{duration:1300,easing:'ease-in-out'}))}
+function bunHop(who,h=14,n=1){const k=[];for(let i=0;i<n;i++)k.push({transform:'none'},{transform:'translateY(1%) scale(1.03,.97)'},{transform:`translateY(-${h/5.6}%) scale(.98,1.03)`});k.push({transform:'none'});bunAnim(who,'.bn-jump',k,{duration:420*n,easing:'ease-in-out'})}
+function bunNod(who){bunAnim(who,'.bn-head',[{transform:'none'},{transform:'translateY(2.2%) scaleY(.985)'},{transform:'translateY(-.4%)'},{transform:'none'}],{duration:420,easing:'ease-in-out'})}
+function bunHappy(who,ms=1600){bunEyes(who,'happy_closed');setTimeout(()=>bunEyes(who,'open'),ms)}
+(function bunBlink(){document.querySelectorAll('.bun .bn-eyes').forEach(e=>{const o=[...e.children].find(i=>i.style.visibility!=='hidden'&&i.dataset.k==='open')||(!e.querySelector('img[style*="visible"]')&&e.children[0]);if(o&&!bunRM.matches)e.animate([{transform:'scaleY(1)'},{transform:'scaleY(.12)'},{transform:'scaleY(1)'}],{duration:190,easing:'ease-in-out'})});setTimeout(bunBlink,2200+Math.random()*3300)})();
+(function bunTwitch(){if(!bunRM.matches)document.querySelectorAll('.bun .bn-earL').forEach(e=>e.animate([{transform:'none'},{transform:'rotate(-8deg)'},{transform:'rotate(3deg)'},{transform:'none'}],{duration:600}));setTimeout(bunTwitch,5000+Math.random()*5000)})();
+
+/* ---- lip sync from the words ---- */
+function bunShapes(w){w=w.toLowerCase();const o=[];let i=0;
+  while(i<w.length){const two=w.slice(i,i+2),c=w[i];let s=null,st=1;
+    if(/^(oo|ou|ow|oa|ew|ue|wh)$/.test(two)){s='O';st=2}
+    else if(/^(ee|ea|ie|ey)$/.test(two)){s='E';st=2}
+    else if(/^(th|sh|ch)$/.test(two)){s='FV';st=2}
+    else if(c==='a')s='A';else if(c==='e'||c==='i')s=(c==='e'&&i===w.length-1&&w.length>2)?null:'E';
+    else if(c==='o'||c==='u'||c==='w'||c==='r')s='O';else if(c==='y')s=i===w.length-1?'E':null;
+    else if('mbp'.includes(c))s='MBP';else if('fv'.includes(c))s='FV';else if('sztdcjx'.includes(c))s='FV';
+    else if(/[0-9]/.test(c))s=['E','O','A'][+c%3];
+    if(s&&o[o.length-1]!==s)o.push(s);i+=st}
+  if(!o.length)o.push('A');while(o.length>6)o.splice(o.length>>1,1);return o}
+function bunTokens(t){const r=[],re=/[A-Za-z0-9'\-]+/g;let m;while(m=re.exec(t))r.push({s:m.index,e:m.index+m[0].length,w:m[0],i:r.length});return r}
+const bunDur=tok=>Math.max(170,tok.w.length*68)/.9;
+let BUNV=[];const bunLoadV=()=>{try{BUNV=speechSynthesis.getVoices()}catch(_){}};
+if('speechSynthesis'in window){bunLoadV();speechSynthesis.addEventListener?.('voiceschanged',bunLoadV)}
+function bunVoice(){const L=BUNV.filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith('en'));
+  for(const p of ['Samantha','Ava','Allison','Google US English','Aria','Jenny','Zira','Karen','Moira']){const v=L.find(v=>v.name.includes(p));if(v)return v}
+  return L.find(v=>/en-US/i.test(v.lang))||L[0]}
+
+/* one talk at a time. T = {id,who,key,toks,onWord,onEnd,onFail} */
+let BUNT=null,BUN_RUN=0,BUN_AUDIO=null,BUN_CTX=null,BUN_RAF=0,BUN_MT=[];
+function bunClearMouth(){BUN_MT.forEach(clearTimeout);BUN_MT=[]}
+function bunWord(T,tok,d){if(BUNT!==T)return;bunClearMouth();const sh=bunShapes(tok.w),st=Math.max(55,d/sh.length);
+  sh.forEach((s,i)=>BUN_MT.push(setTimeout(()=>bunMouth(T.who,s),i*st)));
+  BUN_MT.push(setTimeout(()=>bunMouth(T.who,'MBP'),sh.length*st),setTimeout(()=>bunMouth(T.who,'rest'),sh.length*st+260));
+  if(Math.random()<.16)bunAnim(T.who,'.bn-head',[{transform:'none'},{transform:'translateY(1%) rotate(1.5deg)'},{transform:'none'}],{duration:500});
+  if(T.onWord)T.onWord(tok.i,T.toks.length)}
+function bunStop(){BUN_RUN++;const T=BUNT;BUNT=null;bunClearMouth();cancelAnimationFrame(BUN_RAF);
+  try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(_){}
+  if(BUN_AUDIO){try{BUN_AUDIO.pause()}catch(_){}BUN_AUDIO=null}
+  if(T){bunMouth(T.who,'rest');bunAll(T.who).forEach(b=>b.classList.remove('talking'))}}
+function bunEnd(T){if(BUNT!==T)return;BUNT=null;bunClearMouth();cancelAnimationFrame(BUN_RAF);bunMouth(T.who,'rest');bunAll(T.who).forEach(b=>b.classList.remove('talking'));bunNod(T.who);if(T.onEnd)T.onEnd()}
+/* silent = move the mouth with no sound (when the phone would not let the voice start) */
+function bunTimed(T,from,untilEnd){let i=from;
+  const step=()=>{if(BUNT!==T)return;if(i>=T.toks.length){if(untilEnd)setTimeout(()=>bunEnd(T),300);else{i=Math.max(0,T.toks.length-4)}return}
+    const tk=T.toks[i++],d=bunDur(tk);bunWord(T,tk,d);const gap=/[.!?,]/.test(T.text.slice(tk.e,tk.e+2))?320:70;BUN_MT.push(setTimeout(step,d+gap))};
+  T.timer=true;step()}
+function bunTalk(who,key,o={}){
+  bunStop();const text=BUN_SAY[key]||'',toks=bunTokens(text);
+  const T={id:++BUN_RUN,who,key,text,toks,...o};BUNT=T;
+  bunAll(who).forEach(b=>b.classList.add('talking'));bunEyes(who,'open');
+  if(BUN_MP3[key])return bunMp3(T,BUN_MP3[key]);
+  if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){bunFail(T);return T}
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';const v=bunVoice();if(v)u.voice=v;u.rate=.9;u.pitch=1.45;
+  let gotB=false,started=false;
+  u.onstart=()=>{if(BUNT!==T)return;started=true;if(toks[0])bunWord(T,toks[0],bunDur(toks[0]));setTimeout(()=>{if(!gotB&&BUNT===T&&!T.timer)bunTimed(T,1,false)},450)};
+  u.onboundary=e=>{if(BUNT!==T||(e.name&&e.name!=='word')||T.timer)return;gotB=true;const t=toks.find(t=>e.charIndex>=t.s&&e.charIndex<t.e)||toks.find(t=>t.s>=e.charIndex);if(t)bunWord(T,t,bunDur(t))};
+  u.onend=()=>{if(BUNT===T)bunEnd(T)};
+  u.onerror=e=>{if(BUNT!==T)return;if(!started)bunFail(T);else bunEnd(T)};
+  try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){bunFail(T);return T}
+  setTimeout(()=>{if(!started&&BUNT===T&&!T.failed){try{speechSynthesis.cancel()}catch(_){}bunFail(T)}},1600);
+  return T}
+function bunFail(T){if(BUNT!==T||T.failed)return;T.failed=true;if(T.onFail&&T.onFail(T)===false)return;bunTimed(T,0,true)}
+/* a recorded voice: the mouth follows how loud the recording is */
+async function bunMp3(T,src){
+  try{BUN_CTX=BUN_CTX||new (window.AudioContext||window.webkitAudioContext)();await BUN_CTX.resume()}catch(_){}
+  const a=new Audio(src);BUN_AUDIO=a;let an=null;
+  try{const s=BUN_CTX.createMediaElementSource(a);an=BUN_CTX.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.5;s.connect(an);an.connect(BUN_CTX.destination)}catch(_){an=null}
+  try{await a.play()}catch(_){if(BUN_AUDIO===a)BUN_AUDIO=null;bunFail(T);return T}
+  const td=new Float32Array(1024),fd=new Uint8Array(512);let peak=.05,quiet=0,last='rest',lastT=0;
+  const loop=t=>{if(BUNT!==T||BUN_AUDIO!==a)return;
+    if(an){an.getFloatTimeDomainData(td);an.getByteFrequencyData(fd);let s=0;for(const x of td)s+=x*x;const rms=Math.sqrt(s/td.length);peak=Math.max(peak*.996,rms,.02);const lv=rms/peak;
+      let w=0,ws=0;for(let i=2;i<fd.length;i++){w+=fd[i];ws+=fd[i]*i}const hz=w?ws/w*BUN_CTX.sampleRate/1024:0;
+      let sh;if(lv<.14){quiet++;sh=quiet>10?'rest':'MBP'}else{quiet=0;sh=lv>.72?(hz>2200?'E':'A'):lv>.42?(hz<1300?'O':'A'):(hz>2600?'FV':'O')}
+      if(sh!==last&&t-lastT>75){bunMouth(T.who,sh);last=sh;lastT=t}}
+    else bunMouth(T.who,Math.floor(t/120)%2?'A':'O');
+    if(T.onWord&&a.duration)T.onWord(Math.min(T.toks.length-1,Math.floor(a.currentTime/a.duration*T.toks.length)),T.toks.length);
+    BUN_RAF=requestAnimationFrame(loop)};
+  BUN_RAF=requestAnimationFrame(loop);
+  a.onended=()=>{if(BUN_AUDIO===a){BUN_AUDIO=null;bunEnd(T)}};
+  return T}
+
+/* ---- the big talking screen (Welcome, Story Map) ---- */
+let TS=null; // {steps:[{key,label,emo,color}],i,btn,done,who}
+function tsOpen(cfg){tsClose(true);TS={i:0,...cfg};
+  const el=document.createElement('div');el.className='tsx';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',cfg.name||'Star Bunny');
+  document.body.appendChild(el);document.body.style.overflow='hidden';tsDraw();setTimeout(()=>tsSay(true),cfg.wait||350)}
+function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;const st=TS.steps[TS.i],n=TS.steps.length;
+  el.style.setProperty('--c',st.color||'#ff9330');
+  el.innerHTML=`<div class="tstop"><button class="tsxbtn" data-act="tsclose" aria-label="Close">${I('x')}</button><div class="tsbar" aria-hidden="true"><span style="width:${n>1?((TS.i+1)/n*100):0}%"></span></div>${n>1?`<span class="tscount">${TS.i+1}/${n}</span>`:''}</div>
+  <div class="tsstage${st.label?' withq':''}" data-act="tssay"><i class="tw" style="left:8%;top:10%"></i><i class="tw" style="left:86%;top:16%;animation-delay:.8s"></i><i class="tw" style="left:80%;top:60%;animation-delay:1.5s"></i><i class="tw" style="left:10%;top:56%;animation-delay:2.1s"></i><i class="tw" style="left:48%;top:4%;animation-delay:1.1s"></i>
+    <div class="tsbun">${bunHTML('ts')}</div>
+    <button class="tstap" data-act="tssay" aria-label="Hear Star Bunny" hidden>${BUN_SPK}</button>
+  </div>
+  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
+  <p class="tscap" aria-live="polite"></p>
+  <div class="tsfoot"><button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button><button class="tsgo" data-act="tsnext">${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button></div>`;
+  bunMouth('ts','rest');bunEyes('ts','open')}
+function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)return;const T=BUNT,tx=T.text;
+  /* show only the sentence being said, the word being said lit up */
+  const tk=T.toks[i];if(!tk)return;let a=tx.lastIndexOf('. ',tk.s-1),b=Math.max(tx.lastIndexOf('! ',tk.s-1),tx.lastIndexOf('? ',tk.s-1));a=Math.max(a,b);a=a<0?0:a+2;
+  let e=tx.slice(tk.s).search(/[.!?](\s|$)/);e=e<0?tx.length:tk.s+e+1;
+  if(el.dataset.s!=String(a)){el.dataset.s=a;let h='',p=a;T.toks.filter(t=>t.s>=a&&t.e<=e).forEach(t=>{h+=esc(tx.slice(p,t.s))+`<span data-i="${t.i}">${esc(tx.slice(t.s,t.e))}</span>`;p=t.e});el.innerHTML=h+esc(tx.slice(p,e))}
+  el.querySelectorAll('span').forEach(s=>s.classList.toggle('on',+s.dataset.i===i))}
+function tsSay(auto){if(!TS)return;const el=document.querySelector('.tsx');if(!el)return;const st=TS.steps[TS.i],n=TS.steps.length,base=TS.i/n,bar=el.querySelector('.tsbar span');
+  el.querySelector('.tstap').hidden=true;el.classList.remove('needtap');
+  if(TS.i===0&&!st.label)bunWave('ts');
+  bunTalk('ts',st.key,{onWord:(i,m)=>{if(st.tries&&BUNT){const k=BUNT.toks.filter(t=>t.w==='Try'&&t.i<=i).length;document.querySelectorAll('.tstries span').forEach((c,j)=>c.classList.toggle('on',j<k))}if(bar&&n==1)bar.style.width=Math.round((i+1)/m*100)+'%';tsCaption(i);if(/^(uh|oh)$/i.test(BUNT&&BUNT.toks[i]?BUNT.toks[i].w:''))bunEyes('ts','surprised');else if(i>0&&BUNT&&/^(uh|oh)$/i.test(BUNT.toks[i-1].w))setTimeout(()=>bunEyes('ts','open'),400)},
+    onEnd:()=>{if(st.tries)document.querySelectorAll('.tstries span').forEach(c=>c.classList.add('on'));if(bar&&n==1)bar.style.width='100%';const c=document.querySelector('.tscap');if(c)c.querySelectorAll('span').forEach(s=>s.classList.remove('on'));bunHappy('ts');bunHop('ts',14,1);if(TS&&TS.i===0&&!st.label)bunWave('ts')},
+    onFail:()=>{if(!auto)return;/* the phone wants a tap before the voice can play */
+      const t=document.querySelector('.tsx .tstap');if(t){t.hidden=false;document.querySelector('.tsx').classList.add('needtap')}bunStop();return false}})}
+function tsClose(quiet){bunStop();document.querySelector('.tsx')?.remove();document.body.style.overflow='';const T=TS;TS=null;if(!quiet&&T&&T.close)T.close()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!TS)return;const act=a.dataset.act;
+  if(act=='tssay'){if(a.classList.contains('tsstage')&&BUNT)return;tsSay(false)}
+  if(act=='tsclose')tsClose(false);
+  if(act=='tsnext'){if(TS.i<TS.steps.length-1){TS.i++;tsDraw();if(TS.step)TS.step(TS.i);tsSay(false)}else{const T=TS;bunStop();tsClose(true);if(T.done)T.done()}}});
+
+/* Welcome screen: every time the app opens (not when an Adventure link opens a step) */
+function welcomeOpen(){tsOpen({name:'Welcome',steps:[{key:'welcome',btn:"Let's start!",color:'#ff9330'}],wait:600,
+  done:()=>{if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true)},close:()=>{if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true)}})}
+/* Story Map: one question at a time */
+function storyMapOpen(){tsOpen({name:'Story Map',steps:BUN_MAP.map(([key,label,emo,words,btn],i)=>({key,label,emo,words,btn,tries:key=='tries',color:BUN_MAPCOL[i]})),
+  done:()=>{lesTick('l1map');if(lesHere())render(false);celebrate(2000)}})}
+
+/* Lessons page: the 4 things in every lesson, then the lesson buttons */
+let LES_TALK=false,LES_SEG=0;
+const lesIntroDone=()=>!!LS().intro;
+function lesSteps(){return `<ol class="lessteps" aria-label="In every lesson">${BUN_STEPS.map((s,i)=>`<li class="${!LES_TALK&&lesIntroDone()||LES_SEG>i?'on':''}" style="--sc:${s[3]}"><span class="lesstepn">${i+1}</span><span class="lessteps-e" aria-hidden="true">${s[0]}</span><span>${esc(s[1])}</span></li>`).join('')}</ol>`}
+function lesSeg(n){LES_SEG=n;document.querySelectorAll('.lessteps li').forEach((l,i)=>{const on=i<n;if(on&&!l.classList.contains('on')&&!bunRM.matches)l.animate([{transform:'scale(.7)'},{transform:'scale(1.12)'},{transform:'none'}],{duration:450,easing:'ease-out'});l.classList.toggle('on',on)})}
+function lesIntro(){if(S.screen!=='lessons')return;LES_TALK=true;LES_SEG=0;render(false);
+  const T0=bunTokens(BUN_SAY.lessons),at=BUN_STEPS.map(s=>{const k=T0.findIndex(t=>t.w.toLowerCase()===s[2]);return k<0?T0.length:k});
+  bunTalk('les','lessons',{onWord:i=>{let n=0;at.forEach(k=>{if(i>=k)n++});if(n!==LES_SEG)lesSeg(n)},
+    onEnd:()=>{LES_TALK=false;LES_SEG=4;const L=LS();if(!L.intro){L.intro=Date.now();put('lessons',L)}if(S.screen==='lessons'){render(false);bunHappy('les');bunHop('les',12,1)}}})}
+function lesIntroMaybe(now){if(S.screen!=='lessons'||LES_TALK||TS||lesIntroDone())return;if(now)lesIntro();else setTimeout(()=>{if(S.screen==='lessons'&&!LES_TALK&&!TS&&!lesIntroDone())lesIntro()},400)}
+function lesIntroSkip(){bunStop();LES_TALK=false;LES_SEG=4;const L=LS();if(!L.intro){L.intro=Date.now();put('lessons',L)}render(false)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
+  if(act=='lesintro'){if(LES_TALK&&BUNT){return}if(lesIntroDone()){LES_SEG=0;lesSeg(0);LES_TALK=false;bunTalk('les','lessons',{onWord:i=>{const T0=BUNT?BUNT.toks:[];let n=0;BUN_STEPS.forEach(s=>{const k=T0.findIndex(t=>t.w.toLowerCase()===s[2]);if(k>=0&&i>=k)n++});lesSeg(n)},onEnd:()=>{lesSeg(4);bunHappy('les')}})}else lesIntro()}
+  if(act=='lesskip')lesIntroSkip()});
+/* leaving the Lessons page stops the bunny */
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-act="lesopen"]');if(g&&BUNT&&BUNT.who==='les'){bunStop();if(LES_TALK){LES_TALK=false}}},true);

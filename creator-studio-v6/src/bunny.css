@@ -1,0 +1,82 @@
+/* v6: Star Bunny who talks (layered art) */
+.bun{position:relative;width:100%;aspect-ratio:480/560}
+.bn-g{position:absolute;inset:0;pointer-events:none}
+.bun img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.bn-eyes img,.bn-mouth img{visibility:hidden}.bn-eyes img[data-k=open],.bn-mouth img[data-k=rest]{visibility:visible}
+.bn-breath{transform-origin:50% 92%;animation:bnbreath 3.2s ease-in-out infinite}
+@keyframes bnbreath{50%{transform:scale(1.012,1.022)}}
+.bn-cape{transform-origin:50% 0;animation:bnflap 2.6s ease-in-out infinite}
+@keyframes bnflap{25%{transform:skewX(1.6deg) scaleX(1.01)}75%{transform:skewX(-1.6deg) scaleX(.995)}}
+.bun.talking .bn-cape{animation-duration:1.4s}
+.bn-head{transform-origin:50% 69%}
+@media (prefers-reduced-motion:reduce){.bn-breath,.bn-cape{animation:none}}
+
+/* the big talking screen (Welcome, Story Map): pale yellow, bunny big, one button */
+.tsx,.tsx *{box-sizing:border-box}
+.tsx{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;color:#202f5a;
+  background:radial-gradient(ellipse 60% 38% at 50% 48%,#fffbe6 0,rgba(255,251,230,0) 100%),#fff2ac;font-family:"Baloo 2",sans-serif}
+.tstop{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 4px;max-width:560px;width:100%;margin:0 auto}
+.tsxbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(32,47,90,.08);color:#202f5a;display:grid;place-items:center;flex:none;cursor:pointer}
+.tsxbtn .ico,.tsxbtn svg{width:24px;height:24px}
+.tsbar{flex:1;height:16px;border-radius:999px;background:rgba(32,47,90,.12);overflow:hidden}
+.tsbar span{display:block;height:100%;border-radius:999px;background:linear-gradient(#5fb8ff,#2f9df4);transition:width .35s;box-shadow:inset 0 4px 0 rgba(255,255,255,.35)}
+.tscount{font:800 18px/1 "Baloo 2",sans-serif;color:#202f5a;flex:none;font-variant-numeric:tabular-nums}
+.tsstage{position:relative;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;max-width:560px;width:100%;margin:0 auto;overflow:hidden;cursor:pointer}
+.tsstage::before{content:"";position:absolute;left:10%;right:10%;bottom:1%;height:16%;border-radius:50%;background:radial-gradient(closest-side,#ffe08a,rgba(255,224,138,0));opacity:.9}
+.tsbun{position:relative;height:100%;max-height:calc(96vw*560/480);aspect-ratio:480/560;max-width:96%}
+.tsbun .bun{height:100%;width:auto}
+.tsstage.withq .tsbun{height:100%}
+.tsx .tw{position:absolute;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.95;animation:tstw 2.6s ease-in-out infinite}
+.tsx .tw:nth-of-type(2n){background:#ffc531}
+@keyframes tstw{50%{transform:scale(.45);opacity:.35}}
+.tstap{position:absolute;right:5%;top:6%;width:92px;height:92px;z-index:2;border-radius:50%;border:6px solid #fff;background:#2f9df4;color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 #1d6fc0,0 0 0 0 rgba(47,157,244,.5);animation:tspulse 1.4s ease-in-out infinite;cursor:pointer}
+.tstap svg{width:46px;height:46px}
+@keyframes tspulse{50%{box-shadow:0 6px 0 #1d6fc0,0 0 0 18px rgba(47,157,244,0)}}
+.tsq{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px auto 0;max-width:528px;width:calc(100% - 32px);background:#fff;border:5px solid var(--c);border-radius:22px;padding:8px 14px 6px;font:800 30px/1.1 "Baloo 2",sans-serif;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.tsemo{font-size:32px}
+.tswords{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:528px;width:calc(100% - 24px);margin:8px auto 0}
+.tswords span{background:rgba(255,255,255,.75);border:2px solid var(--c);border-radius:999px;padding:3px 12px 1px;font:700 18px/1.25 "Baloo 2",sans-serif;color:#202f5a}
+.tstries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:528px;width:calc(100% - 32px);margin:8px auto 0}
+.tstries span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;border-radius:16px;background:rgba(255,255,255,.5);border:3px solid transparent;opacity:.45;transition:opacity .3s,transform .3s}
+.tstries b{font:800 20px/1 "Baloo 2",sans-serif}.tstries i{font-style:normal;font-size:26px;line-height:1}
+.tstries span.on{opacity:1;background:#fff;border-color:#f7826e;transform:scale(1.04)}
+.tstries span.yes.on{border-color:#3cb371}
+.tscap{min-height:2.5em;margin:8px auto 6px;max-width:528px;width:calc(100% - 32px);text-align:center;font:700 19px/1.25 "Baloo 2",sans-serif;color:#202f5a}
+.tscap span{border-radius:8px;padding:0 2px}
+.tscap span.on{background:#ffc531}
+.tsfoot{display:flex;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:#202f5a;border-radius:24px 24px 0 0}
+.tsfoot>*{max-width:528px}
+.tsrep{width:64px;height:64px;flex:none;border-radius:18px;border:0;background:#2f9df4;color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #1d6fc0;cursor:pointer}
+.tsrep svg{width:32px;height:32px}
+.tsgo{flex:1;height:64px;border-radius:18px;border:0;background:#ff9330;color:#fff;font:800 28px/1 "Baloo 2",sans-serif;box-shadow:0 5px 0 #d96f12;cursor:pointer;padding-top:4px}
+.tsrep:active,.tsgo:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tsrep:focus-visible,.tsgo:focus-visible,.tsxbtn:focus-visible,.tstap:focus-visible{outline:4px solid #ffc531;outline-offset:3px}
+@media (min-width:600px){.tsfoot{justify-content:center}.tsgo{max-width:440px}}
+@media (max-height:700px){.tsq{font-size:24px}.tswords span{font-size:16px}.tscap{font-size:17px}.tsgo,.tsrep{height:56px}.tsrep{width:56px}}
+@media (prefers-reduced-motion:reduce){.tsx .tw,.tstap{animation:none}}
+
+/* Lessons page: the bunny stands on the yellow (no frame), the 4 things in every lesson */
+.leshero{display:flex;align-items:center;gap:6px}
+.leshero .bun{width:132px;flex:none;filter:drop-shadow(0 4px 4px rgba(120,70,0,.18))}
+.leshero .lesbubble p{color:#202f5a}
+.lesrep{width:50px;height:50px;border-radius:50%;border:0;flex:none;background:#2f9df4;color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #1d6fc0;cursor:pointer;align-self:center}
+.lesrep svg{width:26px;height:26px}
+.lesrep:active{transform:translateY(2px);box-shadow:0 2px 0 #1d6fc0}
+.lessteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lessteps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px 8px;border-radius:16px;background:rgba(255,255,255,.55);color:rgba(32,47,90,.45);font:800 14px/1.05 "Baloo 2",sans-serif;text-align:center;transition:background .3s,color .3s}
+.lessteps li .lessteps-e{font-size:28px;line-height:1;filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}
+.lessteps li.on{background:var(--sc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.lessteps li.on .lessteps-e{filter:none;opacity:1}
+.lesstepn{position:absolute;left:5px;top:4px;font-size:12px;opacity:.8}
+.lesskip{align-self:center;border:0;background:rgba(32,47,90,.08);color:#202f5a;font:800 18px "Baloo 2",sans-serif;border-radius:999px;padding:8px 18px 6px;display:flex;align-items:center;gap:4px;cursor:pointer}
+.lesskip .ico{width:18px;height:18px}
+.lesgrid.lesin{animation:lesin .5s ease-out both}
+@keyframes lesin{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.lesgrid.lesin{animation:none}}
+/* lesson page: bunny straight on the pale yellow, no frame (Joy, Dec 16) */
+.lesbox .lescard{background:none;border:0;box-shadow:none;padding:0 4px 0 0;border-radius:0}
+.lesbox .lescard::after{content:none}
+.lesbox .lescard .lesbun{filter:drop-shadow(0 4px 4px rgba(120,70,0,.18))}
+.lesbox .lescard .lesbubble p{color:#202f5a}
+/* Audio Book / Animation cards: keep width:100% cards inside the phone screen */
+.paper{box-sizing:border-box}
