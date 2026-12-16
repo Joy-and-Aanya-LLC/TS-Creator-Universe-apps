@@ -1179,7 +1179,7 @@ document.addEventListener('submit',e=>{if(e.target.id!='setup')return;e.preventD
   saveMeta();saveBookEntry();put('@cur',BID);if(LES_BACK){LES_BACK=false;LES_N=0;S.screen='lesson'}else S.screen='map';render(false)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&SC)closeScanner();else if(e.key=='Escape'&&KD)closeKdp()});
 
-let confirmDel=false,CLEANED={};rebuild();render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
+let confirmDel=false,CLEANED={};rebuild();if(S.screen!=='lessons')render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
 function bookData(all,id){const out={};for(const k in all){if(k[0]=='@')continue;const i=k.indexOf('|');if(id){if(i>0&&k.slice(0,i)==id)out[k.slice(i+1)]=all[k]}else if(i<0)out[k]=all[k]}return out}
 function listBooks(all){let L=all['@books'];if(!Array.isArray(L)){L=[];const m=all.meta;if(m&&m.name)L.push({id:'',name:m.name,title:m.title||''})}return L}
 function applyBook(all){S={screen:'lessons',name:'',title:'',pages:{},bp:0,extra:0};CLEANED={};
@@ -2097,6 +2097,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
     if(act=='lesrec'){const k=mine.find(x=>!recOf(x))||mine[0];openRec();if(RS){RS.i=Math.max(0,R.indexOf(k));drawRec()}}
     else openMove(Math.max(0,R.indexOf(mine.find(x=>!mvOf(x).length)||mine[0])))}
 });
+/* v6: the app opens on Lessons, so the first paint waits until the lesson code above is defined */
+if(S.screen==='lessons')render();
 
 })();
 </script>

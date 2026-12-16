@@ -26,7 +26,7 @@ rep('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.m
     '<script src="jspdf.umd.min.js" integrity="'+JSPDF_SRI+'"></script>')
 # 4. ask the browser to keep this app's saved books (helps Safari not clear them)
 rep("let confirmDel=false,CLEANED={};rebuild();render();",
-    "let confirmDel=false,CLEANED={};rebuild();render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}")
+    "let confirmDel=false,CLEANED={};rebuild();if(S.screen!=='lessons')render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}")
 # 5. the app and a new book open on Lessons (no cover screen in v6)
 rep("let S={screen:'home',","let S={screen:'lessons',")
 rep("put('@cur',BID);S={screen:'home',","put('@cur',BID);S={screen:'lessons',")

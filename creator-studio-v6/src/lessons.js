@@ -155,3 +155,5 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
     if(act=='lesrec'){const k=mine.find(x=>!recOf(x))||mine[0];openRec();if(RS){RS.i=Math.max(0,R.indexOf(k));drawRec()}}
     else openMove(Math.max(0,R.indexOf(mine.find(x=>!mvOf(x).length)||mine[0])))}
 });
+/* v6: the app opens on Lessons, so the first paint waits until the lesson code above is defined */
+if(S.screen==='lessons')render();
