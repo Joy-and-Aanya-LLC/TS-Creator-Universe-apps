@@ -686,7 +686,7 @@ async function pgList() {
 function startApp(email) {
   $('#loginView').classList.add('hidden'); $('#appView').classList.remove('hidden');
   $('#who').classList.remove('hidden'); $('#whoEmail').textContent = email;
-  try { localStorage.setItem('ts-admin-device', '1'); } catch (e) { }
+  if (!DEMO) try { localStorage.setItem('ts-admin-device', '1'); } catch (e) { }   // sample mode does not stop this device being counted
   const want = location.hash.slice(1);
   showTab(['overview', 'traffic', 'members', 'banners', 'pages'].includes(want) ? want : 'overview');
 }
