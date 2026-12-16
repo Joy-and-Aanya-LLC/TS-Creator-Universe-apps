@@ -334,7 +334,8 @@ let stored=true;
 
 /* ---------- helpers ---------- */
 const count=()=>CH.filter(k=>S.pages[k]).length;
-const nextKey=()=>CH.find(k=>!S.pages[k]);
+const ONE_KEY=()=>STORY[0]; // one-page app: every scan is this one page
+const nextKey=()=>ONE_KEY();
 const app=document.getElementById('app'),tab=document.getElementById('tabbar'),layer=document.getElementById('layer');
 const planet=(img,s,ring=true)=>`<div class="planet" style="--s:${s}px"><div class="pl-img" style="background-image:url('${img}')"></div>${ring?'<span class="ring"></span>':''}</div>`;
 const prog=()=>`<div class="prog" role="img" style="grid-template-columns:repeat(${CH.length},minmax(0,1fr))" aria-label="${count()} of ${CH.length} pages scanned">${CH.map((_,i)=>`<i class="${i<count()?'on':''}"></i>`).join('')}</div>`;
@@ -1071,7 +1072,7 @@ document.addEventListener('click',e=>{
   if(act=='pdfsee'){closeScanner();go('map')}
   if(act=='rot')rotate();
   if(act=='resetcorners'){SC.corners=findPage(SC.src);drawScanner()}
-  if(act=='confirmcrop'){SC.step='busy';SC.msg='Saving your page...';drawScanner();setTimeout(()=>{try{warp();SC.mode='scan';const k=SC.k,url=SC.outScan;S.pages[k]=url;CLEANED[k]=2;put('cleaned',CLEANED);put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=1;SC.loop=null;SC.move=null;SC.drawing=false;SC.noAuto=0;SC.finding=0;SC.savedK=k;drawScanner();render(false);guideMove();const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
+  if(act=='confirmcrop'){SC.step='busy';SC.msg='Saving your page...';drawScanner();setTimeout(()=>{try{warp();SC.mode='scan';const k=SC.k,url=SC.outScan;S.pages[k]=url;CLEANED[k]=2;put('cleaned',CLEANED);put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});mvSave(k,[]);if(S.rec)delete S.rec[k];put('rec:'+k,null);SC.step='guide';SC.stage=1;SC.loop=null;SC.move=null;SC.drawing=false;SC.noAuto=0;SC.finding=0;SC.savedK=k;drawScanner();render(false);guideMove();const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
   if(act=='auto'){SC.corners=findPage(SC.src);drawScanner()}
   if(act=='whole'){const s=SC.src;SC.corners=[[0,0],[s.width,0],[s.width,s.height],[0,s.height]];drawScanner()}
   if(act=='docrop'){SC.step='busy';SC.msg='Flattening your page...';drawScanner();setTimeout(()=>{try{warp();SC.step='result'}catch(err){SC.step='crop';toast("Couldn't flatten that page. Adjust the corners and try again.")}drawScanner()},30)}
@@ -1090,7 +1091,7 @@ document.addEventListener('click',e=>{
   if(act=='regdone'){const P2=SC.prof||{};if(!(P2.first&&P2.year&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(P2.email||'')&&P2.agree))return;S.name=P2.first;S.birth={y:+P2.year};S.pemail=P2.email;S.pphone=P2.phone||'';S.psms=!!(P2.phone&&P2.sms);S.kidPhoto=P2.photo||'';S.consent=0;S.pending=Date.now();saveMeta();put('profile',{first:P2.first,year:+P2.year,email:P2.email,phone:P2.phone||'',sms:!!(P2.phone&&P2.sms),photo:P2.photo||'',confirmed:false,pending:S.pending});SC.stage=5;drawScanner()}
   if(act=='recnow'){openRec()}
   if(act=='recskip'){closeScanner();render(false)}
-  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});SC.step='guide';SC.stage=1;SC.loop=null;SC.move=null;SC.drawing=false;SC.noAuto=0;SC.finding=0;SC.savedK=k;drawScanner();render(false);guideMove();
+  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});mvSave(k,[]);if(S.rec)delete S.rec[k];put('rec:'+k,null);SC.step='guide';SC.stage=1;SC.loop=null;SC.move=null;SC.drawing=false;SC.noAuto=0;SC.finding=0;SC.savedK=k;drawScanner();render(false);guideMove();
     const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}
   if(act=='delpage'){const k=SC.k;delete S.pages[k];put('page:'+k,null);closeScanner();render(false);toast('Scan removed')}
   if(act=='flip'){S.bp=Math.max(0,Math.min(bookSpreads().length-1,(S.bp||0)+ +a.dataset.d));render(false)}
@@ -1164,7 +1165,7 @@ function saveBookEntry(){const e={id:BID,name:S.name,last:S.last||'',title:S.tit
 /* The child reads each page aloud. The phone then plays the pages with gentle zooms and
    page turns, mixes in the child's voice, and records it all into a video (the animation
    book) and an audio file (the audiobook). Everything happens on the phone: no AI, no server. */
-const recPages=()=>readBook().filter(k=>S.pages[k]);
+const recPages=()=>S.pages[ONE_KEY()]?[ONE_KEY()]:[];
 const recOf=k=>(S.rec||{})[k];
 const recCount=()=>recPages().filter(k=>recOf(k)).length;
 function pickMime(list){if(!window.MediaRecorder)return '';for(const m of list){try{if(MediaRecorder.isTypeSupported(m))return m}catch(_){}}return ''}
