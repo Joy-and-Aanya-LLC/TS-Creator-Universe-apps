@@ -7,17 +7,67 @@
    (audio/01-welcome.mp3 ... audio/27-lesson8-done.mp3, same numbers as the recording script).
    The app finds them by itself; the mouth then follows the recording. */
 const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
-  ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now']];
+  ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now'],
+  ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],
+  ['les3de','36-lesson3-dedication'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
+  ...Array.from({length:15},(_,i)=>['pg'+(i+4),(42+i)+'-page-'+String(i+4).padStart(2,'0')]),...Array.from({length:15},(_,i)=>['pg'+(i+4)+'b',(57+i)+'-page-'+String(i+4).padStart(2,'0')+'-draw-write'])];
 const BUN_MP3={};
 BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))BUN_MP3[k]=u}).catch(()=>{})}catch(_){}});
 const BUN_SAY={
   lesson1:"Let's play! Let's make Lesson 1. We will create a story map.",
   l1end:"Congratulations! You finished Lesson 1. You finished your Story Map. Let's save your story!",
-  ok1:'Lesson 1 done!',les2:'Pages 1, 2, 3!',ok2:'Lesson 2 done!',les3:'Dedication + pages 4, 5, 6!',ok3:'Lesson 3 done!',
-  les4:'Title page + pages 7, 8, 9!',ok4:'Lesson 4 done!',les5:'Front cover + pages 10, 11, 12!',ok5:'Lesson 5 done!',
-  les6:'About the Author + pages 13, 14, 15!',ok6:'Lesson 6 done!',les7:'Back cover + pages 16, 17, 18!',ok7:'Lesson 7 done!',
+  ok1:'Lesson 1 done!',ok2:"Congratulations! You finished Lesson 2. Let's save your work, or go on to Lesson 3!",ok3:"Congratulations! You finished Lesson 3. Let's save your work, or go on to Lesson 4!",ok4:"Congratulations! You finished Lesson 4. Let's save your work, or go on to Lesson 5!",ok5:"Congratulations! You finished Lesson 5. Let's save your work, or go on to Lesson 6!",ok6:"Congratulations! You finished Lesson 6. Let's save your work, or go on to Lesson 7!",ok7:"Congratulations! You finished Lesson 7. Let's save your work, or go on to Lesson 8!",
+  /* Lessons 2-8 (Joy, Dec 16 2:31 PM): a warm hello first, then Star Bunny teaches each page with examples */
+  les2:"Hi, my dear young authors! Welcome to Lesson 2. Today we will create pages 1, 2 and 3 of your book. Take out your Story Map and look at WHO. Let's begin!",
+  les3:"Hi, my dear young authors! Welcome to Lesson 3. Today we will create your dedication page, and pages 4, 5 and 6 of your book. Let's begin!",
+  les4:"Hi, my dear young authors! Welcome to Lesson 4. Today we will create your full title page, and pages 7, 8 and 9 of your book. Let's begin!",
+  les5:"Hi, my dear young authors! Welcome to Lesson 5. Today we will create your front cover, and pages 10, 11 and 12 of your book. Let's begin!",
+  les6:"Hi, my dear young authors! Welcome to Lesson 6. Today we will create your About the Author page, and pages 13, 14 and 15 of your book. Let's begin!",
+  les7:"Hi, my dear young authors! Welcome to Lesson 7. Today we will create your back cover, and pages 16, 17 and 18 of your book. Let's begin!",
+  les2how:"On page 1, you write down the first sentence of your story. Then on page 2, you draw a picture for it. Or, you can draw and write on the same page. You have two options!",
+  les2opt1:"Option 1: write on one page, and draw on the next page. Writing on the left, drawing on the right. Your story needs only 9 sentences. Look at these examples.",
+  les2opt2:"Option 2: draw and write on the same page. Your story has 18 pages, one sentence on each page. Look at these examples.",
+  les2pick:"Which one do you like, Option 1 or Option 2? Tell me your decision!",
+  les2go1:"Great choice! Write on one page, and draw on the next page. It's your turn to create! Make pages 1, 2 and 3. Tap I finished when you are done.",
+  les2go2:"Great choice! Draw and write on the same page. It's your turn to create! Make pages 1, 2 and 3. Tap I finished when you are done.",
+  les3de:"First, your dedication page. Who do you love? Who do you want to give your book to? Write: This book is dedicated to my mom. You can draw a little picture too!",
+  les4ti:"First, your full title page. Write your book title and your full name, and draw a picture. No page number on this page!",
+  les5fc:"First, your front cover. Write your book title and your full name. Draw a big picture, and color the whole background. No page number!",
+  les6au:"First, your About the Author page. Draw yourself! Write your full name, how old you are, and what you love. No page number!",
+  les7bc:"First, your back cover. Write three sentences about your story, and three sentences about you. Leave the bottom corner empty for the barcode, and color the whole background!",
+  les8talk:"Then practice your author talk. Say your name and how old you are. Say the name of your book, what it is about, and your favorite part. Then say: Read my book!",
+  pg4:"Page 4 is a drawing page. Draw a picture for page 3. Make it big, and use lots of colors!",
+  pg5:"Page 5 is a writing page. Look at your Story Map: WHEN and WHERE. Write when and where your story happens. Like this: It is 3:40 in the afternoon. The bunnies are in classroom 101.",
+  pg6:"Page 6 is a drawing page. Draw a picture for page 5. Show us the place! Make it big, and use lots of colors! Now it's your time to create!",
+  pg7:"Page 7 is a writing page. Look at your Story Map: What are your characters doing? Write it down.",
+  pg8:"Page 8 is a drawing page. Draw a picture for page 7. Make it big, and use lots of colors!",
+  pg9:"Page 9 is a writing page. Write more about what your characters are doing. Now it's your time to create!",
+  pg10:"Page 10 is a drawing page. Draw a picture for page 9. Make it big, and use lots of colors!",
+  pg11:"Page 11 is a writing page. Look at your Story Map: the PROBLEM. Uh oh! What goes wrong? Write it down.",
+  pg12:"Page 12 is a drawing page. Draw a picture for page 11. Show us the problem! Make it big, and use lots of colors! Now it's your time to create!",
+  pg13:"Page 13 is a writing page. Look at your Story Map: Try 1, Try 2, and Try 3. How do your characters try to fix the problem? Write it down.",
+  pg14:"Page 14 is a drawing page. Draw a picture for page 13. Make it big, and use lots of colors!",
+  pg15:"Page 15 is a writing page. Write more about the tries. Now it's your time to create!",
+  pg16:"Page 16 is a drawing page. Draw a picture for page 15. Make it big, and use lots of colors!",
+  pg17:"Page 17 is a writing page. Look at your Story Map: the Aha moment! What did your characters learn? Write it down.",
+  pg18:"Page 18 is a drawing page. Draw a picture for page 17. This is your last story page! Make it big, and use lots of colors! Now it's your time to create!",
+  pg4b:"Page 4. Draw and write on the same page. Look at your Story Map: WHEN and WHERE. When and where does your story happen? Write one sentence, and draw a picture for it.",
+  pg5b:"Page 5. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
+  pg6b:"Page 6. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
+  pg7b:"Page 7. Draw and write on the same page. Look at your Story Map: What are your characters doing? Write one sentence, and draw a picture for it.",
+  pg8b:"Page 8. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
+  pg9b:"Page 9. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
+  pg10b:"Page 10. Draw and write on the same page. Look at your Story Map: the PROBLEM. Uh oh! What goes wrong? Write one sentence, and draw a picture for it.",
+  pg11b:"Page 11. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
+  pg12b:"Page 12. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
+  pg13b:"Page 13. Draw and write on the same page. Look at your Story Map: Try 1, Try 2, and Try 3. How do your characters try to fix the problem? Write one sentence, and draw a picture for it.",
+  pg14b:"Page 14. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
+  pg15b:"Page 15. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
+  pg16b:"Page 16. Draw and write on the same page. Look at your Story Map: the Aha moment! What did your characters learn? Write one sentence, and draw a picture for it.",
+  pg17b:"Page 17. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
+  pg18b:"Page 18. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. This is your last story page! Now it's your time to create!",
   recnow:"Great job! Now read your pages out loud. I'm listening!",vidnow:"Wonderful reading! Now let's make your video!",
-  les8:'I am a published author!',ok8:'Congratulations, young creator! You turned your imagination into a real book. You are an author. You are a creator!',
+  les8:"Hi, my dear young authors! Welcome to Lesson 8, our last lesson! Your book is almost ready. Today we look at every page, listen to your audio book, and watch your animation. Then we publish your book!",ok8:'Congratulations, young creator! You turned your imagination into a real book. You are an author. You are a creator!',
   welcome:"Hi, young creator! I'm Star Bunny. Welcome to Tiny Star! Together, we will turn your ideas into a real book. Let's start!",
   lessons:"You will make your own 23-page storybook in 8 lessons! In every lesson, you will do 4 things. Draw and write your pages. Scan and send them. Record your voice. And make your animation!",
   who:"Who is in your story? Is it a boy or a girl? A bunny or a fox? How tall are they? What does their face look like? Big eyes? What color is their hair? What color is their skin? In my story, there are three little bunnies: Amy, Eva, and Josie! Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw your character! Now it's your time to write.",
@@ -167,7 +217,7 @@ function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;con
     <div class="tsbun">${bunHTML('ts')}</div>
     <button class="tstap" data-act="tssay" aria-label="Hear Star Bunny" hidden>${BUN_SPK}</button>
   </div>
-  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.mins?`<ol class="tsrules"><li>Create without talking or making any noise.</li><li>If you want to say or ask something, write it down on a note.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
+  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.mins?`<ol class="tsrules"><li>Create without talking or making any noise.</li><li>If you want to say or ask something, write it down on a note.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,'tsex',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
   <div class="tsfoot">${st.quiet?'':`<button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button>`}${st.btns?`<div class="tsbtns">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
   bunMouth('ts','rest');bunEyes('ts','open');tsTick()}
 function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)return;const T=BUNT,tx=T.text;
@@ -222,8 +272,8 @@ function storyMapOpen(){tsOpen({name:'Story Map',wait:0,steps:BUN_MAP.map(([key,
 /* end of Lesson 1: the big bunny says well done; save to my profile (a grown-up signs up) or go on to Lesson 2 */
 function les1End(){LES_N=0;if(S.screen!=='lesson')go('lesson');else render(false);
   tsOpen({name:'Lesson 1 done',wait:0,steps:[{key:'l1end',color:'#ff9330',btns:[
-    ['💾 Save to my profile',()=>{if(!lesNeedSign(0,'save')){lesTick('save0');LES_N=1;go('lesson');toast('Saved to your author profile!');lesSay(true)}}],
-    [`Lesson 2 ${I('right')}`,()=>{LES_N=1;go('lesson');lesSay(true)}]]}],
+    ['💾 Save to my profile',()=>{if(!lesNeedSign(0,'save')){lesTick('save0');toast('Saved to your author profile!');lesStart(1)}}],
+    [`Lesson 2 ${I('right')}`,()=>lesStart(1)]]}],
     close:()=>{render(false)}});
   celebrate(3200,null,true)}
 
