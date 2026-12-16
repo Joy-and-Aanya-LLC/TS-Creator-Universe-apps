@@ -37,13 +37,13 @@ h2{margin:0 0 4px;font-size:22px;font-weight:900;color:var(--navy)}
 h3{margin:0 0 10px;font-size:17px;font-weight:900;color:var(--navy)}
 .sub{margin:0 0 18px;color:var(--muted)}
 .grid{display:grid;gap:16px}
-.cards{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px}
 .stat .n{font-size:32px;font-weight:900;color:var(--navy);line-height:1.1}
 .stat .l{color:var(--muted);font-size:14px}
 .stat .d{display:inline-block;margin-top:6px;padding:1px 10px;border-radius:999px;background:#fff1c9;color:#8a5a00;font-size:13px;font-weight:800}
 .stat.o .n{color:var(--orange-d)}
-.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr))}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .spacer{flex:1}
 .seg{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px}
@@ -68,6 +68,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .preview-box{background:#e9efff;border-radius:16px;padding:14px;min-height:80px}
 .banner-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
 .banner-item .pv{margin-top:10px;pointer-events:none;max-width:560px}
+.pv .tsb-card,#bnPreview .tsb-card{position:relative;right:auto;bottom:auto;animation:none;margin:0}
+.pv .tsb-top,#bnPreview .tsb-top{border-radius:12px}
 .msg{margin-top:10px;font-weight:800}
 .msg.ok{color:var(--green)}.msg.err{color:var(--red)}
 .notice{background:#fff1c9;border:2px solid var(--gold);border-radius:14px;padding:10px 14px;margin:14px 0;font-weight:700;color:#6b4700}
@@ -278,6 +280,7 @@ function flash(el, text, ok = true) { if (DEMO && ok && !text.startsWith('示例
 
 /* ---------------- data: Supabase, or sample data in demo mode ---------------- */
 let sb = null;
+TSLive.addCss();
 let db = DEMO ? demoDb() : null;
 async function liveDb() {
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
@@ -348,7 +351,7 @@ function demoDb() {
 
 /* ---------------- charts ---------------- */
 function barChart(el, series, opts = {}) {
-  const W = 720, H = opts.h || 200, P = { l: 34, r: 8, t: 12, b: 26 };
+  const W = 720, H = opts.h || 200, P = { l: 34, r: 24, t: 12, b: 26 };
   const n = series.length, keys = opts.keys || ['value'], colors = opts.colors || ['#1f4fd1'];
   const max = Math.max(1, ...series.map(s => keys.reduce((a, k) => Math.max(a, s[k] || 0), 0)));
   const step = (W - P.l - P.r) / n, bw = Math.max(2, step * 0.72 / keys.length);
