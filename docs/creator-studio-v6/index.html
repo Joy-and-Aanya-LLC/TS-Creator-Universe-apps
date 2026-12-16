@@ -2128,7 +2128,7 @@ function bunTalk(who,key,o={}){
   bunAll(who).forEach(b=>b.classList.add('talking'));bunEyes(who,'open');
   if(BUN_MP3[key])return bunMp3(T,BUN_MP3[key]);
   if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){bunFail(T);return T}
-  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';const v=bunVoice();if(v)u.voice=v;u.rate=.9;u.pitch=1.3;
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';const v=bunVoice();if(v)u.voice=v;u.rate=.9;u.pitch=1.45;
   let gotB=false,started=false;
   u.onstart=()=>{if(BUNT!==T)return;started=true;if(toks[0])bunWord(T,toks[0],bunDur(toks[0]));setTimeout(()=>{if(!gotB&&BUNT===T&&!T.timer)bunTimed(T,1,false)},450)};
   u.onboundary=e=>{if(BUNT!==T||(e.name&&e.name!=='word')||T.timer)return;gotB=true;const t=toks.find(t=>e.charIndex>=t.s&&e.charIndex<t.e)||toks.find(t=>t.s>=e.charIndex);if(t)bunWord(T,t,bunDur(t))};
