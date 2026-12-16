@@ -108,7 +108,7 @@ def convert(name):
             '<div id="dc-app"></div>\n<template id="dc-template">%s</template>\n'
             '<script id="dc-logic" type="text/x-dc" data-props=\'%s\'>%s</script>\n'
             '<script>window.DC_BLOBS=%s;window.__A=function(id){return "assets/"+(window.DC_BLOBS[id]||id)};</script>\n'
-            '<script src="dc-lite.js"></script>\n</body>\n</html>\n') % (
+            '<script src="dc-lite.js"></script>\n<script src="ts-live.js"></script>\n</body>\n</html>\n') % (
                 title, FAVICON, helmet.strip(), body, props, code, json.dumps(page_ids(t)))
     page = re.sub(r'([A-Za-z][A-Za-z0-9]*)\.dc\.html(#[\w-]+)?', link, page)
     page = re.sub(r'/_blob/([a-f0-9]{32})', blob, page)
