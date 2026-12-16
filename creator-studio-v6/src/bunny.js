@@ -37,7 +37,7 @@ const BUN_MAP=[['who','WHO','🧒',['boy','girl','bunny','fox','tall','tiny','bi
   ['try1','TRY 1','1️⃣',['looked','searched','every corner','not there','oh no!','it did not work']],
   ['try2','TRY 2','2️⃣',['asked','a friend','the teacher','nobody','again','oh no!']],
   ['try3','TRY 3','3️⃣',['found','a secret door','a hole','hopped','lots and lots','hooray!','it worked!']],
-  ['did','I DID IT!','⭐',['I did it!']],
+  ['did','I DID IT!','⭐',null],
   ['aha','AHA MOMENT','🌟',["don't give up",'keep trying','be kind','be brave','help a friend','work together']]];
 /* Tiny Star colours, no purple */
 const BUN_MAPCOL=['#f4b52e','#ff9330','#f477a6','#2f9df4','#f7826e','#ffb31a','#2f9df4','#5fb3ef','#3cb371','#86c784','#ffb31a','#ff9330'];

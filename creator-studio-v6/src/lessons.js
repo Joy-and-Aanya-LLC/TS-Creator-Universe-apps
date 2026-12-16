@@ -165,5 +165,5 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
 if(S.screen==='lessons')render();
 /* v6: Star Bunny's Welcome screen every time the app opens (not when an Adventure link opens a step) */
 {const m=location.search.match(/[?&]lesson=([1-8])\b/);
-  if(LES_PREVIEW&&m){LES_N=+m[1]-1;go('lesson')}
+  if(LES_PREVIEW&&m){LES_N=+m[1]-1;HASH_GO='lesson';go('lesson')}
   else if(!/^#(info|paper|audio|anim)$/.test(location.hash))welcomeOpen()}
