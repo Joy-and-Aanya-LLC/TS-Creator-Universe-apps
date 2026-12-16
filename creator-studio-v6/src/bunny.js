@@ -246,7 +246,7 @@ function tsSay(auto,from){if(!TS)return;from=from||0;const el=document.querySele
 document.addEventListener('pointerdown',e=>{if(!TS||!document.querySelector('.tsx.needtap'))return;if(!e.target.closest('.tsx')||e.target.closest('button'))return;tsSay(false)},true);
 /* the play bar (Joy, Dec 16 4:42 PM): drag it back to hear a part again, or tap back one sentence.
    With the browser voice it jumps to the start of a sentence; with Aanya's recordings it goes to the exact spot. */
-const tsSents=t=>{const r=[0],re=/[.!?:]\s+(?=[A-Z0-9])/g;let m;while(m=re.exec(t))r.push(m.index+m[0].length);return r};
+const tsSents=t=>{const r=[0],re=/(?<!\b\d)[.!?:]\s+(?=[A-Z0-9])/g;let m;while(m=re.exec(t))r.push(m.index+m[0].length);return r};
 function tsPlayHTML(st){const t=BUN_SAY[st.key];if(!t)return '';const k=bunTokens(t),n=k.length||1;
   const ticks=tsSents(t).slice(1).map(c=>{const i=k.findIndex(x=>x.s>=c);return i<0?'':`<i style="left:${(i/n*100).toFixed(1)}%"></i>`}).join('');
   return `<div class="tsplay"><button class="tsback" data-act="tsback" aria-label="Back one sentence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>

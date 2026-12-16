@@ -421,8 +421,9 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 @keyframes tsexin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 .tsx.tsshow .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:42vh}
 .tsx.tsshow .tsex.lesexrow:not(.tsex2) .lesexgrid img{max-height:38vh}
-.tsx.tsshow:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:20vh}
-.tsx.tsshow .tsex2 .lesexwin img{max-height:20vh}
+.tsx.tsshow:has(.tsex2) .tsstage{flex-basis:13vh}
+.tsx.tsshow:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:18vh}
+.tsx.tsshow .tsex2 .lesexwin img{max-height:15vh}
 @media (max-height:700px){.tsx.tsshow .tsstage{flex-basis:16vh}.tsx.tsshow .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:34vh}.tsx.tsshow .tsex.lesexrow:not(.tsex2) .lesexgrid img{max-height:30vh}.tsx.tsshow:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:15vh}.tsx.tsshow .tsex2 .lesexwin img{max-height:15vh}}
 @media (prefers-reduced-motion:reduce){.tsx.tsshow .tsex,.tsx.tsshow .tsrules{animation:none}}
 /* v6: Star Bunny who talks (layered art) */
@@ -2428,7 +2429,7 @@ function tsSay(auto,from){if(!TS)return;from=from||0;const el=document.querySele
 document.addEventListener('pointerdown',e=>{if(!TS||!document.querySelector('.tsx.needtap'))return;if(!e.target.closest('.tsx')||e.target.closest('button'))return;tsSay(false)},true);
 /* the play bar (Joy, Dec 16 4:42 PM): drag it back to hear a part again, or tap back one sentence.
    With the browser voice it jumps to the start of a sentence; with Aanya's recordings it goes to the exact spot. */
-const tsSents=t=>{const r=[0],re=/[.!?:]\s+(?=[A-Z0-9])/g;let m;while(m=re.exec(t))r.push(m.index+m[0].length);return r};
+const tsSents=t=>{const r=[0],re=/(?<!\b\d)[.!?:]\s+(?=[A-Z0-9])/g;let m;while(m=re.exec(t))r.push(m.index+m[0].length);return r};
 function tsPlayHTML(st){const t=BUN_SAY[st.key];if(!t)return '';const k=bunTokens(t),n=k.length||1;
   const ticks=tsSents(t).slice(1).map(c=>{const i=k.findIndex(x=>x.s>=c);return i<0?'':`<i style="left:${(i/n*100).toFixed(1)}%"></i>`}).join('');
   return `<div class="tsplay"><button class="tsback" data-act="tsback" aria-label="Back one sentence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
