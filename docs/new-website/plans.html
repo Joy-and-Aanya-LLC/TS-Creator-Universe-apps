@@ -160,6 +160,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .pub .pub-s b{display:block;font-family:"Grandstander","Nunito",sans-serif;font-size:21px;color:#16236b;margin-bottom:2px}
 .pub .pub-s i{display:block;font-style:normal;font-weight:800;font-size:14px;color:#2f7fd8;margin-bottom:6px}
 .pub .pub-s p{margin:0;font-weight:800;font-size:15px;color:#e0520a;line-height:1.3}
+.pub .pub-s.soon{border-color:#b9c6dd;background:#f4f6fb}
+.pub .pub-s.soon p{color:#7a86a6}
+.pub .pub-tag{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;font-weight:900;font-size:13px}
+.pub .pub-tag.now{background:#2f7fd8;color:#fff}
+.pub .pub-tag.later{background:#dfe5f1;color:#5a6688}
 .pub .pub-own{margin:18px 0 0;font-weight:800;font-size:16px;color:#16236b}
 @media (max-width:760px){.pub .pub-kit,.pub .pub-stores{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -173,10 +178,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div><span>🎬</span>Step-by-step video</div>
   </div>
   <div class="pub-stores">
-    <div class="pub-s"><b>Amazon</b><i>eBook + Paperback</i><p>eBook up to 70% royalty<br>Paperback up to 60% (minus printing)</p></div>
-    <div class="pub-s"><b>IngramSpark</b><i>Paperback + Hardcover</i><p>Orderable by 40,000+ bookstores &amp; libraries</p></div>
-    <div class="pub-s"><b>Apple Books</b><i>eBook</i><p>Up to 70% royalty</p></div>
-    <div class="pub-s"><b>Google Play Books</b><i>eBook</i><p>70% royalty in most countries</p></div>
+    <div class="pub-s"><b>Amazon</b><i>eBook + Paperback</i><p>eBook up to 70% royalty<br>Paperback up to 60% (minus printing)</p><span class="pub-tag now">Available now</span></div>
+    <div class="pub-s soon"><b>IngramSpark</b><i>Paperback + Hardcover</i><p>Orderable by 40,000+ bookstores &amp; libraries</p><span class="pub-tag later">Coming soon</span></div>
+    <div class="pub-s soon"><b>Apple Books</b><i>eBook</i><p>Up to 70% royalty</p><span class="pub-tag later">Coming soon</span></div>
+    <div class="pub-s soon"><b>Google Play Books</b><i>eBook</i><p>70% royalty in most countries</p><span class="pub-tag later">Coming soon</span></div>
   </div>
   <p class="pub-own">You publish on your own account. Royalties go straight to your family.</p>
 </section>
