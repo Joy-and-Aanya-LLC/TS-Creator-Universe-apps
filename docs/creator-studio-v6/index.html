@@ -2667,13 +2667,13 @@ function lessons(){
   if(lesIntroDone()&&!LES_TALK)lesListSay(allDone?'lesauthor':'lesgo'+cur);
   return header('Lessons')+`<div class="stack lesbox">
   <div class="leshero">${bunHTML('les')}
-    <div class="lesbubble"><p>${allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`}</p>${lesPill()}</div>
+    <div class="lesbubble"><p>${allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`}</p></div>
     ${bunPPHTML('les','lesintro','lesrep')}
   </div>
   ${lesSteps()}
-  ${!lesIntroDone()||LES_TALK?`${!lesIntroDone()?(setTimeout(()=>lesIntroMaybe(false),0),''):''}<button class="lesskip" data-act="lesskip">Skip ${I('right')}</button></div>`:`${lesDots(null)}
+  ${!lesIntroDone()||LES_TALK?`${!lesIntroDone()?(setTimeout(()=>lesIntroMaybe(false),0),''):''}<button class="lesskip" data-act="lesskip">Skip ${I('right')}</button></div>`:`
   <div class="lesgrid lesin">${LES_PAGES.map((_,n)=>{const d=lesDone(n),c=!allDone&&n==cur;
-    return `<button class="lesbar${c?' now':''}" data-act="lesopen" data-n="${n}" aria-label="Lesson ${n+1}${d?', done':c?', next':''}"><img src="${LES_IMG['bar'+(n+1)]}" alt="">${d?`<span class="lesok">${I('check')}</span>`:c?'<span class="lesstar" aria-hidden="true">⭐</span>':''}<span class="lesgoal" aria-hidden="true">📖 ${LES_GOAL[n]}/23</span></button>`}).join('')}</div>
+    return `<button class="lesbar${c?' now':''}" data-act="lesopen" data-n="${n}" aria-label="Lesson ${n+1}${d?', done':c?', next':''}"><img src="${LES_IMG['bar'+(n+1)]}" alt="">${d?`<span class="lesok">${I('check')}</span>`:c?'<span class="lesstar" aria-hidden="true">⭐</span>':''}</button>`}).join('')}</div>
   </div>`}`}
 
 function lesson(){
@@ -2683,7 +2683,7 @@ function lesson(){
   lesAutoSay();
   /* all of this lesson's pages are scanned: Star Bunny says to read them out loud (once) */
   if(n>0&&n<7&&P.every(k=>S.pages[k])&&!P.every(k=>recOf(k))&&!(L.ask||{})['r'+n]){L.ask=L.ask||{};L.ask['r'+n]=1;put('lessons',L);setTimeout(()=>lesAsk('recnow'),700)}
-  return header('Lesson '+(n+1))+`<div class="stack lesbox${lisn?' leslisten':''}" style="--c:${LES_COL[n]}">
+  return header()+`<div class="stack lesbox${lisn?' leslisten':''}" style="--c:${LES_COL[n]}">
   <div class="lestop"><button class="closebtn lesback" data-go="lessons" aria-label="All lessons">${I('left')}</button><img class="lesbig" src="${LES_IMG['bar'+(n+1)]}" alt="Lesson ${n+1}"><span class="lessp"></span></div>
   <div class="lescard${n?' lesbigbun':''}">
     <div class="lesbun les1bun" data-act="les1say">${bunHTML('l1')}</div>
@@ -2692,7 +2692,7 @@ function lesson(){
   </div>
   ${n?'':lesExHTML(n)}
   ${(!n||nx=='scan')&&P.some(k=>S.pages[k])?`<div class="lespages">${P.filter(k=>S.pages[k]).map(k=>`<button class="lespage on" data-act="lespage" data-k="${k}" aria-label="${esc(lesPageName(k))}, scanned. Tap to scan again"><img src="${S.pages[k]}" alt=""><span class="lesok sm">${I('check')}</span></button>`).join('')}</div>`:''}
-  ${lisn?lesOneStep(n,T.filter(t=>t.done),'')+bmMapHTML(null,P):n?lesOneStep(n,T,nx):`<div class="lestasks">${T.map(t=>`<button class="lestask${t.done?' done':''}${t.off?' off':''}${t.id==lesNext(n)?' next':''}" data-act="${t.act}" ${t.to?`data-to="${t.to}"`:''} ${t.sheet?`data-sheet="${t.sheet}"`:''} data-id="${t.id}"><span class="lesemo" aria-hidden="true">${t.e}</span><span class="lestxt">${esc(t.t)}</span><span class="lescheck" aria-label="${t.done?'done':'not done yet'}">${t.done?I('check'):''}</span></button>`).join('')}</div>`}
+  ${lisn?bmMapHTML(null,P):n?lesOneStep(n,T,nx):`<div class="lestasks">${T.map(t=>`<button class="lestask${t.done?' done':''}${t.off?' off':''}${t.id==lesNext(n)?' next':''}" data-act="${t.act}" ${t.to?`data-to="${t.to}"`:''} ${t.sheet?`data-sheet="${t.sheet}"`:''} data-id="${t.id}"><span class="lesemo" aria-hidden="true">${t.e}</span><span class="lestxt">${esc(t.t)}</span><span class="lescheck" aria-label="${t.done?'done':'not done yet'}">${t.done?I('check'):''}</span></button>`).join('')}</div>`}
   ${!lisn&&(!n||(nx!='scan'&&n<7))?`<button class="btn btn-white lesmapbtn" data-act="exmap">🗺️ My Book Map</button>`:''}
   ${n&&done&&n<7?`<button class="btn btn-gold" data-act="lesopen" data-n="${n+1}">Lesson ${n+2} ${I('right')}</button>`:''}
   </div>`}
