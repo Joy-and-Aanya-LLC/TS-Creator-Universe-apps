@@ -219,11 +219,11 @@ const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:t
 function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
   const steps=S8.map(([key,label,emo,ex,rules,ex2],i)=>({key,label,emo,ex,rules,ex2,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
   /* Lesson 2: after Option 1 and Option 2 (one screen each), the child picks; then only that option's examples */
-  if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,steps:[{key:'les2go'+m,label:"IT'S YOUR TURN TO CREATE!",emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'Next'},...lesSilSteps(1)],done:lesTeachEnd,close:lesTeachEnd})};
+  if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,half:true,steps:[{key:'les2go'+m,label:"IT'S YOUR TURN TO CREATE!",emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'Next'},...lesSilSteps(1)],done:lesTeachEnd,close:lesTeachEnd})};
     steps[steps.length-1].btn='Next';
     steps.push({key:'les2pick',label:'TELL ME YOUR DECISION','emo':'🤔',color:LES_COL[1],btns:[['1️⃣ Draw, then write',()=>pick(1)],['2️⃣ Draw + write',()=>pick(2)]]})}
   else if(n<7){steps[steps.length-1].btn='Next';steps.push(...lesSilSteps(n))}
-  tsOpen({name:'Lesson '+(n+1),wait:0,steps,done:lesTeachEnd,close:lesTeachEnd})}
+  tsOpen({name:'Lesson '+(n+1),wait:0,half:true,steps,done:lesTeachEnd,close:lesTeachEnd})}
 /* open a lesson: Lesson 1 talks on its page; Lessons 2-8 start with the teaching */
 function lesStart(n){LES_N=n;go('lesson');if(n>0)lesTeach(n);else lesSay(true)}
 /* in a lesson, the scanner says which story page it is (not "Story 1", which read like Lesson 1) */
