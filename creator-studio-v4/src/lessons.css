@@ -59,3 +59,15 @@
 .leslines li{margin:4px 0}
 .lesokbtn{width:100%;font-size:22px}
 @media (prefers-reduced-motion:reduce){.lesbar.now img,.lesstar{animation:none}}
+.lesphoto{background:#0a1240}
+.lesphstage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:18px;overflow:hidden;background:#000;margin-bottom:14px}
+.lesphstage video{width:100%;height:100%;object-fit:contain;display:block}
+.lesphstage video.mirror{transform:scaleX(-1)}
+.lesphbun{position:absolute;right:3%;bottom:3%;height:42%;max-width:50%;width:auto;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.lesphshot{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lesphnocam{background:rgba(255,255,255,.06)}
+.lesphctl{display:flex;align-items:center;justify-content:center;gap:28px;padding-bottom:6px}
+.lesshutter{width:84px;height:84px;border-radius:50%;background:#fff;border:6px solid var(--gold);display:grid;place-items:center;box-shadow:0 5px 0 var(--gold-deep);cursor:pointer}
+.lesshutter span{width:56px;height:56px;border-radius:50%;background:#ff8a3d}
+.lesshutter:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-deep)}
+.lesphbtns{display:flex;gap:10px}.lesphbtns .btn{flex:1}

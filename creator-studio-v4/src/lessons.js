@@ -27,8 +27,7 @@ function lesTasks(n){
     {id:'l8check',e:'🎧',t:'Check audio & animation',done:lesTicked('l8check'),act:'lesgo',to:'anim'},
     {id:'l8pub',e:'🚀',t:'Publish my book',done:lesTicked('l8pub'),act:'lesgo',to:'map'},
     {id:'l8talk',e:'🎤',t:'Practice my author talk',done:lesTicked('l8talk'),act:'lessheet',sheet:'talk'},
-    {id:'l8video',e:'🎬',t:'My 30-second author video',done:lesTicked('l8video'),act:'lessheet',sheet:'video'},
-    {id:'l8photo',e:'📸',t:'My author photo',done:lesTicked('l8photo'),act:'lessheet',sheet:'photo'}];
+    {id:'l8photo',e:'📸',t:'Photo with Star Bunny',done:lesTicked('l8photo'),act:'lesphoto'}];
   const sc=P.filter(k=>S.pages[k]);
   return [
     {id:'scan',e:'📷',t:'Scan',done:sc.length==P.length,act:'lesscan'},
@@ -79,9 +78,8 @@ function lesSheet(kind){
   const B={
     welcome:{b:'welcome',h:"Let's start creating!",body:`<p class="lesbig2">🌟 You are a creator! 🌟</p>`,ok:"Let's go!",id:'l1welcome'},
     map:{b:'storytelling',h:'Story Map',body:`<p class="lesnote">✏️ On your paper</p><div class="lesmap">${['WHO','WHEN','WHERE','WHAT ARE THEY DOING?','PROBLEM','TRY 1','TRY 2','TRY 3'].map((w,i)=>`<span style="--c:${LES_COL[i]}">${w}</span>`).join('')}</div>`,ok:'I did it!',id:'l1map'},
-    talk:{b:'storytelling',h:'My author talk',body:`<ol class="leslines">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ol>`,ok:'I did it!',id:'l8talk'},
-    video:{b:'pointing',h:'My author video',body:`<p class="lesbig2">🎬 30 seconds</p><p class="lesnote">👨‍👩‍👧 With a grown-up</p><ol class="leslines">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ol>`,ok:'I did it!',id:'l8video'},
-    photo:{b:'celebration',h:'My author photo',body:`<p class="lesbig2">📸 Me + my book</p><p class="lesnote">👨‍👩‍👧 Ask a grown-up first</p><p class="lesnote">🔒 Private</p>`,ok:'I did it!',id:'l8photo'}}[kind];
+    talk:{b:'storytelling',h:'My author talk',body:`<ol class="leslines">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ol>`,ok:'I did it!',id:'l8talk'}
+  }[kind];
   if(!B)return;
   const el=document.createElement('div');el.className='lessheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',B.h);
   el.innerHTML=`<div class="lessheetin" style="--c:${LES_COL[LES_N]}"><button class="closebtn lesx" data-act="lesclose" aria-label="Close">${I('x')}</button>
@@ -89,6 +87,45 @@ function lesSheet(kind){
     <button class="btn btn-gold lesokbtn" data-act="lesyes" data-id="${B.id}">${I('check')} ${esc(B.ok)}</button></div>`;
   layer.appendChild(el);document.body.style.overflow='hidden'}
 function lesCloseSheet(){layer.querySelector('.lessheet')?.remove();document.body.style.overflow=''}
+
+/* Lesson 8 photo: the child with their own hand-drawn pages and Star Bunny in the corner.
+   The photo is made on the phone and saved only to this device (share sheet / download). Nothing is sent anywhere. */
+let LPH=null;
+function lesPhotoOpen(){lesPhotoStop();LPH={facing:'user',stream:null,shot:null,url:null,err:''};lesPhotoDraw();lesPhotoStart()}
+function lesPhotoStop(){if(LPH&&LPH.stream){LPH.stream.getTracks().forEach(t=>t.stop());LPH.stream=null}}
+function lesPhotoClose(){lesPhotoStop();if(LPH&&LPH.url)URL.revokeObjectURL(LPH.url);LPH=null;layer.querySelector('.lesphoto')?.remove();document.body.style.overflow='';if(lesHere())render(false)}
+async function lesPhotoStart(){if(!LPH)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){LPH.err='nocam';lesPhotoDraw();return}
+  try{lesPhotoStop();LPH.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:LPH.facing,width:{ideal:1920},height:{ideal:1440}},audio:false});
+    if(!LPH){return}LPH.err='';lesPhotoDraw();const v=document.getElementById('lesVid');if(v){v.srcObject=LPH.stream;v.play().catch(()=>{})}}
+  catch(e){if(LPH){LPH.err='nocam';lesPhotoDraw()}}}
+function lesPhotoDraw(){
+  let el=layer.querySelector('.lesphoto');
+  if(!el){el=document.createElement('div');el.className='scan lesphoto';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Photo with Star Bunny');layer.appendChild(el)}
+  document.body.style.overflow='hidden';const P=LPH;
+  const top=`<div class="scan-head"><h2 class="lesh" style="flex:1;color:#fff;margin:0">📸 Me + my pages</h2><button class="closebtn" data-act="lesphclose" aria-label="Close">${I('x')}</button></div>`;
+  let body;
+  if(P.url)body=`<div class="lesphstage"><img class="lesphshot" src="${P.url}" alt="My photo with Star Bunny"></div>
+    <div class="lesphbtns"><button class="btn btn-white" data-act="lesphagain">${I('camera')} Again</button><button class="btn btn-gold" data-act="lesphsave">${I('download')} Save</button></div>`;
+  else if(P.err)body=`<div class="lesphstage lesphnocam"><img class="lesbun big" src="${LES_IMG['bunny-celebration']}" alt="Star Bunny"></div>
+    <div class="lesphbtns"><label class="btn btn-gold filebtn" for="lesPhIn">${I('camera')} Open camera<input id="lesPhIn" type="file" accept="image/*" capture="user"></label></div>`;
+  else body=`<div class="lesphstage"><video id="lesVid" class="${P.facing=='user'?'mirror':''}" playsinline muted autoplay></video><img class="lesphbun" src="${LES_IMG['photo-bunny']}" alt=""></div>
+    <div class="lesphctl"><button class="navarrow" data-act="lesphflip" aria-label="Switch camera">${I('rotate')}</button><button class="lesshutter" data-act="lesphsnap" aria-label="Take the photo"><span></span></button><span style="width:48px"></span></div>`;
+  el.innerHTML=top+body;
+  if(!P.url&&!P.err&&P.stream){const v=document.getElementById('lesVid');if(v){v.srcObject=P.stream;v.play().catch(()=>{})}}}
+function lesPhotoMake(src,w,h){const bun=new Image();return new Promise(res=>{bun.onload=()=>{
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(src,0,0,w,h);
+  const bh=Math.round(Math.min(h*.42,w*.5)),bw=Math.round(bh*bun.width/bun.height),m=Math.round(Math.min(w,h)*.03);
+  g.drawImage(bun,w-bw-m,h-bh-m,bw,bh);c.toBlob(b=>res(b),'image/jpeg',.92)};bun.onerror=()=>res(null);bun.src=LES_IMG['photo-bunny']})}
+async function lesPhotoShow(b){if(!LPH||!b){toast('Try again!');return}lesPhotoStop();LPH.shot=b;LPH.url=URL.createObjectURL(b);lesPhotoDraw()}
+document.addEventListener('change',async e=>{if(e.target.id!='lesPhIn'||!e.target.files[0]||!LPH)return;
+  try{const im=await loadImg(URL.createObjectURL(e.target.files[0]));const sc=Math.min(1,2000/Math.max(im.width,im.height));lesPhotoShow(await lesPhotoMake(im,Math.round(im.width*sc),Math.round(im.height*sc)))}catch(_){toast('Try again!')}});
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-act]');if(!a||!LPH)return;const act=a.dataset.act;
+  if(act=='lesphclose')lesPhotoClose();
+  if(act=='lesphflip'){LPH.facing=LPH.facing=='user'?'environment':'user';lesPhotoDraw();lesPhotoStart()}
+  if(act=='lesphsnap'){const v=document.getElementById('lesVid');if(!v||!v.videoWidth){toast('Wait for the camera!');return}lesPhotoShow(await lesPhotoMake(v,v.videoWidth,v.videoHeight))}
+  if(act=='lesphagain'){if(LPH.url)URL.revokeObjectURL(LPH.url);LPH.url=null;LPH.shot=null;lesPhotoDraw();if(!LPH.err)lesPhotoStart()}
+  if(act=='lesphsave'&&LPH.shot){await saveBlob(LPH.shot,`${fileBase()} - author photo.jpg`);lesTick('l8photo')}});
 
 /* from a lesson, the recorder and the move maker come back to the lesson */
 const lesHere=()=>S.screen=='lesson'||S.screen=='lessons';
@@ -99,6 +136,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   if((act=='recclose'||act=='mvclose')&&lesHere())render(false);
   if(act=='lesopen'){LES_N=+a.dataset.n;go('lesson')}
   if(act=='leswel')lesSheet('welcome');
+  if(act=='lesphoto')lesPhotoOpen();
   if(act=='lesmap')lesSheet('map');
   if(act=='lessheet')lesSheet(a.dataset.sheet);
   if(act=='lesclose')lesCloseSheet();
