@@ -18,7 +18,7 @@ The app is in three steps (tabs at the bottom):
 **Lessons (Dec 16, 2026):** the first tab, and the screen the app opens on. It follows the Tiny Star 8-Lesson Creator Journey with Joy's 8 coloured Lesson buttons and Star Bunny.
 - Lesson 1: Welcome, Story Map (on paper: WHO, WHEN, WHERE, WHAT ARE THEY DOING?, PROBLEM, TRY 1-3), Sign up (opens Info, then comes back).
 - Lessons 2-7: that lesson's pages (story pages 1-3, then dedication + 4-6, title page + 7-9, front cover + 10-12, About the Author + 13-15, back cover + 16-18), then Scan, Record, Animate. Ticks come from the book itself: pages scanned, pages read aloud, at least one moving character.
-- Lesson 8: Review my book, Check audio & animation, Publish, Practice my author talk, and last a Photo with Star Bunny: the camera opens with Star Bunny in the corner, the child poses with their own hand-drawn pages, and Save puts the photo on this device only (share sheet or download). Nothing is uploaded. No author video.
+- Lesson 8: Review my book, Check audio & animation, Publish, Practice my author talk, and last a Photo with Star Bunny: the camera opens tall (portrait) with Star Bunny in the top corner and a dashed box showing where to hold the hand-drawn pages, the child poses with their pages, and Save puts the photo on this device only (share sheet or download). Nothing is uploaded. No author video.
 - Book progress shows as 📖 x/23 (front cover, title page, dedication, 18 story pages, About the Author, back cover); the lesson goals are 0, 3, 7, 11, 15, 19, 23, 23.
 - Lesson ticks are saved on the device with the book (`lessons`). Code: `src/lessons.js`, `src/lessons.css`, `src/lessons/` (buttons and bunny art), `src/patch_lessons.py`.
 
