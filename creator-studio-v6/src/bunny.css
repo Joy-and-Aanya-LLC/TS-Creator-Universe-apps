@@ -73,3 +73,8 @@
 .lesgrid.lesin{animation:lesin .5s ease-out both}
 @keyframes lesin{from{opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:reduce){.lesgrid.lesin{animation:none}}
+/* lesson page: bunny straight on the pale yellow, no frame (Joy, Dec 16) */
+.lesbox .lescard{background:none;border:0;box-shadow:none;padding:0 4px 0 0;border-radius:0}
+.lesbox .lescard::after{content:none}
+.lesbox .lescard .lesbun{filter:drop-shadow(0 4px 4px rgba(120,70,0,.18))}
+.lesbox .lescard .lesbubble p{color:#202f5a}
