@@ -4,13 +4,19 @@
    - Lessons page: the bunny tells the 4 things in every lesson before the lesson buttons show.
    Voice: a recorded MP3 when there is one, else the browser's own voice.
    Recorded voice: put each clip in the audio/ folder next to index.html, named as in BUN_FILES
-   (audio/01-welcome.mp3 ... audio/11-aha.mp3, same numbers as the recording script).
+   (audio/01-welcome.mp3 ... audio/27-lesson8-done.mp3, same numbers as the recording script).
    The app finds them by itself; the mouth then follows the recording. */
-const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha']];
+const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
+  ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']])];
 const BUN_MP3={};
 BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))BUN_MP3[k]=u}).catch(()=>{})}catch(_){}});
 const BUN_SAY={
   lesson1:"Let's play! Let's make Lesson 1. We will create a story map.",
+  l1end:"Congratulations! You finished Lesson 1. You finished your Story Map. Let's save your story!",
+  ok1:'Lesson 1 done!',les2:'Pages 1, 2, 3!',ok2:'Lesson 2 done!',les3:'Dedication + pages 4, 5, 6!',ok3:'Lesson 3 done!',
+  les4:'Title page + pages 7, 8, 9!',ok4:'Lesson 4 done!',les5:'Front cover + pages 10, 11, 12!',ok5:'Lesson 5 done!',
+  les6:'About the Author + pages 13, 14, 15!',ok6:'Lesson 6 done!',les7:'Back cover + pages 16, 17, 18!',ok7:'Lesson 7 done!',
+  les8:'I am a published author!',ok8:'Congratulations, young creator! You turned your imagination into a real book. You are an author. You are a creator!',
   welcome:"Hi, young creator! I'm Star Bunny. Welcome to Tiny Star! Together, we will turn your ideas into a real book. Let's start!",
   lessons:"You will make your own 23-page storybook in 8 lessons! In every lesson, you will do 4 things. Draw and write your pages. Scan and send them. Record your voice. And make your animation!",
   who:"Who is in your story? Is it a boy or a girl? A bunny or a fox? How tall are they? What does their face look like? Big eyes? What color is their hair? What color is their skin? In my story, there are three little bunnies: Amy, Eva, and Josie! Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw your character! Now it's your time to write.",
@@ -161,7 +167,7 @@ function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;con
     <button class="tstap" data-act="tssay" aria-label="Hear Star Bunny" hidden>${BUN_SPK}</button>
   </div>
   ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.mins?`<ol class="tsrules"><li>Create without talking or making any noise.</li><li>If you want to say or ask something, write it down on a note.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
-  <div class="tsfoot">${st.quiet?'':`<button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button>`}<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button></div>`;
+  <div class="tsfoot">${st.quiet?'':`<button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button>`}${st.btns?`<div class="tsbtns">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
   bunMouth('ts','rest');bunEyes('ts','open');tsTick()}
 function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)return;const T=BUNT,tx=T.text;
   /* show only the sentence being said, the word being said lit up */
@@ -180,6 +186,7 @@ function tsClose(quiet){bunStop();tsSilEnd();document.querySelector('.tsx')?.rem
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!TS)return;const act=a.dataset.act;
   if(act=='tssay'){if(a.classList.contains('tsstage')&&BUNT)return;tsSay(false)}
   if(act=='tsclose')tsClose(false);
+  if(act=='tsbtn'){const b=(TS.steps[TS.i].btns||[])[+a.dataset.i];if(!b)return;bunStop();tsClose(true);b[1]()}
   if(act=='tsmin'){TS.mins=+a.dataset.m;document.querySelectorAll('.tsmins button').forEach(b=>{const on=b===a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const g=document.querySelector('.tsx .tsgo');if(g)g.disabled=false}
   if(act=='tsnext'){const st=TS.steps[TS.i];if(st.mins){if(!TS.mins)return;bunStop();tsSilStart(TS.mins)}
     if(st.quiet)tsStar(st.key=='did');if(st.key=='did')tsSilEnd();
@@ -210,7 +217,14 @@ function welcomeOpen(){tsOpen({name:'Welcome',steps:[{key:'welcome',btn:"Let's s
   done:()=>{if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true)},close:()=>{if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true)}})}
 /* Story Map: one question at a time */
 function storyMapOpen(){tsOpen({name:'Story Map',wait:0,steps:BUN_MAP.map(([key,label,emo,words,btn],i)=>({key,label,emo,words,btn,tries:key=='tries',mins:key=='silence',quiet:/^(try[123]|did)$/.test(key),color:BUN_MAPCOL[i]})),
-  done:()=>{lesTick('l1map');if(lesHere())render(false);celebrate(2000)}})}
+  done:()=>{lesTick('l1map');const L=LS();L.yay=L.yay||{};if(!L.yay[0]){L.yay[0]=Date.now();put('lessons',L)}les1End()}})}
+/* end of Lesson 1: the big bunny says well done; save to my profile (a grown-up signs up) or go on to Lesson 2 */
+function les1End(){LES_N=0;if(S.screen!=='lesson')go('lesson');else render(false);
+  tsOpen({name:'Lesson 1 done',wait:0,steps:[{key:'l1end',color:'#ff9330',btns:[
+    ['💾 Save to my profile',()=>{if(!lesNeedSign(0,'save')){lesTick('save0');LES_N=1;go('lesson');toast('Saved to your author profile!');lesSay(true)}}],
+    [`Lesson 2 ${I('right')}`,()=>{LES_N=1;go('lesson');lesSay(true)}]]}],
+    close:()=>{render(false)}});
+  celebrate(3200,null,true)}
 
 /* Lessons page: the 4 things in every lesson, then the lesson buttons */
 let LES_TALK=false,LES_SEG=0;
@@ -236,10 +250,10 @@ let BUN_OPEN=false;
 let BUN_AOPEN=false;
 ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{if(BUN_AOPEN||!Object.keys(BUN_MP3).length)return;BUN_AOPEN=true;
   try{const a=bunEl();bunRoute();if(!a.src){a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';a.play().catch(()=>{})}}catch(_){}},{capture:true,passive:true}));
-/* Lesson 1 page: Star Bunny says what we will do (in place of the old Welcome card) */
-function les1Say(auto){const b=document.querySelector('.les1rep');if(!document.querySelector('.les1bun'))return;b&&b.classList.remove('pulse');
-  bunTalk('l1','lesson1',{onEnd:()=>{bunHappy('l1');bunHop('l1',10,1)},
+/* every lesson page: Star Bunny says what we will do (Lesson 1 in place of the old Welcome card) */
+function lesSay(auto){const b=document.querySelector('.les1rep');if(!document.querySelector('.les1bun'))return;b&&b.classList.remove('pulse');
+  bunTalk('l1',lesKey(LES_N),{onEnd:()=>{bunHappy('l1');bunHop('l1',10,1)},
     onFail:()=>{if(!auto)return;const r=document.querySelector('.les1rep');if(r)r.classList.add('pulse');bunStop();return false}})}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act=='les1say'){if(BUNT&&BUNT.who==='l1')return;les1Say(false)}});
-/* leaving the Lesson 1 page, or opening the Story Map, stops the bunny there */
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-act="lesmap"],[data-act="lessign"],[data-act="lesopen"]');if(g&&BUNT&&BUNT.who==='l1')bunStop()},true);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act=='les1say'){if(BUNT&&BUNT.who==='l1')return;lesSay(false)}});
+/* leaving a lesson page, or starting a task there, stops the bunny there */
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-act^="les"]');if(g&&g.dataset.act!=='les1say'&&BUNT&&BUNT.who==='l1')bunStop()},true);

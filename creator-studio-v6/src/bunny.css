@@ -116,3 +116,9 @@
 @media (max-height:700px){.tsrules{font-size:15px}}
 .tsmagic{position:absolute;left:50%;top:72%;z-index:3;font-style:normal;font-size:38px;line-height:1;pointer-events:none;opacity:0;animation:tsmagic 1.5s ease-out forwards}
 @keyframes tsmagic{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.3) rotate(40deg);opacity:0}}
+/* end of Lesson 1: two big buttons, one above the other */
+.tsbtns{flex:1;max-width:440px;display:flex;flex-direction:column;gap:12px}
+.tsbtns .tsgo{flex:none;width:100%;max-width:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.tsbtns .tsgo .ico,.tsbtns .tsgo svg{width:26px;height:26px}
+.tsbtns .tsgo:not(.tsgo2){background:#fff;color:#2f9df4;box-shadow:0 5px 0 #1d6fc0}
+.tsfoot:has(.tsbtns) .tsrep{align-self:flex-start}

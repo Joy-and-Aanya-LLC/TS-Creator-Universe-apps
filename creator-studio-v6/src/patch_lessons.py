@@ -8,5 +8,5 @@ rep("const P={mic:","const P={les:'<rect x=\"3\" y=\"3.5\" width=\"18\" height=\
 rep("function applyBook(all){S={screen:'home'","function applyBook(all){S={screen:'lessons'")
 rep("S.prog=all.prog||{};","S.prog=all.prog||{};S.les=all.lessons||{t:{},yay:{}};")
 rep("saveMeta();saveBookEntry();put('@cur',BID);S.screen='map';render(false)});",
-    "saveMeta();saveBookEntry();put('@cur',BID);if(LES_BACK){LES_BACK=false;LES_N=0;S.screen='lesson'}else S.screen='map';render(false)});")
+    "saveMeta();saveBookEntry();put('@cur',BID);if(LES_BACK){const b=LES_BACK;LES_BACK=null;S.screen=lesAfterSign(b)}else S.screen='map';render(false)});")
 rep('.kdpbody{display:flex;',open('lessons.css',encoding='utf-8').read()+open('bunny.css',encoding='utf-8').read()+'.kdpbody{display:flex;')
