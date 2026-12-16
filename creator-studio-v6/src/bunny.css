@@ -12,6 +12,7 @@
 @media (prefers-reduced-motion:reduce){.bn-breath,.bn-cape{animation:none}}
 
 /* the big talking screen (Welcome, Story Map): pale yellow, bunny big, one button */
+.tsx,.tsx *{box-sizing:border-box}
 .tsx{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;color:#202f5a;
   background:radial-gradient(ellipse 60% 38% at 50% 48%,#fffbe6 0,rgba(255,251,230,0) 100%),#fff2ac;font-family:"Baloo 2",sans-serif}
 .tstop{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 4px;max-width:560px;width:100%;margin:0 auto}
@@ -21,15 +22,15 @@
 .tsbar span{display:block;height:100%;border-radius:999px;background:linear-gradient(#5fb8ff,#2f9df4);transition:width .35s;box-shadow:inset 0 4px 0 rgba(255,255,255,.35)}
 .tscount{font:800 18px/1 "Baloo 2",sans-serif;color:#202f5a;flex:none;font-variant-numeric:tabular-nums}
 .tsstage{position:relative;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;max-width:560px;width:100%;margin:0 auto;overflow:hidden;cursor:pointer}
-.tsstage::before{content:"";position:absolute;left:8%;right:8%;bottom:-6%;height:26%;border-radius:50%;background:#ffe39a;opacity:.85}
+.tsstage::before{content:"";position:absolute;left:10%;right:10%;bottom:1%;height:16%;border-radius:50%;background:radial-gradient(closest-side,#ffe08a,rgba(255,224,138,0));opacity:.9}
 .tsbun{position:relative;height:100%;max-height:calc(96vw*560/480);aspect-ratio:480/560;max-width:96%}
 .tsbun .bun{height:100%;width:auto}
 .tsstage.withq .tsbun{height:100%}
 .tsx .tw{position:absolute;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.95;animation:tstw 2.6s ease-in-out infinite}
 .tsx .tw:nth-of-type(2n){background:#ffc531}
 @keyframes tstw{50%{transform:scale(.45);opacity:.35}}
-.tstap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;border:6px solid #fff;background:#2f9df4;color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 #1d6fc0,0 0 0 0 rgba(47,157,244,.5);animation:tspulse 1.4s ease-in-out infinite;cursor:pointer}
-.tstap svg{width:52px;height:52px}
+.tstap{position:absolute;right:5%;top:6%;width:92px;height:92px;z-index:2;border-radius:50%;border:6px solid #fff;background:#2f9df4;color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 #1d6fc0,0 0 0 0 rgba(47,157,244,.5);animation:tspulse 1.4s ease-in-out infinite;cursor:pointer}
+.tstap svg{width:46px;height:46px}
 @keyframes tspulse{50%{box-shadow:0 6px 0 #1d6fc0,0 0 0 18px rgba(47,157,244,0)}}
 .tsq{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px auto 0;max-width:528px;width:calc(100% - 32px);background:#fff;border:5px solid var(--c);border-radius:22px;padding:8px 14px 6px;font:800 30px/1.1 "Baloo 2",sans-serif;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.12)}
 .tsemo{font-size:32px}
