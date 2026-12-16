@@ -414,6 +414,16 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .lesexrow{padding-top:30px}.lesexrow.lab{padding-top:8px}
 .tsx .tsex.lesexrow .lesexgrid img{max-height:28vh}
 @media (max-height:700px){.tsx .tsex.lesexrow .lesexgrid img{max-height:22vh}}
+/* Lesson 2 Option 1 (Joy, Dec 16 4:09 PM): two example sets on one screen, so each is a bit smaller */
+.tsx .tsex2{margin-top:0}.tsx .tsex2 .lesexwin img{max-height:19vh}
+.tsx:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:17vh}
+@media (max-height:700px){.tsx .tsex2 .lesexwin img{max-height:15vh}.tsx:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:14vh}}
+/* Lesson 2 (Joy, Dec 16 4:09 PM): while the bunny talks, her page guide is big and the bunny small */
+.tsx .tsstage.small{flex:0 0 20vh}
+.tsx .tsex.guide{margin-top:auto;margin-bottom:auto}
+.tsx .tsex.guide .lesexwin img{max-height:46vh}
+.tsx .tsrules + .tsex.guide .lesexwin img{max-height:34vh}
+@media (max-height:700px){.tsx .tsstage.small{flex-basis:16vh}.tsx .tsex.guide .lesexwin img{max-height:38vh}.tsx .tsrules + .tsex.guide .lesexwin img{max-height:26vh}}
 /* v6: Star Bunny who talks (layered art) */
 .bun{position:relative;width:100%;aspect-ratio:480/560}
 .bn-g{position:absolute;inset:0;pointer-events:none}
@@ -2163,7 +2173,7 @@ const BUN_ART={"cape":{d:"data:image/webp;base64,UklGRkg1AABXRUJQVlA4WAoAAAAQAAA
    The app finds them by itself; the mouth then follows the recording. */
 const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
   ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now'],
-  ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],['waiting','72-waiting'],
+  ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],['waiting','72-waiting'],['les2rule','73-lesson2-remember'],['waiting2','74-lesson2-waiting'],
   ['les3de','36-lesson3-dedication'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
   ...Array.from({length:15},(_,i)=>['pg'+(i+4),(42+i)+'-page-'+String(i+4).padStart(2,'0')]),...Array.from({length:15},(_,i)=>['pg'+(i+4)+'b',(57+i)+'-page-'+String(i+4).padStart(2,'0')+'-draw-write'])];
 const BUN_MP3={};
@@ -2171,9 +2181,10 @@ BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD'
 const BUN_SAY={
   lesson1:"Let's play! Let's make Lesson 1. We will create a story map.",
   l1end:"Congratulations! You finished Lesson 1. You finished your Story Map. Let's save your story!",
-  ok1:'Lesson 1 done!',ok2:"Congratulations! You finished Lesson 2. Let's save your work, or go on to Lesson 3!",ok3:"Congratulations! You finished Lesson 3. Let's save your work, or go on to Lesson 4!",ok4:"Congratulations! You finished Lesson 4. Let's save your work, or go on to Lesson 5!",ok5:"Congratulations! You finished Lesson 5. Let's save your work, or go on to Lesson 6!",ok6:"Congratulations! You finished Lesson 6. Let's save your work, or go on to Lesson 7!",ok7:"Congratulations! You finished Lesson 7. Let's save your work, or go on to Lesson 8!",
+  ok1:'Lesson 1 done!',ok2:"Let's give yourself a round of applause. Thank you for your hard work today. In lesson 3 we will begin to create our first special page: Dedication Page. You can discuss with your family or good friend who your book is dedicated to before the next lesson.",ok3:"Congratulations! You finished Lesson 3. Let's save your work, or go on to Lesson 4!",ok4:"Congratulations! You finished Lesson 4. Let's save your work, or go on to Lesson 5!",ok5:"Congratulations! You finished Lesson 5. Let's save your work, or go on to Lesson 6!",ok6:"Congratulations! You finished Lesson 6. Let's save your work, or go on to Lesson 7!",ok7:"Congratulations! You finished Lesson 7. Let's save your work, or go on to Lesson 8!",
   /* Lessons 2-8 (Joy, Dec 16 2:31 PM): a warm hello first, then Star Bunny teaches each page with examples */
-  les2:"Hi, my dear young authors! Welcome to Lesson 2. Today we will create pages 1, 2 and 3 of your book. Take out your Story Map and look at WHO. Let's begin!",
+  les2:"Welcome, Young Authors! Today is a very exciting day because today we begin creating the first story page of your book. Raise your hand if your story is completed.",
+  les2rule:"Now, we will create your first story pages. Before you start drawing and writing, please remember: 1. Keep your drawing and writing away from the edges of the page. 2. Leave enough space around the page so nothing gets cut off during printing. 3. Remember to add the page number and keep it away from the edge as well. 4. Check your page before moving on: Is everything easy to see and inside the safe area?",
   les3:"Hi, my dear young authors! Welcome to Lesson 3. Today we will create your dedication page, and pages 4, 5 and 6 of your book. Let's begin!",
   les4:"Hi, my dear young authors! Welcome to Lesson 4. Today we will create your full title page, and pages 7, 8 and 9 of your book. Let's begin!",
   les5:"Hi, my dear young authors! Welcome to Lesson 5. Today we will create your front cover, and pages 10, 11 and 12 of your book. Let's begin!",
@@ -2184,6 +2195,7 @@ const BUN_SAY={
   les2opt2:"Option 2: draw and write on the same page. Your story has 18 pages, one sentence on each page. Look at these examples.",
   les2pick:"Which one do you like, Option 1 or Option 2? Tell me your decision!",
   waiting:"When you finish, click I finished, and we will move forward. I'm waiting for you!",
+  waiting2:"Click I finished when you finish your 3 story pages!",
   les2go1:"Great choice! Write on one page, and draw on the next page. It's your turn to create! Make pages 1, 2 and 3.",
   les2go2:"Great choice! Draw and write on the same page. It's your turn to create! Make pages 1, 2 and 3.",
   les3de:"First, your dedication page. Who do you love? Who do you want to give your book to? Write: This book is dedicated to my mom. You can draw a little picture too!",
@@ -2193,13 +2205,13 @@ const BUN_SAY={
   les7bc:"First, your back cover. Write three sentences about your story, and three sentences about you. Leave the bottom corner empty for the barcode, and color the whole background!",
   les8talk:"Then practice your author talk. Say your name and how old you are. Say the name of your book, what it is about, and your favorite part. Then say: Read my book!",
   pg4:"Page 4 is a drawing page. Draw a picture for page 3. Make it big, and use lots of colors!",
-  pg5:"Page 5 is a writing page. Look at your Story Map: WHEN and WHERE. Write when and where your story happens. Like this: It is 3:40 in the afternoon. The bunnies are in classroom 101.",
+  pg5:"Page 5 is a writing page. Look at your Story Map: when and where. Write when and where your story happens. Like this: It is 3:40 in the afternoon. The bunnies are in classroom 101.",
   pg6:"Page 6 is a drawing page. Draw a picture for page 5. Show us the place! Make it big, and use lots of colors! Now it's your time to create!",
   pg7:"Page 7 is a writing page. Look at your Story Map: What are your characters doing? Write it down.",
   pg8:"Page 8 is a drawing page. Draw a picture for page 7. Make it big, and use lots of colors!",
   pg9:"Page 9 is a writing page. Write more about what your characters are doing. Now it's your time to create!",
   pg10:"Page 10 is a drawing page. Draw a picture for page 9. Make it big, and use lots of colors!",
-  pg11:"Page 11 is a writing page. Look at your Story Map: the PROBLEM. Uh oh! What goes wrong? Write it down.",
+  pg11:"Page 11 is a writing page. Look at your Story Map: the problem. Uh oh! What goes wrong? Write it down.",
   pg12:"Page 12 is a drawing page. Draw a picture for page 11. Show us the problem! Make it big, and use lots of colors! Now it's your time to create!",
   pg13:"Page 13 is a writing page. Look at your Story Map: Try 1, Try 2, and Try 3. How do your characters try to fix the problem? Write it down.",
   pg14:"Page 14 is a drawing page. Draw a picture for page 13. Make it big, and use lots of colors!",
@@ -2207,13 +2219,13 @@ const BUN_SAY={
   pg16:"Page 16 is a drawing page. Draw a picture for page 15. Make it big, and use lots of colors!",
   pg17:"Page 17 is a writing page. Look at your Story Map: the Aha moment! What did your characters learn? Write it down.",
   pg18:"Page 18 is a drawing page. Draw a picture for page 17. This is your last story page! Make it big, and use lots of colors! Now it's your time to create!",
-  pg4b:"Page 4. Draw and write on the same page. Look at your Story Map: WHEN and WHERE. When and where does your story happen? Write one sentence, and draw a picture for it.",
+  pg4b:"Page 4. Draw and write on the same page. Look at your Story Map: when and where. When and where does your story happen? Write one sentence, and draw a picture for it.",
   pg5b:"Page 5. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
   pg6b:"Page 6. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
   pg7b:"Page 7. Draw and write on the same page. Look at your Story Map: What are your characters doing? Write one sentence, and draw a picture for it.",
   pg8b:"Page 8. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
   pg9b:"Page 9. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
-  pg10b:"Page 10. Draw and write on the same page. Look at your Story Map: the PROBLEM. Uh oh! What goes wrong? Write one sentence, and draw a picture for it.",
+  pg10b:"Page 10. Draw and write on the same page. Look at your Story Map: the problem. Uh oh! What goes wrong? Write one sentence, and draw a picture for it.",
   pg11b:"Page 11. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
   pg12b:"Page 12. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
   pg13b:"Page 13. Draw and write on the same page. Look at your Story Map: Try 1, Try 2, and Try 3. How do your characters try to fix the problem? Write one sentence, and draw a picture for it.",
@@ -2232,7 +2244,7 @@ const BUN_SAY={
   doing:"What are your characters doing? Are they playing a game? Going on a trip? Baking a cake? In my story, Amy, Eva, and Josie are learning to write stories. Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
   problem:"Uh oh! Every story needs a problem. What goes wrong? Did something get lost? Did something break? Is someone scared, sad, or stuck? In my story, suddenly, all the crayons and markers disappear! Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
   tries:"Now your characters try to fix the problem. They try three times! The first two tries do not work. The third try works! Listen to my story. Try 1: Amy, Eva, and Josie look in every corner of the classroom. No crayons! Oh no, it did not work. Try 2: They go to find the teacher. But the teacher is not there, and nobody can help. Oh no, it did not work again! Try 3: They find a stool with a hole in it. A bunny hole! They hop inside, and they find lots and lots of crayons, markers, and stickers! Hooray, it worked! Now it's your turn.",
-  silence:"Before you start, let's play a game. We call it Create in Silence! For the next 5, 7, or 10 minutes, create without talking or making any noise. If you want to say or ask something, write it down on a note. Pick your time!",
+  silence:"Now we're going to play a game called \"Creating in Silence.\" For the next 5 minutes, or 7 minutes, 10 minutes our classroom will be completely quiet so you can focus on your own ideas. This is your chance to let your imagination grow! Remember: No talking. If you really want to talk, write it down. Keep creating your story pages until the timer is up. Take a deep breath... and let the silence help your imagination. Ready? Let's begin!",
   aha:"Congratulations! You have done your Try, Try, Try. We are almost there! Now it's time to create the last part of your story: the Aha moment. Aha! What did you learn from your story? In my story, the bunnies learned: don't give up, keep trying! What did your characters learn? To be kind? To be brave? To help a friend? Here are some words to help you. Write your aha moment on your paper. If you don't know how to write it, draw it! Now it's your time to write."};
 const BUN_MAP=[['who','WHO','🧒',['boy','girl','bunny','fox','tall','tiny','big eyes','curly hair','brave','kind']],
   ['when','WHEN','🕒',['spring','summer','autumn','winter','morning','noon','evening','midnight','3:35 a.m.','7:45 p.m.']],
@@ -2369,11 +2381,11 @@ function tsOpen(cfg){tsClose(true);TS={i:0,...cfg};
 function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;const st=TS.steps[TS.i],n=TS.steps.length;
   el.style.setProperty('--c',st.color||'#ff9330');
   el.innerHTML=`<div class="tstop"><button class="tsxbtn" data-act="tsclose" aria-label="Close">${I('x')}</button><div class="tsbar" aria-hidden="true"><span style="width:${n>1?((TS.i+1)/n*100):0}%"></span></div>${n>1?`<span class="tscount">${TS.i+1}/${n}</span>`:''}</div>
-  <div class="tsstage${st.label?' withq':''}${st.quiet?' quiet':''}" data-act="tssay">${st.quiet&&TS.sil?tsTimerHTML():''}<i class="tw" style="left:8%;top:10%"></i><i class="tw" style="left:86%;top:16%;animation-delay:.8s"></i><i class="tw" style="left:80%;top:60%;animation-delay:1.5s"></i><i class="tw" style="left:10%;top:56%;animation-delay:2.1s"></i><i class="tw" style="left:48%;top:4%;animation-delay:1.1s"></i>
+  <div class="tsstage${st.label?' withq':''}${st.quiet?' quiet':''}${st.ex&&st.ex.includes('page-guide')?' small':''}" data-act="tssay">${st.quiet&&TS.sil?tsTimerHTML():''}<i class="tw" style="left:8%;top:10%"></i><i class="tw" style="left:86%;top:16%;animation-delay:.8s"></i><i class="tw" style="left:80%;top:60%;animation-delay:1.5s"></i><i class="tw" style="left:10%;top:56%;animation-delay:2.1s"></i><i class="tw" style="left:48%;top:4%;animation-delay:1.1s"></i>
     ${st.quiet&&TS.sil?`<img class="tsmed" src="bunny-meditating.webp" alt="Star Bunny creating in silence">`:`<div class="tsbun">${bunHTML('ts')}</div>`}
     <button class="tstap" data-act="tssay" aria-label="Hear Star Bunny" hidden>${BUN_SPK}</button>
   </div>
-  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.mins?`<ol class="tsrules"><li>Create without talking or making any noise.</li><li>If you want to say or ask something, write it down on a note.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,'tsex',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
+  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.rules?`<ol class="tsrules">${st.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:''}${st.mins?`<ol class="tsrules"><li>No talking.</li><li>Want to talk? Write it down.</li><li>Keep creating until the timer is up.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,st.ex.includes('page-guide')?'tsex guide':'tsex',st.color):''}${st.ex2?lesExGal(st.ex2,'tsex tsex2',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
   <div class="tsfoot">${st.quiet?'':`<button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button>`}${st.btns?`<div class="tsbtns">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
   bunMouth('ts','rest');bunEyes('ts','open');tsTick()}
 function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)return;const T=BUNT,tx=T.text;
@@ -2639,7 +2651,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
 /* Examples of each page type, shown under Star Bunny while she talks. One at a time: swipe, or tap for the next one.
    Files are in examples/ next to index.html. (Lessons 5-7 examples wait for Joy's OK.) */
 /* only the examples that are in examples/ show */
-const EX_HAVE={'story-draw':'story-1','story-write':'story-2','story-both':'story-3','dedication':'dedication-1','title':'title-1'};
+const EX_HAVE={'story-spread':'story-spread-1','page-guide':'page-guide-1','story-draw':'story-1','story-write':'story-2','story-both':'story-3','dedication':'dedication-1','title':'title-1'};
 /* the other 14 (covers, author pages, back covers, Joy's slides; names blurred) wait to be added: list them here once they're in examples/ */
 const exHave=L=>(L||[]).map(f=>EX_HAVE[f]).filter(Boolean);
 const EX_STORY=['story-draw','story-write','story-both'];
@@ -2649,7 +2661,7 @@ function lesExGal(L,cls,c){const N=(L||[]).filter(f=>EX_HAVE[f]);L=exHave(L);if(
   if(L.length>1&&L.length<4){const lab=N.some(k=>EX_LAB[k]);
     return `<div class="lesex lesexrow${lab?' lab':''}${cls?' '+cls:''}"${c?` style="--c:${c}"`:''}>${lab?'':'<span class="lesexlab">Example</span>'}<div class="lesexgrid" style="--n:${L.length}">${L.map((f,i)=>{const t=EX_LAB[N[i]];return `<figure>${t?`<figcaption>${t[0]}</figcaption>`:''}<img src="examples/${f}.webp" alt="Example ${t?t[1]:(i+1)+' of '+L.length}"></figure>`}).join('')}</div></div>`}
   const many=L.length>1;
-  return `<div class="lesex${cls?' '+cls:''}"${c?` style="--c:${c}"`:''}><span class="lesexlab">Example</span><div class="lesexwin">${L.map((f,i)=>`<img src="examples/${f}.webp" alt="Example ${i+1} of ${L.length}" ${i>1?'loading="lazy" ':''}data-act="exnext" data-i="${i}">`).join('')}</div>
+  return `<div class="lesex${cls?' '+cls:''}"${c?` style="--c:${c}"`:''}>${/guide/.test(cls||'')?'':'<span class="lesexlab">Example</span>'}<div class="lesexwin">${L.map((f,i)=>`<img src="examples/${f}.webp" alt="${f.startsWith('page-guide')?'Page guide: a drawing page and a writing page, each with its page number':'Example '+(i+1)+' of '+L.length}" ${i>1?'loading="lazy" ':''}data-act="exnext" data-i="${i}">`).join('')}</div>
   ${many?`<button class="lesexarr l" data-act="exstep" data-d="-1" aria-label="Previous example">${I('left')}</button><button class="lesexarr r" data-act="exstep" data-d="1" aria-label="Next example">${I('right')}</button><div class="lesexdots" aria-hidden="true">${L.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`}
 const lesExHTML=n=>lesExGal(LES_EX[n]);
 document.addEventListener('scroll',e=>{const w=e.target;if(!w.classList||!w.classList.contains('lesexwin'))return;
@@ -2671,8 +2683,10 @@ const LES_SPECIAL={de:['DEDICATION PAGE','💛',['dedication-slide','dedication'
 const lesMode=()=>(LS().mode)||1;
 function lesSetMode(m){const L=LS();L.mode=m;put('lessons',L)}
 const EX_OPT1=['story-write','story-draw'],EX_OPT2=['story-both','story-slide','story-slide-2'];
+/* Lesson 2 (Joy, Dec 16 4:08 PM): the 4 things to remember before drawing and writing, with her page guide */
+const LES2_RULES=['Stay away from the edges','Leave space all around','Add the page number, away from the edge','Check: easy to see, inside the safe area?'];
 function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESSON '+(n+1)+' · '+what).toUpperCase(),'👋',null]];
-  if(n==1){L.push(['les2how','HOW TO MAKE STORY PAGES','✏️',EX_OPT1],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
+  if(n==1){L[0][3]=['page-guide'];L.push(['les2rule','BEFORE YOU START','📏',['page-guide'],LES2_RULES],['les2how','HOW TO MAKE STORY PAGES','✏️',EX_OPT1],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1,null,['story-spread']],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
   const m=lesMode();
   LES_PAGES[n].forEach(k=>{if(LES_SPECIAL[k]){const [lab,emo,e]=LES_SPECIAL[k];L.push(['les'+(n+1)+k,lab,emo,e]);return}
     const p=STORY.indexOf(k)+1,w=k[0]=='w';
@@ -2681,10 +2695,10 @@ function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESS
   if(n==7)L.push(['les8talk','MY AUTHOR TALK','🎤',null]);
   return L}
 const lesTeachEnd=()=>{if(S.screen=='lesson')render(false)};
-const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:true,then:'waiting',color:LES_COL[n],btn:'Start!'},
+const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:true,then:n==1?'waiting2':'waiting',color:LES_COL[n],btn:'Start!'},
   {key:'quiet'+(n+1),label:'CREATING IN SILENCE',emo:'🤫',quiet:true,color:LES_COL[n],btn:'I finished'}];
 function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
-  const steps=S8.map(([key,label,emo,ex],i)=>({key,label,emo,ex,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
+  const steps=S8.map(([key,label,emo,ex,rules,ex2],i)=>({key,label,emo,ex,rules,ex2,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
   /* Lesson 2: after Option 1 and Option 2 (one screen each), the child picks; then only that option's examples */
   if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,steps:[{key:'les2go'+m,label:"IT'S YOUR TURN TO CREATE!",emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'Next'},...lesSilSteps(1)],done:lesTeachEnd,close:lesTeachEnd})};
     steps[steps.length-1].btn='Next';

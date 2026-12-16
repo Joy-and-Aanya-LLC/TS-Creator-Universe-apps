@@ -170,7 +170,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
 /* Examples of each page type, shown under Star Bunny while she talks. One at a time: swipe, or tap for the next one.
    Files are in examples/ next to index.html. (Lessons 5-7 examples wait for Joy's OK.) */
 /* only the examples that are in examples/ show */
-const EX_HAVE={'story-draw':'story-1','story-write':'story-2','story-both':'story-3','dedication':'dedication-1','title':'title-1'};
+const EX_HAVE={'story-spread':'story-spread-1','page-guide':'page-guide-1','story-draw':'story-1','story-write':'story-2','story-both':'story-3','dedication':'dedication-1','title':'title-1'};
 /* the other 14 (covers, author pages, back covers, Joy's slides; names blurred) wait to be added: list them here once they're in examples/ */
 const exHave=L=>(L||[]).map(f=>EX_HAVE[f]).filter(Boolean);
 const EX_STORY=['story-draw','story-write','story-both'];
@@ -180,7 +180,7 @@ function lesExGal(L,cls,c){const N=(L||[]).filter(f=>EX_HAVE[f]);L=exHave(L);if(
   if(L.length>1&&L.length<4){const lab=N.some(k=>EX_LAB[k]);
     return `<div class="lesex lesexrow${lab?' lab':''}${cls?' '+cls:''}"${c?` style="--c:${c}"`:''}>${lab?'':'<span class="lesexlab">Example</span>'}<div class="lesexgrid" style="--n:${L.length}">${L.map((f,i)=>{const t=EX_LAB[N[i]];return `<figure>${t?`<figcaption>${t[0]}</figcaption>`:''}<img src="examples/${f}.webp" alt="Example ${t?t[1]:(i+1)+' of '+L.length}"></figure>`}).join('')}</div></div>`}
   const many=L.length>1;
-  return `<div class="lesex${cls?' '+cls:''}"${c?` style="--c:${c}"`:''}><span class="lesexlab">Example</span><div class="lesexwin">${L.map((f,i)=>`<img src="examples/${f}.webp" alt="Example ${i+1} of ${L.length}" ${i>1?'loading="lazy" ':''}data-act="exnext" data-i="${i}">`).join('')}</div>
+  return `<div class="lesex${cls?' '+cls:''}"${c?` style="--c:${c}"`:''}>${/guide/.test(cls||'')?'':'<span class="lesexlab">Example</span>'}<div class="lesexwin">${L.map((f,i)=>`<img src="examples/${f}.webp" alt="${f.startsWith('page-guide')?'Page guide: a drawing page and a writing page, each with its page number':'Example '+(i+1)+' of '+L.length}" ${i>1?'loading="lazy" ':''}data-act="exnext" data-i="${i}">`).join('')}</div>
   ${many?`<button class="lesexarr l" data-act="exstep" data-d="-1" aria-label="Previous example">${I('left')}</button><button class="lesexarr r" data-act="exstep" data-d="1" aria-label="Next example">${I('right')}</button><div class="lesexdots" aria-hidden="true">${L.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`}
 const lesExHTML=n=>lesExGal(LES_EX[n]);
 document.addEventListener('scroll',e=>{const w=e.target;if(!w.classList||!w.classList.contains('lesexwin'))return;
@@ -202,8 +202,10 @@ const LES_SPECIAL={de:['DEDICATION PAGE','💛',['dedication-slide','dedication'
 const lesMode=()=>(LS().mode)||1;
 function lesSetMode(m){const L=LS();L.mode=m;put('lessons',L)}
 const EX_OPT1=['story-write','story-draw'],EX_OPT2=['story-both','story-slide','story-slide-2'];
+/* Lesson 2 (Joy, Dec 16 4:08 PM): the 4 things to remember before drawing and writing, with her page guide */
+const LES2_RULES=['Stay away from the edges','Leave space all around','Add the page number, away from the edge','Check: easy to see, inside the safe area?'];
 function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESSON '+(n+1)+' · '+what).toUpperCase(),'👋',null]];
-  if(n==1){L.push(['les2how','HOW TO MAKE STORY PAGES','✏️',EX_OPT1],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
+  if(n==1){L[0][3]=['page-guide'];L.push(['les2rule','BEFORE YOU START','📏',['page-guide'],LES2_RULES],['les2how','HOW TO MAKE STORY PAGES','✏️',EX_OPT1],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1,null,['story-spread']],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
   const m=lesMode();
   LES_PAGES[n].forEach(k=>{if(LES_SPECIAL[k]){const [lab,emo,e]=LES_SPECIAL[k];L.push(['les'+(n+1)+k,lab,emo,e]);return}
     const p=STORY.indexOf(k)+1,w=k[0]=='w';
@@ -212,10 +214,10 @@ function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESS
   if(n==7)L.push(['les8talk','MY AUTHOR TALK','🎤',null]);
   return L}
 const lesTeachEnd=()=>{if(S.screen=='lesson')render(false)};
-const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:true,then:'waiting',color:LES_COL[n],btn:'Start!'},
+const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:true,then:n==1?'waiting2':'waiting',color:LES_COL[n],btn:'Start!'},
   {key:'quiet'+(n+1),label:'CREATING IN SILENCE',emo:'🤫',quiet:true,color:LES_COL[n],btn:'I finished'}];
 function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
-  const steps=S8.map(([key,label,emo,ex],i)=>({key,label,emo,ex,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
+  const steps=S8.map(([key,label,emo,ex,rules,ex2],i)=>({key,label,emo,ex,rules,ex2,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
   /* Lesson 2: after Option 1 and Option 2 (one screen each), the child picks; then only that option's examples */
   if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,steps:[{key:'les2go'+m,label:"IT'S YOUR TURN TO CREATE!",emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'Next'},...lesSilSteps(1)],done:lesTeachEnd,close:lesTeachEnd})};
     steps[steps.length-1].btn='Next';
