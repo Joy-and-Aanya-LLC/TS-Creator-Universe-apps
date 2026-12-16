@@ -1,0 +1,253 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "About.dc.html": {
+      "expand": "fill",
+      "h": 2800,
+      "is_interactive": true,
+      "title": "About Tiny Star",
+      "w": 1440,
+      "x": 21280,
+      "y": 0
+    },
+    "Artboard-299c.dc.html": {
+      "h": 600,
+      "handmade": true,
+      "page": "page-ncuk98",
+      "title": "Artboard 1",
+      "w": 800,
+      "x": 0,
+      "y": 0
+    },
+    "AuthorKiaan.dc.html": {
+      "expand": "fill",
+      "h": 2400,
+      "is_interactive": true,
+      "title": "Young Author page — Kiaan K.",
+      "w": 1440,
+      "x": 30400,
+      "y": 0
+    },
+    "AuthorVera.dc.html": {
+      "expand": "fill",
+      "h": 2400,
+      "is_interactive": true,
+      "title": "Young Author page — Vera M.",
+      "w": 1440,
+      "x": 24320,
+      "y": 0
+    },
+    "CreatorStudio.dc.html": {
+      "expand": "fill",
+      "h": 4700,
+      "is_interactive": true,
+      "title": "Creator Studio — registration",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "CreatorStudioRegister.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "Creator Studio — registration form",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
+    "Explore.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "Explore — all books",
+      "w": 1440,
+      "x": 22800,
+      "y": 0
+    },
+    "HomeProgram.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "Home Program — registration",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "HomeProgramRegister.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "Home Program — registration",
+      "w": 1440,
+      "x": 12160,
+      "y": 0
+    },
+    "OnlineProgram.dc.html": {
+      "expand": "fill",
+      "h": 3400,
+      "is_interactive": true,
+      "title": "Online Program — registration",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "OnlineProgramRegister.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "Online Program — registration",
+      "w": 1440,
+      "x": 13680,
+      "y": 0
+    },
+    "ParentAccount.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "is_interactive": true,
+      "title": "Parent Log In & Sign Up",
+      "w": 1440,
+      "x": 25840,
+      "y": 0
+    },
+    "ParentPermissions.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "Tiny Star Parent Permissions",
+      "w": 1440,
+      "x": 15200,
+      "y": 0
+    },
+    "ParentsPrivacyNotice.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "Parents’ Privacy Notice",
+      "w": 1440,
+      "x": 19760,
+      "y": 0
+    },
+    "Plans.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Plans — membership plans",
+      "w": 1440,
+      "x": 27360,
+      "y": 0
+    },
+    "PlansRegister.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "Start to Create — plan registration and payment",
+      "w": 1440,
+      "x": 28880,
+      "y": 0
+    },
+    "PrivacyPolicy.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "Tiny Star Privacy Policy",
+      "w": 1440,
+      "x": 18240,
+      "y": 0
+    },
+    "Programs.dc.html": {
+      "expand": "fill",
+      "h": 3200,
+      "is_interactive": true,
+      "title": "Programs — overview, dates & tuition",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "PublishingAgreement.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "Tiny Star Publishing & Royalties Agreement",
+      "w": 1440,
+      "x": 16720,
+      "y": 0
+    },
+    "SchoolProgram.dc.html": {
+      "expand": "fill",
+      "h": 4300,
+      "is_interactive": true,
+      "title": "School Program — Young Author Lab",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "SchoolProgramRegister.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "School Program — registration",
+      "w": 1440,
+      "x": 10640,
+      "y": 0
+    },
+    "BunnyRain.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "is_interactive": true,
+      "title": "Falling bunnies",
+      "w": 1440,
+      "x": 31920,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-28T23:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "file": "Explore.dc.html",
+    "view": "focused"
+  },
+  "notes": {},
+  "order": [
+    "Explore.dc.html",
+    "SchoolProgram.dc.html",
+    "Programs.dc.html",
+    "CreatorStudio.dc.html",
+    "HomeProgram.dc.html",
+    "OnlineProgram.dc.html",
+    "CreatorStudioRegister.dc.html",
+    "SchoolProgramRegister.dc.html",
+    "HomeProgramRegister.dc.html",
+    "OnlineProgramRegister.dc.html",
+    "ParentPermissions.dc.html",
+    "PublishingAgreement.dc.html",
+    "PrivacyPolicy.dc.html",
+    "ParentsPrivacyNotice.dc.html",
+    "About.dc.html",
+    "AuthorVera.dc.html",
+    "AuthorKiaan.dc.html",
+    "ParentAccount.dc.html",
+    "Plans.dc.html",
+    "PlansRegister.dc.html",
+    "Artboard-299c.dc.html",
+    "BunnyRain.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Page 1"
+    },
+    {
+      "id": "page-0rbboa",
+      "name": "Page 2"
+    },
+    {
+      "id": "page-ncuk98",
+      "name": "Page 3"
+    }
+  ],
+  "title": "Tiny Star Creator Universe — New Website"
+}
