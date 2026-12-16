@@ -96,7 +96,7 @@ function lesPhotoStop(){if(LPH&&LPH.stream){LPH.stream.getTracks().forEach(t=>t.
 function lesPhotoClose(){lesPhotoStop();if(LPH&&LPH.url)URL.revokeObjectURL(LPH.url);LPH=null;layer.querySelector('.lesphoto')?.remove();document.body.style.overflow='';if(lesHere())render(false)}
 async function lesPhotoStart(){if(!LPH)return;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){LPH.err='nocam';lesPhotoDraw();return}
-  try{lesPhotoStop();LPH.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:LPH.facing,width:{ideal:1920},height:{ideal:1440}},audio:false});
+  try{lesPhotoStop();LPH.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:LPH.facing,width:{ideal:1440},height:{ideal:1920}},audio:false});
     if(!LPH){return}LPH.err='';lesPhotoDraw();const v=document.getElementById('lesVid');if(v){v.srcObject=LPH.stream;v.play().catch(()=>{})}}
   catch(e){if(LPH){LPH.err='nocam';lesPhotoDraw()}}}
 function lesPhotoDraw(){
@@ -105,21 +105,25 @@ function lesPhotoDraw(){
   document.body.style.overflow='hidden';const P=LPH;
   const top=`<div class="scan-head"><h2 class="lesh" style="flex:1;color:#fff;margin:0">📸 Me + my pages</h2><button class="closebtn" data-act="lesphclose" aria-label="Close">${I('x')}</button></div>`;
   let body;
-  if(P.url)body=`<div class="lesphstage"><img class="lesphshot" src="${P.url}" alt="My photo with Star Bunny"></div>
+  if(P.url)body=`<div class="lesphwrap"><div class="lesphstage"><img class="lesphshot" src="${P.url}" alt="My photo with Star Bunny"></div></div>
     <div class="lesphbtns"><button class="btn btn-white" data-act="lesphagain">${I('camera')} Again</button><button class="btn btn-gold" data-act="lesphsave">${I('download')} Save</button></div>`;
-  else if(P.err)body=`<div class="lesphstage lesphnocam"><img class="lesbun big" src="${LES_IMG['bunny-celebration']}" alt="Star Bunny"></div>
+  else if(P.err)body=`<div class="lesphwrap"><div class="lesphstage lesphnocam"><img class="lesbun big" src="${LES_IMG['bunny-celebration']}" alt="Star Bunny"></div></div>
     <div class="lesphbtns"><label class="btn btn-gold filebtn" for="lesPhIn">${I('camera')} Open camera<input id="lesPhIn" type="file" accept="image/*" capture="user"></label></div>`;
-  else body=`<div class="lesphstage"><video id="lesVid" class="${P.facing=='user'?'mirror':''}" playsinline muted autoplay></video><img class="lesphbun" src="${LES_IMG['photo-bunny']}" alt=""></div>
+  else body=`<div class="lesphwrap"><div class="lesphstage"><video id="lesVid" class="${P.facing=='user'?'mirror':''}" playsinline muted autoplay></video><div class="lesphguide" aria-hidden="true"><span>📖 My pages</span></div><img class="lesphbun" src="${LES_IMG['photo-bunny']}" alt=""></div></div>
     <div class="lesphctl"><button class="navarrow" data-act="lesphflip" aria-label="Switch camera">${I('rotate')}</button><button class="lesshutter" data-act="lesphsnap" aria-label="Take the photo"><span></span></button><span style="width:48px"></span></div>`;
   el.innerHTML=top+body;
   if(!P.url&&!P.err&&P.stream){const v=document.getElementById('lesVid');if(v){v.srcObject=P.stream;v.play().catch(()=>{})}}}
-function lesPhotoMake(src,w,h){const bun=new Image();return new Promise(res=>{bun.onload=()=>{
-  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(src,0,0,w,h);
-  const bh=Math.round(Math.min(h*.42,w*.5)),bw=Math.round(bh*bun.width/bun.height),m=Math.round(Math.min(w,h)*.03);
-  g.drawImage(bun,w-bw-m,h-bh-m,bw,bh);c.toBlob(b=>res(b),'image/jpeg',.92)};bun.onerror=()=>res(null);bun.src=LES_IMG['photo-bunny']})}
+function lesPhotoMake(src,sw,sh){const bun=new Image();return new Promise(res=>{bun.onload=()=>{
+  /* portrait 3:4, cropped from the middle, same as the preview */
+  let cw=sw,ch=sh;if(sw/sh>.75)cw=sh*.75;else ch=sw/.75;const cx=(sw-cw)/2,cy=(sh-ch)/2;
+  const sc=Math.min(1,1500/cw),w=Math.round(cw*sc),h=Math.round(ch*sc);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(src,cx,cy,cw,ch,0,0,w,h);
+  /* Star Bunny in the top right corner, away from the face and the pages */
+  let bh=Math.round(h*.24),bw=Math.round(bh*bun.width/bun.height);if(bw>w*.28){bw=Math.round(w*.28);bh=Math.round(bw*bun.height/bun.width)}
+  const m=Math.round(w*.03);g.drawImage(bun,w-bw-m,m,bw,bh);c.toBlob(b=>res(b),'image/jpeg',.92)};bun.onerror=()=>res(null);bun.src=LES_IMG['photo-bunny']})}
 async function lesPhotoShow(b){if(!LPH||!b){toast('Try again!');return}lesPhotoStop();LPH.shot=b;LPH.url=URL.createObjectURL(b);lesPhotoDraw()}
 document.addEventListener('change',async e=>{if(e.target.id!='lesPhIn'||!e.target.files[0]||!LPH)return;
-  try{const im=await loadImg(URL.createObjectURL(e.target.files[0]));const sc=Math.min(1,2000/Math.max(im.width,im.height));lesPhotoShow(await lesPhotoMake(im,Math.round(im.width*sc),Math.round(im.height*sc)))}catch(_){toast('Try again!')}});
+  try{const im=await loadImg(URL.createObjectURL(e.target.files[0]));lesPhotoShow(await lesPhotoMake(im,im.width,im.height))}catch(_){toast('Try again!')}});
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-act]');if(!a||!LPH)return;const act=a.dataset.act;
   if(act=='lesphclose')lesPhotoClose();
   if(act=='lesphflip'){LPH.facing=LPH.facing=='user'?'environment':'user';lesPhotoDraw();lesPhotoStart()}
