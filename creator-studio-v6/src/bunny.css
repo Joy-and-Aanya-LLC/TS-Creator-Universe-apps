@@ -80,3 +80,48 @@
 .lesbox .lescard .lesbubble p{color:#202f5a}
 /* Audio Book / Animation cards: keep width:100% cards inside the phone screen */
 .paper{box-sizing:border-box}
+/* Lesson 1: talking bunny on the lesson page */
+.lescard .les1bun{width:112px;height:auto;flex:none;filter:none}
+.lescard .les1bun .bun{width:112px}
+.les1rep.pulse{animation:tspulse 1.1s ease-in-out infinite}
+.tswords,.tstries{margin-bottom:12px}
+
+/* Create in Silence: pick 5, 7 or 10 minutes, then a big quiet timer */
+.tsmins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:528px;width:calc(100% - 32px);margin:10px auto 12px}
+.tsmins button{display:flex;flex-direction:column;align-items:center;justify-content:center;height:84px;border-radius:20px;border:4px solid #2f9df4;background:#fff;color:#202f5a;box-shadow:0 5px 0 #1d6fc0;cursor:pointer;font-family:"Baloo 2",sans-serif;padding-top:4px}
+.tsmins b{font:800 38px/1 "Baloo 2",sans-serif}.tsmins span{font:700 16px/1 "Baloo 2",sans-serif}
+.tsmins button.on{background:#2f9df4;color:#fff;transform:translateY(2px);box-shadow:0 3px 0 #1d6fc0}
+.tsmins button:focus-visible{outline:4px solid #ffc531;outline-offset:3px}
+.tsgo:disabled{background:#c9c3a6;box-shadow:0 5px 0 #a8a284;cursor:default}
+.tsstage.quiet{cursor:default}
+.tsstage.quiet .tsbun{height:64%}
+.tstimer{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(44vw,170px);aspect-ratio:1;z-index:2;display:grid;place-items:center;background:#fff;border-radius:50%;box-shadow:0 6px 0 rgba(32,47,90,.15)}
+.tstimer svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tstimer circle{fill:none;stroke-width:11}.tstr0{stroke:#ffe9a8}.tstr1{stroke:#2f9df4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear}
+.tstimer b{position:relative;font:800 clamp(34px,10vw,46px)/1 "Baloo 2",sans-serif;color:#202f5a;font-variant-numeric:tabular-nums;padding-top:6px}
+.tstimer i{position:absolute;bottom:14%;font-style:normal;font-size:26px;line-height:1}
+.tstimer.up{animation:tsup 1s ease-in-out infinite}.tstimer.up .tstr1{stroke:#ff9330}
+@keyframes tsup{50%{transform:translateX(-50%) scale(1.06)}}
+.tsstar{position:fixed;inset:0;z-index:260;display:grid;place-items:center;pointer-events:none}
+.tsstar span{font-size:110px;line-height:1;filter:drop-shadow(0 6px 0 rgba(217,111,18,.35));animation:tsstar 1.1s ease-out forwards}
+.tsstar.big span{font-size:200px;animation:tsstarbig 2.4s ease-out forwards}
+.tsstar i{position:absolute;left:50%;top:50%;font-style:normal;font-size:44px;animation:tsspark 2.4s ease-out forwards}
+@keyframes tsstar{0%{transform:scale(.2);opacity:0}30%{transform:scale(1.15);opacity:1}70%{transform:scale(1) translateY(-10px);opacity:1}100%{transform:scale(.6) translateY(-120px);opacity:0}}
+@keyframes tsstarbig{0%{transform:scale(.1) rotate(-30deg);opacity:0}25%{transform:scale(1.2) rotate(8deg);opacity:1}40%{transform:scale(1) rotate(0)}85%{transform:scale(1);opacity:1}100%{transform:scale(.8);opacity:0}}
+@keyframes tsspark{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}30%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2);opacity:0}}
+@media (max-height:700px){.tsmins button{height:68px}.tsmins b{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.tstimer.up,.tsstar span,.tsstar i{animation-duration:.01s}}
+.tsrules{max-width:528px;width:calc(100% - 32px);margin:8px auto 0;padding:8px 14px 6px 40px;background:rgba(255,255,255,.75);border-radius:16px;font:700 17px/1.25 "Baloo 2",sans-serif;color:#202f5a}
+.tsrules li{margin:2px 0}.tsrules li::marker{font-weight:800;color:#2f9df4}
+@media (max-height:700px){.tsrules{font-size:15px}}
+.tsmagic{position:absolute;left:50%;top:72%;z-index:3;font-style:normal;font-size:38px;line-height:1;pointer-events:none;opacity:0;animation:tsmagic 1.5s ease-out forwards}
+@keyframes tsmagic{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.3) rotate(40deg);opacity:0}}
+/* end of Lesson 1: two big buttons, one above the other */
+.tsbtns{flex:1;max-width:440px;display:flex;flex-direction:column;gap:12px}
+.tsbtns .tsgo{flex:none;width:100%;max-width:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.tsbtns .tsgo .ico,.tsbtns .tsgo svg{width:26px;height:26px}
+.tsbtns .tsgo:not(.tsgo2){background:#fff;color:#2f9df4;box-shadow:0 5px 0 #1d6fc0}
+.tsfoot:has(.tsbtns) .tsrep{align-self:flex-start}
+/* page tiles stay small squares, even with a long name like Dedication */
+.lespage{flex:none;width:74px;height:74px;min-width:0}
+.lespage.sp .lesnum{font-size:12px;overflow-wrap:anywhere}

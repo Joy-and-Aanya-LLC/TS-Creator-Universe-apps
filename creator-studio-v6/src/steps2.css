@@ -1,11 +1,19 @@
 .yay{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
 .yay.out{opacity:0}
-.yaytxt{position:relative;z-index:2;margin:0;padding:0 10px;text-align:center;font:800 clamp(32px,9.5vw,64px)/1.05 "Baloo 2",sans-serif;color:#ff7a1a;-webkit-text-stroke:2px #fff;paint-order:stroke;text-shadow:0 5px 0 #6b3fd4,0 0 30px rgba(255,216,74,.9);animation:yaypop .6s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes yaypop{0%{transform:scale(.2) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
 .yay img{position:absolute;top:-80px;animation-name:yayfall;animation-timing-function:ease-in;animation-fill-mode:both}
 @keyframes yayfall{0%{transform:translate(0,0) rotate(var(--r)) scale(.6);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),110vh) rotate(calc(var(--r) * -4)) scale(1);opacity:1}}
 .roadbox{margin-top:18px;text-align:center;background:linear-gradient(#2d7be0,#59b4ff 30%,#8fd66a 31%,#5fbf52);border-radius:24px;border:6px solid #ffd84a;padding:16px 8px 10px}
 .roadttl{margin:0;font:800 30px/1 "Baloo 2",sans-serif;color:#fff;text-shadow:0 3px 0 #6b3fd4}
 .roadsub{display:inline-block;margin:6px 0 8px;background:#6b3fd4;color:#fff;border-radius:999px;padding:4px 18px;font:800 20px "Baloo 2",sans-serif}.roadsub b{color:#ffd84a}
 .roadbox svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
-@media (prefers-reduced-motion:reduce){.yay img{display:none}.yaytxt{animation:none}}
+@media (prefers-reduced-motion:reduce){.yay img{display:none}.yayban,.yaysp{animation:none}}
+
+/* Congratulations ribbon: cream banner, starlight blue letters with an orange edge */
+.yayban{position:relative;z-index:2;margin:0 10px;padding:14px clamp(26px,7vw,44px) 10px;background:#fff7df;border:5px solid #ff9330;border-radius:20px;box-shadow:0 7px 0 #e07a1c,0 14px 30px rgba(120,70,0,.25);animation:yaypop .6s cubic-bezier(.3,1.6,.5,1) both}
+.yayban::before,.yayban::after{content:"";position:absolute;top:22px;width:34px;height:100%;background:#ffc76a;z-index:-1;border-radius:6px}
+.yayban::before{left:-24px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}
+.yayban::after{right:-24px;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
+.yaytxt{margin:0;text-align:center;white-space:nowrap;font:700 clamp(30px,8.6vw,58px)/1.05 "Baloo 2",sans-serif;letter-spacing:.5px;color:#2f9df4;-webkit-text-stroke:2px #1d6fc0;paint-order:stroke;text-shadow:0 4px 0 #ffb347}
+.yaysp{position:absolute;font-style:normal;font-size:clamp(26px,7vw,40px);line-height:1;animation:yaysp 1.2s ease-in-out infinite}
+@keyframes yaysp{50%{transform:scale(.6) rotate(20deg);opacity:.6}}
+@keyframes yaypop{0%{transform:scale(.2) rotate(-6deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}

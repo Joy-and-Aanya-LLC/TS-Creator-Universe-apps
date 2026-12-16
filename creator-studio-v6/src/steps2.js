@@ -8,11 +8,16 @@ function paperBtns(){const nx=paperNext(),c=k=>nx===k?'btn-gold':'btn-white',off
     <button class="btn ${c('publish')}" data-act="publish" ${off}>${I('upload')} Publish my paper book</button>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act="pdf"]');if(a)setProg('pdf')},true);
 
-/* Congratulations! with hand-drawn stars and flowers */
-function celebrate(ms,then){const el=document.createElement('div');el.className='yay';el.setAttribute('role','status');
-  const art=[STAR_IMG,FLOWER_IMG];let h='<p class="yaytxt">Congratulations!</p>';
-  for(let i=0;i<26;i++){const x=Math.random()*100,s=40+Math.random()*50,d=Math.random()*ms*.45,r=Math.random()*60-30,dx=Math.random()*40-20;
-    h+=`<img src="${art[i%2]}" alt="" style="left:${x.toFixed(1)}%;width:${s.toFixed(0)}px;--r:${r.toFixed(0)}deg;--dx:${dx.toFixed(1)}vw;animation-delay:${d.toFixed(0)}ms;animation-duration:${(ms-d).toFixed(0)}ms">`}
+/* Congratulations! on a cream ribbon, with falling bunny ornaments.
+   Put the ornament pictures in ornaments/ next to index.html, named ornament-01.png ... ornament-10.png.
+   Until they are there, small hand-drawn stars fall instead. */
+const ORN_IMG=[];
+for(let i=1;i<=10;i++){const u='ornaments/ornament-'+String(i).padStart(2,'0')+'.png';try{fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&/image/.test(r.headers.get('content-type')||''))ORN_IMG.push(u)}).catch(()=>{})}catch(_){}}
+function celebrate(ms,then,noBan){const el=document.createElement('div');el.className='yay';el.setAttribute('role','status');
+  const art=ORN_IMG.length?ORN_IMG:[STAR_IMG];
+  let h=noBan?'':'<div class="yayban"><i class="yaysp" style="left:-4%;top:-26%">✨</i><i class="yaysp" style="right:-3%;top:-30%;animation-delay:.3s">✨</i><i class="yaysp" style="right:8%;bottom:-34%;animation-delay:.6s">⭐</i><p class="yaytxt">Congratulations!</p></div>';
+  for(let i=0;i<22;i++){const x=Math.random()*100,s=(ORN_IMG.length?72:30)+Math.random()*(ORN_IMG.length?48:26),d=Math.random()*ms*.45,r=Math.random()*60-30,dx=Math.random()*40-20;
+    h+=`<img src="${art[i%art.length]}" alt="" style="left:${x.toFixed(1)}%;width:${s.toFixed(0)}px;--r:${r.toFixed(0)}deg;--dx:${dx.toFixed(1)}vw;animation-delay:${d.toFixed(0)}ms;animation-duration:${(ms-d).toFixed(0)}ms">`}
   el.innerHTML=h;document.body.appendChild(el);
   setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();then&&then()},350)},ms)}
 
