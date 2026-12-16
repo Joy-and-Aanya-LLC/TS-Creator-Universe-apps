@@ -11,9 +11,9 @@ Put the recorded clips here, named exactly:
 - 07-doing.mp3
 - 08-problem.mp3
 - 09-tries.mp3
-- 10-try1.mp3
-- 11-try2.mp3
-- 12-try3.mp3
-- 13-aha.mp3
+- 10-silence.mp3
+- 11-aha.mp3
+
+Star Bunny is quiet on Try 1, Try 2, Try 3 and I did it (Create in Silence), so those screens have no clip.
 
 The app plays a clip when its file is here, and uses the computer voice when it is not.

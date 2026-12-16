@@ -4,9 +4,9 @@
    - Lessons page: the bunny tells the 4 things in every lesson before the lesson buttons show.
    Voice: a recorded MP3 when there is one, else the browser's own voice.
    Recorded voice: put each clip in the audio/ folder next to index.html, named as in BUN_FILES
-   (audio/01-welcome.mp3 ... audio/13-aha.mp3, same numbers as the recording script).
+   (audio/01-welcome.mp3 ... audio/11-aha.mp3, same numbers as the recording script).
    The app finds them by itself; the mouth then follows the recording. */
-const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['try1','10-try1'],['try2','11-try2'],['try3','12-try3'],['aha','13-aha']];
+const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha']];
 const BUN_MP3={};
 BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))BUN_MP3[k]=u}).catch(()=>{})}catch(_){}});
 const BUN_SAY={
@@ -19,22 +19,22 @@ const BUN_SAY={
   doing:"What are your characters doing? Are they playing a game? Going on a trip? Baking a cake? In my story, Amy, Eva, and Josie are learning to write stories. Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
   problem:"Uh oh! Every story needs a problem. What goes wrong? Did something get lost? Did something break? Is someone scared, sad, or stuck? In my story, suddenly, all the crayons and markers disappear! Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
   tries:"Now your characters try to fix the problem. They try three times! The first two tries do not work. The third try works! Listen to my story. Try 1: Amy, Eva, and Josie look in every corner of the classroom. No crayons! Oh no, it did not work. Try 2: They go to find the teacher. But the teacher is not there, and nobody can help. Oh no, it did not work again! Try 3: They find a stool with a hole in it. A bunny hole! They hop inside, and they find lots and lots of crayons, markers, and stickers! Hooray, it worked! Now it's your turn.",
-  try1:"Now write your Try 1. What is the first thing your characters try? Oh no, it does not work! What goes wrong? Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
-  try2:"Now write your Try 2. What do your characters try next? Who could help them? Oh no, it does not work again! Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
-  try3:"Now write your Try 3. What do your characters try this time? Hooray, it works! How is the problem fixed? How does everyone feel? Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
-  aha:"Aha! What did you learn from your story? In my story, the bunnies learned: don't give up, keep trying! What did your characters learn? To be kind? To be brave? To help a friend? Here are some words to help you. Write your aha moment on your paper. If you don't know how to write it, draw it! Now it's your time to write."};
+  silence:"Before you start, let's play a game. We call it Create in Silence! For the next 5, 7, or 10 minutes, create without talking or making any noise. If you want to say or ask something, write it down on a note. Pick your time!",
+  aha:"Congratulations! You have done your Try, Try, Try. We are almost there! Now it's time to create the last part of your story: the Aha moment. Aha! What did you learn from your story? In my story, the bunnies learned: don't give up, keep trying! What did your characters learn? To be kind? To be brave? To help a friend? Here are some words to help you. Write your aha moment on your paper. If you don't know how to write it, draw it! Now it's your time to write."};
 const BUN_MAP=[['who','WHO','🧒',['boy','girl','bunny','fox','tall','tiny','big eyes','curly hair','brave','kind']],
   ['when','WHEN','🕒',['spring','summer','autumn','winter','morning','noon','evening','midnight','3:35 a.m.','7:45 p.m.']],
   ['where','WHERE','🏡',['school','Room 101','gym','woods','island','sunny','dark','tall trees','sandy beach','quiet']],
   ['doing','WHAT ARE THEY DOING?','🎈',['playing','learning','baking','reading','swimming','exploring','building','dancing']],
   ['problem','PROBLEM','😮',['lost','broken','stuck','scared','sad','disappear','a big storm','missing']],
   ['tries','3 TRIES','💡',null,'Now my turn!'],
+  ['silence','CREATE IN SILENCE','🤫',null,'Start!'],
   ['try1','TRY 1','1️⃣',['looked','searched','every corner','not there','oh no!','it did not work']],
   ['try2','TRY 2','2️⃣',['asked','a friend','the teacher','nobody','again','oh no!']],
   ['try3','TRY 3','3️⃣',['found','a secret door','a hole','hopped','lots and lots','hooray!','it worked!']],
+  ['did','I DID IT!','⭐',['I did it!']],
   ['aha','AHA MOMENT','🌟',["don't give up",'keep trying','be kind','be brave','help a friend','work together']]];
 /* Tiny Star colours, no purple */
-const BUN_MAPCOL=['#f4b52e','#ff9330','#f477a6','#2f9df4','#f7826e','#ffb31a','#5fb3ef','#3cb371','#86c784','#ff9330'];
+const BUN_MAPCOL=['#f4b52e','#ff9330','#f477a6','#2f9df4','#f7826e','#ffb31a','#2f9df4','#5fb3ef','#3cb371','#86c784','#ffb31a','#ff9330'];
 const BUN_STEPS=[['✏️','Draw & write','draw','#ff9330'],['📷','Scan & send','scan','#2f9df4'],['🎤','Record','record','#f477a6'],['✨','Animate','animation','#3cb371']];
 const BUN_SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 
@@ -156,37 +156,60 @@ function tsOpen(cfg){tsClose(true);TS={i:0,...cfg};
 function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;const st=TS.steps[TS.i],n=TS.steps.length;
   el.style.setProperty('--c',st.color||'#ff9330');
   el.innerHTML=`<div class="tstop"><button class="tsxbtn" data-act="tsclose" aria-label="Close">${I('x')}</button><div class="tsbar" aria-hidden="true"><span style="width:${n>1?((TS.i+1)/n*100):0}%"></span></div>${n>1?`<span class="tscount">${TS.i+1}/${n}</span>`:''}</div>
-  <div class="tsstage${st.label?' withq':''}" data-act="tssay"><i class="tw" style="left:8%;top:10%"></i><i class="tw" style="left:86%;top:16%;animation-delay:.8s"></i><i class="tw" style="left:80%;top:60%;animation-delay:1.5s"></i><i class="tw" style="left:10%;top:56%;animation-delay:2.1s"></i><i class="tw" style="left:48%;top:4%;animation-delay:1.1s"></i>
+  <div class="tsstage${st.label?' withq':''}${st.quiet?' quiet':''}" data-act="tssay">${st.quiet&&TS.sil?tsTimerHTML():''}<i class="tw" style="left:8%;top:10%"></i><i class="tw" style="left:86%;top:16%;animation-delay:.8s"></i><i class="tw" style="left:80%;top:60%;animation-delay:1.5s"></i><i class="tw" style="left:10%;top:56%;animation-delay:2.1s"></i><i class="tw" style="left:48%;top:4%;animation-delay:1.1s"></i>
     <div class="tsbun">${bunHTML('ts')}</div>
     <button class="tstap" data-act="tssay" aria-label="Hear Star Bunny" hidden>${BUN_SPK}</button>
   </div>
-  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
-  <div class="tsfoot"><button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button><button class="tsgo" data-act="tsnext">${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button></div>`;
-  bunMouth('ts','rest');bunEyes('ts','open')}
+  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.mins?`<ol class="tsrules"><li>Create without talking or making any noise.</li><li>If you want to say or ask something, write it down on a note.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
+  <div class="tsfoot">${st.quiet?'':`<button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button>`}<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button></div>`;
+  bunMouth('ts','rest');bunEyes('ts','open');tsTick()}
 function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)return;const T=BUNT,tx=T.text;
   /* show only the sentence being said, the word being said lit up */
   const tk=T.toks[i];if(!tk)return;let a=tx.lastIndexOf('. ',tk.s-1),b=Math.max(tx.lastIndexOf('! ',tk.s-1),tx.lastIndexOf('? ',tk.s-1));a=Math.max(a,b);a=a<0?0:a+2;
   let e=tx.slice(tk.s).search(/[.!?](\s|$)/);e=e<0?tx.length:tk.s+e+1;
   if(el.dataset.s!=String(a)){el.dataset.s=a;let h='',p=a;T.toks.filter(t=>t.s>=a&&t.e<=e).forEach(t=>{h+=esc(tx.slice(p,t.s))+`<span data-i="${t.i}">${esc(tx.slice(t.s,t.e))}</span>`;p=t.e});el.innerHTML=h+esc(tx.slice(p,e))}
   el.querySelectorAll('span').forEach(s=>s.classList.toggle('on',+s.dataset.i===i))}
-function tsSay(auto){if(!TS)return;const el=document.querySelector('.tsx');if(!el)return;const st=TS.steps[TS.i],n=TS.steps.length,base=TS.i/n,bar=el.querySelector('.tsbar span');
+function tsSay(auto){if(!TS)return;const el=document.querySelector('.tsx');if(!el)return;if(TS.steps[TS.i].quiet)return;const st=TS.steps[TS.i],n=TS.steps.length,base=TS.i/n,bar=el.querySelector('.tsbar span');
   el.querySelector('.tstap').hidden=true;el.classList.remove('needtap');
   if(TS.i===0&&!st.label)bunWave('ts');
   bunTalk('ts',st.key,{onWord:(i,m)=>{if(st.tries&&BUNT){const k=BUNT.toks.filter(t=>t.w==='Try'&&t.i<=i).length;document.querySelectorAll('.tstries span').forEach((c,j)=>c.classList.toggle('on',j<k))}if(bar&&n==1)bar.style.width=Math.round((i+1)/m*100)+'%';tsCaption(i);if(/^(uh|oh)$/i.test(BUNT&&BUNT.toks[i]?BUNT.toks[i].w:''))bunEyes('ts','surprised');else if(i>0&&BUNT&&/^(uh|oh)$/i.test(BUNT.toks[i-1].w))setTimeout(()=>bunEyes('ts','open'),400)},
     onEnd:()=>{if(st.tries)document.querySelectorAll('.tstries span').forEach(c=>c.classList.add('on'));if(bar&&n==1)bar.style.width='100%';const c=document.querySelector('.tscap');if(c)c.querySelectorAll('span').forEach(s=>s.classList.remove('on'));bunHappy('ts');bunHop('ts',14,1);if(TS&&TS.i===0&&!st.label)bunWave('ts')},
     onFail:()=>{if(!auto)return;/* the phone wants a tap before the voice can play */
       const t=document.querySelector('.tsx .tstap');if(t){t.hidden=false;document.querySelector('.tsx').classList.add('needtap')}bunStop();return false}})}
-function tsClose(quiet){bunStop();document.querySelector('.tsx')?.remove();document.body.style.overflow='';const T=TS;TS=null;if(!quiet&&T&&T.close)T.close()}
+function tsClose(quiet){bunStop();tsSilEnd();document.querySelector('.tsx')?.remove();document.body.style.overflow='';const T=TS;TS=null;if(!quiet&&T&&T.close)T.close()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!TS)return;const act=a.dataset.act;
   if(act=='tssay'){if(a.classList.contains('tsstage')&&BUNT)return;tsSay(false)}
   if(act=='tsclose')tsClose(false);
-  if(act=='tsnext'){if(TS.i<TS.steps.length-1){TS.i++;tsDraw();if(TS.step)TS.step(TS.i);tsSay(false)}else{const T=TS;bunStop();tsClose(true);if(T.done)T.done()}}});
+  if(act=='tsmin'){TS.mins=+a.dataset.m;document.querySelectorAll('.tsmins button').forEach(b=>{const on=b===a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const g=document.querySelector('.tsx .tsgo');if(g)g.disabled=false}
+  if(act=='tsnext'){const st=TS.steps[TS.i];if(st.mins){if(!TS.mins)return;bunStop();tsSilStart(TS.mins)}
+    if(st.quiet)tsStar(st.key=='did');if(st.key=='did')tsSilEnd();
+    if(TS.i<TS.steps.length-1){TS.i++;tsDraw();if(TS.step)TS.step(TS.i);tsSay(false)}else{const T=TS;bunStop();tsClose(true);if(T.done)T.done()}}});
+
+/* Create in Silence: the child picks 5, 7 or 10 minutes; Star Bunny stays quiet on Try 1, 2, 3 and I did it */
+function tsSilStart(m){tsSilEnd();if(!TS)return;const show=bunRM.matches?0:3200;TS.sil={total:m*60,end:Date.now()+show+m*60000};TS.silT=setInterval(tsTick,250);if(show)setTimeout(bunShow,120)}
+/* a silent little show before the quiet work: hop, spin, wave the star, sparkles */
+function bunShow(){if(!document.querySelector('.tsx .tsstage.quiet'))return;const st=document.querySelector('.tsx .tsstage');
+  bunEyes('ts','happy_closed');bunMouth('ts','E');bunHop('ts',18,2);
+  setTimeout(()=>{bunAnim('ts','.bn-jump',[{transform:'none'},{transform:'scaleX(-1)'},{transform:'none'},{transform:'scaleX(-1)'},{transform:'none'}],{duration:900,easing:'ease-in-out'});bunEyes('ts','open')},880);
+  setTimeout(()=>{bunWave('ts');bunEyes('ts','surprised');bunMouth('ts','O');
+    if(st)for(let k=0;k<9;k++){const e=document.createElement('i');e.className='tsmagic';e.setAttribute('aria-hidden','true');e.textContent=k%3?'✨':'⭐';const a=k/9*Math.PI*2;e.style.setProperty('--x',Math.round(Math.cos(a)*150)+'px');e.style.setProperty('--y',Math.round(Math.sin(a)*120-60)+'px');e.style.animationDelay=(k*40)+'ms';st.appendChild(e);setTimeout(()=>e.remove(),1700)}},1850);
+  setTimeout(()=>{bunEyes('ts','happy_closed');bunMouth('ts','rest');bunHop('ts',10,1)},2700);
+  setTimeout(()=>bunEyes('ts','open'),3400)}
+function tsSilEnd(){if(TS&&TS.silT){clearInterval(TS.silT);TS.silT=0}if(TS)TS.sil=null}
+function tsTimerHTML(){return `<div class="tstimer" role="timer" aria-label="Time left"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="tstr0"/><circle cx="60" cy="60" r="52" class="tstr1" pathLength="100"/></svg><b>0:00</b><i aria-hidden="true">🤫</i></div>`}
+function tsTick(){const t=document.querySelector('.tsx .tstimer');if(!t||!TS||!TS.sil)return;const left=Math.min(TS.sil.total,Math.max(0,Math.ceil((TS.sil.end-Date.now())/1000)));
+  t.querySelector('b').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');t.querySelector('.tstr1').style.strokeDashoffset=String(100-left/TS.sil.total*100);
+  if(!left&&!t.classList.contains('up')){t.classList.add('up');t.querySelector('i').textContent='⏰'}}
+/* a star on the screen when a step is done; a big one at the end of the tries */
+function tsStar(big){const el=document.createElement('div');el.className='tsstar'+(big?' big':'');el.setAttribute('aria-hidden','true');
+  el.innerHTML='<span>⭐</span>'+(big?'<i style="--x:-120px;--y:-90px">✨</i><i style="--x:120px;--y:-80px">✨</i><i style="--x:-100px;--y:100px">⭐</i><i style="--x:110px;--y:110px">⭐</i>':'');
+  document.body.appendChild(el);setTimeout(()=>el.remove(),big?2400:1100)}
 
 /* Welcome screen: every time the app opens (not when an Adventure link opens a step) */
 function welcomeOpen(){tsOpen({name:'Welcome',steps:[{key:'welcome',btn:"Let's start!",color:'#ff9330'}],wait:600,
   done:()=>{if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true)},close:()=>{if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true)}})}
 /* Story Map: one question at a time */
-function storyMapOpen(){tsOpen({name:'Story Map',wait:0,steps:BUN_MAP.map(([key,label,emo,words,btn],i)=>({key,label,emo,words,btn,tries:key=='tries',color:BUN_MAPCOL[i]})),
+function storyMapOpen(){tsOpen({name:'Story Map',wait:0,steps:BUN_MAP.map(([key,label,emo,words,btn],i)=>({key,label,emo,words,btn,tries:key=='tries',mins:key=='silence',quiet:/^(try[123]|did)$/.test(key),color:BUN_MAPCOL[i]})),
   done:()=>{lesTick('l1map');if(lesHere())render(false);celebrate(2000)}})}
 
 /* Lessons page: the 4 things in every lesson, then the lesson buttons */
