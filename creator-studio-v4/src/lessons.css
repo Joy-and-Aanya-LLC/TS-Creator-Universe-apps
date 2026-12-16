@@ -1,0 +1,76 @@
+.lesbox{max-width:520px;margin:0 auto;width:100%}
+.lescard{position:relative;display:flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);border:5px solid var(--c,var(--gold));border-radius:26px;padding:10px 14px 10px 8px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.lescard::after{content:"✨";position:absolute;right:10px;top:-14px;font-size:24px}
+.lesbun{width:96px;height:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.lesbun.big{width:120px;margin:0 auto;display:block}
+.lesbubble{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.lesbubble p{font:800 24px/1.15 "Baloo 2",sans-serif;color:var(--ink);margin:0}
+.lesbubble p.long{font-size:18px;line-height:1.25}
+.lespill{display:inline-flex;align-items:baseline;gap:4px;background:#2f6fe0;color:#fff;border-radius:999px;padding:4px 16px 2px;font:800 22px/1.2 "Baloo 2",sans-serif;box-shadow:0 3px 0 #1d4fae;font-variant-numeric:tabular-nums}
+.lespill b{color:#ffd84a;font-weight:800}.lespill span{font-size:18px}
+.lesdots{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:3px}
+.lesdots i{height:10px;border-radius:999px;background:rgba(255,255,255,.2)}
+.lesdots i.on{background:var(--gold)}
+.lesdots i.mine{outline:2px solid #fff;outline-offset:1px}
+.lesgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px}
+.lesbar{position:relative;border:0;background:none;padding:0 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:22px;transition:transform .12s}
+.lesbar img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.lesbar:active{transform:scale(.96)}
+.lesbar.now img{animation:lesglow 1.6s ease-in-out infinite}
+@keyframes lesglow{50%{filter:drop-shadow(0 0 14px rgba(255,216,74,.95)) drop-shadow(0 4px 0 rgba(0,0,0,.25))}}
+.lesok{position:absolute;right:2px;top:-4px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lesok .ico{width:20px;height:20px;stroke-width:3}
+.lesok.sm{width:28px;height:28px;right:3px;top:3px}.lesok.sm .ico{width:16px;height:16px}
+.lesstar{position:absolute;right:0;top:-8px;font-size:28px;animation:lesbob 1.4s ease-in-out infinite}
+@keyframes lesbob{50%{transform:translateY(-4px) rotate(10deg)}}
+.lesgoal{font:700 14px "Baloo 2",sans-serif;color:var(--sky)}
+.lestop{display:flex;align-items:center;gap:8px}
+.lesback{background:#fff;color:var(--ink)}
+.lesbig{width:min(60vw,240px);height:auto;margin:0 auto;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.lessp{width:44px;flex:none}
+.lespages{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.lespage{position:relative;width:74px;aspect-ratio:1;border-radius:14px;background:#fff;border:3px dashed var(--c);color:var(--ink);display:grid;place-items:center;overflow:hidden;padding:0;cursor:pointer}
+.lespage.on{border:3px solid var(--c)}
+.lespage img{width:100%;height:100%;object-fit:cover;display:block}
+.lesnum{font:800 30px/1 "Baloo 2",sans-serif;color:var(--c)}
+.lespage.sp .lesnum{font-size:14px;line-height:1.05;padding:0 4px;text-align:center}
+.lestag{position:absolute;left:3px;bottom:3px;min-width:22px;height:22px;border-radius:999px;background:var(--c);color:#fff;font:800 14px/22px "Baloo 2",sans-serif;padding:0 6px}
+.lestasks{display:flex;flex-direction:column;gap:10px}
+.lestask{display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 12px 8px 14px;border-radius:22px;background:#fff;color:var(--ink);border:4px solid var(--c);box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;text-align:left;transition:transform .12s}
+.lestask:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lestask.off{opacity:.55}
+.lestask.done{background:#eafbe9}
+.lesemo{font-size:32px;line-height:1;flex:none}
+.lestxt{flex:1;min-width:0;font:800 22px/1.15 "Baloo 2",sans-serif}
+.lescheck{width:36px;height:36px;border-radius:50%;flex:none;border:3px dashed #c9cde3;display:grid;place-items:center}
+.lestask.done .lescheck{border:0;background:var(--green);color:#fff}
+.lestask.done .lescheck .ico{width:22px;height:22px;stroke-width:3}
+.lesfoot{display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:18px;padding:10px 12px}
+.lesfoot .lesdots{width:100%}
+.lessheet{position:fixed;inset:0;z-index:70;background:rgba(11,20,70,.86);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.lessheetin{position:relative;width:min(100%,420px);max-height:100%;overflow:auto;background:var(--cream);color:var(--ink);border:6px solid var(--c,var(--gold));border-radius:28px;padding:18px 16px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.lesx{position:absolute;right:10px;top:10px;background:rgba(27,33,82,.08);color:var(--ink)}
+.lesh{font:800 28px/1.1 "Baloo 2",sans-serif;margin:6px 0 10px}
+.lesbig2{font:800 24px/1.2 "Baloo 2",sans-serif;margin:0 0 8px}
+.lesnote{font:700 18px/1.3 "Baloo 2",sans-serif;margin:0 0 8px;color:var(--ink-soft)}
+.lesmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.lesmap span{background:#fff;border:3px solid var(--c);border-radius:14px;padding:10px 6px;font:800 16px/1.15 "Baloo 2",sans-serif;display:grid;place-items:center;min-height:52px}
+.leslines{text-align:left;margin:4px 0 14px;padding-left:26px;font:700 18px/1.35 "Baloo 2",sans-serif}
+.leslines li{margin:4px 0}
+.lesokbtn{width:100%;font-size:22px}
+@media (prefers-reduced-motion:reduce){.lesbar.now img,.lesstar{animation:none}}
+.lesphoto{background:#0a1240}
+.lesphwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.lesphstage{position:relative;width:min(100%,calc((100dvh - 230px)*.75));aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#000}
+.lesphstage video{width:100%;height:100%;object-fit:cover;display:block}
+.lesphstage video.mirror{transform:scaleX(-1)}
+.lesphbun{position:absolute;right:3%;top:2.25%;height:24%;max-width:28%;width:auto;object-fit:contain;object-position:right top;pointer-events:none}
+.lesphguide{position:absolute;left:20%;right:20%;top:50%;bottom:6%;border:4px dashed rgba(255,255,255,.9);border-radius:16px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.lesphguide span{margin-top:-15px;background:var(--gold);color:#3b2400;font:800 14px/1 "Baloo 2",sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.lesphshot{width:100%;height:100%;object-fit:cover;display:block}
+.lesphnocam{background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
+.lesphctl{display:flex;align-items:center;justify-content:center;gap:28px;padding-bottom:6px}
+.lesshutter{width:84px;height:84px;border-radius:50%;background:#fff;border:6px solid var(--gold);display:grid;place-items:center;box-shadow:0 5px 0 var(--gold-deep);cursor:pointer}
+.lesshutter span{width:56px;height:56px;border-radius:50%;background:#ff8a3d}
+.lesshutter:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-deep)}
+.lesphbtns{display:flex;gap:10px}.lesphbtns .btn{flex:1}

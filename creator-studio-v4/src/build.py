@@ -45,6 +45,9 @@ exec(open('patch_mod.py',encoding='utf-8').read())
 mod=mod.replace("if(AB&&AB.url)URL.revokeObjectURL(AB.url);AB={blob,url:URL.createObjectURL(blob),drive:'',n:recCount()}}","if(AB&&AB.url)URL.revokeObjectURL(AB.url);AB={blob,url:URL.createObjectURL(blob),drive:'',n:recCount()};if(S.screen=='audio')render(false);celebrate(2000);return}",1)
 mod=mod.replace("Save audiobook to my device</button>\n      <button class=\"btn btn-gold\" data-act=\"absend\"","Save my audiobook to my device</button>\n      <button class=\"btn btn-gold\" data-act=\"absend\"",1)
 mod=mod+'\nconst STAR_IMG="data:image/webp;base64,'+base64.b64encode(open('mini-star.webp','rb').read()).decode()+'",FLOWER_IMG="data:image/webp;base64,'+base64.b64encode(open('mini-flower.webp','rb').read()).decode()+'";\n'+open('steps2.js',encoding='utf-8').read()
+# Dec 16 2026: Lessons (8-Lesson Creator Journey) with Joy's lesson buttons and Star Bunny
+import os
+mod=mod+'\nconst LES_IMG={'+','.join('"'+f[:-5]+'":"data:image/webp;base64,'+base64.b64encode(open('lessons/'+f,'rb').read()).decode()+'"' for f in sorted(os.listdir('lessons')) if f.endswith('.webp'))+'};\n'+open('lessons.js',encoding='utf-8').read()
 def rep(o,n,cnt=1):
     global s
     c=s.count(o)
@@ -224,6 +227,7 @@ rep("  put('kdp',S.kdp);\n  if(!kdpField('desc')&&window.claude)","  put('kdp',S
 rep("await driveSave(['int','cov'],btn)}","await driveSave(['int','cov'],btn);if(WAITING)waitEnd(false)}")
 exec(open('patch_page.py',encoding='utf-8').read())
 exec(open('patch_review.py',encoding='utf-8').read())
+exec(open('patch_lessons.py',encoding='utf-8').read())
 open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
 # web version: same page plus the Google Drive bridge
 shim=open('shim.html',encoding='utf-8').read()
