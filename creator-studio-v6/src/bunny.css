@@ -158,3 +158,27 @@
 .tsplay .tspp:focus-visible,.bunpp:focus-visible{outline:4px solid #ffc531;outline-offset:3px}
 .tsx.needtap .tspp{animation:tspulse 1.4s ease-in-out infinite}
 @media (max-height:700px){.tsplay .tspp{width:46px;height:46px}}
+/* Game Time (Joy, Dec 16 6:02 PM) */
+.tsgame{flex:none;height:64px;padding:0 16px;border-radius:18px;border:0;background:#2f9df4;color:#fff;font:800 22px/1 "Baloo 2",sans-serif;display:flex;align-items:center;gap:6px;box-shadow:0 5px 0 #1d6fc0;cursor:pointer}
+.tsgame span{font-size:28px}
+.gmx{position:fixed;inset:0;z-index:260;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 30%,#fff8d6,#ffe9a8);color:#202f5a;padding:12px 16px calc(16px + env(safe-area-inset-bottom));overflow:auto}
+.gmtop{width:100%;max-width:528px;display:flex;align-items:center;gap:8px}
+.gmttl{flex:1;text-align:center;font:800 30px/1 "Baloo 2",sans-serif;color:#ff9330;letter-spacing:.04em;text-shadow:0 3px 0 #fff}
+.gmsp{width:44px}
+.gmhead{width:100%;max-width:528px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px}
+.gmbun{width:96px;flex:none}
+.gmfind{display:flex;align-items:center;gap:6px;background:#fff;border:4px solid #ff9330;border-radius:22px;padding:6px 16px;box-shadow:0 5px 0 rgba(255,147,48,.35)}
+.gmfind span{font-size:30px}.gmfind b{font-size:56px;line-height:1}
+.gmgrid{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gmcard{position:relative;aspect-ratio:1;border:0;border-radius:22px;background:#2f9df4;box-shadow:0 6px 0 #1d6fc0;cursor:pointer;padding:0;transition:transform .15s}
+.gmcard:active{transform:translateY(3px)}
+.gmcard span{position:absolute;inset:0;display:grid;place-items:center;font-size:min(13vw,58px);transition:opacity .2s,transform .25s}
+.gmcard .gmb{opacity:0;transform:scale(.4)}
+.gmcard.open{background:#fff}.gmcard.open .gmf{opacity:0;transform:scale(.4)}.gmcard.open .gmb{opacity:1;transform:none}
+.gmcard.no{animation:gmshake .4s}
+.gmcard.win{background:#ffd23f;box-shadow:0 6px 0 #e0a800,0 0 0 6px #fff,0 0 24px 8px #ffcf3f}
+@keyframes gmshake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.gmwon{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.gmwon p{margin:0;font:800 40px/1 "Baloo 2",sans-serif;color:#ff9330;text-shadow:0 3px 0 #fff}
+.gmwon .tsgo{width:100%;flex:none}
+@media (prefers-reduced-motion:reduce){.gmcard.no{animation:none}}

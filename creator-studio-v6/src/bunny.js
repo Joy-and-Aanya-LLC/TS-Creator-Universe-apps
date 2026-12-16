@@ -12,18 +12,18 @@ const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','0
   ['step_scan','75-step-scan'],['step_rec','76-step-read-aloud'],['step_anim','77-step-video'],['step_l8review','78-lesson8-review'],['step_l8check','79-lesson8-check'],
   ['step_l8pub','80-lesson8-publish'],['step_l8talk','81-lesson8-author-talk'],['step_l8photo','82-lesson8-photo'],
   ...[1,2,3,4,5,6,7].map(n=>['ldone'+n,(82+n)+'-lesson'+(n+1)+'-done-short']),...[0,1,2,3,4,5,6,7].map(n=>['lesgo'+n,(90+n)+'-go-to-lesson'+(n+1)]),['lesauthor','98-you-are-an-author'],
-  ['les3de','36-lesson3-dedication'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
+  ['les3de','36-lesson3-dedication'],['les3gift','99-lesson3-gift'],['les3think','100-lesson3-who-to-surprise'],['les3ready','101-lesson3-ready'],['gametime','102-game-time'],['gamewin','103-game-win'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
   ...Array.from({length:15},(_,i)=>['pg'+(i+4),(42+i)+'-page-'+String(i+4).padStart(2,'0')]),...Array.from({length:15},(_,i)=>['pg'+(i+4)+'b',(57+i)+'-page-'+String(i+4).padStart(2,'0')+'-draw-write'])];
 const BUN_MP3={};
 BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))BUN_MP3[k]=u}).catch(()=>{})}catch(_){}});
 const BUN_SAY={
-  lesson1:"Let's play! Let's make Lesson 1. We will create a story map.",
+  lesson1:"Let's play! Let's make Lesson 1. Today, our goal is to finish your story map.",
   l1end:"Congratulations! You finished Lesson 1. You finished your Story Map. Let's save your story!",
   ok1:'Lesson 1 done!',ok2:"Let's give yourself a round of applause. Thank you for your hard work today. In lesson 3 we will begin to create our first special page: Dedication Page. You can discuss with your family or good friend who your book is dedicated to before the next lesson.",ok3:"Congratulations! You finished Lesson 3. Let's save your work, or go on to Lesson 4!",ok4:"Congratulations! You finished Lesson 4. Let's save your work, or go on to Lesson 5!",ok5:"Congratulations! You finished Lesson 5. Let's save your work, or go on to Lesson 6!",ok6:"Congratulations! You finished Lesson 6. Let's save your work, or go on to Lesson 7!",ok7:"Congratulations! You finished Lesson 7. Let's save your work, or go on to Lesson 8!",
   /* Lessons 2-8 (Joy, Dec 16 2:31 PM): a warm hello first, then Star Bunny teaches each page with examples */
-  les2:"Welcome, Young Authors! Today is a very exciting day because today we begin creating the first story page of your book. Raise your hand if your story is completed.",
+  les2:"Welcome, Young Authors! Today is a very exciting day because today we begin creating the first story page of your book. Today, our goal is to finish 3 pages. Raise your hand if your story is completed.",
   les2rule:"Now, we will create your first story pages. Before you start drawing and writing, please remember: 1. Keep your drawing and writing away from the edges of the page. 2. Leave enough space around the page so nothing gets cut off during printing. 3. Remember to add the page number and keep it away from the edge as well. 4. Check your page before moving on: Is everything easy to see and inside the safe area?",
-  les3:"Hi, my dear young authors! Welcome to Lesson 3. Today we will create your dedication page, and pages 4, 5 and 6 of your book. Let's begin!",
+  les3:"Welcome, Young Authors! Today is a very exciting day! You will make a special decision—who you want to dedicate your book to. Today, our goal is to finish 7 pages.",
   les4:"Hi, my dear young authors! Welcome to Lesson 4. Today we will create your full title page, and pages 7, 8 and 9 of your book. Let's begin!",
   les5:"Hi, my dear young authors! Welcome to Lesson 5. Today we will create your front cover, and pages 10, 11 and 12 of your book. Let's begin!",
   les6:"Hi, my dear young authors! Welcome to Lesson 6. Today we will create your About the Author page, and pages 13, 14 and 15 of your book. Let's begin!",
@@ -36,7 +36,12 @@ const BUN_SAY={
   waiting2:"Click I finished when you finish your 3 story pages!",
   les2go1:"Great choice! Draw on one page, and write on the next page. It's your turn to create! Make pages 1, 2 and 3. Let's play the Creating in Silence game! Please click Next to start.",
   les2go2:"Great choice! Draw and write on the same page. It's your turn to create! Make pages 1, 2 and 3. Let's play the Creating in Silence game! Please click Next to start.",
-  les3de:"First, your dedication page. Who do you love? Who do you want to give your book to? Write: This book is dedicated to my mom. You can draw a little picture too!",
+  les3de:"Let us see what other young authors created.",
+  les3gift:"Your book could be a gift for someone you love, such as your mom, dad, grandparents, brother, sister, teacher, best friend, or even your pet!",
+  les3think:"Think about someone who makes your life brighter or inspires you. Who would you like to surprise with your very own published book?",
+  les3ready:"Ready to create yours? OK, click the button below, and we'll play our Creating in Silence game.",
+  gametime:"Game Time again! When you feel tired, we have a game for you. Click the bunnies, when you find the target book, you win!",
+  gamewin:"You found it! You win!",
   les4ti:"First, your full title page. Write your book title and your full name, and draw a picture. No page number on this page!",
   les5fc:"First, your front cover. Write your book title and your full name. Draw a big picture, and color the whole background. No page number!",
   les6au:"First, your About the Author page. Draw yourself! Write your full name, how old you are, and what you love. No page number!",
@@ -233,7 +238,7 @@ function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;con
   </div>
   ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.rules?`<ol class="tsrules">${st.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:''}${st.mins?`<ol class="tsrules"><li>No talking.</li><li>Want to talk? Write it down.</li><li>Keep creating until the timer is up.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,st.ex.includes('page-guide')?'tsex guide':'tsex',st.color):''}${st.ex2?lesExGal(st.ex2,'tsex tsex2',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
   ${st.quiet?'':tsPlayHTML(st)}
-  <div class="tsfoot">${st.btns?`<div class="tsbtns${st.row?' tsrow':''}">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
+  <div class="tsfoot">${st.game&&TS.sil?`<button class="tsgame" data-act="gmopen" aria-label="Game Time"><span aria-hidden="true">🐰</span>Game</button>`:''}${st.btns?`<div class="tsbtns${st.row?' tsrow':''}">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
   bunMouth('ts','rest');bunEyes('ts','open');tsPhase(false);tsTick();bunPPSync()}
 /* lessons (Joy, Dec 16 4:39 PM): Star Bunny talks big, half body; when she gets to the example, the example comes up big and she gets small */
 function tsPhase(show){const el=document.querySelector('.tsx');if(!el||!TS)return;const st=TS.steps[TS.i],on=!!TS.half&&!st.quiet&&!st.mins,has=!!(st.ex||st.ex2||st.rules);
@@ -368,3 +373,23 @@ function bunResume(){const P=BUN_PAUSED;BUN_PAUSED=null;if(!P)return;const o={..
 document.addEventListener('click',e=>{const b=e.target.closest('.bunpp,.les1bun');if(!b)return;const who=b.dataset.who||'l1';
   if(BUNT&&BUNT.who===who){e.stopImmediatePropagation();e.preventDefault();bunPause();return}
   if(BUN_PAUSED&&BUN_PAUSED.who===who){if(BUN_PAUSED.where===bunWhere()){e.stopImmediatePropagation();e.preventDefault();bunResume();return}BUN_PAUSED=null}},true);
+
+/* Game Time (Joy, Dec 16 6:02 PM): a break for a tired author. Tap the bunnies to find the book shown at the top. Optional: closing it goes back to where the child was. */
+let GM=null;const GM_BOOKS=['📕','📗','📘','📙'];
+function gmOpen(){bunStop();document.querySelector('.gmx')?.remove();const target=GM_BOOKS[Math.floor(Math.random()*4)],oth=GM_BOOKS.filter(b=>b!==target);
+  const cards=[...Array(9)].map((_,i)=>oth[(i+Math.floor(Math.random()*3))%3]);cards[Math.floor(Math.random()*9)]=target;
+  GM={target,cards,open:[],won:false,busy:false};const el=document.createElement('div');el.className='gmx';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Game Time');
+  document.body.appendChild(el);gmDraw();setTimeout(()=>{if(GM&&!GM.won)bunTalk('gm','gametime',{onEnd:()=>bunHappy('gm')})},350)}
+function gmDraw(){const el=document.querySelector('.gmx');if(!el||!GM)return;
+  el.innerHTML=`<div class="gmtop"><button class="tsxbtn" data-act="gmclose" aria-label="Close">${I('x')}</button><b class="gmttl">GAME TIME</b><span class="gmsp"></span></div>
+  <div class="gmhead"><div class="gmbun">${bunHTML('gm')}</div><div class="gmfind" aria-label="Find this book"><span aria-hidden="true">🔍</span><b>${GM.target}</b></div>${bunPPHTML('gm','gmsay','lesrep')}</div>
+  <div class="gmgrid">${GM.cards.map((c,i)=>{const o=GM.open.includes(i);return `<button class="gmcard${o?' open':''}${o&&c===GM.target?' win':''}" data-act="gmtap" data-i="${i}" aria-label="${o?(c===GM.target?'The book you were looking for':'Another book'):'Bunny '+(i+1)}"><span class="gmf" aria-hidden="true">🐰</span><span class="gmb" aria-hidden="true">${c}</span></button>`}).join('')}</div>
+  ${GM.won?`<div class="gmwon"><p>You win!</p><button class="tsgo" data-act="gmagain">Play again</button></div>`:''}`}
+function gmClose(){if(BUNT&&BUNT.who==='gm')bunStop();BUN_PAUSED=null;document.querySelector('.gmx')?.remove();GM=null;if(!document.querySelector('.tsx'))document.body.style.overflow=''}
+function gmTap(i){if(!GM||GM.won||GM.busy||GM.open.includes(i))return;const b=document.querySelector(`.gmcard[data-i="${i}"]`);if(!b)return;
+  GM.open.push(i);b.classList.add('open');
+  if(GM.cards[i]===GM.target){GM.won=true;b.classList.add('win');setTimeout(()=>{if(!GM)return;gmDraw();try{celebrate(2200,null,true)}catch(_){}bunTalk('gm','gamewin',{onEnd:()=>{bunHappy('gm');bunHop('gm',14,2)}})},500);return}
+  GM.busy=true;b.classList.add('no');setTimeout(()=>{if(!GM)return;GM.open=GM.open.filter(x=>x!==i);b.classList.remove('open','no');GM.busy=false},950)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
+  if(act=='gmopen')gmOpen();if(act=='gmclose')gmClose();if(act=='gmagain')gmOpen();if(act=='gmtap')gmTap(+a.dataset.i);
+  if(act=='gmsay'&&GM)bunTalk('gm',GM.won?'gamewin':'gametime',{onEnd:()=>bunHappy('gm')})});

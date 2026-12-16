@@ -206,6 +206,8 @@ const EX_OPT1=['story-draw','story-write'],EX_OPT2=['story-both','story-slide','
 /* Lesson 2 (Joy, Dec 16 4:08 PM): the 4 things to remember before drawing and writing, with her page guide */
 const LES2_RULES=['Stay away from the edges','Leave space all around','Add the page number, away from the edge','Check: easy to see, inside the safe area?'];
 function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESSON '+(n+1)+' · '+what).toUpperCase(),'👋',null]];
+  /* Lesson 3 (Joy, Dec 16 6:02 PM): her own opening, one step per screen, then the dedication examples, then Creating in Silence */
+  if(n==2){L.push(['les3gift','A GIFT FOR SOMEONE YOU LOVE','🎁',null],['les3think','WHO WILL YOU SURPRISE?','💭',null],['les3de','DEDICATION PAGE','💛',LES_SPECIAL.de[2]],['les3ready','READY TO CREATE YOURS?','⭐',null]);return L}
   if(n==1){L[0][3]=['page-guide'];L.push(['les2rule','BEFORE YOU START','📏',['page-guide'],LES2_RULES],['les2how','HOW TO MAKE STORY PAGES','🖍️',EX_OPT1],['les2opt1','OPTION 1 · DRAW, THEN WRITE','1️⃣',EX_OPT1,null,['story-spread']],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
   const m=lesMode();
   LES_PAGES[n].forEach(k=>{if(LES_SPECIAL[k]){const [lab,emo,e]=LES_SPECIAL[k];L.push(['les'+(n+1)+k,lab,emo,e]);return}
@@ -216,7 +218,7 @@ function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESS
   return L}
 const lesTeachEnd=()=>{if(S.screen=='lesson')render(false)};
 const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:true,then:n==1?'waiting2':'waiting',color:LES_COL[n],btn:'Start!'},
-  {key:'quiet'+(n+1),label:'CREATING IN SILENCE',emo:'🤫',quiet:true,color:LES_COL[n],btn:'I finished'}];
+  {key:'quiet'+(n+1),label:'CREATING IN SILENCE',emo:'🤫',quiet:true,game:true,color:LES_COL[n],btn:'I finished'}];
 function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
   const steps=S8.map(([key,label,emo,ex,rules,ex2],i)=>({key,label,emo,ex,rules,ex2,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
   /* Lesson 2: after Option 1 and Option 2 (one screen each), the child picks; then only that option's examples */
