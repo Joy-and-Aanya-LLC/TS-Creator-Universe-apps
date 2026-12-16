@@ -64,14 +64,15 @@ function lesson(){
   const n=LES_N,P=LES_PAGES[n],T=lesTasks(n),done=T.every(t=>t.done),L=LS();
   if(done&&!(L.yay||{})[n]){L.yay=L.yay||{};L.yay[n]=Date.now();put('lessons',L);setTimeout(()=>celebrate(2600),250)}
   const nx=n?lesNext(n):'';const say=(nx&&LES_STEP_SAY[nx])||(done&&n?`Lesson ${n+1} done!`:'')||LES_SHOW[lesKey(n)]||BUN_SAY[lesKey(n)];
+  lesAutoSay();
   /* all of this lesson's pages are scanned: Star Bunny says to read them out loud (once) */
   if(n>0&&n<7&&P.every(k=>S.pages[k])&&!P.every(k=>recOf(k))&&!(L.ask||{})['r'+n]){L.ask=L.ask||{};L.ask['r'+n]=1;put('lessons',L);setTimeout(()=>lesAsk('recnow'),700)}
   return header('Lesson '+(n+1))+`<div class="stack lesbox" style="--c:${LES_COL[n]}">
   <div class="lestop"><button class="closebtn lesback" data-go="lessons" aria-label="All lessons">${I('left')}</button><img class="lesbig" src="${LES_IMG['bar'+(n+1)]}" alt="Lesson ${n+1}"><span class="lessp"></span></div>
-  <div class="lescard">
+  <div class="lescard${n?' lesbigbun':''}">
     <div class="lesbun les1bun">${bunHTML('l1')}</div>
     <div class="lesbubble"><p class="${say.length>60?'long':''}">${esc(say)}</p></div>
-    <button class="lesrep les1rep" data-act="${n?'lesteach':'les1say'}" aria-label="Hear Star Bunny">${BUN_SPK}</button>
+    <button class="lesrep les1rep" data-act="les1say" aria-label="Hear Star Bunny again">${BUN_SPK}</button>
   </div>
   ${n?'':lesExHTML(n)}
   ${(!n||nx=='scan')&&P.some(k=>S.pages[k])?`<div class="lespages">${P.filter(k=>S.pages[k]).map(k=>`<button class="lespage on" data-act="lespage" data-k="${k}" aria-label="${esc(lesPageName(k))}, scanned. Tap to scan again"><img src="${S.pages[k]}" alt=""><span class="lesok sm">${I('check')}</span></button>`).join('')}</div>`:''}
@@ -233,9 +234,18 @@ drawScanner=function(){_drawScanner();if(S.screen!='lesson'||!SC||!STORY.include
 
 /* the next thing to do in a lesson glows: Scan, then read aloud, then the video, then save */
 function lesNext(n){if(n<1)return '';const t=lesTasks(n).find(t=>!t.done);return t?t.id:''}
+/* Joy, Dec 16 5:40 PM: on every lesson page Star Bunny talks by herself as soon as the page opens;
+   the speaker only says this page's line again (it used to start the lesson over). */
+const lesPageKey=n=>{const nx=n?lesNext(n):'';if(nx&&LES_STEP_SAY[nx])return 'step_'+nx;if(n&&lesDone(n))return 'ldone'+n;return lesKey(n)};
+let LES_SAID='';
+function lesAutoSay(){setTimeout(()=>{if(S.screen!='lesson'||!document.querySelector('.les1bun'))return;
+  const k=LES_N+':'+lesPageKey(LES_N);if(k===LES_SAID||document.querySelector('.tsx,.scan,.mvsheet,.recsheet,.animsheet'))return;if(BUNT){if(BUNT.who==='l1')LES_SAID=k;return}
+  LES_SAID=k;lesSay(true)},900)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-act="lesopen"]');if(g)LES_SAID=''},true);
 /* what Star Bunny says on the lesson page: only the one next step */
 const LES_STEP_SAY={scan:'Now scan your pages!',rec:'Now read your pages out loud!',anim:"Now let's make your video!",
   l8review:'Look at every page of your book!',l8check:'Check your audio and animation!',l8pub:'Publish your book!',l8talk:'Practice your author talk!',l8photo:'Take a photo with Star Bunny!'};
+Object.entries(LES_STEP_SAY).forEach(([k,v])=>{BUN_SAY['step_'+k]=v});for(let n=1;n<8;n++)BUN_SAY['ldone'+n]=`Lesson ${n+1} done!`;
 
 /* Star Bunny, big: "Now read your pages out loud!" / "Now let's make your video!" */
 function lesAsk(key){if(S.screen!='lesson'||document.querySelector('.tsx,.scan'))return;

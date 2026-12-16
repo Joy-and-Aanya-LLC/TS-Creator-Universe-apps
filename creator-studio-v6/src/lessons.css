@@ -191,3 +191,12 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .tsx.tsshow .tsplay{margin-top:auto}
 @media (max-height:700px){.tsx.tsshow .tsstage{flex-basis:16vh}.tsx.tsshow .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:34vh}.tsx.tsshow .tsex.lesexrow:not(.tsex2) .lesexgrid img{max-height:30vh}.tsx.tsshow:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:15vh}.tsx.tsshow .tsex2 .lesexwin img{max-height:15vh}}
 @media (prefers-reduced-motion:reduce){.tsx.tsshow .tsex,.tsx.tsshow .tsrules{animation:none}}
+/* Lessons 2-8 page: Star Bunny big, from the waist up, with what she says under her (Joy, Dec 16 5:40 PM) */
+.lesbox .lescard.lesbigbun{flex-direction:column;align-items:stretch;gap:4px;padding:0}
+.lescard.lesbigbun .les1bun{width:100%;height:min(34vh,300px);overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+.lescard.lesbigbun .les1bun .bun{width:min(84vw,46vh,420px);flex:none;margin-top:-1%}
+.lescard.lesbigbun .lesbubble{align-items:center;text-align:center;padding:0 58px}
+.lescard.lesbigbun .lesbubble p{font-size:26px}
+.lescard.lesbigbun .lesbubble p.long{font-size:21px}
+.lescard.lesbigbun .les1rep{position:absolute;right:0;bottom:0}
+@media (max-height:700px){.lescard.lesbigbun .les1bun{height:26vh}.lescard.lesbigbun .les1bun .bun{width:min(70vw,36vh)}}
