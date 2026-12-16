@@ -399,6 +399,10 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .lesexrow{padding-top:30px}.lesexrow.lab{padding-top:8px}
 .tsx .tsex.lesexrow .lesexgrid img{max-height:28vh}
 @media (max-height:700px){.tsx .tsex.lesexrow .lesexgrid img{max-height:22vh}}
+/* Lesson 2 Option 1 (Joy, Dec 16 4:09 PM): two example sets on one screen, so each is a bit smaller */
+.tsx .tsex2{margin-top:0}.tsx .tsex2 .lesexwin img{max-height:19vh}
+.tsx:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:17vh}
+@media (max-height:700px){.tsx .tsex2 .lesexwin img{max-height:15vh}.tsx:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:14vh}}
 /* v6: Star Bunny who talks (layered art) */
 .bun{position:relative;width:100%;aspect-ratio:480/560}
 .bn-g{position:absolute;inset:0;pointer-events:none}
@@ -2148,7 +2152,7 @@ const BUN_ART={"cape":{d:"data:image/webp;base64,UklGRkg1AABXRUJQVlA4WAoAAAAQAAA
    The app finds them by itself; the mouth then follows the recording. */
 const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
   ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now'],
-  ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],['waiting','72-waiting'],
+  ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],['waiting','72-waiting'],['les2rule','73-lesson2-remember'],
   ['les3de','36-lesson3-dedication'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
   ...Array.from({length:15},(_,i)=>['pg'+(i+4),(42+i)+'-page-'+String(i+4).padStart(2,'0')]),...Array.from({length:15},(_,i)=>['pg'+(i+4)+'b',(57+i)+'-page-'+String(i+4).padStart(2,'0')+'-draw-write'])];
 const BUN_MP3={};
@@ -2158,7 +2162,8 @@ const BUN_SAY={
   l1end:"Congratulations! You finished Lesson 1. You finished your Story Map. Let's save your story!",
   ok1:'Lesson 1 done!',ok2:"Congratulations! You finished Lesson 2. Let's save your work, or go on to Lesson 3!",ok3:"Congratulations! You finished Lesson 3. Let's save your work, or go on to Lesson 4!",ok4:"Congratulations! You finished Lesson 4. Let's save your work, or go on to Lesson 5!",ok5:"Congratulations! You finished Lesson 5. Let's save your work, or go on to Lesson 6!",ok6:"Congratulations! You finished Lesson 6. Let's save your work, or go on to Lesson 7!",ok7:"Congratulations! You finished Lesson 7. Let's save your work, or go on to Lesson 8!",
   /* Lessons 2-8 (Joy, Dec 16 2:31 PM): a warm hello first, then Star Bunny teaches each page with examples */
-  les2:"Hi, my dear young authors! Welcome to Lesson 2. Today we will create pages 1, 2 and 3 of your book. Take out your Story Map and look at who. Let's begin!",
+  les2:"Welcome, Young Authors! Today is a very exciting day because today we begin creating the first story page of your book. Raise your hand if your story is completed.",
+  les2rule:"Now, we will create your first story pages. Before you start drawing and writing, please remember: 1. Keep your drawing and writing away from the edges of the page. 2. Leave enough space around the page so nothing gets cut off during printing. 3. Remember to add the page number and keep it away from the edge as well. 4. Check your page before moving on: Is everything easy to see and inside the safe area?",
   les3:"Hi, my dear young authors! Welcome to Lesson 3. Today we will create your dedication page, and pages 4, 5 and 6 of your book. Let's begin!",
   les4:"Hi, my dear young authors! Welcome to Lesson 4. Today we will create your full title page, and pages 7, 8 and 9 of your book. Let's begin!",
   les5:"Hi, my dear young authors! Welcome to Lesson 5. Today we will create your front cover, and pages 10, 11 and 12 of your book. Let's begin!",
@@ -2358,7 +2363,7 @@ function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;con
     ${st.quiet&&TS.sil?`<img class="tsmed" src="bunny-meditating.webp" alt="Star Bunny creating in silence">`:`<div class="tsbun">${bunHTML('ts')}</div>`}
     <button class="tstap" data-act="tssay" aria-label="Hear Star Bunny" hidden>${BUN_SPK}</button>
   </div>
-  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.mins?`<ol class="tsrules"><li>Create without talking or making any noise.</li><li>If you want to say or ask something, write it down on a note.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,'tsex',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
+  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.rules?`<ol class="tsrules">${st.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:''}${st.mins?`<ol class="tsrules"><li>Create without talking or making any noise.</li><li>If you want to say or ask something, write it down on a note.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,'tsex',st.color):''}${st.ex2?lesExGal(st.ex2,'tsex tsex2',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
   <div class="tsfoot">${st.quiet?'':`<button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button>`}${st.btns?`<div class="tsbtns">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
   bunMouth('ts','rest');bunEyes('ts','open');tsTick()}
 function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)return;const T=BUNT,tx=T.text;
@@ -2624,7 +2629,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
 /* Examples of each page type, shown under Star Bunny while she talks. One at a time: swipe, or tap for the next one.
    Files are in examples/ next to index.html. (Lessons 5-7 examples wait for Joy's OK.) */
 /* only the examples that are in examples/ show */
-const EX_HAVE={'story-draw':'story-1','story-write':'story-2','story-both':'story-3','dedication':'dedication-1','title':'title-1'};
+const EX_HAVE={'story-spread':'story-spread-1','page-guide':'page-guide-1','story-draw':'story-1','story-write':'story-2','story-both':'story-3','dedication':'dedication-1','title':'title-1'};
 /* the other 14 (covers, author pages, back covers, Joy's slides; names blurred) wait to be added: list them here once they're in examples/ */
 const exHave=L=>(L||[]).map(f=>EX_HAVE[f]).filter(Boolean);
 const EX_STORY=['story-draw','story-write','story-both'];
@@ -2656,8 +2661,10 @@ const LES_SPECIAL={de:['DEDICATION PAGE','💛',['dedication-slide','dedication'
 const lesMode=()=>(LS().mode)||1;
 function lesSetMode(m){const L=LS();L.mode=m;put('lessons',L)}
 const EX_OPT1=['story-write','story-draw'],EX_OPT2=['story-both','story-slide','story-slide-2'];
+/* Lesson 2 (Joy, Dec 16 4:08 PM): the 4 things to remember before drawing and writing, with her page guide */
+const LES2_RULES=['Stay away from the edges','Leave space all around','Add the page number, away from the edge','Check: easy to see, inside the safe area?'];
 function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESSON '+(n+1)+' · '+what).toUpperCase(),'👋',null]];
-  if(n==1){L.push(['les2how','HOW TO MAKE STORY PAGES','✏️',EX_OPT1],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
+  if(n==1){L[0][3]=['page-guide'];L.push(['les2rule','BEFORE YOU START','📏',['page-guide'],LES2_RULES],['les2how','HOW TO MAKE STORY PAGES','✏️',EX_OPT1],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1,null,['story-spread']],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
   const m=lesMode();
   LES_PAGES[n].forEach(k=>{if(LES_SPECIAL[k]){const [lab,emo,e]=LES_SPECIAL[k];L.push(['les'+(n+1)+k,lab,emo,e]);return}
     const p=STORY.indexOf(k)+1,w=k[0]=='w';
@@ -2669,7 +2676,7 @@ const lesTeachEnd=()=>{if(S.screen=='lesson')render(false)};
 const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:true,then:'waiting',color:LES_COL[n],btn:'Start!'},
   {key:'quiet'+(n+1),label:'CREATING IN SILENCE',emo:'🤫',quiet:true,color:LES_COL[n],btn:'I finished'}];
 function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
-  const steps=S8.map(([key,label,emo,ex],i)=>({key,label,emo,ex,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
+  const steps=S8.map(([key,label,emo,ex,rules,ex2],i)=>({key,label,emo,ex,rules,ex2,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
   /* Lesson 2: after Option 1 and Option 2 (one screen each), the child picks; then only that option's examples */
   if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,steps:[{key:'les2go'+m,label:"IT'S YOUR TURN TO CREATE!",emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'Next'},...lesSilSteps(1)],done:lesTeachEnd,close:lesTeachEnd})};
     steps[steps.length-1].btn='Next';
