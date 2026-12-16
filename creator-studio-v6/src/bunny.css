@@ -36,6 +36,11 @@
 .tsemo{font-size:32px}
 .tswords{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:528px;width:calc(100% - 24px);margin:8px auto 0}
 .tswords span{background:rgba(255,255,255,.75);border:2px solid var(--c);border-radius:999px;padding:3px 12px 1px;font:700 18px/1.25 "Baloo 2",sans-serif;color:#202f5a}
+.tstries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:528px;width:calc(100% - 32px);margin:8px auto 0}
+.tstries span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;border-radius:16px;background:rgba(255,255,255,.5);border:3px solid transparent;opacity:.45;transition:opacity .3s,transform .3s}
+.tstries b{font:800 20px/1 "Baloo 2",sans-serif}.tstries i{font-style:normal;font-size:26px;line-height:1}
+.tstries span.on{opacity:1;background:#fff;border-color:#f7826e;transform:scale(1.04)}
+.tstries span.yes.on{border-color:#3cb371}
 .tscap{min-height:2.5em;margin:8px auto 6px;max-width:528px;width:calc(100% - 32px);text-align:center;font:700 19px/1.25 "Baloo 2",sans-serif;color:#202f5a}
 .tscap span{border-radius:8px;padding:0 2px}
 .tscap span.on{background:#ffc531}
