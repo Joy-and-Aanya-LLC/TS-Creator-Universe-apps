@@ -84,3 +84,4 @@
 .lescard .les1bun{width:112px;height:auto;flex:none;filter:none}
 .lescard .les1bun .bun{width:112px}
 .les1rep.pulse{animation:tspulse 1.1s ease-in-out infinite}
+.tswords,.tstries{margin-bottom:12px}
