@@ -16,7 +16,7 @@ BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD'
 const BUN_SAY={
   lesson1:"Let's play! Let's make Lesson 1. We will create a story map.",
   l1end:"Congratulations! You finished Lesson 1. You finished your Story Map. Let's save your story!",
-  ok1:'Lesson 1 done!',ok2:'Lesson 2 done!',ok3:'Lesson 3 done!',ok4:'Lesson 4 done!',ok5:'Lesson 5 done!',ok6:'Lesson 6 done!',ok7:'Lesson 7 done!',
+  ok1:'Lesson 1 done!',ok2:"Congratulations! You finished Lesson 2. Let's save your work, or go on to Lesson 3!",ok3:"Congratulations! You finished Lesson 3. Let's save your work, or go on to Lesson 4!",ok4:"Congratulations! You finished Lesson 4. Let's save your work, or go on to Lesson 5!",ok5:"Congratulations! You finished Lesson 5. Let's save your work, or go on to Lesson 6!",ok6:"Congratulations! You finished Lesson 6. Let's save your work, or go on to Lesson 7!",ok7:"Congratulations! You finished Lesson 7. Let's save your work, or go on to Lesson 8!",
   /* Lessons 2-8 (Joy, Dec 16 2:31 PM): a warm hello first, then Star Bunny teaches each page with examples */
   les2:"Hi, my dear young authors! Welcome to Lesson 2. Today we will create pages 1, 2 and 3 of your book. Take out your Story Map and look at WHO. Let's begin!",
   les3:"Hi, my dear young authors! Welcome to Lesson 3. Today we will create your dedication page, and pages 4, 5 and 6 of your book. Let's begin!",

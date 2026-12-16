@@ -21,7 +21,7 @@ let LES_N=0,LES_BACK=null; // the open lesson (0-7); after a grown-up signs up: 
 const LES_PREVIEW=/[?&]preview=1\b/.test(location.search);
 function lesNeedSign(n,to){if(S.name)return false;if(LES_PREVIEW){toast('Preview: sign-up skipped');return false}LES_BACK={n,to};toast('First, a grown-up signs up!');go('home');return true}
 function lesAfterSign(b){if(b.to=='audio'||b.to=='anim'){LES_N=b.n;setTimeout(b.to=='audio'?lesRecOpen:lesAnimOpen,400);return 'lesson'}
-  lesTick('save'+b.n);setTimeout(()=>toast('Saved to your author profile!'),300);LES_N=b.n==0?1:b.n;if(b.n==0)setTimeout(()=>lesTeach(1),500);return 'lesson'}
+  lesTick('save'+b.n);setTimeout(()=>toast('Saved to your author profile!'),300);LES_N=b.n<7?b.n+1:b.n;setTimeout(()=>lesTeach(LES_N),500);return 'lesson'}
 
 function lesTasks(n){
   const P=LES_PAGES[n];
@@ -77,7 +77,7 @@ function lesson(){
   ${(!n||nx=='scan')&&P.some(k=>S.pages[k])?`<div class="lespages">${P.filter(k=>S.pages[k]).map(k=>`<button class="lespage on" data-act="lespage" data-k="${k}" aria-label="${esc(lesPageName(k))}, scanned. Tap to scan again"><img src="${S.pages[k]}" alt=""><span class="lesok sm">${I('check')}</span></button>`).join('')}</div>`:''}
   ${n?lesOneStep(n,T,nx):`<div class="lestasks">${T.map(t=>`<button class="lestask${t.done?' done':''}${t.off?' off':''}${t.id==lesNext(n)?' next':''}" data-act="${t.act}" ${t.to?`data-to="${t.to}"`:''} ${t.sheet?`data-sheet="${t.sheet}"`:''} data-id="${t.id}"><span class="lesemo" aria-hidden="true">${t.e}</span><span class="lestxt">${esc(t.t)}</span><span class="lescheck" aria-label="${t.done?'done':'not done yet'}">${t.done?I('check'):''}</span></button>`).join('')}</div>`}
   ${!n||(nx!='scan'&&n<7)?`<button class="btn btn-white lesmapbtn" data-act="exmap">🗺️ My Book Map</button>`:''}
-  ${n&&(done||lesTicked('vid'+n))&&n<7?`<button class="btn btn-gold" data-act="lesopen" data-n="${n+1}">Lesson ${n+2} ${I('right')}</button>`:''}
+  ${n&&done&&n<7?`<button class="btn btn-gold" data-act="lesopen" data-n="${n+1}">Lesson ${n+2} ${I('right')}</button>`:''}
   </div>`}
 
 /* pop-up cards: Welcome, Story Map, author talk, video, photo */
@@ -277,7 +277,7 @@ function bmClose(){layer.querySelector('.bmsheet')?.remove();if(!layer.querySele
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;
   if(a.dataset.act=='exmap')bmOpen();if(a.dataset.act=='bmclose')bmClose();
   /* after the video: close it, show the map, then the next lesson */
-  if(a.dataset.act=='exmapdone'){closeAnim();if(!AN)celebrate(3000,()=>bmOpen())}
+  if(a.dataset.act=='exmapdone'){closeAnim();if(!AN){if(LES_N>0&&LES_N<7)lesEnd(LES_N);else celebrate(3000,()=>bmOpen())}}
   if(a.dataset.act=='bmnext'){const n=LES_N+1;bmClose();if(layer.querySelector('.recsheet'))closeRec();lesStart(n)}});
 
 /* Preview only (?preview=1&lesson=N&demo=pages or demo=rec): fills this lesson's pages with sample pictures
@@ -299,5 +299,12 @@ if(S.screen==='lessons')render();
 
 /* Lessons 2-8 (Joy, Dec 16 2:35 PM): one step at a time. Finished steps are small ticks; only the next step is a button. */
 function lesOneStep(n,T,nx){const t=T.find(x=>x.id==nx);
-  return `${T.some(x=>x.done)?`<div class="lesticks">${T.filter(x=>x.done).map(x=>`<span><i aria-hidden="true">${I('check')}</i>${esc(x.t)}</span>`).join('')}</div>`:''}
+  return `${(D=>D.length?`<div class="lesticks">${D.map(x=>`<span><i aria-hidden="true">${I('check')}</i>${esc(x.t)}</span>`).join('')}</div>`:'')(t?T.slice(0,T.indexOf(t)):T)}
   ${t?`<div class="lestasks"><button class="lestask next" data-act="${t.act}" ${t.to?`data-to="${t.to}"`:''} ${t.sheet?`data-sheet="${t.sheet}"`:''} data-id="${t.id}"><span class="lesemo" aria-hidden="true">${t.e}</span><span class="lestxt">${esc(t.t)}</span></button></div>`:''}`}
+
+/* end of Lessons 2-7, like Lesson 1 (Joy, Dec 16 2:38 PM): Congratulations, then Save to my profile or the next lesson */
+function lesEnd(n){LES_N=n;if(S.screen!=='lesson')go('lesson');else render(false);
+  tsOpen({name:'Lesson '+(n+1)+' done',wait:0,steps:[{key:'ok'+(n+1),color:LES_COL[n],btns:[
+    ['💾 Save to my profile',()=>{if(!lesNeedSign(n,'save')){lesTick('save'+n);toast('Saved to your author profile!');lesStart(n+1)}}],
+    [`Lesson ${n+2} ${I('right')}`,()=>lesStart(n+1)]]}],close:()=>render(false)});
+  celebrate(3200,null,true)}
