@@ -614,7 +614,7 @@ const I=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- book structure ---------- */
-const STORY=[];for(let i=1;i<=9;i++)STORY.push('w'+i,'d'+i);
+const STORY=[];for(let i=1;i<=9;i++)STORY.push('d'+i,'w'+i);
 let EXTRA=[];let CH=['fc','ti','de',...STORY,'au','bc'];
 const NAME={fc:'Front cover',ti:'Title page',de:'Dedication',au:'Author page',bc:'Back cover',cp:'Copyright',b1:'Blank page',b2:'Blank page'};
 STORY.forEach(k=>NAME[k]=`Story ${k.slice(1)}, ${k[0]=='w'?'writing':'drawing'}`);NAME.x1='Extra page 1';NAME.x2='Extra page 2';NAME.x3='Extra page 3';NAME.x4='Extra page 4';NAME.x5='Extra page 5';
@@ -2190,13 +2190,13 @@ const BUN_SAY={
   les5:"Hi, my dear young authors! Welcome to Lesson 5. Today we will create your front cover, and pages 10, 11 and 12 of your book. Let's begin!",
   les6:"Hi, my dear young authors! Welcome to Lesson 6. Today we will create your About the Author page, and pages 13, 14 and 15 of your book. Let's begin!",
   les7:"Hi, my dear young authors! Welcome to Lesson 7. Today we will create your back cover, and pages 16, 17 and 18 of your book. Let's begin!",
-  les2how:"On page 1, you write down the first sentence of your story. Then on page 2, you draw a picture for it. Or, you can draw and write on the same page. You have two options!",
-  les2opt1:"Option 1: write on one page, and draw on the next page. Writing on the left, drawing on the right. Your story needs only 9 sentences. Look at these examples.",
+  les2how:"Look at your story. Who is the character? Then you can start drawing your who. Draw on page 1, and write on page 2. Or, you can draw and write on the same page. You have two options!",
+  les2opt1:"Option 1: draw on one page, and write on the next page. Drawing on the left, writing on the right. Your story needs only 9 sentences. Look at these examples.",
   les2opt2:"Option 2: draw and write on the same page. Your story has 18 pages, one sentence on each page. Look at these examples.",
   les2pick:"Which one do you like, Option 1 or Option 2? Tell me your decision!",
   waiting:"When you finish, click I finished, and we will move forward. I'm waiting for you!",
   waiting2:"Click I finished when you finish your 3 story pages!",
-  les2go1:"Great choice! Write on one page, and draw on the next page. It's your turn to create! Make pages 1, 2 and 3.",
+  les2go1:"Great choice! Draw on one page, and write on the next page. It's your turn to create! Make pages 1, 2 and 3.",
   les2go2:"Great choice! Draw and write on the same page. It's your turn to create! Make pages 1, 2 and 3.",
   les3de:"First, your dedication page. Who do you love? Who do you want to give your book to? Write: This book is dedicated to my mom. You can draw a little picture too!",
   les4ti:"First, your full title page. Write your book title and your full name, and draw a picture. No page number on this page!",
@@ -2204,21 +2204,21 @@ const BUN_SAY={
   les6au:"First, your About the Author page. Draw yourself! Write your full name, how old you are, and what you love. No page number!",
   les7bc:"First, your back cover. Write three sentences about your story, and three sentences about you. Leave the bottom corner empty for the barcode, and color the whole background!",
   les8talk:"Then practice your author talk. Say your name and how old you are. Say the name of your book, what it is about, and your favorite part. Then say: Read my book!",
-  pg4:"Page 4 is a drawing page. Draw a picture for page 3. Make it big, and use lots of colors!",
-  pg5:"Page 5 is a writing page. Look at your Story Map: when and where. Write when and where your story happens. Like this: It is 3:40 in the afternoon. The bunnies are in classroom 101.",
-  pg6:"Page 6 is a drawing page. Draw a picture for page 5. Show us the place! Make it big, and use lots of colors! Now it's your time to create!",
-  pg7:"Page 7 is a writing page. Look at your Story Map: What are your characters doing? Write it down.",
-  pg8:"Page 8 is a drawing page. Draw a picture for page 7. Make it big, and use lots of colors!",
-  pg9:"Page 9 is a writing page. Write more about what your characters are doing. Now it's your time to create!",
-  pg10:"Page 10 is a drawing page. Draw a picture for page 9. Make it big, and use lots of colors!",
-  pg11:"Page 11 is a writing page. Look at your Story Map: the problem. Uh oh! What goes wrong? Write it down.",
-  pg12:"Page 12 is a drawing page. Draw a picture for page 11. Show us the problem! Make it big, and use lots of colors! Now it's your time to create!",
-  pg13:"Page 13 is a writing page. Look at your Story Map: Try 1, Try 2, and Try 3. How do your characters try to fix the problem? Write it down.",
-  pg14:"Page 14 is a drawing page. Draw a picture for page 13. Make it big, and use lots of colors!",
-  pg15:"Page 15 is a writing page. Write more about the tries. Now it's your time to create!",
-  pg16:"Page 16 is a drawing page. Draw a picture for page 15. Make it big, and use lots of colors!",
-  pg17:"Page 17 is a writing page. Look at your Story Map: the Aha moment! What did your characters learn? Write it down.",
-  pg18:"Page 18 is a drawing page. Draw a picture for page 17. This is your last story page! Make it big, and use lots of colors! Now it's your time to create!",
+  pg4:"Page 4 is a writing page. Write one sentence about your drawing on page 3.",
+  pg5:"Page 5 is a drawing page. Look at your Story Map: when and where. Draw the place where your story happens. Make it big, and use lots of colors!",
+  pg6:"Page 6 is a writing page. Write when and where your story happens. Like this: It is 3:40 in the afternoon. The bunnies are in classroom 101. Now it's your time to create!",
+  pg7:"Page 7 is a drawing page. Look at your Story Map: What are your characters doing? Draw it! Make it big, and use lots of colors!",
+  pg8:"Page 8 is a writing page. Write what your characters are doing on page 7.",
+  pg9:"Page 9 is a drawing page. Draw what your characters do next. Make it big, and use lots of colors! Now it's your time to create!",
+  pg10:"Page 10 is a writing page. Write one sentence about your drawing on page 9.",
+  pg11:"Page 11 is a drawing page. Look at your Story Map: the problem. Uh oh! What goes wrong? Draw it! Make it big, and use lots of colors!",
+  pg12:"Page 12 is a writing page. Write down the problem. Now it's your time to create!",
+  pg13:"Page 13 is a drawing page. Look at your Story Map: Try 1, Try 2, and Try 3. How do your characters try to fix the problem? Draw it! Make it big, and use lots of colors!",
+  pg14:"Page 14 is a writing page. Write how your characters try to fix the problem.",
+  pg15:"Page 15 is a drawing page. Draw more of the tries. Make it big, and use lots of colors! Now it's your time to create!",
+  pg16:"Page 16 is a writing page. Write one sentence about your drawing on page 15.",
+  pg17:"Page 17 is a drawing page. Look at your Story Map: the Aha moment! What did your characters learn? Draw it! Make it big, and use lots of colors!",
+  pg18:"Page 18 is a writing page. Write what your characters learned. This is your last story page! Now it's your time to create!",
   pg4b:"Page 4. Draw and write on the same page. Look at your Story Map: when and where. When and where does your story happen? Write one sentence, and draw a picture for it.",
   pg5b:"Page 5. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
   pg6b:"Page 6. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
@@ -2679,14 +2679,14 @@ const LES_INTRO={1:['pages 1, 2, 3'],2:['dedication + pages 4, 5, 6'],3:['title 
   5:['about the author + pages 13, 14, 15'],6:['back cover + pages 16, 17, 18'],7:['publish my book']};
 const LES_SPECIAL={de:['DEDICATION PAGE','💛',['dedication-slide','dedication']],ti:['FULL TITLE PAGE','📗',['title-slide-2','title','title-slide']],
   fc:['FRONT COVER','📕',['cover-slide','cover','cover-slide-2']],au:['ABOUT THE AUTHOR','🙋',['author-slide','author','author-2']],bc:['BACK COVER','📘',['back-slide','back','back-slide-2']]};
-/* the child's pick in Lesson 2: 1 = write on one page, draw on the next; 2 = draw and write on the same page */
+/* the child's pick in Lesson 2: 1 = draw on one page, write on the next (Joy, Dec 16 4:20 PM: drawing left, writing right); 2 = draw and write on the same page */
 const lesMode=()=>(LS().mode)||1;
 function lesSetMode(m){const L=LS();L.mode=m;put('lessons',L)}
-const EX_OPT1=['story-write','story-draw'],EX_OPT2=['story-both','story-slide','story-slide-2'];
+const EX_OPT1=['story-draw','story-write'],EX_OPT2=['story-both','story-slide','story-slide-2'];
 /* Lesson 2 (Joy, Dec 16 4:08 PM): the 4 things to remember before drawing and writing, with her page guide */
 const LES2_RULES=['Stay away from the edges','Leave space all around','Add the page number, away from the edge','Check: easy to see, inside the safe area?'];
 function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESSON '+(n+1)+' · '+what).toUpperCase(),'👋',null]];
-  if(n==1){L[0][3]=['page-guide'];L.push(['les2rule','BEFORE YOU START','📏',['page-guide'],LES2_RULES],['les2how','HOW TO MAKE STORY PAGES','✏️',EX_OPT1],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1,null,['story-spread']],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
+  if(n==1){L[0][3]=['page-guide'];L.push(['les2rule','BEFORE YOU START','📏',['page-guide'],LES2_RULES],['les2how','HOW TO MAKE STORY PAGES','🖍️',EX_OPT1],['les2opt1','OPTION 1 · DRAW, THEN WRITE','1️⃣',EX_OPT1,null,['story-spread']],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
   const m=lesMode();
   LES_PAGES[n].forEach(k=>{if(LES_SPECIAL[k]){const [lab,emo,e]=LES_SPECIAL[k];L.push(['les'+(n+1)+k,lab,emo,e]);return}
     const p=STORY.indexOf(k)+1,w=k[0]=='w';
@@ -2702,7 +2702,7 @@ function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
   /* Lesson 2: after Option 1 and Option 2 (one screen each), the child picks; then only that option's examples */
   if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,steps:[{key:'les2go'+m,label:"IT'S YOUR TURN TO CREATE!",emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'Next'},...lesSilSteps(1)],done:lesTeachEnd,close:lesTeachEnd})};
     steps[steps.length-1].btn='Next';
-    steps.push({key:'les2pick',label:'TELL ME YOUR DECISION','emo':'🤔',color:LES_COL[1],btns:[['1️⃣ Write, then draw',()=>pick(1)],['2️⃣ Draw + write',()=>pick(2)]]})}
+    steps.push({key:'les2pick',label:'TELL ME YOUR DECISION','emo':'🤔',color:LES_COL[1],btns:[['1️⃣ Draw, then write',()=>pick(1)],['2️⃣ Draw + write',()=>pick(2)]]})}
   else if(n<7){steps[steps.length-1].btn='Next';steps.push(...lesSilSteps(n))}
   tsOpen({name:'Lesson '+(n+1),wait:0,steps,done:lesTeachEnd,close:lesTeachEnd})}
 /* open a lesson: Lesson 1 talks on its page; Lessons 2-8 start with the teaching */

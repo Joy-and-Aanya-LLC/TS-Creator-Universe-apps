@@ -58,6 +58,8 @@ def rep(o,n,cnt=1):
     s=s.replace(o,n)
 # names
 rep('<title>Tiny Star Book Scanner</title>','<title>Tiny Star Creator Studio v6</title>')
+# Joy, Dec 16 2026 4:20 PM: each story sentence is a drawing page (left) then a writing page (right)
+rep("STORY.push('w'+i,'d'+i)","STORY.push('d'+i,'w'+i)")
 # icons
 rep("const P={home:",
  "const P={mic:'<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>',play:'<path d=\"M7 5l12 7-12 7z\"/>',film:'<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4\"/>',home:")
