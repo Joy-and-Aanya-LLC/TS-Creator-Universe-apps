@@ -175,9 +175,10 @@ const EX_HAVE={'story-draw':'story-1','story-write':'story-2','story-both':'stor
 const exHave=L=>(L||[]).map(f=>EX_HAVE[f]).filter(Boolean);
 const EX_STORY=['story-draw','story-write','story-both'];
 const LES_EX={1:EX_STORY,2:['dedication',...EX_STORY],3:['title',...EX_STORY],4:EX_STORY,5:EX_STORY,6:EX_STORY,7:[]};
-const EX_LAB={'story-write':'✏️ Write','story-draw':'🖍️ Draw'};
+const EX_LAB={'story-write':['✏️ Write','writing page'],'story-draw':['🖍️ Draw','drawing page']};
 function lesExGal(L,cls,c){const N=(L||[]).filter(f=>EX_HAVE[f]);L=exHave(L);if(!L.length)return '';
-  if(L.length>1&&L.length<4)return `<div class="lesex lesexrow${cls?' '+cls:''}"${c?` style="--c:${c}"`:''}><span class="lesexlab">Example</span><div class="lesexgrid" style="--n:${L.length}">${L.map((f,i)=>`<figure>${EX_LAB[N[i]]?`<figcaption>${EX_LAB[N[i]]}</figcaption>`:''}<img src="examples/${f}.webp" alt="Example ${i+1} of ${L.length}${EX_LAB[N[i]]?', '+EX_LAB[N[i]].slice(2).toLowerCase()+' page':''}"></figure>`).join('')}</div></div>`;
+  if(L.length>1&&L.length<4){const lab=N.some(k=>EX_LAB[k]);
+    return `<div class="lesex lesexrow${lab?' lab':''}${cls?' '+cls:''}"${c?` style="--c:${c}"`:''}>${lab?'':'<span class="lesexlab">Example</span>'}<div class="lesexgrid" style="--n:${L.length}">${L.map((f,i)=>{const t=EX_LAB[N[i]];return `<figure>${t?`<figcaption>${t[0]}</figcaption>`:''}<img src="examples/${f}.webp" alt="Example ${t?t[1]:(i+1)+' of '+L.length}"></figure>`}).join('')}</div></div>`}
   const many=L.length>1;
   return `<div class="lesex${cls?' '+cls:''}"${c?` style="--c:${c}"`:''}><span class="lesexlab">Example</span><div class="lesexwin">${L.map((f,i)=>`<img src="examples/${f}.webp" alt="Example ${i+1} of ${L.length}" ${i>1?'loading="lazy" ':''}data-act="exnext" data-i="${i}">`).join('')}</div>
   ${many?`<button class="lesexarr l" data-act="exstep" data-d="-1" aria-label="Previous example">${I('left')}</button><button class="lesexarr r" data-act="exstep" data-d="1" aria-label="Next example">${I('right')}</button><div class="lesexdots" aria-hidden="true">${L.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`}
@@ -202,7 +203,7 @@ const lesMode=()=>(LS().mode)||1;
 function lesSetMode(m){const L=LS();L.mode=m;put('lessons',L)}
 const EX_OPT1=['story-write','story-draw'],EX_OPT2=['story-both','story-slide','story-slide-2'];
 function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESSON '+(n+1)+' · '+what).toUpperCase(),'👋',null]];
-  if(n==1){L.push(['les2how','HOW TO MAKE STORY PAGES','✏️',null],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
+  if(n==1){L.push(['les2how','HOW TO MAKE STORY PAGES','✏️',EX_OPT1],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
   const m=lesMode();
   LES_PAGES[n].forEach(k=>{if(LES_SPECIAL[k]){const [lab,emo,e]=LES_SPECIAL[k];L.push(['les'+(n+1)+k,lab,emo,e]);return}
     const p=STORY.indexOf(k)+1,w=k[0]=='w';

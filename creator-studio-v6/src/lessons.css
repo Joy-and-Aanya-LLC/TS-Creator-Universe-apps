@@ -160,6 +160,6 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .lesexgrid figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .lesexgrid figcaption{font:800 15px/1.2 "Baloo 2",sans-serif;color:#202f5a;background:#fff6d8;border-radius:999px;padding:2px 12px}
 .lesexgrid img{width:100%;max-height:30vh;object-fit:contain;display:block;border-radius:12px;background:#fff;border:2px solid #f1ead2}
-.lesexrow{padding-top:30px}
+.lesexrow{padding-top:30px}.lesexrow.lab{padding-top:8px}
 .tsx .tsex.lesexrow .lesexgrid img{max-height:28vh}
 @media (max-height:700px){.tsx .tsex.lesexrow .lesexgrid img{max-height:22vh}}
