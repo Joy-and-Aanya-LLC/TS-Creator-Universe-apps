@@ -214,7 +214,7 @@ function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESS
   if(n==7)L.push(['les8talk','MY AUTHOR TALK','🎤',null]);
   return L}
 const lesTeachEnd=()=>{if(S.screen=='lesson')render(false)};
-const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:true,then:'waiting',color:LES_COL[n],btn:'Start!'},
+const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:true,then:n==1?'waiting2':'waiting',color:LES_COL[n],btn:'Start!'},
   {key:'quiet'+(n+1),label:'CREATING IN SILENCE',emo:'🤫',quiet:true,color:LES_COL[n],btn:'I finished'}];
 function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
   const steps=S8.map(([key,label,emo,ex,rules,ex2],i)=>({key,label,emo,ex,rules,ex2,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));

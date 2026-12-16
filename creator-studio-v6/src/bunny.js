@@ -8,7 +8,7 @@
    The app finds them by itself; the mouth then follows the recording. */
 const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
   ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now'],
-  ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],['waiting','72-waiting'],['les2rule','73-lesson2-remember'],
+  ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],['waiting','72-waiting'],['les2rule','73-lesson2-remember'],['waiting2','74-lesson2-waiting'],
   ['les3de','36-lesson3-dedication'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
   ...Array.from({length:15},(_,i)=>['pg'+(i+4),(42+i)+'-page-'+String(i+4).padStart(2,'0')]),...Array.from({length:15},(_,i)=>['pg'+(i+4)+'b',(57+i)+'-page-'+String(i+4).padStart(2,'0')+'-draw-write'])];
 const BUN_MP3={};
@@ -16,7 +16,7 @@ BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD'
 const BUN_SAY={
   lesson1:"Let's play! Let's make Lesson 1. We will create a story map.",
   l1end:"Congratulations! You finished Lesson 1. You finished your Story Map. Let's save your story!",
-  ok1:'Lesson 1 done!',ok2:"Congratulations! You finished Lesson 2. Let's save your work, or go on to Lesson 3!",ok3:"Congratulations! You finished Lesson 3. Let's save your work, or go on to Lesson 4!",ok4:"Congratulations! You finished Lesson 4. Let's save your work, or go on to Lesson 5!",ok5:"Congratulations! You finished Lesson 5. Let's save your work, or go on to Lesson 6!",ok6:"Congratulations! You finished Lesson 6. Let's save your work, or go on to Lesson 7!",ok7:"Congratulations! You finished Lesson 7. Let's save your work, or go on to Lesson 8!",
+  ok1:'Lesson 1 done!',ok2:"Let's give yourself a round of applause. Thank you for your hard work today. In lesson 3 we will begin to create our first special page: Dedication Page. You can discuss with your family or good friend who your book is dedicated to before the next lesson.",ok3:"Congratulations! You finished Lesson 3. Let's save your work, or go on to Lesson 4!",ok4:"Congratulations! You finished Lesson 4. Let's save your work, or go on to Lesson 5!",ok5:"Congratulations! You finished Lesson 5. Let's save your work, or go on to Lesson 6!",ok6:"Congratulations! You finished Lesson 6. Let's save your work, or go on to Lesson 7!",ok7:"Congratulations! You finished Lesson 7. Let's save your work, or go on to Lesson 8!",
   /* Lessons 2-8 (Joy, Dec 16 2:31 PM): a warm hello first, then Star Bunny teaches each page with examples */
   les2:"Welcome, Young Authors! Today is a very exciting day because today we begin creating the first story page of your book. Raise your hand if your story is completed.",
   les2rule:"Now, we will create your first story pages. Before you start drawing and writing, please remember: 1. Keep your drawing and writing away from the edges of the page. 2. Leave enough space around the page so nothing gets cut off during printing. 3. Remember to add the page number and keep it away from the edge as well. 4. Check your page before moving on: Is everything easy to see and inside the safe area?",
@@ -30,6 +30,7 @@ const BUN_SAY={
   les2opt2:"Option 2: draw and write on the same page. Your story has 18 pages, one sentence on each page. Look at these examples.",
   les2pick:"Which one do you like, Option 1 or Option 2? Tell me your decision!",
   waiting:"When you finish, click I finished, and we will move forward. I'm waiting for you!",
+  waiting2:"Click I finished when you finish your 3 story pages!",
   les2go1:"Great choice! Write on one page, and draw on the next page. It's your turn to create! Make pages 1, 2 and 3.",
   les2go2:"Great choice! Draw and write on the same page. It's your turn to create! Make pages 1, 2 and 3.",
   les3de:"First, your dedication page. Who do you love? Who do you want to give your book to? Write: This book is dedicated to my mom. You can draw a little picture too!",
