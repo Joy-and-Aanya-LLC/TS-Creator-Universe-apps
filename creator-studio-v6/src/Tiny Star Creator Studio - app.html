@@ -629,7 +629,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .gmbun{width:96px;flex:none}
 .gmfind{display:flex;align-items:center;gap:6px;background:#fff;border:4px solid #ff9330;border-radius:22px;padding:6px 16px;box-shadow:0 5px 0 rgba(255,147,48,.35)}
 .gmfind span{font-size:30px}.gmfind b{font-size:56px;line-height:1}
-.gmgrid{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gmgrid{width:100%;max-width:min(420px,calc(100vh - 330px));max-width:min(420px,calc(100svh - 330px));min-width:240px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gmcard{position:relative;aspect-ratio:1;border:0;border-radius:22px;background:#2f9df4;box-shadow:0 6px 0 #1d6fc0;cursor:pointer;padding:0;transition:transform .15s}
 .gmcard:active{transform:translateY(3px)}
 .gmcard span{position:absolute;inset:0;display:grid;place-items:center;font-size:min(13vw,58px);transition:opacity .2s,transform .25s}
@@ -641,6 +641,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .gmwon{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
 .gmwon p{margin:0;font:800 40px/1 "Baloo 2",sans-serif;color:#ff9330;text-shadow:0 3px 0 #fff}
 .gmwon .tsgo{width:100%;flex:none}
+@media (max-height:700px){.gmbun{width:72px}.gmfind b{font-size:44px}.gmttl{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.gmcard.no{animation:none}}
 .kdpbody{display:flex;flex-direction:column;gap:14px;max-width:760px;width:100%;margin:8px auto 0}
 .kdpbody .paper p{margin:0}.kdpbody .kh{font-family:var(--f-hand);font-size:24px;margin:0}
