@@ -429,13 +429,13 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 @media (prefers-reduced-motion:reduce){.tsx.tsshow .tsex,.tsx.tsshow .tsrules{animation:none}}
 /* Lessons 2-8 page: Star Bunny big, from the waist up, with what she says under her (Joy, Dec 16 5:40 PM) */
 .lesbox .lescard.lesbigbun{flex-direction:column;align-items:stretch;gap:4px;padding:0}
-.lescard.lesbigbun .les1bun{width:100%;height:min(34vh,300px);overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
-.lescard.lesbigbun .les1bun .bun{width:min(84vw,46vh,420px);flex:none;margin-top:-1%}
+.lescard.lesbigbun .les1bun{width:min(66vw,33vh,330px);aspect-ratio:1/1.2;height:auto;margin:0 auto;overflow:hidden;display:block}
+.lescard.lesbigbun .les1bun .bun{width:100%;display:block}
 .lescard.lesbigbun .lesbubble{align-items:center;text-align:center;padding:0 58px}
 .lescard.lesbigbun .lesbubble p{font-size:26px}
 .lescard.lesbigbun .lesbubble p.long{font-size:21px}
 .lescard.lesbigbun .les1rep{position:absolute;right:0;bottom:0}
-@media (max-height:700px){.lescard.lesbigbun .les1bun{height:26vh}.lescard.lesbigbun .les1bun .bun{width:min(70vw,36vh)}}
+@media (max-height:700px){.lescard.lesbigbun .les1bun{width:min(56vw,28vh)}}
 /* v6: Star Bunny who talks (layered art) */
 .bun{position:relative;width:100%;aspect-ratio:480/560}
 .bn-g{position:absolute;inset:0;pointer-events:none}
@@ -2541,7 +2541,7 @@ let BUN_AOPEN=false;
 ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{if(BUN_AOPEN||!Object.keys(BUN_MP3).length)return;BUN_AOPEN=true;
   try{const a=bunEl();bunRoute();if(!a.src){a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';a.play().catch(()=>{})}}catch(_){}},{capture:true,passive:true}));
 /* every lesson page: Star Bunny says what we will do (Lesson 1 in place of the old Welcome card) */
-function lesSay(auto){const b=document.querySelector('.les1rep');if(!document.querySelector('.les1bun'))return;b&&b.classList.remove('pulse');
+function lesSay(auto){const b=document.querySelector('.les1rep');if(!document.querySelector('.les1bun'))return;LES_SAID=LES_N+':'+lesPageKey(LES_N);b&&b.classList.remove('pulse');
   bunTalk('l1',lesPageKey(LES_N),{onEnd:()=>{bunHappy('l1');bunHop('l1',10,1)},
     onFail:()=>{if(!auto)return;const r=document.querySelector('.les1rep');if(r)r.classList.add('pulse');bunStop();return false}})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act=='les1say'){if(BUNT&&BUNT.who==='l1')return;lesSay(false)}});
@@ -2600,6 +2600,7 @@ function lesDots(n){const C=LES_CORE(),mine=n==null?[]:LES_PAGES[n];
 
 function lessons(){
   const cur=lesNow(),allDone=lesDone(7);
+  if(lesIntroDone()&&!LES_TALK)lesListSay(allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`);
   return header('Lessons')+`<div class="stack lesbox">
   <div class="leshero">${bunHTML('les')}
     <div class="lesbubble"><p>${allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`}</p>${lesPill()}</div>
@@ -2789,6 +2790,9 @@ function lesNext(n){if(n<1)return '';const t=lesTasks(n).find(t=>!t.done);return
    the speaker only says this page's line again (it used to start the lesson over). */
 const lesPageKey=n=>{const nx=n?lesNext(n):'';if(nx&&LES_STEP_SAY[nx])return 'step_'+nx;if(n&&lesDone(n))return 'ldone'+n;return lesKey(n)};
 let LES_SAID='';
+/* Lessons list: after the first long hello, Star Bunny just says the line in her bubble when the child comes back */
+function lesListSay(t){setTimeout(()=>{if(S.screen!='lessons'||LES_TALK||TS||BUNT||document.querySelector('.tsx'))return;const k='list:'+t;if(k===LES_SAID)return;
+  LES_SAID=k;BUN_SAY.lesgo=t;bunTalk('les','lesgo',{onEnd:()=>bunHappy('les')})},700)}
 function lesAutoSay(){setTimeout(()=>{if(S.screen!='lesson'||!document.querySelector('.les1bun'))return;
   const k=LES_N+':'+lesPageKey(LES_N);if(k===LES_SAID||document.querySelector('.tsx,.scan,.mvsheet,.recsheet,.animsheet'))return;if(BUNT){if(BUNT.who==='l1')LES_SAID=k;return}
   LES_SAID=k;lesSay(true)},900)}

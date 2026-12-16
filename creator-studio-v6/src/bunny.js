@@ -344,7 +344,7 @@ let BUN_AOPEN=false;
 ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{if(BUN_AOPEN||!Object.keys(BUN_MP3).length)return;BUN_AOPEN=true;
   try{const a=bunEl();bunRoute();if(!a.src){a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';a.play().catch(()=>{})}}catch(_){}},{capture:true,passive:true}));
 /* every lesson page: Star Bunny says what we will do (Lesson 1 in place of the old Welcome card) */
-function lesSay(auto){const b=document.querySelector('.les1rep');if(!document.querySelector('.les1bun'))return;b&&b.classList.remove('pulse');
+function lesSay(auto){const b=document.querySelector('.les1rep');if(!document.querySelector('.les1bun'))return;LES_SAID=LES_N+':'+lesPageKey(LES_N);b&&b.classList.remove('pulse');
   bunTalk('l1',lesPageKey(LES_N),{onEnd:()=>{bunHappy('l1');bunHop('l1',10,1)},
     onFail:()=>{if(!auto)return;const r=document.querySelector('.les1rep');if(r)r.classList.add('pulse');bunStop();return false}})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act=='les1say'){if(BUNT&&BUNT.who==='l1')return;lesSay(false)}});

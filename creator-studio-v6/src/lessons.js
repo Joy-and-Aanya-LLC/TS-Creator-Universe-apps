@@ -49,6 +49,7 @@ function lesDots(n){const C=LES_CORE(),mine=n==null?[]:LES_PAGES[n];
 
 function lessons(){
   const cur=lesNow(),allDone=lesDone(7);
+  if(lesIntroDone()&&!LES_TALK)lesListSay(allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`);
   return header('Lessons')+`<div class="stack lesbox">
   <div class="leshero">${bunHTML('les')}
     <div class="lesbubble"><p>${allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`}</p>${lesPill()}</div>
@@ -238,6 +239,9 @@ function lesNext(n){if(n<1)return '';const t=lesTasks(n).find(t=>!t.done);return
    the speaker only says this page's line again (it used to start the lesson over). */
 const lesPageKey=n=>{const nx=n?lesNext(n):'';if(nx&&LES_STEP_SAY[nx])return 'step_'+nx;if(n&&lesDone(n))return 'ldone'+n;return lesKey(n)};
 let LES_SAID='';
+/* Lessons list: after the first long hello, Star Bunny just says the line in her bubble when the child comes back */
+function lesListSay(t){setTimeout(()=>{if(S.screen!='lessons'||LES_TALK||TS||BUNT||document.querySelector('.tsx'))return;const k='list:'+t;if(k===LES_SAID)return;
+  LES_SAID=k;BUN_SAY.lesgo=t;bunTalk('les','lesgo',{onEnd:()=>bunHappy('les')})},700)}
 function lesAutoSay(){setTimeout(()=>{if(S.screen!='lesson'||!document.querySelector('.les1bun'))return;
   const k=LES_N+':'+lesPageKey(LES_N);if(k===LES_SAID||document.querySelector('.tsx,.scan,.mvsheet,.recsheet,.animsheet'))return;if(BUNT){if(BUNT.who==='l1')LES_SAID=k;return}
   LES_SAID=k;lesSay(true)},900)}
