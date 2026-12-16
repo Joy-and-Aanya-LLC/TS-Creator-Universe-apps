@@ -1,0 +1,41 @@
+/* ========== WAIT / DONE screen while a book is being published ========== */
+let WAITING=false,WLOCK=null;
+function waitMsg(m){const t=document.getElementById('waitTxt');if(t)t.textContent=String(m||'').replace(/\s*Please keep this page open\.?/,'')}
+function waitOpen(){
+  WAITING=true;let el=document.getElementById('waitbox');
+  if(!el){el=document.createElement('div');el.id='waitbox';el.className='waitbox';el.setAttribute('role','alertdialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-live','assertive');document.body.appendChild(el)}
+  el.innerHTML=`<div class="waitcard wait">
+    <div class="waitbanner">WAIT!</div>
+    <div class="waithand" aria-hidden="true">✋</div>
+    <p class="waitbig">Don't leave yet!</p>
+    <p class="waitsub">Your book is flying to Tiny Star.</p>
+    <div class="waittrack" aria-hidden="true"><span class="waitrocket">🚀</span><span class="waitstar">⭐</span></div>
+    <p class="waitpill">Stay on this page</p>
+    <p class="waitsmall" id="waitTxt">Getting your book ready...</p>
+  </div>`;
+  document.body.style.overflow='hidden';
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{WLOCK=l}).catch(()=>{})}catch(_){}}
+function waitEnd(ok){
+  WAITING=false;try{WLOCK&&WLOCK.release()}catch(_){}WLOCK=null;
+  const el=document.getElementById('waitbox');if(!el)return;
+  layer.querySelectorAll('.pubnote').forEach(n=>n.remove());
+  el.innerHTML=ok?`<div class="waitcard done">
+    <div class="waitbanner">DONE!</div>
+    <div class="waithand" aria-hidden="true">🎉</div>
+    <p class="waitbig">Your book is published!</p>
+    <p class="waitsub">Now you can leave.</p>
+    <button class="btn btn-gold waitok" data-act="waitclose">${I('check')} OK</button>
+  </div>`:`<div class="waitcard oops">
+    <div class="waitbanner">Oops!</div>
+    <div class="waithand" aria-hidden="true">🙈</div>
+    <p class="waitbig">Not finished yet.</p>
+    <p class="waitsub">Some pages did not send. Tap Try again, and stay on this page.</p>
+    <button class="btn btn-gold waitok" data-act="waitretry">Try again</button>
+    <button class="btn btn-ghost btn-sm" data-act="waitclose">Close</button>
+  </div>`;
+  el.querySelector('.waitok')?.focus()}
+function waitClose(){const el=document.getElementById('waitbox');if(el)el.remove();document.body.style.overflow=''}
+window.addEventListener('beforeunload',e=>{if(WAITING){e.preventDefault();e.returnValue='Your book is still being published. Please wait.';return e.returnValue}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act=='waitclose')waitClose();
+  if(a.dataset.act=='waitretry'){waitClose();const b=document.querySelector('[data-act=publish]');if(b)publishBook(b);else go('map')}});
