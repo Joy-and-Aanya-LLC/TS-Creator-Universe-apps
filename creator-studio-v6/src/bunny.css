@@ -148,4 +148,4 @@
 
 /* two choices side by side: left and right (the animation step) */
 .tsbtns.tsrow{flex-direction:row;align-items:stretch}
-.tsbtns.tsrow .tsgo{flex:1 1 0;height:auto;min-height:84px;min-width:0;flex-direction:column;gap:2px;padding:10px 8px;font-size:17px;line-height:1.2;white-space:normal;text-align:center}
+.tsbtns.tsrow .tsgo{flex:1 1 0;height:auto;min-height:84px;min-width:0;flex-direction:column;gap:2px;padding:10px 8px;font-size:20px;line-height:1.15;white-space:normal;text-align:center}
