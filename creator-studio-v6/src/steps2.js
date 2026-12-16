@@ -35,5 +35,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act="animg
   if(AN&&AN.url)URL.revokeObjectURL(AN.url);AN=null;layer.querySelector('.animsheet')?.remove();document.body.style.overflow='';go(to)});
 
 /* links from the Adventure map's bottom bar: #info, #paper, #audio, #anim */
-(()=>{const H={'#info':'home','#paper':'map','#audio':'audio','#anim':'anim'}[location.hash];if(!H)return;
+/* v6: the book loads after this runs, so applyBook() takes the screen from HASH_GO once */
+var HASH_GO=null;function hashGo(){const h=HASH_GO;HASH_GO=null;return h||'lessons'}
+(()=>{const H={'#info':'home','#paper':'map','#audio':'audio','#anim':'anim'}[location.hash];if(!H)return;HASH_GO=H;
   let n=0;const t=setInterval(()=>{n++;if(document.querySelector('.tabbar')||n>40){clearInterval(t);go(H);history.replaceState(null,'',location.pathname)}},100)})();

@@ -30,3 +30,9 @@ rep("let confirmDel=false,CLEANED={};rebuild();render();",
 # 5. the app and a new book open on Lessons (no cover screen in v6)
 rep("let S={screen:'home',","let S={screen:'lessons',")
 rep("put('@cur',BID);S={screen:'home',","put('@cur',BID);S={screen:'lessons',")
+
+# open the screen an Adventure-map link asked for (#info, #paper, #audio, #anim) even though the book loads later
+rep("function applyBook(all){S={screen:'lessons',","function applyBook(all){S={screen:hashGo(),")
+
+# the Adventure map's tabs come back to v6, not v4
+rep("if(s=='adventure'){location.href='../adventure/';return}","if(s=='adventure'){location.href='../adventure/?from=v6';return}")
