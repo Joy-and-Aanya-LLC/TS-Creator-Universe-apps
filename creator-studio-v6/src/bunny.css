@@ -125,3 +125,7 @@
 /* page tiles stay small squares, even with a long name like Dedication */
 .lespage{flex:none;width:74px;height:74px;min-width:0}
 .lespage.sp .lesnum{font-size:12px;overflow-wrap:anywhere}
+/* Create in Silence: the meditating bunny under the timer */
+.tsmed{position:relative;height:58%;max-height:300px;width:auto;max-width:80%;object-fit:contain;margin-bottom:4%;filter:drop-shadow(0 8px 10px rgba(32,47,90,.12));animation:tsbreathe 4s ease-in-out infinite}
+@keyframes tsbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03) translateY(-1%)}}
+@media (prefers-reduced-motion:reduce){.tsmed{animation:none}}
