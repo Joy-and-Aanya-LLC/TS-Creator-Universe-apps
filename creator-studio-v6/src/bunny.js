@@ -7,17 +7,31 @@
    (audio/01-welcome.mp3 ... audio/27-lesson8-done.mp3, same numbers as the recording script).
    The app finds them by itself; the mouth then follows the recording. */
 const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
-  ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now']];
+  ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now'],
+  ['les2draw','30-lesson2-draw'],['les2write','31-lesson2-write'],['les3story','32-lesson3-story'],['les4story','33-lesson4-story'],['les5story','34-lesson5-story'],['les6story','35-lesson6-story'],['les7story','36-lesson7-story'],['les8talk','37-lesson8-talk']];
 const BUN_MP3={};
 BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))BUN_MP3[k]=u}).catch(()=>{})}catch(_){}});
 const BUN_SAY={
   lesson1:"Let's play! Let's make Lesson 1. We will create a story map.",
   l1end:"Congratulations! You finished Lesson 1. You finished your Story Map. Let's save your story!",
-  ok1:'Lesson 1 done!',les2:'Pages 1, 2, 3!',ok2:'Lesson 2 done!',les3:'Dedication + pages 4, 5, 6!',ok3:'Lesson 3 done!',
-  les4:'Title page + pages 7, 8, 9!',ok4:'Lesson 4 done!',les5:'Front cover + pages 10, 11, 12!',ok5:'Lesson 5 done!',
-  les6:'About the Author + pages 13, 14, 15!',ok6:'Lesson 6 done!',les7:'Back cover + pages 16, 17, 18!',ok7:'Lesson 7 done!',
+  ok1:'Lesson 1 done!',ok2:'Lesson 2 done!',ok3:'Lesson 3 done!',ok4:'Lesson 4 done!',ok5:'Lesson 5 done!',ok6:'Lesson 6 done!',ok7:'Lesson 7 done!',
+  /* Lessons 2-8 start with Star Bunny teaching on the big screen, one part at a time, with examples (Joy, Dec 16 9:42) */
+  les2:"Welcome to Lesson 2! Today we make your story pages. Take out your Story Map. Look at the first part: WHO. Who is in your story?",
+  les2draw:"On one page, draw your character. Make it big, and use lots of colors! Look at this example.",
+  les2write:"On the next page, write about your character. Like this: Hi, I am Jackie. This is my friend Mary. Now it's your time to draw and write!",
+  les3:"Welcome to Lesson 3! Today we make your dedication page. Who do you love? Who do you want to give your book to? Write: This book is dedicated to my mom. You can draw a little picture too!",
+  les3story:"Then make three more story pages. Look at your Story Map: WHEN and WHERE. Draw it, and write it. Now it's your time to create!",
+  les4:"Welcome to Lesson 4! Today we make your full title page. Write your book title and your full name, and draw a picture. No page number on this page!",
+  les4story:"Then make three more story pages. Look at your Story Map: What are your characters doing? Draw it, and write it. Now it's your time to create!",
+  les5:"Welcome to Lesson 5! Today we make your front cover. Write your book title and your full name. Draw a big picture, and color the whole background. No page number!",
+  les5story:"Then make three more story pages. Look at your Story Map: the PROBLEM. Uh oh! What goes wrong? Draw it, and write it. Now it's your time to create!",
+  les6:"Welcome to Lesson 6! Today we make your About the Author page. Draw yourself! Write your full name, how old you are, and what you love. No page number!",
+  les6story:"Then make three more story pages. Look at your Story Map: Try 1, Try 2, and Try 3. Draw it, and write it. Now it's your time to create!",
+  les7:"Welcome to Lesson 7! Today we make your back cover. Write three sentences about your story, and three sentences about you. Leave the bottom corner empty for the barcode, and color the whole background!",
+  les7story:"Then make your last three story pages. Look at your Story Map: the Aha moment! What did your characters learn? Draw it, and write it. Now it's your time to create!",
+  les8talk:"Then practice your author talk. Say your name and how old you are. Say the name of your book, what it is about, and your favorite part. Then say: Read my book!",
   recnow:"Great job! Now read your pages out loud. I'm listening!",vidnow:"Wonderful reading! Now let's make your video!",
-  les8:'I am a published author!',ok8:'Congratulations, young creator! You turned your imagination into a real book. You are an author. You are a creator!',
+  les8:"Welcome to Lesson 8! Your book is almost ready. Today we look at every page, listen to your audio book, and watch your animation. Then we publish your book!",ok8:'Congratulations, young creator! You turned your imagination into a real book. You are an author. You are a creator!',
   welcome:"Hi, young creator! I'm Star Bunny. Welcome to Tiny Star! Together, we will turn your ideas into a real book. Let's start!",
   lessons:"You will make your own 23-page storybook in 8 lessons! In every lesson, you will do 4 things. Draw and write your pages. Scan and send them. Record your voice. And make your animation!",
   who:"Who is in your story? Is it a boy or a girl? A bunny or a fox? How tall are they? What does their face look like? Big eyes? What color is their hair? What color is their skin? In my story, there are three little bunnies: Amy, Eva, and Josie! Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw your character! Now it's your time to write.",
@@ -167,7 +181,7 @@ function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;con
     <div class="tsbun">${bunHTML('ts')}</div>
     <button class="tstap" data-act="tssay" aria-label="Hear Star Bunny" hidden>${BUN_SPK}</button>
   </div>
-  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.mins?`<ol class="tsrules"><li>Create without talking or making any noise.</li><li>If you want to say or ask something, write it down on a note.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
+  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.mins?`<ol class="tsrules"><li>Create without talking or making any noise.</li><li>If you want to say or ask something, write it down on a note.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,'tsex',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
   <div class="tsfoot">${st.quiet?'':`<button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button>`}${st.btns?`<div class="tsbtns">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
   bunMouth('ts','rest');bunEyes('ts','open');tsTick()}
 function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)return;const T=BUNT,tx=T.text;
@@ -222,8 +236,8 @@ function storyMapOpen(){tsOpen({name:'Story Map',wait:0,steps:BUN_MAP.map(([key,
 /* end of Lesson 1: the big bunny says well done; save to my profile (a grown-up signs up) or go on to Lesson 2 */
 function les1End(){LES_N=0;if(S.screen!=='lesson')go('lesson');else render(false);
   tsOpen({name:'Lesson 1 done',wait:0,steps:[{key:'l1end',color:'#ff9330',btns:[
-    ['💾 Save to my profile',()=>{if(!lesNeedSign(0,'save')){lesTick('save0');LES_N=1;go('lesson');toast('Saved to your author profile!');lesSay(true)}}],
-    [`Lesson 2 ${I('right')}`,()=>{LES_N=1;go('lesson');lesSay(true)}]]}],
+    ['💾 Save to my profile',()=>{if(!lesNeedSign(0,'save')){lesTick('save0');toast('Saved to your author profile!');lesStart(1)}}],
+    [`Lesson 2 ${I('right')}`,()=>lesStart(1)]]}],
     close:()=>{render(false)}});
   celebrate(3200,null,true)}
 
