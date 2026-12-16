@@ -78,7 +78,23 @@ def wrap_concat(code):
     return ''.join(out)
 
 
+NO_RAIN = {'Programs', 'About'}  # Joy (Dec 16): no falling bunnies on the Create and About pages only
 RAIN = ['<div class="tsr-rain"', '<div class="bn-layer bn-drops', '<div class="bn-pagefall"', '<div class="ftb-fall"', '<div class="bn-catchspot"']
+
+
+TAP_BUNNY = """<style>
+.tsr-b{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
+.tsr-b.tsr-hop img{animation:tsrShake .9s ease-in-out}
+@keyframes tsrShake{0%,100%{transform:none}10%{transform:translateX(-12px) rotate(-22deg) scale(1.15)}20%{transform:translateX(12px) rotate(22deg) scale(1.2)}30%{transform:translateX(-12px) rotate(-22deg) scale(1.2)}40%{transform:translateX(12px) rotate(22deg) scale(1.2)}50%{transform:translateY(-14px) rotate(-12deg) scale(1.25)}65%{transform:translateY(6px) rotate(10deg) scale(1.15)}80%{transform:translateX(-6px) rotate(-6deg)}}
+</style>
+<script>
+/* Joy (Dec 16): tap a falling bunny -> it shakes hard and carries you down the page (never opens a link underneath) */
+(function(){function hop(e){var b=e.target.closest&&e.target.closest('.tsr-b');if(!b)return;e.preventDefault();e.stopPropagation();
+if(b.dataset.busy)return;b.dataset.busy='1';b.classList.remove('tsr-hop');void b.offsetWidth;b.classList.add('tsr-hop');
+setTimeout(function(){window.scrollBy({top:Math.round(window.innerHeight*0.8),behavior:'smooth'})},350);
+setTimeout(function(){b.classList.remove('tsr-hop');delete b.dataset.busy},950)}
+document.addEventListener('click',hop,true)})();
+</script>"""
 
 
 def strip_rain(html):
@@ -103,7 +119,6 @@ def convert(name):
     body = re.search(r'</helmet>([\s\S]*?)</x-dc>', t).group(1)
     logic = re.search(r'<script type="text/x-dc"[^>]*?data-props=\'([^\']*)\'>([\s\S]*?)</script>', t)
     props, code = logic.group(1), wrap_concat(logic.group(2))
-    code = code.replace('componentDidMount() { this.bnInit();', 'componentDidMount() {')  # no catch-the-bunny game
     code = code.replace(r".match(/\/_blob\/([0-9a-f]{32})/)", r".match(/([0-9a-f]{32})\./)")
 
     def sc_if(m):
@@ -115,7 +130,8 @@ def convert(name):
         as_ = re.search(r'as="([^"]*)"', a).group(1)
         return '<template data-for="%s" data-as="%s">' % (lst, as_)
 
-    body = strip_rain(body)
+    if name in NO_RAIN:
+        body = strip_rain(body)
     body = re.sub(r'<sc-if\b[^>]*>', sc_if, body)
     body = re.sub(r'<sc-for\b[^>]*>', sc_for, body)
     body = body.replace('</sc-if>', '</template>').replace('</sc-for>', '</template>')
@@ -130,6 +146,8 @@ def convert(name):
             '<script>window.DC_BLOBS=%s;window.__A=function(id){return "assets/"+(window.DC_BLOBS[id]||id)};</script>\n'
             '<script src="dc-lite.js"></script>\n<script src="ts-live.js"></script>\n</body>\n</html>\n') % (
                 title, FAVICON, helmet.strip(), body, props, code, json.dumps(page_ids(t)))
+    if 'tsr-rain"' in page:
+        page = page.replace('</body>', TAP_BUNNY + '\n</body>')
     page = re.sub(r'([A-Za-z][A-Za-z0-9]*)\.dc\.html(#[\w-]+)?', link, page)
     page = re.sub(r'/_blob/([a-f0-9]{32})', blob, page)
     return page

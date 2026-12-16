@@ -86,7 +86,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div id="dc-app"></div>
 <template id="dc-template">
 
-<div class="ts-outer" style="min-height: 100vh; font-family: 'Nunito', system-ui, sans-serif; color: #1b2a6b; padding: 0 14px; box-sizing: border-box">
+<div class="ts-outer" style="min-height: 100vh; font-family: 'Nunito', system-ui, sans-serif; color: #1b2a6b; padding: 0 14px; box-sizing: border-box"><div class="tsr-rain" aria-hidden="true"><div class="tsr-b" style="left:49.0%;width:90px;animation:tsrDrop 16.1s linear 0.30s 1 both,tsrSway 3.2s ease-in-out infinite"><img alt="" src="assets/84ee1e6a41fe00be0e290f32cf8fb579.png"></div><div class="tsr-b" style="left:81.1%;width:92px;animation:tsrDrop 17.9s linear 1.93s 1 both,tsrSway 2.9s ease-in-out infinite"><img alt="" src="assets/2201285789578da2f6cb0d2bb68c6d5b.png"></div><div class="tsr-b" style="left:30.5%;width:97px;animation:tsrDrop 12.4s linear 2.28s 1 both,tsrSway 4.1s ease-in-out infinite"><img alt="" src="assets/ed6fd3bfc2f6a97b8d82e83597d9ad6c.png"></div><div class="tsr-b" style="left:69.5%;width:70px;animation:tsrDrop 12.2s linear 2.60s 1 both,tsrSway 2.9s ease-in-out infinite"><img alt="" src="assets/84ee1e6a41fe00be0e290f32cf8fb579.png"></div><div class="tsr-b" style="left:33.4%;width:73px;animation:tsrDrop 13.5s linear 2.70s 1 both,tsrSway 3.5s ease-in-out infinite"><img alt="" src="assets/dcf1c5ee55d93cef2e796c9356f0d818.png"></div><div class="tsr-b" style="left:60.7%;width:84px;animation:tsrDrop 17.3s linear 3.26s 1 both,tsrSway 4.1s ease-in-out infinite"><img alt="" src="assets/84ee1e6a41fe00be0e290f32cf8fb579.png"></div><div class="tsr-b" style="left:2.1%;width:94px;animation:tsrDrop 17.0s linear 3.48s 1 both,tsrSway 4.0s ease-in-out infinite"><img alt="" src="assets/acc617903250cc2c6786895f6acb69bb.png"></div><div class="tsr-b" style="left:88.6%;width:100px;animation:tsrDrop 14.5s linear 5.49s 1 both,tsrSway 3.6s ease-in-out infinite"><img alt="" src="assets/c8149c13bb14c23a1a5db77e89eab56a.png"></div><div class="tsr-b" style="left:6.7%;width:86px;animation:tsrDrop 17.5s linear 6.60s 1 both,tsrSway 2.9s ease-in-out infinite"><img alt="" src="assets/ed6fd3bfc2f6a97b8d82e83597d9ad6c.png"></div><div class="tsr-b" style="left:28.3%;width:66px;animation:tsrDrop 13.3s linear 7.36s 1 both,tsrSway 3.1s ease-in-out infinite"><img alt="" src="assets/2201285789578da2f6cb0d2bb68c6d5b.png"></div></div>
   <header class="hd-head">
     <a href="index.html" class="hd-brand" aria-label="Tiny Star Creator Universe home">
       <img src="assets/afbc383f5076c382d58bb0a312d05c83.webp" alt="" style="filter: drop-shadow(0 0 6px rgba(255,196,40,.75))">
@@ -330,5 +330,18 @@ class Component extends DCLogic {
 <script>window.DC_BLOBS={};window.__A=function(id){return "assets/"+(window.DC_BLOBS[id]||id)};</script>
 <script src="dc-lite.js"></script>
 <script src="ts-live.js"></script>
+<style>
+.tsr-b{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
+.tsr-b.tsr-hop img{animation:tsrShake .9s ease-in-out}
+@keyframes tsrShake{0%,100%{transform:none}10%{transform:translateX(-12px) rotate(-22deg) scale(1.15)}20%{transform:translateX(12px) rotate(22deg) scale(1.2)}30%{transform:translateX(-12px) rotate(-22deg) scale(1.2)}40%{transform:translateX(12px) rotate(22deg) scale(1.2)}50%{transform:translateY(-14px) rotate(-12deg) scale(1.25)}65%{transform:translateY(6px) rotate(10deg) scale(1.15)}80%{transform:translateX(-6px) rotate(-6deg)}}
+</style>
+<script>
+/* Joy (Dec 16): tap a falling bunny -> it shakes hard and carries you down the page (never opens a link underneath) */
+(function(){function hop(e){var b=e.target.closest&&e.target.closest('.tsr-b');if(!b)return;e.preventDefault();e.stopPropagation();
+if(b.dataset.busy)return;b.dataset.busy='1';b.classList.remove('tsr-hop');void b.offsetWidth;b.classList.add('tsr-hop');
+setTimeout(function(){window.scrollBy({top:Math.round(window.innerHeight*0.8),behavior:'smooth'})},350);
+setTimeout(function(){b.classList.remove('tsr-hop');delete b.dataset.busy},950)}
+document.addEventListener('click',hop,true)})();
+</script>
 </body>
 </html>
