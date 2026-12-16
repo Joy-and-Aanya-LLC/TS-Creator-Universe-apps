@@ -269,6 +269,11 @@ const todayNY = () => new Date().toLocaleDateString('en-CA', { timeZone: TZ });
 const addDays = (iso, d) => { const t = new Date(iso + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10); };
 const dayLabel = iso => { const [, m, d] = iso.split('-'); return `${+m}/${+d}`; };
 const dateZh = ts => ts ? new Date(ts).toLocaleDateString('zh-CN', { timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric' }) : '';
+function safeSrc(u) {
+  // Only pictures from https, this site or a file just chosen in the admin.
+  if (!u) return '';
+  try { const x = new URL(String(u), location.href); return ['https:', 'blob:'].includes(x.protocol) ? x.href : ''; } catch (e) { return ''; }
+}
 function flash(el, text, ok = true) { if (DEMO && ok && !text.startsWith('示例')) text = '示例模式（没有真的保存）：' + text; el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); if (ok) setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 4000); }
 
 /* ---------------- data: Supabase, or sample data in demo mode ---------------- */
@@ -497,7 +502,7 @@ $('#bnFile').addEventListener('change', async () => {
 function bnShowImg() {
   const u = bnImage && (bnImage.url || bnImage.saved);
   $('#bnImgPv').classList.toggle('hidden', !u); $('#bnImgRemove').classList.toggle('hidden', !u);
-  if (u) $('#bnImgPv').src = u;
+  if (u) $('#bnImgPv').src = safeSrc(u);
   bnPreview();
 }
 function bnRead() {
@@ -592,7 +597,7 @@ async function shrink(file, maxW) {
 /* ---------------- page editor ---------------- */
 let pgPage = 'index.html', pgPicked = null, pgNewImg = null;
 $('#pgSelect').innerHTML = PAGES.map(([p, n]) => `<option value="${p}">${esc(n)}</option>`).join('');
-$('#pgSelect').addEventListener('change', () => { pgPage = $('#pgSelect').value; pgLoad(); });
+$('#pgSelect').addEventListener('change', () => { const hit = PAGES.find(([p]) => p === $('#pgSelect').value); pgPage = hit ? hit[0] : 'index.html'; pgLoad(); });
 $$('#pgSize button').forEach(b => b.addEventListener('click', () => { $$('#pgSize button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#pgWrap').classList.toggle('phone', b.dataset.s === 'phone'); }));
 $('#pgReload').addEventListener('click', () => pgLoad());
 function pgLoad() {
@@ -608,7 +613,7 @@ window.addEventListener('message', e => {
   $('#pgText').classList.toggle('hidden', !pgPicked.text);
   if (pgPicked.text) { $('#pgTextOrig').textContent = pgPicked.text.match; $('#pgTextNew').value = pgPicked.text.current; $('#pgTextAll').checked = false; }
   $('#pgImage').classList.toggle('hidden', !pgPicked.image);
-  if (pgPicked.image) { $('#pgImageCur').src = pgPicked.image.current; $('#pgImageFile').value = ''; $('#pgImageSave').disabled = true; }
+  if (pgPicked.image) { $('#pgImageCur').src = safeSrc(pgPicked.image.current); $('#pgImageFile').value = ''; $('#pgImageSave').disabled = true; }
   $('#pgHideLabel').textContent = pgPicked.hideLabel;
   $('#pgHide').textContent = pgPicked.hidden ? '重新显示' : '隐藏这一块';
 });
@@ -627,7 +632,7 @@ $('#pgTextSave').addEventListener('click', async () => {
 });
 $('#pgImageFile').addEventListener('change', async () => {
   const f = $('#pgImageFile').files[0]; if (!f) return;
-  try { pgNewImg = await shrink(f, 1800); $('#pgImageCur').src = URL.createObjectURL(pgNewImg); $('#pgImageSave').disabled = false; }
+  try { pgNewImg = await shrink(f, 1800); $('#pgImageCur').src = safeSrc(URL.createObjectURL(pgNewImg)); $('#pgImageSave').disabled = false; }
   catch (e) { flash($('#pgMsg'), '这张图片打不开，请换一张', false); }
 });
 $('#pgImageSave').addEventListener('click', async () => {
