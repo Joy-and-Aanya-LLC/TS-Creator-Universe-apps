@@ -78,3 +78,5 @@
 .lesbox .lescard::after{content:none}
 .lesbox .lescard .lesbun{filter:drop-shadow(0 4px 4px rgba(120,70,0,.18))}
 .lesbox .lescard .lesbubble p{color:#202f5a}
+/* Audio Book / Animation cards: keep width:100% cards inside the phone screen */
+.paper{box-sizing:border-box}
