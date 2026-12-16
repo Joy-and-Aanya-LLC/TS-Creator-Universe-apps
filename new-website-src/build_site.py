@@ -1,0 +1,128 @@
+"""Turn the Tiny Star design pages (*.dc.html) into a plain website that runs on GitHub Pages
+with the small dc-lite.js runtime.  Usage: python3 build_site.py SRC_DIR OUT_DIR BLOBMAP.json"""
+import json, re, sys, os
+
+SRC, OUT, BLOBMAP = sys.argv[1], sys.argv[2], sys.argv[3]
+blobs = json.load(open(BLOBMAP))
+
+PAGES = {  # design page -> website file
+    'Explore': 'index.html',
+    'About': 'about.html',
+    'AuthorKiaan': 'author-kiaan.html',
+    'AuthorVera': 'author-vera.html',
+    'CreatorStudio': 'creator-studio.html',
+    'CreatorStudioRegister': 'creator-studio-register.html',
+    'HomeProgram': 'home-program.html',
+    'HomeProgramRegister': 'home-program-register.html',
+    'MeetYoungCreators': 'meet-young-creators.html',
+    'OnlineProgram': 'online-program.html',
+    'OnlineProgramRegister': 'online-program-register.html',
+    'ParentAccount': 'account.html',
+    'ParentPermissions': 'parent-permissions.html',
+    'ParentsPrivacyNotice': 'parents-privacy-notice.html',
+    'Plans': 'plans.html',
+    'PlansRegister': 'plans-register.html',
+    'PrivacyPolicy': 'privacy-policy.html',
+    'Programs': 'programs.html',
+    'PublishingAgreement': 'publishing-agreement.html',
+    'SchoolProgram': 'school-program.html',
+    'SchoolProgramRegister': 'school-program-register.html',
+}
+ALIASES = {'Main': 'index.html'}  # the design's "Home" link
+
+
+def link(m):
+    name, rest = m.group(1), m.group(2) or ''
+    target = PAGES.get(name) or ALIASES.get(name)
+    if not target:
+        raise SystemExit('unknown page link: ' + name)
+    return target + rest
+
+
+def blob(m):
+    i = m.group(1)
+    if i not in blobs:
+        raise SystemExit('missing image ' + i)
+    return 'assets/' + blobs[i]
+
+
+def path_of(v):
+    v = v.strip()
+    m = re.fullmatch(r'\{\{?\s*([A-Za-z_$][\w.$]*)\s*\}?\}', v)
+    if not m:
+        raise SystemExit('odd template value: ' + v)
+    return m.group(1)
+
+
+def wrap_concat(code):
+    """'/_blob/' + EXPR  ->  __A(EXPR), so pictures picked in scripts find their file."""
+    out, i, key = [], 0, "'/_blob/' + "
+    while True:
+        j = code.find(key, i)
+        if j < 0:
+            out.append(code[i:]); break
+        out.append(code[i:j]); k = j + len(key); depth = 0; q = None; s = k
+        while k < len(code):
+            c = code[k]
+            if q:
+                if c == '\\': k += 1
+                elif c == q: q = None
+            elif c in '\'"`': q = c
+            elif c in '([{': depth += 1
+            elif c in ')]}':
+                if depth == 0: break
+                depth -= 1
+            elif c in ',;\n' and depth == 0: break
+            k += 1
+        out.append('__A(' + code[s:k].strip() + ')'); i = k
+    return ''.join(out)
+
+
+def convert(name):
+    t = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
+    title = re.search(r'<title>(.*?)</title>', t, re.S).group(1)
+    helmet = re.search(r'<helmet>([\s\S]*?)</helmet>', t).group(1)
+    body = re.search(r'</helmet>([\s\S]*?)</x-dc>', t).group(1)
+    logic = re.search(r'<script type="text/x-dc"[^>]*?data-props=\'([^\']*)\'>([\s\S]*?)</script>', t)
+    props, code = logic.group(1), wrap_concat(logic.group(2))
+    code = code.replace(r".match(/\/_blob\/([0-9a-f]{32})/)", r".match(/([0-9a-f]{32})\./)")
+
+    def sc_if(m):
+        return '<template data-if="%s">' % path_of(re.search(r'value="([^"]*)"', m.group(0)).group(1))
+
+    def sc_for(m):
+        a = m.group(0)
+        lst = path_of(re.search(r'list="([^"]*)"', a).group(1))
+        as_ = re.search(r'as="([^"]*)"', a).group(1)
+        return '<template data-for="%s" data-as="%s">' % (lst, as_)
+
+    body = re.sub(r'<sc-if\b[^>]*>', sc_if, body)
+    body = re.sub(r'<sc-for\b[^>]*>', sc_for, body)
+    body = body.replace('</sc-if>', '</template>').replace('</sc-for>', '</template>')
+    if '<sc-' in body:
+        raise SystemExit('leftover sc- tag in ' + name)
+
+    page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<title>%s</title>\n<link rel="icon" href="assets/%s">\n%s\n</head>\n<body>\n'
+            '<div id="dc-app"></div>\n<template id="dc-template">%s</template>\n'
+            '<script id="dc-logic" type="text/x-dc" data-props=\'%s\'>%s</script>\n'
+            '<script>window.DC_BLOBS=%s;window.__A=function(id){return "assets/"+(window.DC_BLOBS[id]||id)};</script>\n'
+            '<script src="dc-lite.js"></script>\n</body>\n</html>\n') % (
+                title, FAVICON, helmet.strip(), body, props, code, json.dumps(page_ids(t)))
+    page = re.sub(r'([A-Za-z][A-Za-z0-9]*)\.dc\.html(#[\w-]+)?', link, page)
+    page = re.sub(r'/_blob/([a-f0-9]{32})', blob, page)
+    return page
+
+
+def page_ids(t):
+    """ids this page's scripts can ask __A for (only those quoted as bare strings)."""
+    ids = set(re.findall(r"'([a-f0-9]{32})'", t))
+    return {i: blobs[i] for i in sorted(ids) if i in blobs}
+
+
+FAVICON = blobs.get('9345c40db1b815dc81231d9e70b89e78', '')  # wand bunny
+os.makedirs(OUT, exist_ok=True)
+for name, fn in PAGES.items():
+    open(os.path.join(OUT, fn), 'w', encoding='utf-8').write(convert(name))
+    print(name, '->', fn)

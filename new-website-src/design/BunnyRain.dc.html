@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Falling bunnies</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#0b1d3a}
+.bb-sky{position:relative;min-height:1600px;overflow:hidden;background-color:#0b1d3a;background-image:radial-gradient(circle,#ffd76a 1.4px,transparent 2px),radial-gradient(circle,#ffffff 1px,transparent 1.6px);background-size:220px 220px,150px 150px;background-position:0 0,40px 70px}
+.bb-h{position:relative;z-index:2;margin:0;padding:96px 24px 0;text-align:center;font-family:'Caveat',cursive;font-weight:700;font-size:72px;line-height:1.1;color:#ffd76a}
+.bb-b{position:absolute;top:0;z-index:1;margin:0;padding:0;border:0;background:none;cursor:pointer;animation-name:bbFall;animation-timing-function:linear;animation-iteration-count:infinite;-webkit-tap-highlight-color:transparent}
+.bb-b img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 10px rgba(255,236,150,.7));animation:bbSway 3.2s ease-in-out infinite alternate}
+.bb-b.bb-tap img{animation:bbSpin .9s ease-in-out 1 forwards}
+@keyframes bbFall{from{transform:translate3d(0,-300px,0)}to{transform:translate3d(0,1900px,0)}}
+@keyframes bbSway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes bbSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(360deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.bb-b,.bb-b img{animation-play-state:paused!important}}
+</style>
+</helmet>
+<div class="bb-sky">
+<h1 class="bb-h">Creativity to Confidence</h1>
+<sc-for list="{{ bunnies }}" as="b" hint-placeholder-count="12">
+<button type="button" class="bb-b {{ b.cls }}" aria-label="Bunny" onClick="{{ b.tap }}" style="left: {{ b.left }}; width: {{ b.size }}; animation-duration: {{ b.dur }}; animation-delay: {{ b.delay }}"><img src="{{ b.src }}" alt=""></button>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+renderVals() {
+const ids = ['e15e5a70ef4c3110d844f96e29f5ae29','958bf5bd5d5f82a36023f8b5db027372','33d1f3a1950991355bb5c7b783aeaaf8','04f9a9ad171dd3a48f1a3e9d55e0d78b','a38fa8fac8a9683a16b168e2ee6cb3f7','1cd34ff72aa8a4ec85cdf9a88d170f44','9371cc21c29938272e5e1a0ed5000897','f193eda726ca2ace63e3fefda6a5724d','24f55bc42cf9442c3161f58d47a89cab','f08e8e2e31bd1a1acafa43469ad1fc39','c787ec8658bc2efe88b33d1b3d541397','f364519fc05ce739bb02de7e32372a42','7718366d762d4a07677a970d47ae49b1','79257fdb6300e4c735a21dd55a82846d','d2ae55cabecabfab2612764e81effa82','c09ff2a9c5c9f7a70286fe0d1cb6ed8e','243655ca6c56561def4b5c397e8242e5','0759ca2ee1048aed435ca6087da09e0e','4b4c97f0c37dc8f0634f9398dea11b47','c88afa6ec6d118acde70ea4c7868860d','1a1b897451f8ba0db659c86963064f25','d9d96e37f1f70b2ba9dd5bc178fe6bbe','fe0ecfb64d3d10478bc9846d43644171','172bc54418c7751d48cd77fc5ea5ecb1','d2ebca29d1892f01c32d150800e0aac8','8b21cceef87f2830ebcd45221e36d147','a1f09fc57004e44b4573e89634b0526a','8f6d5a20d20706efebf8358ee53bf980','21ecf288eb4d4a4acac77b450a121ca6','0b9dda0f98f61491ac59878ef0a3bf61'];
+const tapped = (this.state && this.state.tapped) || {};
+const bunnies = ids.map((id, i) => ({
+src: '/_blob/' + id,
+left: ((i * 37) % 94 + 2) + '%',
+size: (84 + ((i * 23) % 56)) + 'px',
+dur: (15 + ((i * 7) % 11)) + 's',
+delay: (-((i * 13) % 30)) + 's',
+cls: tapped[i] ? 'bb-tap' : '',
+tap: () => this.setState({ tapped: Object.assign({}, this.state.tapped || {}, { [i]: true }) })
+}));
+return { bunnies: bunnies };
+}
+}
+</script>
+</body>
+</html>
