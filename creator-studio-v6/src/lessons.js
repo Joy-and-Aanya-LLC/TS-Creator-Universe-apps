@@ -45,14 +45,15 @@ function lesDots(n){const C=LES_CORE(),mine=n==null?[]:LES_PAGES[n];
 function lessons(){
   const cur=lesNow(),allDone=lesDone(7);
   return header('Lessons')+`<div class="stack lesbox">
-  <div class="lescard" style="--c:${LES_COL[cur]}">
-    <img class="lesbun" src="${LES_IMG['bunny-'+(allDone?'celebration':LES_BUNNY[cur])]}" alt="Star Bunny">
+  <div class="leshero">${bunHTML('les')}
     <div class="lesbubble"><p>${allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`}</p>${lesPill()}</div>
+    <button class="lesrep" data-act="lesintro" aria-label="Hear Star Bunny">${BUN_SPK}</button>
   </div>
-  ${lesDots(null)}
-  <div class="lesgrid">${LES_PAGES.map((_,n)=>{const d=lesDone(n),c=!allDone&&n==cur;
+  ${lesSteps()}
+  ${!lesIntroDone()||LES_TALK?`${!lesIntroDone()?(setTimeout(()=>lesIntroMaybe(false),0),''):''}<button class="lesskip" data-act="lesskip">Skip ${I('right')}</button></div>`:`${lesDots(null)}
+  <div class="lesgrid lesin">${LES_PAGES.map((_,n)=>{const d=lesDone(n),c=!allDone&&n==cur;
     return `<button class="lesbar${c?' now':''}" data-act="lesopen" data-n="${n}" aria-label="Lesson ${n+1}${d?', done':c?', next':''}"><img src="${LES_IMG['bar'+(n+1)]}" alt="">${d?`<span class="lesok">${I('check')}</span>`:c?'<span class="lesstar" aria-hidden="true">⭐</span>':''}<span class="lesgoal" aria-hidden="true">📖 ${LES_GOAL[n]}/23</span></button>`}).join('')}</div>
-  </div>`}
+  </div>`}`}
 
 function lesson(){
   const n=LES_N,P=LES_PAGES[n],T=lesTasks(n),done=T.every(t=>t.done),L=LS();
@@ -139,9 +140,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if((act=='recclose'||act=='mvclose')&&lesHere())render(false);
   if(act=='lesopen'){LES_N=+a.dataset.n;go('lesson')}
-  if(act=='leswel')lesSheet('welcome');
+  if(act=='leswel')tsOpen({name:'Welcome',steps:[{key:'welcome',btn:"Let's go!",color:LES_COL[0]}],done:()=>{lesTick('l1welcome');render(false)}});
   if(act=='lesphoto')lesPhotoOpen();
-  if(act=='lesmap')lesSheet('map');
+  if(act=='lesmap')storyMapOpen();
   if(act=='lessheet')lesSheet(a.dataset.sheet);
   if(act=='lesclose')lesCloseSheet();
   if(act=='lesyes'){lesTick(a.dataset.id);lesCloseSheet();render(false)}
@@ -157,3 +158,5 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
 });
 /* v6: the app opens on Lessons, so the first paint waits until the lesson code above is defined */
 if(S.screen==='lessons')render();
+/* v6: Star Bunny's Welcome screen every time the app opens (not when an Adventure link opens a step) */
+if(!/^#(info|paper|audio|anim)$/.test(location.hash))welcomeOpen();
