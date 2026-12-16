@@ -3,7 +3,8 @@
 /* The child reads each page aloud. The phone then plays the pages with gentle zooms and
    page turns, mixes in the child's voice, and records it all into a video (the animation
    book) and an audio file (the audiobook). Everything happens on the phone: no AI, no server. */
-const recPages=()=>readBook().filter(k=>S.pages[k]);
+var LES_REC=null; // Lessons 2-7: only this lesson's pages are read aloud and made into the video
+const recPages=()=>(LES_REC||readBook()).filter(k=>S.pages[k]);
 const recOf=k=>(S.rec||{})[k];
 const recCount=()=>recPages().filter(k=>recOf(k)).length;
 function pickMime(list){if(!window.MediaRecorder)return '';for(const m of list){try{if(MediaRecorder.isTypeSupported(m))return m}catch(_){}}return ''}

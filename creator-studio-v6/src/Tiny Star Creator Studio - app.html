@@ -333,6 +333,50 @@ body:has(.lesbox) .top .logo-word{color:#202f5a;text-shadow:none}
 .lesgrown{margin:0;align-self:flex-start;background:#2f6fe0;color:#fff;font:800 14px "Baloo 2",sans-serif;border-radius:999px;padding:4px 12px}
 .lesagree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;background:#fff6d6;border:2px solid #ffc93c;border-radius:12px;padding:10px;color:#1b2559}
 .lesagree input{width:24px;height:24px;flex:none;margin-top:1px}
+/* Dec 16 (Joy 8:26-8:33): page examples, lesson read-aloud + video in pale yellow, the 5-colour book map */
+.lesex{position:relative;background:#fff;border:4px solid var(--c,var(--gold));border-radius:24px;padding:8px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.lesexlab{position:absolute;left:14px;top:14px;z-index:2;background:var(--c,var(--gold));color:#fff;font:800 13px/1 "Baloo 2",sans-serif;padding:6px 10px;border-radius:99px;letter-spacing:.02em}
+.lesexwin{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lesexwin::-webkit-scrollbar{display:none}
+.lesexwin img{flex:0 0 100%;width:100%;max-height:44vh;object-fit:contain;scroll-snap-align:center;background:#fff;cursor:pointer;display:block}
+.lesexdots{display:flex;justify-content:center;gap:7px;padding:8px 0 2px}
+.lesexdots i{width:9px;height:9px;border-radius:50%;background:#e3dcc4}
+.lesexdots i.on{background:var(--c,var(--gold));transform:scale(1.25)}
+.lestask.next{border-color:#ff9330!important;box-shadow:0 5px 0 #e07412;animation:lesNext 1.6s ease-in-out infinite}
+@keyframes lesNext{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.lestask.next{animation:none}}
+button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;position:relative}
+.lesmapic{position:absolute;right:12px;top:10px;font-size:22px}
+/* the read-aloud and video sheets inside a lesson: pale yellow, dark text */
+.scan.lesy{background:#fff6d6;color:#202f5a}
+.scan.lesy .label{color:#8a7a45!important}
+.scan.lesy h2{color:#202f5a}
+.scan.lesy .closebtn,.scan.lesy .navarrow{background:rgba(32,47,90,.08);color:#202f5a}
+.scan.lesy .navarrow:disabled{opacity:.3}
+.scan.lesy .recpage{box-shadow:0 8px 22px rgba(32,47,90,.18);border-color:#fff}
+.scan.lesy .recpage.live{border-color:#ff5a5f}
+.scan.lesy .recdots span{background:#e3dcc4}
+.scan.lesy .recdots span.on{background:#2bb673}
+.scan.lesy .rechint{color:#3a4a7a}
+.scan.lesy .recfile{color:#8a7a45}
+.scan.lesy .recerr{color:#c0392b}
+.scan.lesy .paper{background:#fff;color:#202f5a;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.scan.lesy .anbar{background:#efe6c8}
+.bmbig{width:100%;min-height:58px;font-size:20px}
+/* book map */
+.bmin{max-width:420px;padding-bottom:20px}
+.bmlegend{display:flex;justify-content:center;gap:14px;font-size:14px;font-weight:700;color:#3a4a7a;margin:-2px 0 10px}
+.bmmap{gap:8px;margin-top:10px}
+.bmgrp{width:100%;background:var(--bg);border-radius:20px;padding:8px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bmgrp .cap{color:var(--fg);margin:2px 0 0;font-weight:800}
+.bmgrp .spread{max-width:240px}
+.bmgrp .tile{font-size:13px;font-weight:700}
+.bmgrp .t-blank{background:rgba(255,255,255,.75);border:2px dashed var(--fg);color:var(--fg)}
+.bmgrp .t-done{background:#fff;border:2px solid var(--fg);padding:0}
+.bmgrp .t-ts{background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08);color:#8a8fae;font-size:12px}
+.bmgrp .badge.bmmic{position:absolute;right:4px;bottom:4px;width:24px;height:24px;border-radius:50%;background:#2bb673;display:grid;place-items:center;font-size:13px}
+.bmgrp .bmnow{outline:4px solid #ff9330;outline-offset:-4px;z-index:1}
+.bmstar{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:24px;animation:tsBob 1.6s ease-in-out infinite}
 /* v6: Star Bunny who talks (layered art) */
 .bun{position:relative;width:100%;aspect-ratio:480/560}
 .bn-g{position:absolute;inset:0;pointer-events:none}
@@ -1323,7 +1367,8 @@ function saveBookEntry(){const e={id:BID,name:S.name,last:S.last||'',title:S.tit
 /* The child reads each page aloud. The phone then plays the pages with gentle zooms and
    page turns, mixes in the child's voice, and records it all into a video (the animation
    book) and an audio file (the audiobook). Everything happens on the phone: no AI, no server. */
-const recPages=()=>readBook().filter(k=>S.pages[k]);
+var LES_REC=null; // Lessons 2-7: only this lesson's pages are read aloud and made into the video
+const recPages=()=>(LES_REC||readBook()).filter(k=>S.pages[k]);
 const recOf=k=>(S.rec||{})[k];
 const recCount=()=>recPages().filter(k=>recOf(k)).length;
 function pickMime(list){if(!window.MediaRecorder)return '';for(const m of list){try{if(MediaRecorder.isTypeSupported(m))return m}catch(_){}}return ''}
@@ -2076,7 +2121,7 @@ const BUN_ART={"cape":{d:"data:image/webp;base64,UklGRkg1AABXRUJQVlA4WAoAAAAQAAA
    (audio/01-welcome.mp3 ... audio/27-lesson8-done.mp3, same numbers as the recording script).
    The app finds them by itself; the mouth then follows the recording. */
 const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
-  ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']])];
+  ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now']];
 const BUN_MP3={};
 BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))BUN_MP3[k]=u}).catch(()=>{})}catch(_){}});
 const BUN_SAY={
@@ -2085,6 +2130,7 @@ const BUN_SAY={
   ok1:'Lesson 1 done!',les2:'Pages 1, 2, 3!',ok2:'Lesson 2 done!',les3:'Dedication + pages 4, 5, 6!',ok3:'Lesson 3 done!',
   les4:'Title page + pages 7, 8, 9!',ok4:'Lesson 4 done!',les5:'Front cover + pages 10, 11, 12!',ok5:'Lesson 5 done!',
   les6:'About the Author + pages 13, 14, 15!',ok6:'Lesson 6 done!',les7:'Back cover + pages 16, 17, 18!',ok7:'Lesson 7 done!',
+  recnow:"Great job! Now read your pages out loud. I'm listening!",vidnow:"Wonderful reading! Now let's make your video!",
   les8:'I am a published author!',ok8:'Congratulations, young creator! You turned your imagination into a real book. You are an author. You are a creator!',
   welcome:"Hi, young creator! I'm Star Bunny. Welcome to Tiny Star! Together, we will turn your ideas into a real book. Let's start!",
   lessons:"You will make your own 23-page storybook in 8 lessons! In every lesson, you will do 4 things. Draw and write your pages. Scan and send them. Record your voice. And make your animation!",
@@ -2349,7 +2395,7 @@ let LES_N=0,LES_BACK=null; // the open lesson (0-7); after a grown-up signs up: 
 /* ?preview=1 lets Joy open any lesson and every button without signing up (add &lesson=3 to open Lesson 3) */
 const LES_PREVIEW=/[?&]preview=1\b/.test(location.search);
 function lesNeedSign(n,to){if(S.name)return false;if(LES_PREVIEW){toast('Preview: sign-up skipped');return false}LES_BACK={n,to};toast('First, a grown-up signs up!');go('home');return true}
-function lesAfterSign(b){if(b.to=='audio'||b.to=='anim')return b.to;
+function lesAfterSign(b){if(b.to=='audio'||b.to=='anim'){LES_N=b.n;setTimeout(b.to=='audio'?lesRecOpen:lesAnimOpen,400);return 'lesson'}
   lesTick('save'+b.n);setTimeout(()=>toast('Saved to your author profile!'),300);LES_N=b.n==0?1:b.n;return 'lesson'}
 
 function lesTasks(n){
@@ -2367,7 +2413,7 @@ function lesTasks(n){
     {id:'scan',e:'📷',t:'Scan',done:sc.length==P.length,act:'lesscan'},
     {id:'save',e:'💾',t:'Save to author profile',done:!!S.name&&lesTicked('save'+n),act:'lesprof'},
     {id:'rec',e:'🎤',t:'Create audio page',done:sc.length==P.length&&P.every(k=>recOf(k)),act:'lesrec',off:!sc.length},
-    {id:'anim',e:'✨',t:'Create animation page',done:P.some(k=>S.pages[k]&&mvOf(k).length),act:'lesanim',off:!sc.length}];
+    {id:'anim',e:'✨',t:'Create animation page',done:lesTicked('vid'+n)||P.some(k=>S.pages[k]&&mvOf(k).length),act:'lesanim',off:!sc.length}];
 }
 const lesDone=n=>lesTasks(n).every(t=>t.done);
 const lesNow=()=>{for(let n=0;n<8;n++)if(!lesDone(n))return n;return 7};
@@ -2394,6 +2440,8 @@ function lesson(){
   const n=LES_N,P=LES_PAGES[n],T=lesTasks(n),done=T.every(t=>t.done),L=LS();
   if(done&&!(L.yay||{})[n]){L.yay=L.yay||{};L.yay[n]=Date.now();put('lessons',L);setTimeout(()=>celebrate(2600),250)}
   const say=LES_SHOW[lesKey(n)]||BUN_SAY[lesKey(n)];
+  /* all of this lesson's pages are scanned: Star Bunny says to read them out loud (once) */
+  if(n>0&&n<7&&P.every(k=>S.pages[k])&&!P.every(k=>recOf(k))&&!(L.ask||{})['r'+n]){L.ask=L.ask||{};L.ask['r'+n]=1;put('lessons',L);setTimeout(()=>lesAsk('recnow'),700)}
   return header('Lesson '+(n+1))+`<div class="stack lesbox" style="--c:${LES_COL[n]}">
   <div class="lestop"><button class="closebtn lesback" data-go="lessons" aria-label="All lessons">${I('left')}</button><img class="lesbig" src="${LES_IMG['bar'+(n+1)]}" alt="Lesson ${n+1}"><span class="lessp"></span></div>
   <div class="lescard">
@@ -2401,11 +2449,12 @@ function lesson(){
     <div class="lesbubble"><p class="${say.length>60?'long':''}">${esc(say)}</p></div>
     <button class="lesrep les1rep" data-act="les1say" aria-label="Hear Star Bunny">${BUN_SPK}</button>
   </div>
+  ${lesExHTML(n)}
   ${P.length?`<div class="lespages">${P.map(k=>{const im=S.pages[k],sp=!!LES_SHORT[k];
     return `<button class="lespage${im?' on':''}${sp?' sp':''}" data-act="lespage" data-k="${k}" aria-label="${esc(NAME[k])}${im?', scanned':', tap to scan'}">${im?`<img src="${im}" alt=""><span class="lesok sm">${I('check')}</span>`:`<span class="lesnum">${esc(lesLab(k))}</span>`}${im&&!sp?`<span class="lestag">${esc(lesLab(k))}</span>`:''}</button>`}).join('')}</div>`:''}
-  <div class="lestasks">${T.map(t=>`<button class="lestask${t.done?' done':''}${t.off?' off':''}" data-act="${t.act}" ${t.to?`data-to="${t.to}"`:''} ${t.sheet?`data-sheet="${t.sheet}"`:''} data-id="${t.id}"><span class="lesemo" aria-hidden="true">${t.e}</span><span class="lestxt">${esc(t.t)}</span><span class="lescheck" aria-label="${t.done?'done':'not done yet'}">${t.done?I('check'):''}</span></button>`).join('')}</div>
-  <div class="lesfoot">${lesPill()}${lesDots(n)}</div>
-  ${done&&n<7?`<button class="btn btn-gold" data-act="lesopen" data-n="${n+1}">Lesson ${n+2} ${I('right')}</button>`:''}
+  <div class="lestasks">${T.map(t=>`<button class="lestask${t.done?' done':''}${t.off?' off':''}${t.id==lesNext(n)?' next':''}" data-act="${t.act}" ${t.to?`data-to="${t.to}"`:''} ${t.sheet?`data-sheet="${t.sheet}"`:''} data-id="${t.id}"><span class="lesemo" aria-hidden="true">${t.e}</span><span class="lestxt">${esc(t.t)}</span><span class="lescheck" aria-label="${t.done?'done':'not done yet'}">${t.done?I('check'):''}</span></button>`).join('')}</div>
+  <button class="lesfoot" data-act="exmap" aria-label="My book map">${lesPill()}${lesDots(n)}<span class="lesmapic" aria-hidden="true">🗺️</span></button>
+  ${(done||lesTicked('vid'+n))&&n<7?`<button class="btn btn-gold" data-act="lesopen" data-n="${n+1}">Lesson ${n+2} ${I('right')}</button>`:''}
   </div>`}
 
 /* pop-up cards: Welcome, Story Map, author talk, video, photo */
@@ -2471,7 +2520,8 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-act]
 /* from a lesson, the recorder and the move maker come back to the lesson */
 const lesHere=()=>S.screen=='lesson'||S.screen=='lessons';
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!lesHere())return;const act=a.dataset.act;
-  if(act=='recdone'){e.stopImmediatePropagation();closeRec();render(false)}
+  if(act=='recdone'){e.stopImmediatePropagation();const n=LES_N,P=LES_PAGES[n];closeRec();render(false);
+    if(S.screen=='lesson'&&n>0&&n<7&&P.filter(k=>S.pages[k]).every(k=>recOf(k))&&!lesTicked('vid'+n))setTimeout(()=>lesAsk('vidnow'),350)}
   if(act=='mvdone'){e.stopImmediatePropagation();closeMove();render(false)}},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if((act=='recclose'||act=='mvclose')&&lesHere())render(false);
@@ -2489,8 +2539,77 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   /* after a grown-up signs up, these go to the Audio Book and Animation pages */
   if(act=='lesrec'||act=='lesanim'){const P=LES_PAGES[LES_N],mine=P.filter(k=>S.pages[k]),to=act=='lesrec'?'audio':'anim';
     if(!mine.length){toast('Scan a page first!');return}
-    if(lesNeedSign(LES_N,to))return;go(to)}
+    if(act=='lesanim'&&!mine.some(k=>recOf(k))){lesAsk('recnow');return}
+    if(lesNeedSign(LES_N,to))return;to=='audio'?lesRecOpen():lesAnimOpen()}
 });
+/* ========== Dec 16 2026 (Joy, 8:26-8:32): page examples, read aloud + video in each lesson, the book map ========== */
+/* Examples of each page type, shown under Star Bunny while she talks. One at a time: swipe, or tap for the next one.
+   Files are in examples/ next to index.html. (Lessons 5-7 examples wait for Joy's OK.) */
+const LES_EX={1:['story-1','story-2','story-3'],2:['dedication-1'],3:['title-1']};
+function lesExHTML(n){const L=LES_EX[n];if(!L||!L.length)return '';
+  return `<div class="lesex"><span class="lesexlab">Example</span><div class="lesexwin" data-n="${n}">${L.map((f,i)=>`<img src="examples/${f}.webp" alt="Example ${i+1}" loading="lazy" data-act="exnext" data-i="${i}">`).join('')}</div>
+  ${L.length>1?`<div class="lesexdots" aria-hidden="true">${L.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`}
+document.addEventListener('scroll',e=>{const w=e.target;if(!w.classList||!w.classList.contains('lesexwin'))return;
+  const i=Math.round(w.scrollLeft/w.clientWidth);w.parentNode.querySelectorAll('.lesexdots i').forEach((d,j)=>d.classList.toggle('on',j==i))},true);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act="exnext"]');if(!a)return;const w=a.parentNode,n=w.children.length;
+  const i=(+a.dataset.i+1)%n;w.scrollTo({left:i*w.clientWidth,behavior:'smooth'})});
+
+/* the next thing to do in a lesson glows: Scan, then read aloud, then the video, then save */
+function lesNext(n){if(n<1||n>6)return '';const T=lesTasks(n),by=id=>T.find(t=>t.id==id);
+  for(const id of ['scan','rec','anim','save']){const t=by(id);if(t&&!t.done&&!t.off)return id}return ''}
+
+/* Star Bunny, big: "Now read your pages out loud!" / "Now let's make your video!" */
+function lesAsk(key){if(S.screen!='lesson'||document.querySelector('.tsx,.scan'))return;
+  const go=key=='recnow'?['🎤 Create audio page',()=>{if(!lesNeedSign(LES_N,'audio'))lesRecOpen()}]:['🎬 Create animation page',()=>{if(!lesNeedSign(LES_N,'anim'))lesAnimOpen()}];
+  tsOpen({name:key=='recnow'?'Read aloud':'Make the video',wait:0,steps:[{key,color:LES_COL[LES_N],btns:[go]}],close:()=>render(false)})}
+
+/* read aloud: only this lesson's pages, in the pale yellow lesson style, with the Map button */
+function lesRecOpen(){const P=LES_PAGES[LES_N].filter(k=>S.pages[k]);if(!P.length){toast('Scan a page first!');return}LES_REC=LES_PAGES[LES_N];openRec()}
+const _drawRec=drawRec;
+drawRec=function(){_drawRec();if(!LES_REC||!RS)return;const el=layer.querySelector('.recsheet');if(!el)return;el.classList.add('lesy');
+  const k=recPages()[RS.i];
+  if(recOf(k)&&!RS.rec){let row=el.querySelector('.recbody > .row');if(!row){row=document.createElement('div');row.className='row';row.style.justifyContent='center';el.querySelector('.rechint')?.after(row)}
+    row.insertAdjacentHTML('beforeend',`<button class="btn btn-white btn-sm" data-act="exmap">🗺️ Map</button>`)}};
+const _closeRec=closeRec;
+closeRec=function(){_closeRec();LES_REC=null};
+
+/* the video: only this lesson's pages. The whole-book animation book (Lesson 8) is not touched. */
+let LES_ANIM_PREV=null;
+function lesAnimOpen(){const P=LES_PAGES[LES_N].filter(k=>S.pages[k]&&recOf(k));if(!P.length){lesAsk('recnow');return}
+  LES_REC=LES_PAGES[LES_N];LES_ANIM_PREV={v:ANIM};makeAnim()}
+const _put=put;
+put=function(k,v){if(k=='anim'&&LES_REC&&LES_ANIM_PREV)return _put('lesanim'+LES_N,v);return _put(k,v)};
+const _showAnim=showAnim;
+showAnim=function(o){if(LES_REC&&AN)AN.yay=1;_showAnim(o);if(!LES_REC||!AN)return;const el=layer.querySelector('.animsheet');if(!el)return;el.classList.add('lesy');
+  if(AN.stage=='done'&&AN.video){if(LES_ANIM_PREV){ANIM=LES_ANIM_PREV.v;LES_ANIM_PREV=null}lesTick('vid'+LES_N);
+    el.querySelector('.sharebox')?.remove();el.querySelector('#anDrive')?.remove();el.querySelector('[data-act="animsaveaudio"]')?.remove();el.querySelector('[data-act="rec"]')?.remove();el.querySelector('[data-act="animgo"]')?.parentElement?.remove();
+    const p=el.querySelector('.recbody .paper');if(p&&!p.querySelector('[data-act="animclose"]'))p.insertAdjacentHTML('afterbegin',`<button class="btn btn-gold bmbig" data-act="exmapdone">${I('check')} I did it!</button>`)}};
+const _closeAnim=closeAnim;
+closeAnim=function(){_closeAnim();if(!AN){if(LES_ANIM_PREV){ANIM=LES_ANIM_PREV.v;LES_ANIM_PREV=null}LES_REC=null;if(lesHere())render(false)}};
+
+/* ---- My book map: the long strip of two-page spreads from the V4 app (map() and spread() in creator-studio-v4),
+   with a pale background for each of Joy's 5 groups ---- */
+const BM_GROUPS=[['Cover + title page','#e3f1ff','#2f9df4'],['Dedication','#ffe9d1','#ff9330'],['Story pages','#fff3c4','#e0a100'],['About the Author','#dcf4fc','#1a9bc9'],['Back cover','#ffdcc6','#f26b1d']];
+const bmGroup=k=>['fc','ti','cp'].includes(k)?0:['de','b1'].includes(k)?1:['au','b2'].includes(k)?3:k=='bc'?4:2;
+function bmTile(k,j,cur){if(!k)return '<div></div>';const side=j?'R':'L';
+  if(['cp','b1','b2'].includes(k))return `<div class="tile ${side} t-ts">${k=='cp'?'<span style="font-size:18px">&copy;</span>Copyright':'Blank'}</div>`;
+  const im=S.pages[k],rec=!!recOf(k),now=k==cur;const lab=STORY.includes(k)?String(STORY.indexOf(k)+1):k[0]=='x'?'Extra':(LES_SHORT[k]||NAME[k]);
+  return `<div class="tile ${side} ${im?'t-done':'t-blank'}${now?' bmnow':''}" aria-label="${esc(NAME[k]||lab)}${rec?', read aloud':im?', scanned':''}${now?', you are here':''}">${im?`<img src="${im}" alt="">`:`<span>${esc(lab)}</span>`}${rec?`<span class="badge bmmic">🎤</span>`:''}${now?'<span class="bmstar" aria-hidden="true">⭐</span>':''}</div>`}
+function bmOpen(){const cur=RS&&LES_REC?recPages()[RS.i]:(LES_PAGES[LES_N]||[]).find(k=>!recOf(k))||null;
+  const groups=[];ORDER.forEach(p=>{const g=bmGroup(p[0]||p[1]);(groups[g]=groups[g]||[]).push(p)});
+  const el=document.createElement('div');el.className='lessheet bmsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','My book map');
+  el.innerHTML=`<div class="lessheetin bmin"><button class="closebtn lesx" data-act="bmclose" aria-label="Close">${I('x')}</button><h2 class="lesh">🗺️ My Book Map</h2>
+    <div class="bmlegend"><span>🎤 Read aloud</span><span>⭐ You are here</span></div>
+    ${!(RS&&LES_REC)&&LES_N>0&&LES_N<7&&lesTicked('vid'+LES_N)?`<button class="btn btn-gold bmbig" data-act="bmnext">Lesson ${LES_N+2} ${I('right')}</button>`:''}
+    <div class="map bmmap">${groups.map((G,g)=>G?`<div class="bmgrp" style="--bg:${BM_GROUPS[g][1]};--fg:${BM_GROUPS[g][2]}"><span class="cap">${BM_GROUPS[g][0]}</span>${G.map(p=>`<div class="spread">${p.map((k,j)=>bmTile(k,j,cur)).join('')}</div>`).join('')}</div>`:'').join('')}</div></div>`;
+  layer.appendChild(el);document.body.style.overflow='hidden';setTimeout(()=>el.querySelector('.bmnow')?.scrollIntoView({block:'center'}),60)}
+function bmClose(){layer.querySelector('.bmsheet')?.remove();if(!layer.querySelector('.scan'))document.body.style.overflow=''}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act=='exmap')bmOpen();if(a.dataset.act=='bmclose')bmClose();
+  /* after the video: close it, show the map, then the next lesson */
+  if(a.dataset.act=='exmapdone'){closeAnim();if(!AN)celebrate(3000,()=>bmOpen())}
+  if(a.dataset.act=='bmnext'){const n=LES_N+1;bmClose();if(layer.querySelector('.recsheet'))closeRec();LES_N=n;go('lesson');lesSay(true)}});
+
 /* v6: the app opens on Lessons, so the first paint waits until the lesson code above is defined */
 if(S.screen==='lessons')render();
 /* v6: Star Bunny's Welcome screen every time the app opens (not when an Adventure link opens a step) */

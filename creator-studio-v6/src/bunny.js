@@ -7,7 +7,7 @@
    (audio/01-welcome.mp3 ... audio/27-lesson8-done.mp3, same numbers as the recording script).
    The app finds them by itself; the mouth then follows the recording. */
 const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
-  ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']])];
+  ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now']];
 const BUN_MP3={};
 BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))BUN_MP3[k]=u}).catch(()=>{})}catch(_){}});
 const BUN_SAY={
@@ -16,6 +16,7 @@ const BUN_SAY={
   ok1:'Lesson 1 done!',les2:'Pages 1, 2, 3!',ok2:'Lesson 2 done!',les3:'Dedication + pages 4, 5, 6!',ok3:'Lesson 3 done!',
   les4:'Title page + pages 7, 8, 9!',ok4:'Lesson 4 done!',les5:'Front cover + pages 10, 11, 12!',ok5:'Lesson 5 done!',
   les6:'About the Author + pages 13, 14, 15!',ok6:'Lesson 6 done!',les7:'Back cover + pages 16, 17, 18!',ok7:'Lesson 7 done!',
+  recnow:"Great job! Now read your pages out loud. I'm listening!",vidnow:"Wonderful reading! Now let's make your video!",
   les8:'I am a published author!',ok8:'Congratulations, young creator! You turned your imagination into a real book. You are an author. You are a creator!',
   welcome:"Hi, young creator! I'm Star Bunny. Welcome to Tiny Star! Together, we will turn your ideas into a real book. Let's start!",
   lessons:"You will make your own 23-page storybook in 8 lessons! In every lesson, you will do 4 things. Draw and write your pages. Scan and send them. Record your voice. And make your animation!",

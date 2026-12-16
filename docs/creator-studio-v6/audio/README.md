@@ -33,3 +33,5 @@ Put the recorded clips here, named exactly (Lessons 1 to 8, 27 clips):
 Star Bunny is quiet on Try 1, Try 2, Try 3 and I did it (Create in Silence), so those screens have no clip.
 
 The app plays a clip when its file is here, and uses the computer voice when it is not.
+- 28-record-now.mp3
+- 29-video-now.mp3
