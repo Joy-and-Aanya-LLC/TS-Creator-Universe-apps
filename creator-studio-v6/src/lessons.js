@@ -206,7 +206,7 @@ put=function(k,v){if(k=='anim'&&LES_REC&&LES_ANIM_PREV)return _put('lesanim'+LES
 const _showAnim=showAnim;
 showAnim=function(o){if(LES_REC&&AN)AN.yay=1;_showAnim(o);if(!LES_REC||!AN)return;const el=layer.querySelector('.animsheet');if(!el)return;el.classList.add('lesy');
   if(AN.stage=='done'&&AN.video){if(LES_ANIM_PREV){ANIM=LES_ANIM_PREV.v;LES_ANIM_PREV=null}lesTick('vid'+LES_N);
-    el.querySelector('.sharebox')?.remove();el.querySelector('#anDrive')?.remove();el.querySelector('[data-act="animsaveaudio"]')?.remove();el.querySelector('[data-act="rec"]')?.remove();el.querySelector('[data-act="animgo"]')?.parentElement?.remove();
+    el.querySelector('.sharebox')?.remove();el.querySelector('#anDrive')?.remove();el.querySelector('[data-act="animsaveaudio"]')?.remove();el.querySelector('[data-act="rec"]')?.remove();el.querySelector('[data-act="animgo"]')?.parentElement?.remove();el.querySelector('[data-act="animsave"]')?.classList.replace('btn-gold','btn-white');
     const p=el.querySelector('.recbody .paper');if(p&&!p.querySelector('[data-act="animclose"]'))p.insertAdjacentHTML('afterbegin',`<button class="btn btn-gold bmbig" data-act="exmapdone">${I('check')} I did it!</button>`)}};
 const _closeAnim=closeAnim;
 closeAnim=function(){_closeAnim();if(!AN){if(LES_ANIM_PREV){ANIM=LES_ANIM_PREV.v;LES_ANIM_PREV=null}LES_REC=null;if(lesHere())render(false)}};
@@ -219,7 +219,7 @@ function bmTile(k,j,cur){if(!k)return '<div></div>';const side=j?'R':'L';
   if(['cp','b1','b2'].includes(k))return `<div class="tile ${side} t-ts">${k=='cp'?'<span style="font-size:18px">&copy;</span>Copyright':'Blank'}</div>`;
   const im=S.pages[k],rec=!!recOf(k),now=k==cur;const lab=STORY.includes(k)?String(STORY.indexOf(k)+1):k[0]=='x'?'Extra':(LES_SHORT[k]||NAME[k]);
   return `<div class="tile ${side} ${im?'t-done':'t-blank'}${now?' bmnow':''}" aria-label="${esc(NAME[k]||lab)}${rec?', read aloud':im?', scanned':''}${now?', you are here':''}">${im?`<img src="${im}" alt="">`:`<span>${esc(lab)}</span>`}${rec?`<span class="badge bmmic">🎤</span>`:''}${now?'<span class="bmstar" aria-hidden="true">⭐</span>':''}</div>`}
-function bmOpen(){const cur=RS&&LES_REC?recPages()[RS.i]:(LES_PAGES[LES_N]||[]).find(k=>!recOf(k))||null;
+function bmOpen(){const cur=RS&&LES_REC?recPages()[RS.i]:(LES_PAGES[LES_N]||[]).find(k=>!recOf(k))||(LES_PAGES[LES_N+1]||[]).find(k=>!recOf(k))||null;
   const groups=[];ORDER.forEach(p=>{const g=bmGroup(p[0]||p[1]);(groups[g]=groups[g]||[]).push(p)});
   const el=document.createElement('div');el.className='lessheet bmsheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','My book map');
   el.innerHTML=`<div class="lessheetin bmin"><button class="closebtn lesx" data-act="bmclose" aria-label="Close">${I('x')}</button><h2 class="lesh">🗺️ My Book Map</h2>
