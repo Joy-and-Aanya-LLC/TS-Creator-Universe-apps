@@ -9,6 +9,9 @@
 const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
   ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now'],
   ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],['waiting','72-waiting'],['les2rule','73-lesson2-remember'],['waiting2','74-lesson2-waiting'],
+  ['step_scan','75-step-scan'],['step_rec','76-step-read-aloud'],['step_anim','77-step-video'],['step_l8review','78-lesson8-review'],['step_l8check','79-lesson8-check'],
+  ['step_l8pub','80-lesson8-publish'],['step_l8talk','81-lesson8-author-talk'],['step_l8photo','82-lesson8-photo'],
+  ...[1,2,3,4,5,6,7].map(n=>['ldone'+n,(82+n)+'-lesson'+(n+1)+'-done-short']),...[0,1,2,3,4,5,6,7].map(n=>['lesgo'+n,(90+n)+'-go-to-lesson'+(n+1)]),['lesauthor','98-you-are-an-author'],
   ['les3de','36-lesson3-dedication'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
   ...Array.from({length:15},(_,i)=>['pg'+(i+4),(42+i)+'-page-'+String(i+4).padStart(2,'0')]),...Array.from({length:15},(_,i)=>['pg'+(i+4)+'b',(57+i)+'-page-'+String(i+4).padStart(2,'0')+'-draw-write'])];
 const BUN_MP3={};

@@ -49,7 +49,7 @@ function lesDots(n){const C=LES_CORE(),mine=n==null?[]:LES_PAGES[n];
 
 function lessons(){
   const cur=lesNow(),allDone=lesDone(7);
-  if(lesIntroDone()&&!LES_TALK)lesListSay(allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`);
+  if(lesIntroDone()&&!LES_TALK)lesListSay(allDone?'lesauthor':'lesgo'+cur);
   return header('Lessons')+`<div class="stack lesbox">
   <div class="leshero">${bunHTML('les')}
     <div class="lesbubble"><p>${allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`}</p>${lesPill()}</div>
@@ -241,7 +241,7 @@ const lesPageKey=n=>{const nx=n?lesNext(n):'';if(nx&&LES_STEP_SAY[nx])return 'st
 let LES_SAID='';
 /* Lessons list: after the first long hello, Star Bunny just says the line in her bubble when the child comes back */
 function lesListSay(t){setTimeout(()=>{if(S.screen!='lessons'||LES_TALK||TS||BUNT||document.querySelector('.tsx'))return;const k='list:'+t;if(k===LES_SAID)return;
-  LES_SAID=k;BUN_SAY.lesgo=t;bunTalk('les','lesgo',{onEnd:()=>bunHappy('les')})},700)}
+  LES_SAID=k;bunTalk('les',t,{onEnd:()=>bunHappy('les')})},700)}
 function lesAutoSay(){setTimeout(()=>{if(S.screen!='lesson'||!document.querySelector('.les1bun'))return;
   const k=LES_N+':'+lesPageKey(LES_N);if(k===LES_SAID||document.querySelector('.tsx,.scan,.mvsheet,.recsheet,.animsheet'))return;if(BUNT){if(BUNT.who==='l1')LES_SAID=k;return}
   LES_SAID=k;lesSay(true)},900)}
@@ -249,7 +249,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-
 /* what Star Bunny says on the lesson page: only the one next step */
 const LES_STEP_SAY={scan:'Now scan your pages!',rec:'Now read your pages out loud!',anim:"Now let's make your video!",
   l8review:'Look at every page of your book!',l8check:'Check your audio and animation!',l8pub:'Publish your book!',l8talk:'Practice your author talk!',l8photo:'Take a photo with Star Bunny!'};
-Object.entries(LES_STEP_SAY).forEach(([k,v])=>{BUN_SAY['step_'+k]=v});for(let n=1;n<8;n++)BUN_SAY['ldone'+n]=`Lesson ${n+1} done!`;
+Object.entries(LES_STEP_SAY).forEach(([k,v])=>{BUN_SAY['step_'+k]=v});for(let n=1;n<8;n++)BUN_SAY['ldone'+n]=`Lesson ${n+1} done!`;for(let n=0;n<8;n++)BUN_SAY['lesgo'+n]=`Let's go to Lesson ${n+1}!`;BUN_SAY.lesauthor='You are an author!';
 
 /* Star Bunny, big: "Now read your pages out loud!" / "Now let's make your video!" */
 function lesAsk(key){if(S.screen!='lesson'||document.querySelector('.tsx,.scan'))return;

@@ -2206,6 +2206,9 @@ const BUN_ART={"cape":{d:"data:image/webp;base64,UklGRkg1AABXRUJQVlA4WAoAAAAQAAA
 const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','03-lesson1'],['who','04-who'],['when','05-when'],['where','06-where'],['doing','07-doing'],['problem','08-problem'],['tries','09-tries'],['silence','10-silence'],['aha','11-aha'],['l1end','12-lesson1-end'],['ok1','13-lesson1-done'],
   ...[2,3,4,5,6,7,8].flatMap((n,i)=>[['les'+n,(14+i*2)+'-lesson'+n],['ok'+n,(15+i*2)+'-lesson'+n+'-done']]),['recnow','28-record-now'],['vidnow','29-video-now'],
   ['les2how','30-lesson2-how'],['les2opt1','31-lesson2-option1'],['les2opt2','32-lesson2-option2'],['les2pick','33-lesson2-decide'],['les2go1','34-lesson2-go-option1'],['les2go2','35-lesson2-go-option2'],['waiting','72-waiting'],['les2rule','73-lesson2-remember'],['waiting2','74-lesson2-waiting'],
+  ['step_scan','75-step-scan'],['step_rec','76-step-read-aloud'],['step_anim','77-step-video'],['step_l8review','78-lesson8-review'],['step_l8check','79-lesson8-check'],
+  ['step_l8pub','80-lesson8-publish'],['step_l8talk','81-lesson8-author-talk'],['step_l8photo','82-lesson8-photo'],
+  ...[1,2,3,4,5,6,7].map(n=>['ldone'+n,(82+n)+'-lesson'+(n+1)+'-done-short']),...[0,1,2,3,4,5,6,7].map(n=>['lesgo'+n,(90+n)+'-go-to-lesson'+(n+1)]),['lesauthor','98-you-are-an-author'],
   ['les3de','36-lesson3-dedication'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
   ...Array.from({length:15},(_,i)=>['pg'+(i+4),(42+i)+'-page-'+String(i+4).padStart(2,'0')]),...Array.from({length:15},(_,i)=>['pg'+(i+4)+'b',(57+i)+'-page-'+String(i+4).padStart(2,'0')+'-draw-write'])];
 const BUN_MP3={};
@@ -2600,7 +2603,7 @@ function lesDots(n){const C=LES_CORE(),mine=n==null?[]:LES_PAGES[n];
 
 function lessons(){
   const cur=lesNow(),allDone=lesDone(7);
-  if(lesIntroDone()&&!LES_TALK)lesListSay(allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`);
+  if(lesIntroDone()&&!LES_TALK)lesListSay(allDone?'lesauthor':'lesgo'+cur);
   return header('Lessons')+`<div class="stack lesbox">
   <div class="leshero">${bunHTML('les')}
     <div class="lesbubble"><p>${allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`}</p>${lesPill()}</div>
@@ -2792,7 +2795,7 @@ const lesPageKey=n=>{const nx=n?lesNext(n):'';if(nx&&LES_STEP_SAY[nx])return 'st
 let LES_SAID='';
 /* Lessons list: after the first long hello, Star Bunny just says the line in her bubble when the child comes back */
 function lesListSay(t){setTimeout(()=>{if(S.screen!='lessons'||LES_TALK||TS||BUNT||document.querySelector('.tsx'))return;const k='list:'+t;if(k===LES_SAID)return;
-  LES_SAID=k;BUN_SAY.lesgo=t;bunTalk('les','lesgo',{onEnd:()=>bunHappy('les')})},700)}
+  LES_SAID=k;bunTalk('les',t,{onEnd:()=>bunHappy('les')})},700)}
 function lesAutoSay(){setTimeout(()=>{if(S.screen!='lesson'||!document.querySelector('.les1bun'))return;
   const k=LES_N+':'+lesPageKey(LES_N);if(k===LES_SAID||document.querySelector('.tsx,.scan,.mvsheet,.recsheet,.animsheet'))return;if(BUNT){if(BUNT.who==='l1')LES_SAID=k;return}
   LES_SAID=k;lesSay(true)},900)}
@@ -2800,7 +2803,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-
 /* what Star Bunny says on the lesson page: only the one next step */
 const LES_STEP_SAY={scan:'Now scan your pages!',rec:'Now read your pages out loud!',anim:"Now let's make your video!",
   l8review:'Look at every page of your book!',l8check:'Check your audio and animation!',l8pub:'Publish your book!',l8talk:'Practice your author talk!',l8photo:'Take a photo with Star Bunny!'};
-Object.entries(LES_STEP_SAY).forEach(([k,v])=>{BUN_SAY['step_'+k]=v});for(let n=1;n<8;n++)BUN_SAY['ldone'+n]=`Lesson ${n+1} done!`;
+Object.entries(LES_STEP_SAY).forEach(([k,v])=>{BUN_SAY['step_'+k]=v});for(let n=1;n<8;n++)BUN_SAY['ldone'+n]=`Lesson ${n+1} done!`;for(let n=0;n<8;n++)BUN_SAY['lesgo'+n]=`Let's go to Lesson ${n+1}!`;BUN_SAY.lesauthor='You are an author!';
 
 /* Star Bunny, big: "Now read your pages out loud!" / "Now let's make your video!" */
 function lesAsk(key){if(S.screen!='lesson'||document.querySelector('.tsx,.scan'))return;
