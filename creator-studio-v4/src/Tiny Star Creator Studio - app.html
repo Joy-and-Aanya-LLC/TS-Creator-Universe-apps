@@ -308,6 +308,25 @@ p{margin:0}
 .lesshutter span{width:56px;height:56px;border-radius:50%;background:#ff8a3d}
 .lesshutter:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-deep)}
 .lesphbtns{display:flex;gap:10px}.lesphbtns .btn{flex:1}
+/* Lessons use TheTinyStar.com background yellow #FFBF08 (Joy, Dec 16) */
+body:has(.lesbox),body:has(.lesbox)::before{background:#ffbf08}
+body:has(.lesbox) #sky{display:none}
+body:has(.lesbox) .top .logo-word{color:#246459;text-shadow:none}
+.lesbox .lesgoal{color:#246459}
+.lesbox .lesdots i{background:rgba(36,100,89,.18)}
+.lesbox .lesdots i.on{background:#2f6fe0}
+.lesbox .lesdots i.mine{outline-color:#246459}
+.lesbox .lesbar img,.lesbox .lesbig{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 4px 0 rgba(0,0,0,.22))}
+.lesbox .lesbar.now img{animation:lesglow2 1.6s ease-in-out infinite}
+@keyframes lesglow2{50%{filter:drop-shadow(0 0 12px #fff) drop-shadow(0 4px 0 rgba(0,0,0,.22))}}
+.lesbox .lesfoot{background:rgba(255,255,255,.4)}
+.lesbox .lescard{box-shadow:0 6px 0 rgba(120,70,0,.25)}
+.lesphoto{background:#ffbf08}
+.lesphoto .lesh{color:#246459!important}
+.lesphoto .closebtn,.lesphoto .navarrow{background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.lesphoto .lesshutter{border-color:#2f6fe0;box-shadow:0 5px 0 #1d4fae}
+.lesphoto .lesphnocam{background:rgba(255,255,255,.45)}
+@media (prefers-reduced-motion:reduce){.lesbox .lesbar.now img{animation:none}}
 .kdpbody{display:flex;flex-direction:column;gap:14px;max-width:760px;width:100%;margin:8px auto 0}
 .kdpbody .paper p{margin:0}.kdpbody .kh{font-family:var(--f-hand);font-size:24px;margin:0}
 .fl{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px;color:var(--ink)}
