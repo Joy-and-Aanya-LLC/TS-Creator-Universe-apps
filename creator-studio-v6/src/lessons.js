@@ -16,7 +16,7 @@ const lesTick=id=>{const L=LS();L.t=L.t||{};if(!L.t[id]){L.t[id]=Date.now();put(
 const lesTicked=id=>!!(LS().t||{})[id];
 const lesBookCount=()=>LES_CORE().filter(k=>S.pages[k]).length;
 let LES_N=0,LES_BACK=null; // the open lesson (0-7); after a grown-up signs up: {n, to:'save'|'audio'|'anim'}
-/* Save to my profile, Create audio page and Create animation page need a grown-up to sign up first */
+/* Save to my profile, Audio and Make my animation need a grown-up to sign up first */
 /* ?preview=1 lets Joy open any lesson and every button without signing up (add &lesson=3 to open Lesson 3) */
 const LES_PREVIEW=/[?&]preview=1\b/.test(location.search);
 function lesNeedSign(n,to){if(S.name)return false;if(LES_PREVIEW){toast('Preview: sign-up skipped');return false}LES_BACK={n,to};toast('First, a grown-up signs up!');go('home');return true}
@@ -36,8 +36,8 @@ function lesTasks(n){
   const sc=P.filter(k=>S.pages[k]);
   return [
     {id:'scan',e:'📷',t:`Scan my pages ${sc.length}/${P.length}`,done:sc.length==P.length,act:'lesscan'},
-    {id:'rec',e:'🎤',t:'Create audio page',done:sc.length==P.length&&P.every(k=>recOf(k)),act:'lesrec',off:!sc.length},
-    {id:'anim',e:'✨',t:'Create animation page',done:lesTicked('vid'+n)||P.some(k=>S.pages[k]&&mvOf(k).length),act:'lesanim',off:!sc.length}];
+    {id:'rec',e:'🎤',t:'Audio',done:sc.length==P.length&&P.every(k=>recOf(k)),act:'lesrec',off:!sc.length},
+    {id:'anim',e:'✨',t:'Make my animation',done:lesTicked('vid'+n)||P.some(k=>S.pages[k]&&mvOf(k).length),act:'lesanim',off:!sc.length}];
 }
 const lesDone=n=>lesTasks(n).every(t=>t.done);
 const lesNow=()=>{for(let n=0;n<8;n++)if(!lesDone(n))return n;return 7};
@@ -66,8 +66,7 @@ function lesson(){
   if(done&&!(L.yay||{})[n]){L.yay=L.yay||{};L.yay[n]=Date.now();put('lessons',L);setTimeout(()=>celebrate(2600),250)}
   const nx=n?lesNext(n):'';const lisn=n>0&&nx=='rec';const say=(nx&&LES_STEP_SAY[nx])||(done&&n?`Lesson ${n+1} done!`:'')||LES_SHOW[lesKey(n)]||BUN_SAY[lesKey(n)];
   lesAutoSay();
-  /* all of this lesson's pages are scanned: Star Bunny says to read them out loud (once) */
-  if(n>0&&n<7&&P.every(k=>S.pages[k])&&!P.every(k=>recOf(k))&&!(L.ask||{})['r'+n]){L.ask=L.ask||{};L.ask['r'+n]=1;put('lessons',L);setTimeout(()=>lesAsk('recnow'),700)}
+  /* all pages scanned: this page itself is the "Listen to your story" screen with the Audio button (Joy, Dec 16 5:49 PM), so no extra pop-up asks the same thing */
   return header()+`<div class="stack lesbox${lisn?' leslisten':''}" style="--c:${LES_COL[n]}">
   <div class="lestop"><button class="closebtn lesback" data-go="lessons" aria-label="All lessons">${I('left')}</button><img class="lesbig" src="${LES_IMG['bar'+(n+1)]}" alt="Lesson ${n+1}"><span class="lessp"></span></div>
   <div class="lescard${n?' lesbigbun':''}">
@@ -247,14 +246,14 @@ function lesAutoSay(){setTimeout(()=>{if(S.screen!='lesson'||!document.querySele
   LES_SAID=k;lesSay(true)},900)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-act="lesopen"]');if(g)LES_SAID=''},true);
 /* what Star Bunny says on the lesson page: only the one next step */
-const LES_STEP_SAY={scan:'Now scan your pages!',rec:'Listen to your story',anim:"Now let's make your video!",
+const LES_STEP_SAY={scan:'Now scan your pages!',rec:'Listen to your story',anim:"Now let's make your animation!",
   l8review:'Look at every page of your book!',l8check:'Check your audio and animation!',l8pub:'Publish your book!',l8talk:'Practice your author talk!',l8photo:'Take a photo with Star Bunny!'};
 Object.entries(LES_STEP_SAY).forEach(([k,v])=>{BUN_SAY['step_'+k]=v});for(let n=1;n<8;n++)BUN_SAY['ldone'+n]=`Lesson ${n+1} done!`;for(let n=0;n<8;n++)BUN_SAY['lesgo'+n]=`Let's go to Lesson ${n+1}!`;BUN_SAY.lesauthor='You are an author!';
 
-/* Star Bunny, big: "Now read your pages out loud!" / "Now let's make your video!" */
+/* Star Bunny, big, when Make my animation is tapped before any page is read out loud */
 function lesAsk(key){if(S.screen!='lesson'||document.querySelector('.tsx,.scan'))return;
   if(key!='recnow'){lesAnimPick();return}
-  const go=['🎤 Create audio page',()=>{if(!lesNeedSign(LES_N,'audio'))lesRecOpen()}];
+  const go=['🎧 Audio',()=>{if(!lesNeedSign(LES_N,'audio'))lesRecOpen()}];
   tsOpen({name:key=='recnow'?'Read aloud':'Make the video',wait:0,steps:[{key,color:LES_COL[LES_N],btns:[go]}],close:()=>render(false)})}
 
 /* read aloud: only this lesson's pages, in the pale yellow lesson style, with the Map button */

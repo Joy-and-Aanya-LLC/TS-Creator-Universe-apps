@@ -72,7 +72,7 @@ const BUN_SAY={
   pg16b:"Page 16. Draw and write on the same page. Look at your Story Map: the Aha moment! What did your characters learn? Write one sentence, and draw a picture for it.",
   pg17b:"Page 17. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
   pg18b:"Page 18. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. This is your last story page! Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
-  recnow:"Great job! Now read your pages out loud. I'm listening!",vidnow:"Wonderful reading! Now let's make your video! Do you want to circle your characters and choose how they move? Or should I make it for you?",
+  recnow:"Great job! Now read your pages out loud. I'm listening!",vidnow:"Wonderful reading! Now let's make your animation! Do you want to circle your characters and choose how they move? Or should I make it for you?",
   les8:"Hi, my dear young authors! Welcome to Lesson 8, our last lesson! Your book is almost ready. Today we look at every page, listen to your audio book, and watch your animation. Then we publish your book!",ok8:'Congratulations, young creator! You turned your imagination into a real book. You are an author. You are a creator!',
   welcome:"Hi, young creator! I'm Star Bunny. Welcome to Tiny Star! Together, we will turn your ideas into a real book. Let's start!",
   lessons:"You will make your own 23-page storybook in 8 lessons! In every lesson, you will do 4 things. Draw and write your pages. Scan and send them. Record your voice. And make your animation!",
