@@ -145,7 +145,7 @@ const lesHere=()=>S.screen=='lesson'||S.screen=='lessons';
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!lesHere())return;const act=a.dataset.act;
   if(act=='recdone'){e.stopImmediatePropagation();const n=LES_N,P=LES_PAGES[n];closeRec();render(false);
     if(S.screen=='lesson'&&n>0&&n<7&&P.filter(k=>S.pages[k]).every(k=>recOf(k))&&!lesTicked('vid'+n))setTimeout(()=>lesAsk('vidnow'),350)}
-  if(act=='mvdone'){e.stopImmediatePropagation();closeMove();render(false)}},true);
+  if(act=='mvdone'){e.stopImmediatePropagation();closeMove();render(false);lesAnimAuto()}},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if((act=='recclose'||act=='mvclose')&&lesHere())render(false);
   if(act=='lesopen')lesStart(+a.dataset.n);
@@ -198,14 +198,14 @@ const LES_INTRO={1:['pages 1, 2, 3'],2:['dedication + pages 4, 5, 6'],3:['title 
   5:['about the author + pages 13, 14, 15'],6:['back cover + pages 16, 17, 18'],7:['publish my book']};
 const LES_SPECIAL={de:['DEDICATION PAGE','💛',['dedication-slide','dedication']],ti:['FULL TITLE PAGE','📗',['title-slide-2','title','title-slide']],
   fc:['FRONT COVER','📕',['cover-slide','cover','cover-slide-2']],au:['ABOUT THE AUTHOR','🙋',['author-slide','author','author-2']],bc:['BACK COVER','📘',['back-slide','back','back-slide-2']]};
-/* the child's pick in Lesson 2: 1 = write on one page, draw on the next; 2 = draw and write on the same page */
+/* the child's pick in Lesson 2: 1 = draw on one page, write on the next (Joy, Dec 16 4:20 PM: drawing left, writing right); 2 = draw and write on the same page */
 const lesMode=()=>(LS().mode)||1;
 function lesSetMode(m){const L=LS();L.mode=m;put('lessons',L)}
-const EX_OPT1=['story-write','story-draw'],EX_OPT2=['story-both','story-slide','story-slide-2'];
+const EX_OPT1=['story-draw','story-write'],EX_OPT2=['story-both','story-slide','story-slide-2'];
 /* Lesson 2 (Joy, Dec 16 4:08 PM): the 4 things to remember before drawing and writing, with her page guide */
 const LES2_RULES=['Stay away from the edges','Leave space all around','Add the page number, away from the edge','Check: easy to see, inside the safe area?'];
 function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESSON '+(n+1)+' · '+what).toUpperCase(),'👋',null]];
-  if(n==1){L[0][3]=['page-guide'];L.push(['les2rule','BEFORE YOU START','📏',['page-guide'],LES2_RULES],['les2how','HOW TO MAKE STORY PAGES','✏️',EX_OPT1],['les2opt1','OPTION 1 · WRITE, THEN DRAW','1️⃣',EX_OPT1,null,['story-spread']],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
+  if(n==1){L[0][3]=['page-guide'];L.push(['les2rule','BEFORE YOU START','📏',['page-guide'],LES2_RULES],['les2how','HOW TO MAKE STORY PAGES','🖍️',EX_OPT1],['les2opt1','OPTION 1 · DRAW, THEN WRITE','1️⃣',EX_OPT1,null,['story-spread']],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
   const m=lesMode();
   LES_PAGES[n].forEach(k=>{if(LES_SPECIAL[k]){const [lab,emo,e]=LES_SPECIAL[k];L.push(['les'+(n+1)+k,lab,emo,e]);return}
     const p=STORY.indexOf(k)+1,w=k[0]=='w';
@@ -219,11 +219,11 @@ const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:t
 function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
   const steps=S8.map(([key,label,emo,ex,rules,ex2],i)=>({key,label,emo,ex,rules,ex2,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
   /* Lesson 2: after Option 1 and Option 2 (one screen each), the child picks; then only that option's examples */
-  if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,steps:[{key:'les2go'+m,label:"IT'S YOUR TURN TO CREATE!",emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'Next'},...lesSilSteps(1)],done:lesTeachEnd,close:lesTeachEnd})};
+  if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,half:true,steps:[{key:'les2go'+m,label:"IT'S YOUR TURN TO CREATE!",emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'Next'},...lesSilSteps(1)],done:lesTeachEnd,close:lesTeachEnd})};
     steps[steps.length-1].btn='Next';
-    steps.push({key:'les2pick',label:'TELL ME YOUR DECISION','emo':'🤔',color:LES_COL[1],btns:[['1️⃣ Write, then draw',()=>pick(1)],['2️⃣ Draw + write',()=>pick(2)]]})}
+    steps.push({key:'les2pick',label:'TELL ME YOUR DECISION','emo':'🤔',color:LES_COL[1],btns:[['1️⃣ Draw, then write',()=>pick(1)],['2️⃣ Draw + write',()=>pick(2)]]})}
   else if(n<7){steps[steps.length-1].btn='Next';steps.push(...lesSilSteps(n))}
-  tsOpen({name:'Lesson '+(n+1),wait:0,steps,done:lesTeachEnd,close:lesTeachEnd})}
+  tsOpen({name:'Lesson '+(n+1),wait:0,half:true,steps,done:lesTeachEnd,close:lesTeachEnd})}
 /* open a lesson: Lesson 1 talks on its page; Lessons 2-8 start with the teaching */
 function lesStart(n){LES_N=n;go('lesson');if(n>0)lesTeach(n);else lesSay(true)}
 /* in a lesson, the scanner says which story page it is (not "Story 1", which read like Lesson 1) */
@@ -239,7 +239,8 @@ const LES_STEP_SAY={scan:'Now scan your pages!',rec:'Now read your pages out lou
 
 /* Star Bunny, big: "Now read your pages out loud!" / "Now let's make your video!" */
 function lesAsk(key){if(S.screen!='lesson'||document.querySelector('.tsx,.scan'))return;
-  const go=key=='recnow'?['🎤 Create audio page',()=>{if(!lesNeedSign(LES_N,'audio'))lesRecOpen()}]:['🎬 Create animation page',()=>{if(!lesNeedSign(LES_N,'anim'))lesAnimOpen()}];
+  if(key!='recnow'){lesAnimPick();return}
+  const go=['🎤 Create audio page',()=>{if(!lesNeedSign(LES_N,'audio'))lesRecOpen()}];
   tsOpen({name:key=='recnow'?'Read aloud':'Make the video',wait:0,steps:[{key,color:LES_COL[LES_N],btns:[go]}],close:()=>render(false)})}
 
 /* read aloud: only this lesson's pages, in the pale yellow lesson style, with the Map button */
@@ -254,8 +255,21 @@ closeRec=function(){_closeRec();LES_REC=null};
 
 /* the video: only this lesson's pages. The whole-book animation book (Lesson 8) is not touched. */
 let LES_ANIM_PREV=null;
-function lesAnimOpen(){const P=LES_PAGES[LES_N].filter(k=>S.pages[k]&&recOf(k));if(!P.length){lesAsk('recnow');return}
-  LES_REC=LES_PAGES[LES_N];LES_ANIM_PREV={v:ANIM};makeAnim()}
+function lesAnimOpen(){const P=LES_PAGES[LES_N].filter(k=>S.pages[k]&&recOf(k));if(!P.length){lesAsk('recnow');return}lesAnimPick()}
+/* Joy, Dec 16 4:50 PM: give the child the choice. Left: circle the characters and pick how they move (the V5 steps).
+   Right: the app makes the animation by itself. */
+function lesAnimPick(){if(document.querySelector('.tsx'))return;
+  tsOpen({name:'Make the video',wait:0,half:true,steps:[{key:'vidnow',color:LES_COL[LES_N],row:true,
+    btns:[['✏️ Start to create',()=>{if(!lesNeedSign(LES_N,'anim'))lesMoveOpen()}],['✨ Make animation automatically',()=>{if(!lesNeedSign(LES_N,'anim'))lesAnimAuto()}]]}],close:()=>render(false)})}
+function lesAnimAuto(){LES_REC=LES_PAGES[LES_N];LES_ANIM_PREV={v:ANIM};makeAnim()}
+function lesMoveOpen(){LES_REC=LES_PAGES[LES_N];openMove(0)}
+/* the move maker in a lesson: pale yellow, one page at a time, and its last button makes the video */
+const _drawMove=drawMove;
+drawMove=function(){_drawMove();if(!LES_REC||!MS||LES_ANIM_PREV)return;const el=layer.querySelector('.mvsheet');if(!el)return;el.classList.add('lesy');
+  const d=el.querySelector('[data-act="mvdone"]');if(d)d.innerHTML='✨ Make my animation';
+  el.querySelector('.mvbtns')?.nextElementSibling?.remove()};
+const _closeMove=closeMove;
+closeMove=function(){const was=!!MS;_closeMove();if(was&&!LES_ANIM_PREV&&!AN)LES_REC=null};
 const _put=put;
 put=function(k,v){if(k=='anim'&&LES_REC&&LES_ANIM_PREV)return _put('lesanim'+LES_N,v);return _put(k,v)};
 const _showAnim=showAnim;

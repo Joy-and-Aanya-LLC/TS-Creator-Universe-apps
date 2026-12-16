@@ -25,51 +25,51 @@ const BUN_SAY={
   les5:"Hi, my dear young authors! Welcome to Lesson 5. Today we will create your front cover, and pages 10, 11 and 12 of your book. Let's begin!",
   les6:"Hi, my dear young authors! Welcome to Lesson 6. Today we will create your About the Author page, and pages 13, 14 and 15 of your book. Let's begin!",
   les7:"Hi, my dear young authors! Welcome to Lesson 7. Today we will create your back cover, and pages 16, 17 and 18 of your book. Let's begin!",
-  les2how:"On page 1, you write down the first sentence of your story. Then on page 2, you draw a picture for it. Or, you can draw and write on the same page. You have two options!",
-  les2opt1:"Option 1: write on one page, and draw on the next page. Writing on the left, drawing on the right. Your story needs only 9 sentences. Look at these examples.",
+  les2how:"Look at your story. Who is the character? Then you can start drawing your who. Draw on page 1, and write on page 2. Or, you can draw and write on the same page. You have two options!",
+  les2opt1:"Option 1: draw on one page, and write on the next page. Drawing on the left, writing on the right. Your story needs only 9 sentences. Look at these examples.",
   les2opt2:"Option 2: draw and write on the same page. Your story has 18 pages, one sentence on each page. Look at these examples.",
   les2pick:"Which one do you like, Option 1 or Option 2? Tell me your decision!",
   waiting:"When you finish, click I finished, and we will move forward. I'm waiting for you!",
   waiting2:"Click I finished when you finish your 3 story pages!",
-  les2go1:"Great choice! Write on one page, and draw on the next page. It's your turn to create! Make pages 1, 2 and 3.",
-  les2go2:"Great choice! Draw and write on the same page. It's your turn to create! Make pages 1, 2 and 3.",
+  les2go1:"Great choice! Draw on one page, and write on the next page. It's your turn to create! Make pages 1, 2 and 3. Let's play the Creating in Silence game! Please click Next to start.",
+  les2go2:"Great choice! Draw and write on the same page. It's your turn to create! Make pages 1, 2 and 3. Let's play the Creating in Silence game! Please click Next to start.",
   les3de:"First, your dedication page. Who do you love? Who do you want to give your book to? Write: This book is dedicated to my mom. You can draw a little picture too!",
   les4ti:"First, your full title page. Write your book title and your full name, and draw a picture. No page number on this page!",
   les5fc:"First, your front cover. Write your book title and your full name. Draw a big picture, and color the whole background. No page number!",
   les6au:"First, your About the Author page. Draw yourself! Write your full name, how old you are, and what you love. No page number!",
   les7bc:"First, your back cover. Write three sentences about your story, and three sentences about you. Leave the bottom corner empty for the barcode, and color the whole background!",
   les8talk:"Then practice your author talk. Say your name and how old you are. Say the name of your book, what it is about, and your favorite part. Then say: Read my book!",
-  pg4:"Page 4 is a drawing page. Draw a picture for page 3. Make it big, and use lots of colors!",
-  pg5:"Page 5 is a writing page. Look at your Story Map: when and where. Write when and where your story happens. Like this: It is 3:40 in the afternoon. The bunnies are in classroom 101.",
-  pg6:"Page 6 is a drawing page. Draw a picture for page 5. Show us the place! Make it big, and use lots of colors! Now it's your time to create!",
-  pg7:"Page 7 is a writing page. Look at your Story Map: What are your characters doing? Write it down.",
-  pg8:"Page 8 is a drawing page. Draw a picture for page 7. Make it big, and use lots of colors!",
-  pg9:"Page 9 is a writing page. Write more about what your characters are doing. Now it's your time to create!",
-  pg10:"Page 10 is a drawing page. Draw a picture for page 9. Make it big, and use lots of colors!",
-  pg11:"Page 11 is a writing page. Look at your Story Map: the problem. Uh oh! What goes wrong? Write it down.",
-  pg12:"Page 12 is a drawing page. Draw a picture for page 11. Show us the problem! Make it big, and use lots of colors! Now it's your time to create!",
-  pg13:"Page 13 is a writing page. Look at your Story Map: Try 1, Try 2, and Try 3. How do your characters try to fix the problem? Write it down.",
-  pg14:"Page 14 is a drawing page. Draw a picture for page 13. Make it big, and use lots of colors!",
-  pg15:"Page 15 is a writing page. Write more about the tries. Now it's your time to create!",
-  pg16:"Page 16 is a drawing page. Draw a picture for page 15. Make it big, and use lots of colors!",
-  pg17:"Page 17 is a writing page. Look at your Story Map: the Aha moment! What did your characters learn? Write it down.",
-  pg18:"Page 18 is a drawing page. Draw a picture for page 17. This is your last story page! Make it big, and use lots of colors! Now it's your time to create!",
+  pg4:"Page 4 is a writing page. Write one sentence about your drawing on page 3.",
+  pg5:"Page 5 is a drawing page. Look at your Story Map: when and where. Draw the place where your story happens. Make it big, and use lots of colors!",
+  pg6:"Page 6 is a writing page. Write when and where your story happens. Like this: It is 3:40 in the afternoon. The bunnies are in classroom 101. Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
+  pg7:"Page 7 is a drawing page. Look at your Story Map: What are your characters doing? Draw it! Make it big, and use lots of colors!",
+  pg8:"Page 8 is a writing page. Write what your characters are doing on page 7.",
+  pg9:"Page 9 is a drawing page. Draw what your characters do next. Make it big, and use lots of colors! Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
+  pg10:"Page 10 is a writing page. Write one sentence about your drawing on page 9.",
+  pg11:"Page 11 is a drawing page. Look at your Story Map: the problem. Uh oh! What goes wrong? Draw it! Make it big, and use lots of colors!",
+  pg12:"Page 12 is a writing page. Write down the problem. Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
+  pg13:"Page 13 is a drawing page. Look at your Story Map: Try 1, Try 2, and Try 3. How do your characters try to fix the problem? Draw it! Make it big, and use lots of colors!",
+  pg14:"Page 14 is a writing page. Write how your characters try to fix the problem.",
+  pg15:"Page 15 is a drawing page. Draw more of the tries. Make it big, and use lots of colors! Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
+  pg16:"Page 16 is a writing page. Write one sentence about your drawing on page 15.",
+  pg17:"Page 17 is a drawing page. Look at your Story Map: the Aha moment! What did your characters learn? Draw it! Make it big, and use lots of colors!",
+  pg18:"Page 18 is a writing page. Write what your characters learned. This is your last story page! Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
   pg4b:"Page 4. Draw and write on the same page. Look at your Story Map: when and where. When and where does your story happen? Write one sentence, and draw a picture for it.",
   pg5b:"Page 5. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
-  pg6b:"Page 6. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
+  pg6b:"Page 6. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
   pg7b:"Page 7. Draw and write on the same page. Look at your Story Map: What are your characters doing? Write one sentence, and draw a picture for it.",
   pg8b:"Page 8. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
-  pg9b:"Page 9. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
+  pg9b:"Page 9. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
   pg10b:"Page 10. Draw and write on the same page. Look at your Story Map: the problem. Uh oh! What goes wrong? Write one sentence, and draw a picture for it.",
   pg11b:"Page 11. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
-  pg12b:"Page 12. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
+  pg12b:"Page 12. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
   pg13b:"Page 13. Draw and write on the same page. Look at your Story Map: Try 1, Try 2, and Try 3. How do your characters try to fix the problem? Write one sentence, and draw a picture for it.",
   pg14b:"Page 14. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
-  pg15b:"Page 15. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create!",
+  pg15b:"Page 15. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
   pg16b:"Page 16. Draw and write on the same page. Look at your Story Map: the Aha moment! What did your characters learn? Write one sentence, and draw a picture for it.",
   pg17b:"Page 17. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it.",
-  pg18b:"Page 18. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. This is your last story page! Now it's your time to create!",
-  recnow:"Great job! Now read your pages out loud. I'm listening!",vidnow:"Wonderful reading! Now let's make your video!",
+  pg18b:"Page 18. Draw and write on the same page. What happens next? Write one sentence, and draw a picture for it. This is your last story page! Now it's your time to create! Let's play the Creating in Silence game! Please click Next to start.",
+  recnow:"Great job! Now read your pages out loud. I'm listening!",vidnow:"Wonderful reading! Now let's make your video! Do you want to circle your characters and choose how they move? Or should I make it for you?",
   les8:"Hi, my dear young authors! Welcome to Lesson 8, our last lesson! Your book is almost ready. Today we look at every page, listen to your audio book, and watch your animation. Then we publish your book!",ok8:'Congratulations, young creator! You turned your imagination into a real book. You are an author. You are a creator!',
   welcome:"Hi, young creator! I'm Star Bunny. Welcome to Tiny Star! Together, we will turn your ideas into a real book. Let's start!",
   lessons:"You will make your own 23-page storybook in 8 lessons! In every lesson, you will do 4 things. Draw and write your pages. Scan and send them. Record your voice. And make your animation!",
@@ -78,7 +78,7 @@ const BUN_SAY={
   where:"Where does your story happen? At school, in Room 101, or in the gym? In the woods? What is the name of the woods? On an island? What is the name of the island? What does it look like? In my story, the bunnies are in classroom 101. Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw the place! Now it's your time to write.",
   doing:"What are your characters doing? Are they playing a game? Going on a trip? Baking a cake? In my story, Amy, Eva, and Josie are learning to write stories. Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
   problem:"Uh oh! Every story needs a problem. What goes wrong? Did something get lost? Did something break? Is someone scared, sad, or stuck? In my story, suddenly, all the crayons and markers disappear! Here are some words to help you. Write it down on your paper. If you don't know how to write it, draw it! Now it's your time to write.",
-  tries:"Now your characters try to fix the problem. They try three times! The first two tries do not work. The third try works! Listen to my story. Try 1: Amy, Eva, and Josie look in every corner of the classroom. No crayons! Oh no, it did not work. Try 2: They go to find the teacher. But the teacher is not there, and nobody can help. Oh no, it did not work again! Try 3: They find a stool with a hole in it. A bunny hole! They hop inside, and they find lots and lots of crayons, markers, and stickers! Hooray, it worked! Now it's your turn.",
+  tries:"Now your characters try to fix the problem. They try three times! The first two tries do not work. The third try works! Listen to my story. Try 1: Amy, Eva, and Josie look in every corner of the classroom. No crayons! Oh no, it did not work. Try 2: They go to find the teacher. But the teacher is not there, and nobody can help. Oh no, it did not work again! Try 3: They find a stool with a hole in it. A bunny hole! They hop inside, and they find lots and lots of crayons, markers, and stickers! Hooray, it worked! Now it's your turn. Let's play the Creating in Silence game! Please click Next to start.",
   silence:"Now we're going to play a game called \"Creating in Silence.\" For the next 5 minutes, or 7 minutes, 10 minutes our classroom will be completely quiet so you can focus on your own ideas. This is your chance to let your imagination grow! Remember: No talking. If you really want to talk, write it down. Keep creating your story pages until the timer is up. Take a deep breath... and let the silence help your imagination. Ready? Let's begin!",
   aha:"Congratulations! You have done your Try, Try, Try. We are almost there! Now it's time to create the last part of your story: the Aha moment. Aha! What did you learn from your story? In my story, the bunnies learned: don't give up, keep trying! What did your characters learn? To be kind? To be brave? To help a friend? Here are some words to help you. Write your aha moment on your paper. If you don't know how to write it, draw it! Now it's your time to write."};
 const BUN_MAP=[['who','WHO','🧒',['boy','girl','bunny','fox','tall','tiny','big eyes','curly hair','brave','kind']],
@@ -86,7 +86,7 @@ const BUN_MAP=[['who','WHO','🧒',['boy','girl','bunny','fox','tall','tiny','bi
   ['where','WHERE','🏡',['school','Room 101','gym','woods','island','sunny','dark','tall trees','sandy beach','quiet']],
   ['doing','WHAT ARE THEY DOING?','🎈',['playing','learning','baking','reading','swimming','exploring','building','dancing']],
   ['problem','PROBLEM','😮',['lost','broken','stuck','scared','sad','disappear','a big storm','missing']],
-  ['tries','3 TRIES','💡',null,'Now my turn!'],
+  ['tries','3 TRIES','💡',null,'Next'],
   ['silence','CREATE IN SILENCE','🤫',null,'Start!'],
   ['try1','TRY 1','1️⃣',['looked','searched','every corner','not there','oh no!','it did not work']],
   ['try2','TRY 2','2️⃣',['asked','a friend','the teacher','nobody','again','oh no!']],
@@ -173,18 +173,19 @@ function bunTalk(who,key,o={}){
   bunStop();const text=BUN_SAY[key]||'',toks=bunTokens(text);
   const T={id:++BUN_RUN,who,key,text,toks,...o};BUNT=T;
   bunAll(who).forEach(b=>b.classList.add('talking'));bunEyes(who,'open');
+  const from=Math.max(0,Math.min(text.length,o.from||0)),f0=Math.max(0,toks.findIndex(t=>t.s>=from));T.f0=f0;
   if(BUN_MP3[key])return bunMp3(T,BUN_MP3[key]);
   if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){bunFail(T);return T}
-  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';const v=bunVoice();if(v)u.voice=v;u.rate=.9;u.pitch=1.45;
+  const u=new SpeechSynthesisUtterance(from?text.slice(from):text);u.lang='en-US';const v=bunVoice();if(v)u.voice=v;u.rate=.9;u.pitch=1.45;
   let gotB=false,started=false;
-  u.onstart=()=>{if(BUNT!==T)return;started=true;if(toks[0])bunWord(T,toks[0],bunDur(toks[0]));setTimeout(()=>{if(!gotB&&BUNT===T&&!T.timer)bunTimed(T,1,false)},450)};
-  u.onboundary=e=>{if(BUNT!==T||(e.name&&e.name!=='word')||T.timer)return;gotB=true;const t=toks.find(t=>e.charIndex>=t.s&&e.charIndex<t.e)||toks.find(t=>t.s>=e.charIndex);if(t)bunWord(T,t,bunDur(t))};
+  u.onstart=()=>{if(BUNT!==T)return;started=true;if(toks[f0])bunWord(T,toks[f0],bunDur(toks[f0]));setTimeout(()=>{if(!gotB&&BUNT===T&&!T.timer)bunTimed(T,f0+1,false)},450)};
+  u.onboundary=e=>{if(BUNT!==T||(e.name&&e.name!=='word')||T.timer)return;gotB=true;const c=e.charIndex+from,t=toks.find(t=>c>=t.s&&c<t.e)||toks.find(t=>t.s>=c);if(t)bunWord(T,t,bunDur(t))};
   u.onend=()=>{if(BUNT===T)bunEnd(T)};
   u.onerror=e=>{if(BUNT!==T)return;if(!started)bunFail(T);else bunEnd(T)};
   try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){bunFail(T);return T}
   setTimeout(()=>{if(!started&&BUNT===T&&!T.failed){try{speechSynthesis.cancel()}catch(_){}bunFail(T)}},1600);
   return T}
-function bunFail(T){if(BUNT!==T||T.failed)return;T.failed=true;if(T.onFail&&T.onFail(T)===false)return;bunTimed(T,0,true)}
+function bunFail(T){if(BUNT!==T||T.failed)return;T.failed=true;if(T.onFail&&T.onFail(T)===false)return;bunTimed(T,T.f0||0,true)}
 /* a recorded voice: the mouth follows how loud the recording is */
 let BUN_EL=null,BUN_AN=null;
 function bunEl(){if(BUN_EL)return BUN_EL;const a=new Audio();a.preload='auto';a.setAttribute('playsinline','');BUN_EL=a;return a}
@@ -195,6 +196,7 @@ async function bunMp3(T,src){
   try{if(BUN_CTX&&BUN_CTX.state!=='running')await BUN_CTX.resume()}catch(_){}
   const a=bunEl();a.onended=null;a.src=src;BUN_AUDIO=a;const an=BUN_AN;
   try{await a.play()}catch(_){if(BUN_AUDIO===a)BUN_AUDIO=null;bunFail(T);return T}
+  if(T.f0){const go=()=>{if(BUN_AUDIO===a&&a.duration)a.currentTime=T.f0/T.toks.length*a.duration};if(a.duration)go();else a.addEventListener('loadedmetadata',go,{once:true})}
   const td=new Float32Array(1024),fd=new Uint8Array(512);let peak=.05,quiet=0,last='rest',lastT=0;
   const loop=t=>{if(BUNT!==T||BUN_AUDIO!==a)return;
     if(an){an.getFloatTimeDomainData(td);an.getByteFrequencyData(fd);let s=0;for(const x of td)s+=x*x;const rms=Math.sqrt(s/td.length);peak=Math.max(peak*.996,rms,.02);const lv=rms/peak;
@@ -216,31 +218,67 @@ function tsOpen(cfg){tsClose(true);TS={i:0,...cfg};
 function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;const st=TS.steps[TS.i],n=TS.steps.length;
   el.style.setProperty('--c',st.color||'#ff9330');
   el.innerHTML=`<div class="tstop"><button class="tsxbtn" data-act="tsclose" aria-label="Close">${I('x')}</button><div class="tsbar" aria-hidden="true"><span style="width:${n>1?((TS.i+1)/n*100):0}%"></span></div>${n>1?`<span class="tscount">${TS.i+1}/${n}</span>`:''}</div>
-  <div class="tsstage${st.label?' withq':''}${st.quiet?' quiet':''}${st.ex&&st.ex.includes('page-guide')?' small':''}" data-act="tssay">${st.quiet&&TS.sil?tsTimerHTML():''}<i class="tw" style="left:8%;top:10%"></i><i class="tw" style="left:86%;top:16%;animation-delay:.8s"></i><i class="tw" style="left:80%;top:60%;animation-delay:1.5s"></i><i class="tw" style="left:10%;top:56%;animation-delay:2.1s"></i><i class="tw" style="left:48%;top:4%;animation-delay:1.1s"></i>
+  <div class="tsstage${st.label?' withq':''}${st.quiet?' quiet':''}${!TS.half&&st.ex&&st.ex.includes('page-guide')?' small':''}" data-act="tssay">${st.quiet&&TS.sil?tsTimerHTML():''}<i class="tw" style="left:8%;top:10%"></i><i class="tw" style="left:86%;top:16%;animation-delay:.8s"></i><i class="tw" style="left:80%;top:60%;animation-delay:1.5s"></i><i class="tw" style="left:10%;top:56%;animation-delay:2.1s"></i><i class="tw" style="left:48%;top:4%;animation-delay:1.1s"></i>
     ${st.quiet&&TS.sil?`<img class="tsmed" src="bunny-meditating.webp" alt="Star Bunny creating in silence">`:`<div class="tsbun">${bunHTML('ts')}</div>`}
     <button class="tstap" data-act="tssay" aria-label="Hear Star Bunny" hidden>${BUN_SPK}</button>
   </div>
   ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.rules?`<ol class="tsrules">${st.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:''}${st.mins?`<ol class="tsrules"><li>No talking.</li><li>Want to talk? Write it down.</li><li>Keep creating until the timer is up.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,st.ex.includes('page-guide')?'tsex guide':'tsex',st.color):''}${st.ex2?lesExGal(st.ex2,'tsex tsex2',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
-  <div class="tsfoot">${st.quiet?'':`<button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button>`}${st.btns?`<div class="tsbtns">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
-  bunMouth('ts','rest');bunEyes('ts','open');tsTick()}
+  ${st.quiet?'':tsPlayHTML(st)}
+  <div class="tsfoot">${st.quiet?'':`<button class="tsrep" data-act="tssay" aria-label="Hear it again">${BUN_SPK}</button>`}${st.btns?`<div class="tsbtns${st.row?' tsrow':''}">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
+  bunMouth('ts','rest');bunEyes('ts','open');tsPhase(false);tsTick()}
+/* lessons (Joy, Dec 16 4:39 PM): Star Bunny talks big, half body; when she gets to the example, the example comes up big and she gets small */
+function tsPhase(show){const el=document.querySelector('.tsx');if(!el||!TS)return;const st=TS.steps[TS.i],on=!!TS.half&&!st.quiet&&!st.mins,has=!!(st.ex||st.ex2||st.rules);
+  el.classList.toggle('tstalk',on&&!(show&&has));el.classList.toggle('tsshow',on&&show&&has)}
 function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)return;const T=BUNT,tx=T.text;
   /* show only the sentence being said, the word being said lit up */
   const tk=T.toks[i];if(!tk)return;let a=tx.lastIndexOf('. ',tk.s-1),b=Math.max(tx.lastIndexOf('! ',tk.s-1),tx.lastIndexOf('? ',tk.s-1));a=Math.max(a,b);a=a<0?0:a+2;
   let e=tx.slice(tk.s).search(/[.!?](\s|$)/);e=e<0?tx.length:tk.s+e+1;
   if(el.dataset.s!=String(a)){el.dataset.s=a;let h='',p=a;T.toks.filter(t=>t.s>=a&&t.e<=e).forEach(t=>{h+=esc(tx.slice(p,t.s))+`<span data-i="${t.i}">${esc(tx.slice(t.s,t.e))}</span>`;p=t.e});el.innerHTML=h+esc(tx.slice(p,e))}
   el.querySelectorAll('span').forEach(s=>s.classList.toggle('on',+s.dataset.i===i))}
-function tsSay(auto){if(!TS)return;const el=document.querySelector('.tsx');if(!el)return;if(TS.steps[TS.i].quiet)return;const st=TS.steps[TS.i],n=TS.steps.length,base=TS.i/n,bar=el.querySelector('.tsbar span');
+function tsSay(auto,from){if(!TS)return;from=from||0;const el=document.querySelector('.tsx');if(!el)return;if(TS.steps[TS.i].quiet)return;const st=TS.steps[TS.i],n=TS.steps.length,base=TS.i/n,bar=el.querySelector('.tsbar span');
   el.querySelector('.tstap').hidden=true;el.classList.remove('needtap');
-  if(TS.i===0&&!st.label)bunWave('ts');
-  bunTalk('ts',st.key,{onWord:(i,m)=>{if(st.tries&&BUNT){const k=BUNT.toks.filter(t=>t.w==='Try'&&t.i<=i).length;document.querySelectorAll('.tstries span').forEach((c,j)=>c.classList.toggle('on',j<k))}if(bar&&n==1)bar.style.width=Math.round((i+1)/m*100)+'%';tsCaption(i);if(/^(uh|oh)$/i.test(BUNT&&BUNT.toks[i]?BUNT.toks[i].w:''))bunEyes('ts','surprised');else if(i>0&&BUNT&&/^(uh|oh)$/i.test(BUNT.toks[i-1].w))setTimeout(()=>bunEyes('ts','open'),400)},
-    onEnd:()=>{if(st.tries)document.querySelectorAll('.tstries span').forEach(c=>c.classList.add('on'));if(bar&&n==1)bar.style.width='100%';const c=document.querySelector('.tscap');if(c)c.querySelectorAll('span').forEach(s=>s.classList.remove('on'));bunHappy('ts');bunHop('ts',14,1);if(TS&&TS.i===0&&!st.label)bunWave('ts');if(st.then&&TS&&TS.steps[TS.i]===st)setTimeout(()=>{if(TS&&TS.steps[TS.i]===st&&!BUNT)bunTalk('ts',st.then,{onWord:i=>tsCaption(i)})},500)},
+  if(TS.i===0&&!st.label&&!from)bunWave('ts');
+  tsPhase(false);tsPlayAt(from?Math.max(0,BUN_SAY[st.key]?bunTokens(BUN_SAY[st.key]).findIndex(t=>t.s>=from):0):0,0);
+  bunTalk('ts',st.key,{from,onWord:(i,m)=>{tsPlayAt(i,m);if(TS&&TS.steps[TS.i]===st&&BUNT){const a=BUNT.toks[i],b=BUNT.toks[i+1];if(a&&b&&/^(these|like)$/i.test(a.w)&&/^(examples?|this)$/i.test(b.w))tsPhase(true)}if(st.tries&&BUNT){const k=BUNT.toks.filter(t=>t.w==='Try'&&t.i<=i).length;document.querySelectorAll('.tstries span').forEach((c,j)=>c.classList.toggle('on',j<k))}if(bar&&n==1)bar.style.width=Math.round((i+1)/m*100)+'%';tsCaption(i);if(/^(uh|oh)$/i.test(BUNT&&BUNT.toks[i]?BUNT.toks[i].w:''))bunEyes('ts','surprised');else if(i>0&&BUNT&&/^(uh|oh)$/i.test(BUNT.toks[i-1].w))setTimeout(()=>bunEyes('ts','open'),400)},
+    onEnd:()=>{if(TS&&TS.steps[TS.i]===st){tsPhase(true);tsPlayAt(-1,0)}if(st.tries)document.querySelectorAll('.tstries span').forEach(c=>c.classList.add('on'));if(bar&&n==1)bar.style.width='100%';const c=document.querySelector('.tscap');if(c)c.querySelectorAll('span').forEach(s=>s.classList.remove('on'));bunHappy('ts');bunHop('ts',14,1);if(TS&&TS.i===0&&!st.label)bunWave('ts');if(st.then&&TS&&TS.steps[TS.i]===st)setTimeout(()=>{if(TS&&TS.steps[TS.i]===st&&!BUNT)bunTalk('ts',st.then,{onWord:i=>tsCaption(i)})},500)},
     onFail:()=>{if(!auto)return;/* the phone wants a tap before the voice can play */
       const t=document.querySelector('.tsx .tstap');if(t){t.hidden=false;document.querySelector('.tsx').classList.add('needtap')}bunStop();return false}})}
 document.addEventListener('pointerdown',e=>{if(!TS||!document.querySelector('.tsx.needtap'))return;if(!e.target.closest('.tsx')||e.target.closest('button'))return;tsSay(false)},true);
+/* the play bar (Joy, Dec 16 4:42 PM): drag it back to hear a part again, or tap back one sentence.
+   With the browser voice it jumps to the start of a sentence; with Aanya's recordings it goes to the exact spot. */
+const tsSents=t=>{const r=[0],re=/(?<!\b\d)[.!?:]\s+(?=[A-Z0-9])/g;let m;while(m=re.exec(t))r.push(m.index+m[0].length);return r};
+function tsPlayHTML(st){const t=BUN_SAY[st.key];if(!t)return '';const k=bunTokens(t),n=k.length||1;
+  const ticks=tsSents(t).slice(1).map(c=>{const i=k.findIndex(x=>x.s>=c);return i<0?'':`<i style="left:${(i/n*100).toFixed(1)}%"></i>`}).join('');
+  return `<div class="tsplay"><button class="tsback" data-act="tsback" aria-label="Back one sentence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+  <div class="tsseek" role="slider" tabindex="0" aria-label="Where Star Bunny is in what she says" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="tstrack">${ticks}<span class="tsfill"></span></div><b class="tsknob"></b></div></div>`}
+let TS_W=-1;
+function tsPlayAt(i,m){const sk=document.querySelector('.tsx .tsseek');if(!sk||!TS)return;const t=BUN_SAY[TS.steps[TS.i].key]||'',n=bunTokens(t).length||1;
+  if(sk.classList.contains('drag'))return;const f=i<0?1:Math.min(1,(m?(i+1)/m:i/n));TS_W=i<0?n:i;tsKnob(sk,f)}
+function tsKnob(sk,f){sk.style.setProperty('--f',(f*100).toFixed(2)+'%');sk.setAttribute('aria-valuenow',Math.round(f*100))}
+/* go to a point on the bar: a recording jumps there; the browser voice starts again at that sentence */
+function tsSeek(f){if(!TS)return;const st=TS.steps[TS.i],t=BUN_SAY[st.key];if(!t)return;const k=bunTokens(t);f=Math.max(0,Math.min(1,f));
+  if(BUNT&&BUN_AUDIO&&BUN_AUDIO.duration&&BUNT.key===st.key){BUN_AUDIO.currentTime=f*BUN_AUDIO.duration;tsPhase(false);return}
+  const tk=k[Math.min(k.length-1,Math.floor(f*k.length))];const c=tk?tk.s:0,S=tsSents(t);let from=0;S.forEach(x=>{if(x<=c)from=x});
+  if(f>=.995)from=S[S.length-1];tsSay(false,from)}
+function tsBack(){if(!TS)return;const st=TS.steps[TS.i],t=BUN_SAY[st.key];if(!t)return;const k=bunTokens(t),S=tsSents(t);
+  const w=BUNT&&BUNT.key===st.key?Math.max(0,TS_W):k.length,c=w>=k.length?t.length:k[w].s;
+  let j=0;S.forEach((x,q)=>{if(x<=c)j=q});
+  /* just started a sentence (or finished talking)? go to the one before */
+  const fi=k.findIndex(x=>x.s>=S[j]);if(w>=k.length)j=S.length-1;else if(w-fi<3)j=Math.max(0,j-1);
+  tsSay(false,S[j])}
+document.addEventListener('pointerdown',e=>{const sk=e.target.closest('.tsx .tsseek');if(!sk||!TS)return;e.preventDefault();
+  const at=ev=>{const r=sk.getBoundingClientRect();return Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))};
+  sk.classList.add('drag');tsKnob(sk,at(e));try{sk.setPointerCapture(e.pointerId)}catch(_){}
+  const mv=ev=>tsKnob(sk,at(ev)),up=ev=>{sk.removeEventListener('pointermove',mv);sk.removeEventListener('pointerup',up);sk.removeEventListener('pointercancel',up);sk.classList.remove('drag');if(ev.type=='pointerup')tsSeek(at(ev))};
+  sk.addEventListener('pointermove',mv);sk.addEventListener('pointerup',up);sk.addEventListener('pointercancel',up)});
+document.addEventListener('keydown',e=>{const sk=e.target.closest&&e.target.closest('.tsx .tsseek');if(!sk||!TS)return;
+  if(e.key=='ArrowLeft'){e.preventDefault();tsBack()}
+  if(e.key=='ArrowRight'){e.preventDefault();const t=BUN_SAY[TS.steps[TS.i].key]||'',k=bunTokens(t),S=tsSents(t),c=TS_W>=0&&k[TS_W]?k[TS_W].s:0,nx=S.find(x=>x>c);if(nx!=null)tsSay(false,nx)}});
 function tsClose(quiet){bunStop();tsSilEnd();document.querySelector('.tsx')?.remove();document.body.style.overflow='';const T=TS;TS=null;if(!quiet&&T&&T.close)T.close()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!TS)return;const act=a.dataset.act;
   if(act=='tssay'){if(a.classList.contains('tsstage')&&BUNT)return;tsSay(false)}
   if(act=='tsclose')tsClose(false);
+  if(act=='tsback')tsBack();
   if(act=='tsbtn'){const b=(TS.steps[TS.i].btns||[])[+a.dataset.i];if(!b)return;bunStop();tsClose(true);b[1]()}
   if(act=='tsmin'){TS.mins=+a.dataset.m;document.querySelectorAll('.tsmins button').forEach(b=>{const on=b===a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const g=document.querySelector('.tsx .tsgo');if(g)g.disabled=false}
   if(act=='tsnext'){const st=TS.steps[TS.i];if(st.mins){if(!TS.mins)return;bunStop();tsSilStart(TS.mins)}

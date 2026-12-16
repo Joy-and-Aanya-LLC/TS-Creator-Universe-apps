@@ -129,3 +129,23 @@
 .tsmed{position:relative;height:58%;max-height:300px;width:auto;max-width:80%;object-fit:contain;margin-bottom:4%;filter:drop-shadow(0 8px 10px rgba(32,47,90,.12));animation:tsbreathe 4s ease-in-out infinite}
 @keyframes tsbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03) translateY(-1%)}}
 @media (prefers-reduced-motion:reduce){.tsmed{animation:none}}
+
+/* the play bar: drag back to hear again (Joy, Dec 16 4:42 PM) */
+.tsplay{display:flex;align-items:center;gap:12px;max-width:528px;width:calc(100% - 32px);margin:6px auto 10px;flex:none}
+.tsback{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#202f5a;display:grid;place-items:center;box-shadow:0 3px 0 rgba(32,47,90,.18);cursor:pointer}
+.tsback svg{width:20px;height:20px}
+.tsback:active{transform:translateY(2px);box-shadow:none}
+.tsseek{position:relative;flex:1;height:40px;display:flex;align-items:center;cursor:pointer;touch-action:none;--f:0%}
+.tstrack{position:relative;width:100%;height:10px;border-radius:6px;background:rgba(32,47,90,.14);overflow:hidden}
+.tstrack i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.9);z-index:1}
+.tsfill{position:absolute;left:0;top:0;bottom:0;width:var(--f);background:var(--c,#ff9330);border-radius:6px;transition:width .25s linear}
+.tsknob{position:absolute;left:var(--f);top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:3px solid var(--c,#ff9330);box-shadow:0 2px 4px rgba(32,47,90,.25);transition:left .25s linear}
+.tsseek.drag .tsfill,.tsseek.drag .tsknob{transition:none}
+.tsseek.drag .tsknob{transform:scale(1.2)}
+.tsseek:focus-visible{outline:3px solid #202f5a;outline-offset:4px;border-radius:8px}
+@media (max-height:700px){.tsplay{margin:4px auto 6px}.tsback{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){.tsfill,.tsknob{transition:none}}
+
+/* two choices side by side: left and right (the animation step) */
+.tsbtns.tsrow{flex-direction:row;align-items:stretch}
+.tsbtns.tsrow .tsgo{flex:1 1 0;height:auto;min-height:84px;min-width:0;flex-direction:column;gap:2px;padding:10px 8px;font-size:20px;line-height:1.15;white-space:normal;text-align:center}
