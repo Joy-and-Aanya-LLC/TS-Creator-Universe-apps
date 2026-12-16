@@ -78,6 +78,24 @@ def wrap_concat(code):
     return ''.join(out)
 
 
+RAIN = ['<div class="tsr-rain"', '<div class="bn-layer bn-drops', '<div class="bn-pagefall"', '<div class="ftb-fall"', '<div class="bn-catchspot"']
+
+
+def strip_rain(html):
+    """Joy asked (Dec 16): no falling bunnies on the website. Remove every <div class="tsr-rain"> block."""
+    while True:
+        hits = [html.find(k) for k in RAIN if html.find(k) >= 0]
+        if not hits:
+            return html
+        i = min(hits)
+        depth, k = 0, i
+        for m in re.finditer(r'<div\b|</div>', html[i:]):
+            depth += 1 if m.group(0) != '</div>' else -1
+            if depth == 0:
+                k = i + m.end(); break
+        html = html[:i] + html[k:]
+
+
 def convert(name):
     t = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
     title = re.search(r'<title>(.*?)</title>', t, re.S).group(1)
@@ -85,6 +103,7 @@ def convert(name):
     body = re.search(r'</helmet>([\s\S]*?)</x-dc>', t).group(1)
     logic = re.search(r'<script type="text/x-dc"[^>]*?data-props=\'([^\']*)\'>([\s\S]*?)</script>', t)
     props, code = logic.group(1), wrap_concat(logic.group(2))
+    code = code.replace('componentDidMount() { this.bnInit();', 'componentDidMount() {')  # no catch-the-bunny game
     code = code.replace(r".match(/\/_blob\/([0-9a-f]{32})/)", r".match(/([0-9a-f]{32})\./)")
 
     def sc_if(m):
@@ -96,6 +115,7 @@ def convert(name):
         as_ = re.search(r'as="([^"]*)"', a).group(1)
         return '<template data-for="%s" data-as="%s">' % (lst, as_)
 
+    body = strip_rain(body)
     body = re.sub(r'<sc-if\b[^>]*>', sc_if, body)
     body = re.sub(r'<sc-for\b[^>]*>', sc_for, body)
     body = body.replace('</sc-if>', '</template>').replace('</sc-for>', '</template>')
