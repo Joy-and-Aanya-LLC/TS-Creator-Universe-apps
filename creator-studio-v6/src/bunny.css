@@ -145,3 +145,7 @@
 .tsseek:focus-visible{outline:3px solid #202f5a;outline-offset:4px;border-radius:8px}
 @media (max-height:700px){.tsplay{margin:4px auto 6px}.tsback{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){.tsfill,.tsknob{transition:none}}
+
+/* two choices side by side: left and right (the animation step) */
+.tsbtns.tsrow{flex-direction:row;align-items:stretch}
+.tsbtns.tsrow .tsgo{flex:1 1 0;height:auto;min-height:84px;min-width:0;flex-direction:column;gap:2px;padding:10px 8px;font-size:17px;line-height:1.2;white-space:normal;text-align:center}

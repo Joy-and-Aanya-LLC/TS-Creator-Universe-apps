@@ -259,7 +259,7 @@ function lesAnimOpen(){const P=LES_PAGES[LES_N].filter(k=>S.pages[k]&&recOf(k));
 /* Joy, Dec 16 4:50 PM: give the child the choice. Left: circle the characters and pick how they move (the V5 steps).
    Right: the app makes the animation by itself. */
 function lesAnimPick(){if(document.querySelector('.tsx'))return;
-  tsOpen({name:'Make the video',wait:0,half:true,steps:[{key:'vidnow',color:LES_COL[LES_N],
+  tsOpen({name:'Make the video',wait:0,half:true,steps:[{key:'vidnow',color:LES_COL[LES_N],row:true,
     btns:[['✏️ Start to create',()=>{if(!lesNeedSign(LES_N,'anim'))lesMoveOpen()}],['✨ Make animation automatically',()=>{if(!lesNeedSign(LES_N,'anim'))lesAnimAuto()}]]}],close:()=>render(false)})}
 function lesAnimAuto(){LES_REC=LES_PAGES[LES_N];LES_ANIM_PREV={v:ANIM};makeAnim()}
 function lesMoveOpen(){LES_REC=LES_PAGES[LES_N];openMove(0)}
