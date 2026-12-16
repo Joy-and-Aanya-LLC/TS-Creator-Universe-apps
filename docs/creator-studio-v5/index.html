@@ -339,7 +339,7 @@ const nextKey=()=>ONE_KEY();
 const app=document.getElementById('app'),tab=document.getElementById('tabbar'),layer=document.getElementById('layer');
 const planet=(img,s,ring=true)=>`<div class="planet" style="--s:${s}px"><div class="pl-img" style="background-image:url('${img}')"></div>${ring?'<span class="ring"></span>':''}</div>`;
 const prog=()=>`<div class="prog" role="img" style="grid-template-columns:repeat(${CH.length},minmax(0,1fr))" aria-label="${count()} of ${CH.length} pages scanned">${CH.map((_,i)=>`<i class="${i<count()?'on':''}"></i>`).join('')}</div>`;
-const header=t=>`<header class="top" style="background:transparent;border:0;box-shadow:none;padding:4px 0 6px"><img src="${IMG.logo}" alt="Tiny Star" style="width:72px;height:auto;animation:tsBob 3s ease-in-out infinite, tsGlow 1.4s ease-in-out infinite"><span class="sp"></span></header>`;
+const header=t=>`<header class="top" style="background:transparent;border:0;box-shadow:none;padding:4px 0 6px"><img src="${IMG.logo}" alt="Tiny Star" style="width:72px;height:auto;animation:tsBob 3s ease-in-out infinite"><span class="sp"></span></header>`;
 const titleText=()=>S.title||'My Book';
 let tt;function toast(m){layer.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;layer.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2600)}
 
@@ -1956,4 +1956,4 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act="animg
 })();
 </script>
 
-<div id="stars" aria-hidden="true"></div><script>(function(){const b=document.getElementById("stars");for(let i=0;i<24;i++){const e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.top=(Math.random()*100)+"%";e.style.animationDelay=(-Math.random()*1.8)+"s";e.style.width=e.style.height=(10+Math.random()*14)+"px";b.appendChild(e)}})();</script></body></html>
+<div id="stars" aria-hidden="true"></div><script>(function(){const b=document.getElementById("stars");for(let i=0;i<0;i++){const e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.top=(Math.random()*100)+"%";e.style.animationDelay=(-Math.random()*1.8)+"s";e.style.width=e.style.height=(10+Math.random()*14)+"px";b.appendChild(e)}})();</script></body></html>
