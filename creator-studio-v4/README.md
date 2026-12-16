@@ -15,6 +15,13 @@ The app is in three steps (tabs at the bottom):
 - The sign-up form asks for **My favorite color** from a list (no typing).
 - While a book is being published, a big **WAIT! Don't leave yet!** screen covers the app (the phone screen stays on and the browser warns before closing). When everything is sent it changes to **DONE! Now you can leave.** If something did not send, it shows **Oops! Not finished yet** with a **Try again** button.
 
+**Lessons (Dec 16, 2026):** the first tab, and the screen the app opens on. It follows the Tiny Star 8-Lesson Creator Journey with Joy's 8 coloured Lesson buttons and Star Bunny.
+- Lesson 1: Welcome, Story Map (on paper: WHO, WHEN, WHERE, WHAT ARE THEY DOING?, PROBLEM, TRY 1-3), Sign up (opens Info, then comes back).
+- Lessons 2-7: that lesson's pages (story pages 1-3, then dedication + 4-6, title page + 7-9, front cover + 10-12, About the Author + 13-15, back cover + 16-18), then Scan, Record, Animate. Ticks come from the book itself: pages scanned, pages read aloud, at least one moving character.
+- Lesson 8: Review my book, Check audio & animation, Publish, Practice my author talk, 30-second author video and author photo (with a grown-up, private). Video and photo are not taken in the app yet; the child ticks them.
+- Book progress shows as 📖 x/23 (front cover, title page, dedication, 18 story pages, About the Author, back cover); the lesson goals are 0, 3, 7, 11, 15, 19, 23, 23.
+- Lesson ticks are saved on the device with the book (`lessons`). Code: `src/lessons.js`, `src/lessons.css`, `src/lessons/` (buttons and bunny art), `src/patch_lessons.py`.
+
 **Make characters move** (button on the book screen and in Read aloud):
 1. On a page, the child draws a loop around a character with a finger.
 2. The app lifts that character's lines and colours off the page and fills the paper behind it. Lines that run out of the loop in another colour (like the ground) stay on the page.
@@ -36,7 +43,7 @@ It saves to the same Drive folders and Publishing Log as versions 2 and 3 (same 
 - Version 3 (phone-size video + share): `docs/creator-studio-v3/`
 
 ## Build
-`src/` has `extra.js` (cover, WAIT/DONE screen), `cover.jpg`, `orig.html` (scanner base), `module.js` (Creator Studio v3 features), `motion.js` (v4 moving characters), `stages.js` (v4 three steps), `shim.html` (web bridge to Apps Script) and `build.py`.
+`src/` has `lessons.js` (Lessons tab), `extra.js` (cover, WAIT/DONE screen), `cover.jpg`, `orig.html` (scanner base), `module.js` (Creator Studio v3 features), `motion.js` (v4 moving characters), `stages.js` (v4 three steps), `shim.html` (web bridge to Apps Script) and `build.py`.
 
 ```
 cd creator-studio-v4/src && python3 build.py ../../docs/creator-studio-v4/index.html
