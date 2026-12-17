@@ -191,3 +191,38 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .tsx.tsshow .tsplay{margin-top:auto}
 @media (max-height:700px){.tsx.tsshow .tsstage{flex-basis:16vh}.tsx.tsshow .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:34vh}.tsx.tsshow .tsex.lesexrow:not(.tsex2) .lesexgrid img{max-height:30vh}.tsx.tsshow:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:15vh}.tsx.tsshow .tsex2 .lesexwin img{max-height:15vh}}
 @media (prefers-reduced-motion:reduce){.tsx.tsshow .tsex,.tsx.tsshow .tsrules{animation:none}}
+/* Lessons 2-8 page: Star Bunny big, from the waist up, with what she says under her (Joy, Dec 16 5:40 PM) */
+.lesbox .lescard.lesbigbun{flex-direction:column;align-items:stretch;gap:4px;padding:0}
+.lescard.lesbigbun .les1bun{width:100%;height:min(38vh,340px);overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+.lescard.lesbigbun .les1bun .bun{width:min(40vh,360px);flex:none;margin-top:-2%}
+.lescard.lesbigbun .lesbubble{align-items:center;text-align:center;padding:0 58px}
+.lescard.lesbigbun .lesbubble p{font-size:26px}
+.lescard.lesbigbun .lesbubble p.long{font-size:21px}
+.lescard.lesbigbun .les1rep{position:absolute;right:0;bottom:0}
+@media (max-height:700px){.lescard.lesbigbun .les1bun{height:30vh}.lescard.lesbigbun .les1bun .bun{width:32vh}}
+/* "Listen to your story" screen (Joy, Dec 16 5:49 PM): Audio button, the book map right here, red frame = this lesson's pages */
+.lescard .lesaudio{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;margin:6px auto 0;min-width:190px;height:64px;padding:0 26px;border:0;border-radius:40px;background:#2f9df4;color:#fff;font:800 26px/1 "Baloo 2",sans-serif;box-shadow:0 5px 0 #1d6fc0;cursor:pointer}
+.lescard .lesaudio span{font-size:30px}
+.lescard .lesaudio:active{transform:translateY(3px);box-shadow:0 2px 0 #1d6fc0}
+.leslisten .lescard.lesbigbun .lesbubble{padding:0 8px}
+.leslisten .lescard.lesbigbun{gap:8px}
+.lesbox .bminline{margin-top:4px}
+.bmgrp .spread.bmred{outline:4px solid #e8262b;outline-offset:3px;border-radius:6px}
+.lescard .les1bun[data-act]{cursor:pointer}
+/* the map under "Listen to your story": small, three spreads to a row, so the red frame shows without much scrolling */
+.bminline .bmgrp{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 8px;padding:6px 8px 10px}
+.bminline .bmgrp .cap{flex:0 0 100%;text-align:center;font-size:14px}
+.bminline .bmgrp .spread{flex:0 0 calc(33.3% - 8px);max-width:150px}
+.bminline .bmgrp .tile{font-size:10px}
+.bminline .bmgrp .t-ts{font-size:9px}
+.bminline .bmgrp .badge.bmmic{width:16px;height:16px;font-size:9px;right:2px;bottom:2px}
+.bminline .bmgrp .spread.bmred{outline-width:3px;outline-offset:2px}
+/* My Story Map on a page screen (Joy, Dec 16 7:19 PM): stays in view while Star Bunny talks; red frame like the book map */
+.tssmap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px auto 0;max-width:528px;width:calc(100% - 32px);flex:none}
+.tssmap span{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:4px 6px;border-radius:12px;background:#fff;border:3px solid var(--c);font:800 13px/1.05 "Baloo 2",sans-serif;color:#26305a;text-align:center}
+.tssmap i{font-style:normal;font-size:17px}
+@media (max-height:700px){.tssmap{gap:4px;margin-top:5px}.tssmap span{min-height:30px;font-size:11.5px;border-width:2px}.tssmap i{font-size:14px}}
+.tssmap span.red{outline:4px solid #e5262e;outline-offset:2px}
+/* Story Map + example on one screen: keep Next in view on short phones */
+.tsx.tsshow:has(.tssmap) .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:32vh}
+@media (max-height:700px){.tsx.tsshow:has(.tssmap) .tsstage{flex-basis:12vh}.tsx.tsshow:has(.tssmap) .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:21vh}}
