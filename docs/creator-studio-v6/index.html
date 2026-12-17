@@ -689,7 +689,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .tsx.duo.tstalk .dstage.hasex{flex:1 1 auto}
 .tsx.duo.tstalk .dex .tsex,.tsx.duo.tstalk .dex .tsrules{display:none}
 .tsx.duo.tsshow .dstage{flex:0 0 18vh}
-.tsx.duo .dex{flex:none;display:flex;flex-direction:column;max-height:52vh;overflow:auto}
+.tsx.duo .dex{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;max-height:52vh;overflow:auto}
 .tsx.duo .dh{margin:10px auto 0;font-size:22px;font-weight:800;color:#3c3c3c;text-align:center}
 .tsx.duo .tswords span{border:2px solid #e5e5e5;background:#fff;color:#3c3c3c;font-size:18px;box-shadow:0 3px 0 #e5e5e5}
 .tsx.duo .tstries span{background:#fff;border:2px solid #e5e5e5;opacity:.5}
@@ -709,6 +709,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
   .tsx.duo .dh{font-size:19px;margin-top:6px}
   .tsx.duo .tswords span{font-size:16px}
   .tsx.duo .tsmins button{height:58px}
+  .tsx.duo.tsshow .dstage{flex-basis:14vh}
 }
 
 /* a lesson page */
@@ -2635,7 +2636,7 @@ function tsSay(auto,from){if(!TS)return;from=from||0;const el=document.querySele
   if(TS.i===0&&!st.label&&!from)bunWave('ts');
   tsPhase(!!st.exNow&&!from);tsPlayAt(from?Math.max(0,BUN_SAY[st.key]?bunTokens(BUN_SAY[st.key]).findIndex(t=>t.s>=from):0):0,0);
   bunTalk('ts',st.key,{from,onWord:(i,m)=>{tsPlayAt(i,m);if(TS&&TS.steps[TS.i]===st&&BUNT){const a=BUNT.toks[i],b=BUNT.toks[i+1];if(a&&b&&/^(these|like)$/i.test(a.w)&&/^(examples?|this)$/i.test(b.w))tsPhase(true)}if(st.tries&&BUNT){const k=BUNT.toks.filter(t=>t.w==='Try'&&t.i<=i).length;document.querySelectorAll('.tstries span').forEach((c,j)=>c.classList.toggle('on',j<k))}if(bar&&n==1)bar.style.width=Math.round((i+1)/m*100)+'%';tsCaption(i);if(/^(uh|oh)$/i.test(BUNT&&BUNT.toks[i]?BUNT.toks[i].w:''))bunEyes('ts','surprised');else if(i>0&&BUNT&&/^(uh|oh)$/i.test(BUNT.toks[i-1].w))setTimeout(()=>bunEyes('ts','open'),400)},
-    onEnd:()=>{if(TS&&TS.steps[TS.i]===st){tsPhase(true);tsPlayAt(-1,0)}if(st.tries)document.querySelectorAll('.tstries span').forEach(c=>c.classList.add('on'));if(bar&&n==1)bar.style.width='100%';const c=document.querySelector('.tscap');if(c)c.querySelectorAll('span').forEach(s=>s.classList.remove('on'));bunHappy('ts');bunHop('ts',14,1);if(TS&&TS.i===0&&!st.label)bunWave('ts');if(st.then&&TS&&TS.steps[TS.i]===st)setTimeout(()=>{if(TS&&TS.steps[TS.i]===st&&!BUNT)bunTalk('ts',st.then,{onWord:i=>tsCaption(i)})},500)},
+    onEnd:()=>{if(TS&&TS.steps[TS.i]===st){tsPhase(true);tsPlayAt(-1,0)}if(st.tries)document.querySelectorAll('.tstries span').forEach(c=>c.classList.add('on'));if(bar&&n==1)bar.style.width='100%';const c=document.querySelector('.tscap');if(c&&c.dataset.cap&&(st.rules||st.ex||st.ex2)){c.textContent=c.dataset.cap;delete c.dataset.s}if(c)c.querySelectorAll('span').forEach(s=>s.classList.remove('on'));bunHappy('ts');bunHop('ts',14,1);if(TS&&TS.i===0&&!st.label)bunWave('ts');if(st.then&&TS&&TS.steps[TS.i]===st)setTimeout(()=>{if(TS&&TS.steps[TS.i]===st&&!BUNT)bunTalk('ts',st.then,{onWord:i=>tsCaption(i)})},500)},
     onFail:()=>{if(!auto)return;/* the phone wants a tap before the voice can play */
       document.querySelector('.tsx')?.classList.add('needtap');bunStop();return false}})}
 document.addEventListener('pointerdown',e=>{if(!TS||!document.querySelector('.tsx.needtap'))return;if(!e.target.closest('.tsx')||e.target.closest('button'))return;tsSay(false)},true);
@@ -2807,7 +2808,7 @@ function tsDrawDuo(){const el=document.querySelector('.tsx');if(!el||!TS)return;
   el.innerHTML=`<div class="dtop"><button class="dx" data-act="tsclose" aria-label="Close">${I('x')}</button>${LES_N>=0&&TS.name!='Welcome'?duoBadge(LES_N):''}<span class="dsp"></span></div>
   ${n>1?duoBar((TS.i+1)/n):''}
   <div class="tsstage dstage${st.quiet?' quiet':''}${ex?' hasex':''}" data-act="tssay">${q?tsTimerHTML():''}${duoPic('ts',duoPose(st))}</div>
-  ${cap&&!(st.quiet&&cap==duoEmoji(st.btn||'I did it!'))?`<div class="dbub">${st.quiet?'':bunPPHTML('ts','tssay','dspk')}<p class="tscap">${esc(cap)}</p></div>`:''}
+  ${cap&&!(st.quiet&&cap==duoEmoji(st.btn||'I did it!'))?`<div class="dbub">${st.quiet?'':bunPPHTML('ts','tssay','dspk')}<p class="tscap" data-cap="${esc(cap)}">${esc(cap)}</p></div>`:''}
   ${ex?`<div class="dex">${lab&&!st.quiet&&(st.words||st.tries)&&!/\?\s*$/.test(cap||"")&&!String(cap||"").toLowerCase().includes(String(lab).toLowerCase())?`<h3 class="dh">${esc(lab)}</h3>`:''}${ex}</div>`:''}
   <div class="tsfoot dfoot">${foot}${st.game&&TS.sil?`<button class="tsgame dwhite" data-act="gmopen">Play a Game</button>`:''}</div>`;
   tsPhase(false);tsTick();bunPPSync()}

@@ -35,7 +35,7 @@ function tsDrawDuo(){const el=document.querySelector('.tsx');if(!el||!TS)return;
   el.innerHTML=`<div class="dtop"><button class="dx" data-act="tsclose" aria-label="Close">${I('x')}</button>${LES_N>=0&&TS.name!='Welcome'?duoBadge(LES_N):''}<span class="dsp"></span></div>
   ${n>1?duoBar((TS.i+1)/n):''}
   <div class="tsstage dstage${st.quiet?' quiet':''}${ex?' hasex':''}" data-act="tssay">${q?tsTimerHTML():''}${duoPic('ts',duoPose(st))}</div>
-  ${cap&&!(st.quiet&&cap==duoEmoji(st.btn||'I did it!'))?`<div class="dbub">${st.quiet?'':bunPPHTML('ts','tssay','dspk')}<p class="tscap">${esc(cap)}</p></div>`:''}
+  ${cap&&!(st.quiet&&cap==duoEmoji(st.btn||'I did it!'))?`<div class="dbub">${st.quiet?'':bunPPHTML('ts','tssay','dspk')}<p class="tscap" data-cap="${esc(cap)}">${esc(cap)}</p></div>`:''}
   ${ex?`<div class="dex">${lab&&!st.quiet&&(st.words||st.tries)&&!/\?\s*$/.test(cap||"")&&!String(cap||"").toLowerCase().includes(String(lab).toLowerCase())?`<h3 class="dh">${esc(lab)}</h3>`:''}${ex}</div>`:''}
   <div class="tsfoot dfoot">${foot}${st.game&&TS.sil?`<button class="tsgame dwhite" data-act="gmopen">Play a Game</button>`:''}</div>`;
   tsPhase(false);tsTick();bunPPSync()}
