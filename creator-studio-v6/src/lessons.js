@@ -339,7 +339,7 @@ function lesDemo(again){const d=(location.search.match(/[?&]demo=(pages|rec|done
 if(S.screen==='lessons')render();
 /* v6: Star Bunny's Welcome screen every time the app opens (not when an Adventure link opens a step) */
 {const m=location.search.match(/[?&]lesson=([1-8])\b/);
-  if(LES_PREVIEW&&m){LES_N=+m[1]-1;lesDemo();HASH_GO='lesson';go('lesson');if(LES_N&&!/[?&]demo=done\b/.test(location.search))setTimeout(()=>lesTeach(LES_N),700)}
+  if(LES_PREVIEW&&m){LES_N=+m[1]-1;if(!LES_N&&!/[?&]demo=done\b/.test(location.search))DUO_REPLAY=0;lesDemo();HASH_GO='lesson';go('lesson');if(LES_N&&!/[?&]demo=done\b/.test(location.search))setTimeout(()=>lesTeach(LES_N),700)}
   else if(!/^#(info|paper|audio|anim)$/.test(location.hash))welcomeOpen()}
 
 /* Lessons 2-8 (Joy, Dec 16 2:35 PM): one step at a time. Finished steps are small ticks; only the next step is a button. */

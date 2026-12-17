@@ -327,7 +327,7 @@ function tsSmapHTML(red){return `<div class="tssmap" role="img" aria-label="My S
 function storyMapOpen(){tsOpen({name:'Story Map',wait:0,steps:BUN_MAP.map(([key,label,emo,words,btn],i)=>({key,label,emo,words,btn,tries:key=='tries',mins:key=='silence',quiet:/^(try[123]|did)$/.test(key),game:/^(try[123]|did)$/.test(key),color:BUN_MAPCOL[i]})),
   done:()=>{lesTick('l1map');const L=LS();L.yay=L.yay||{};if(!L.yay[0]){L.yay[0]=Date.now();put('lessons',L)}les1End()}})}
 /* end of Lesson 1: the big bunny says well done; save to my profile (a grown-up signs up) or go on to Lesson 2 */
-function les1End(){LES_N=0;if(S.screen!=='lesson')go('lesson');else render(false);
+function les1End(){LES_N=0;DUO_REPLAY=null;if(S.screen!=='lesson')go('lesson');else render(false);
   lesChest(0,()=>tsOpen({name:'Lesson 1 done',wait:0,steps:[{key:'l1end',color:'#ff9330',pri:1,btns:[
     ['Save to my profile',()=>{if(!lesNeedSign(0,'save')){lesTick('save0');toast('Saved to your author profile!');lesStart(1)}}],
     ['Lesson 2',()=>lesStart(1)]]}],

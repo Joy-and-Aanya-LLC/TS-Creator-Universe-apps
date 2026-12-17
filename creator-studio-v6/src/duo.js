@@ -41,7 +41,9 @@ function tsDrawDuo(){const el=document.querySelector('.tsx');if(!el||!TS)return;
   tsPhase(false);tsTick();bunPPSync()}
 
 /* ---- a lesson page ---- */
-function lessonDuo(n){const P=LES_PAGES[n],T=lesTasks(n),done=T.every(t=>t.done),L=LS();
+/* Lesson 1 opened again (path "Play again" or a preview link) starts from its first screen */
+let DUO_REPLAY=null;
+function lessonDuo(n){const P=LES_PAGES[n],T=lesTasks(n),L=LS(),done=T.every(t=>t.done)&&!(n==0&&DUO_REPLAY===0);
   if(done&&!(L.yay||{})[n]){L.yay=L.yay||{};L.yay[n]=Date.now();put('lessons',L)}
   const nx=n?lesNext(n):'',lisn=n>0&&nx=='rec';
   const say=(nx&&LES_STEP_SAY[nx])||(done?`Lesson ${n+1} done!`:'')||LES_SHOW[lesKey(n)]||BUN_SAY[lesKey(n)];
@@ -75,12 +77,13 @@ function lessonsDuo(){const cur=lesNow(),allDone=lesDone(7),intro=!lesIntroDone(
     return `<li style="--x:${DUO_X[n]}px;--c:${LES_COL[n]}">
       <button class="dnode${d?' done':c?' now':lock?' lock':''}" data-act="dnode" data-n="${n}" aria-label="Lesson ${n+1}, ${esc(DUO_NAME[n])}${d?', done':c?', next':lock?', not yet':''}" aria-expanded="${open}">${d?I('check'):`<b>${n+1}</b>`}</button>
       ${open?`<div class="dpop" role="group" aria-label="Lesson ${n+1}"><h3>Lesson ${n+1}</h3><p>${esc(DUO_NAME[n])}</p>
-        ${lock&&!LES_PREVIEW?`<p class="dlock">Finish Lesson ${cur+1} first.</p>`:`<button class="dstart" data-act="lesopen" data-n="${n}"><img src="${LES_IMG['duo-start']}" alt=""><b>${d?'Review':'Start'}</b></button>`}</div>`:''}
+        ${lock&&!LES_PREVIEW?`<p class="dlock">Finish Lesson ${cur+1} first.</p>`:`<button class="dstart" data-act="lesopen" data-n="${n}"><img src="${LES_IMG['duo-start']}" alt=""><b>${d?'Play again':'Start'}</b></button>`}</div>`:''}
     </li>`}).join('')}
     <li class="dend" style="--x:0px"><span class="dendc"><img src="${LES_IMG['duo-coin']}" alt=""></span><b>My book is published!</b><span>${coins}/8 Tiny Star coins</span></li></ol>`}
   </div>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act="dnode"]');if(!a)return;const n=+a.dataset.n;DUO_OPEN=(DUO_OPEN==null?lesNow():DUO_OPEN)===n?-1:n;render(false)});
-document.addEventListener('click',e=>{if(e.target.closest('[data-go="lessons"]'))DUO_OPEN=null},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-go="lessons"]')){DUO_OPEN=null;DUO_REPLAY=null}},true);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act="lesopen"]');if(a)DUO_REPLAY=+a.dataset.n===0&&lesDone(0)?0:null},true);
 
 /* ---- the star chest at the end of a lesson: one Tiny Star coin ---- */
 const DUO_CHEST=`<svg class="dchest" viewBox="0 0 200 170" aria-hidden="true">

@@ -2711,7 +2711,7 @@ function tsSmapHTML(red){return `<div class="tssmap" role="img" aria-label="My S
 function storyMapOpen(){tsOpen({name:'Story Map',wait:0,steps:BUN_MAP.map(([key,label,emo,words,btn],i)=>({key,label,emo,words,btn,tries:key=='tries',mins:key=='silence',quiet:/^(try[123]|did)$/.test(key),game:/^(try[123]|did)$/.test(key),color:BUN_MAPCOL[i]})),
   done:()=>{lesTick('l1map');const L=LS();L.yay=L.yay||{};if(!L.yay[0]){L.yay[0]=Date.now();put('lessons',L)}les1End()}})}
 /* end of Lesson 1: the big bunny says well done; save to my profile (a grown-up signs up) or go on to Lesson 2 */
-function les1End(){LES_N=0;if(S.screen!=='lesson')go('lesson');else render(false);
+function les1End(){LES_N=0;DUO_REPLAY=null;if(S.screen!=='lesson')go('lesson');else render(false);
   lesChest(0,()=>tsOpen({name:'Lesson 1 done',wait:0,steps:[{key:'l1end',color:'#ff9330',pri:1,btns:[
     ['Save to my profile',()=>{if(!lesNeedSign(0,'save')){lesTick('save0');toast('Saved to your author profile!');lesStart(1)}}],
     ['Lesson 2',()=>lesStart(1)]]}],
@@ -2814,7 +2814,9 @@ function tsDrawDuo(){const el=document.querySelector('.tsx');if(!el||!TS)return;
   tsPhase(false);tsTick();bunPPSync()}
 
 /* ---- a lesson page ---- */
-function lessonDuo(n){const P=LES_PAGES[n],T=lesTasks(n),done=T.every(t=>t.done),L=LS();
+/* Lesson 1 opened again (path "Play again" or a preview link) starts from its first screen */
+let DUO_REPLAY=null;
+function lessonDuo(n){const P=LES_PAGES[n],T=lesTasks(n),L=LS(),done=T.every(t=>t.done)&&!(n==0&&DUO_REPLAY===0);
   if(done&&!(L.yay||{})[n]){L.yay=L.yay||{};L.yay[n]=Date.now();put('lessons',L)}
   const nx=n?lesNext(n):'',lisn=n>0&&nx=='rec';
   const say=(nx&&LES_STEP_SAY[nx])||(done?`Lesson ${n+1} done!`:'')||LES_SHOW[lesKey(n)]||BUN_SAY[lesKey(n)];
@@ -2848,12 +2850,13 @@ function lessonsDuo(){const cur=lesNow(),allDone=lesDone(7),intro=!lesIntroDone(
     return `<li style="--x:${DUO_X[n]}px;--c:${LES_COL[n]}">
       <button class="dnode${d?' done':c?' now':lock?' lock':''}" data-act="dnode" data-n="${n}" aria-label="Lesson ${n+1}, ${esc(DUO_NAME[n])}${d?', done':c?', next':lock?', not yet':''}" aria-expanded="${open}">${d?I('check'):`<b>${n+1}</b>`}</button>
       ${open?`<div class="dpop" role="group" aria-label="Lesson ${n+1}"><h3>Lesson ${n+1}</h3><p>${esc(DUO_NAME[n])}</p>
-        ${lock&&!LES_PREVIEW?`<p class="dlock">Finish Lesson ${cur+1} first.</p>`:`<button class="dstart" data-act="lesopen" data-n="${n}"><img src="${LES_IMG['duo-start']}" alt=""><b>${d?'Review':'Start'}</b></button>`}</div>`:''}
+        ${lock&&!LES_PREVIEW?`<p class="dlock">Finish Lesson ${cur+1} first.</p>`:`<button class="dstart" data-act="lesopen" data-n="${n}"><img src="${LES_IMG['duo-start']}" alt=""><b>${d?'Play again':'Start'}</b></button>`}</div>`:''}
     </li>`}).join('')}
     <li class="dend" style="--x:0px"><span class="dendc"><img src="${LES_IMG['duo-coin']}" alt=""></span><b>My book is published!</b><span>${coins}/8 Tiny Star coins</span></li></ol>`}
   </div>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act="dnode"]');if(!a)return;const n=+a.dataset.n;DUO_OPEN=(DUO_OPEN==null?lesNow():DUO_OPEN)===n?-1:n;render(false)});
-document.addEventListener('click',e=>{if(e.target.closest('[data-go="lessons"]'))DUO_OPEN=null},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-go="lessons"]')){DUO_OPEN=null;DUO_REPLAY=null}},true);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act="lesopen"]');if(a)DUO_REPLAY=+a.dataset.n===0&&lesDone(0)?0:null},true);
 
 /* ---- the star chest at the end of a lesson: one Tiny Star coin ---- */
 const DUO_CHEST=`<svg class="dchest" viewBox="0 0 200 170" aria-hidden="true">
@@ -3218,7 +3221,7 @@ function lesDemo(again){const d=(location.search.match(/[?&]demo=(pages|rec|done
 if(S.screen==='lessons')render();
 /* v6: Star Bunny's Welcome screen every time the app opens (not when an Adventure link opens a step) */
 {const m=location.search.match(/[?&]lesson=([1-8])\b/);
-  if(LES_PREVIEW&&m){LES_N=+m[1]-1;lesDemo();HASH_GO='lesson';go('lesson');if(LES_N&&!/[?&]demo=done\b/.test(location.search))setTimeout(()=>lesTeach(LES_N),700)}
+  if(LES_PREVIEW&&m){LES_N=+m[1]-1;if(!LES_N&&!/[?&]demo=done\b/.test(location.search))DUO_REPLAY=0;lesDemo();HASH_GO='lesson';go('lesson');if(LES_N&&!/[?&]demo=done\b/.test(location.search))setTimeout(()=>lesTeach(LES_N),700)}
   else if(!/^#(info|paper|audio|anim)$/.test(location.hash))welcomeOpen()}
 
 /* Lessons 2-8 (Joy, Dec 16 2:35 PM): one step at a time. Finished steps are small ticks; only the next step is a button. */
