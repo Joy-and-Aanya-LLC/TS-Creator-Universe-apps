@@ -2884,7 +2884,7 @@ const LES_PAGES=[[],STORY.slice(0,3),['de',...STORY.slice(3,6)],['ti',...STORY.s
 const LES_GOAL=[0,3,7,11,15,19,23,23];
 const LES_COL=['#f4b52e','#ff9330','#f477a6','#a88bea','#5fb3ef','#86c784','#f7826e','#ffb31a'];
 /* what Star Bunny says on each lesson page (the lines are in BUN_SAY, recorded clips 13-27) */
-const lesKey=n=>lesDone(n)?'ok'+(n+1):n==0?'lesson1':'les'+(n+1);
+const lesKey=n=>lesDone(n)&&!(n==0&&DUO_REPLAY===0)?'ok'+(n+1):n==0?'lesson1':'les'+(n+1);
 const LES_SHOW={lesson1:"Let's make Lesson 1!",les2:'Story pages: draw and write!',les3:'Dedication + 3 story pages!',les4:'Title page + 3 story pages!',
   les5:'Front cover + 3 story pages!',les6:'About the Author + 3 story pages!',les7:'Back cover + 3 story pages!',les8:'Publish my book!'};
 const LES_SHORT={fc:'Front cover',ti:'Title page',de:'Dedication',au:'About me',bc:'Back cover'};
