@@ -2626,8 +2626,8 @@ function tsPhase(show){const el=document.querySelector('.tsx');if(!el||!TS)retur
   el.classList.toggle('tstalk',on&&!(show&&has));el.classList.toggle('tsshow',on&&show&&has)}
 function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)return;const T=BUNT,tx=T.text;
   /* show only the sentence being said, the word being said lit up */
-  const tk=T.toks[i];if(!tk)return;let a=tx.lastIndexOf('. ',tk.s-1),b=Math.max(tx.lastIndexOf('! ',tk.s-1),tx.lastIndexOf('? ',tk.s-1));a=Math.max(a,b);a=a<0?0:a+2;
-  let e=tx.slice(tk.s).search(/[.!?](\s|$)/);e=e<0?tx.length:tk.s+e+1;
+  const tk=T.toks[i];if(!tk)return;let a=0;const re=/[.!?]["'”’]?\s+/g;let mm;while((mm=re.exec(tx))&&mm.index+mm[0].length<=tk.s)a=mm.index+mm[0].length;
+  const em=tx.slice(tk.s).match(/[.!?]["'”’]?(?=\s|$)/);let e=em?tk.s+em.index+em[0].length:tx.length;
   if(el.dataset.s!=String(a)){el.dataset.s=a;let h='',p=a;T.toks.filter(t=>t.s>=a&&t.e<=e).forEach(t=>{h+=esc(tx.slice(p,t.s))+`<span data-i="${t.i}">${esc(tx.slice(t.s,t.e))}</span>`;p=t.e});el.innerHTML=h+esc(tx.slice(p,e))}
   el.querySelectorAll('span').forEach(s=>s.classList.toggle('on',+s.dataset.i===i))}
 function tsSay(auto,from){if(!TS)return;from=from||0;const el=document.querySelector('.tsx');if(!el)return;if(TS.steps[TS.i].quiet)return;const st=TS.steps[TS.i],n=TS.steps.length,base=TS.i/n,bar=el.querySelector('.tsbar span');
@@ -2784,7 +2784,7 @@ const duoCase=s=>{s=duoEmoji(s);return s&&s==s.toUpperCase()?s.charAt(0)+s.slice
 function duoPic(who,pose){return `<div class="bun bunpic" data-who="${who}" role="img" aria-label="Star Bunny"><img src="${LES_IMG['duo-'+pose]}" alt=""></div>`}
 function duoBadge(n){return `<span class="dbadge"><img src="${LES_IMG['duo-badge']}" alt=""><b>Lesson ${n+1}</b></span>`}
 function duoBar(f){return `<div class="dbar" aria-hidden="true"><span style="width:${Math.round(Math.max(0,Math.min(1,f))*100)}%"></span></div>`}
-const duoFirst=t=>{t=String(t||'');const m=t.match(/^.*?[.!?](?=\s|$)/);return (m?m[0]:t).trim()};
+const duoFirst=t=>{t=String(t||'');const m=t.match(/^.*?[.!?]["'”’]?(?=\s|$)/);return (m?m[0]:t).trim()};
 function duoPose(st){const k=st.key||'';
   if(st.quiet||st.mins||/^(waiting|silence)/.test(k))return 'calm';
   if(/^(did|aha|l1end|ok\d)$/.test(k))return 'wand';

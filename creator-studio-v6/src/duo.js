@@ -12,7 +12,7 @@ const duoCase=s=>{s=duoEmoji(s);return s&&s==s.toUpperCase()?s.charAt(0)+s.slice
 function duoPic(who,pose){return `<div class="bun bunpic" data-who="${who}" role="img" aria-label="Star Bunny"><img src="${LES_IMG['duo-'+pose]}" alt=""></div>`}
 function duoBadge(n){return `<span class="dbadge"><img src="${LES_IMG['duo-badge']}" alt=""><b>Lesson ${n+1}</b></span>`}
 function duoBar(f){return `<div class="dbar" aria-hidden="true"><span style="width:${Math.round(Math.max(0,Math.min(1,f))*100)}%"></span></div>`}
-const duoFirst=t=>{t=String(t||'');const m=t.match(/^.*?[.!?](?=\s|$)/);return (m?m[0]:t).trim()};
+const duoFirst=t=>{t=String(t||'');const m=t.match(/^.*?[.!?]["'”’]?(?=\s|$)/);return (m?m[0]:t).trim()};
 function duoPose(st){const k=st.key||'';
   if(st.quiet||st.mins||/^(waiting|silence)/.test(k))return 'calm';
   if(/^(did|aha|l1end|ok\d)$/.test(k))return 'wand';
