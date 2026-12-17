@@ -98,6 +98,14 @@ p{margin:0}
 .badge .ico{width:14px;height:14px;color:#fff;stroke-width:3}
 .mb-btn{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;width:100%;max-width:280px;min-height:56px;border-radius:12px;font-weight:700;aspect-ratio:auto;padding:0 14px}
 .mb-btn.t-done{padding:0 14px;color:var(--green-deep)}
+.part{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 8px 16px;border-radius:20px;border:2px solid transparent}
+.part .xrow{width:100%}
+.ptag{display:inline-block;padding:5px 14px;border-radius:999px;background:#fff;font-weight:800;font-size:15px;color:#1b2559;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.p1{background:#dcecff;border-color:#a9cdfb}.p1 .ptag{color:#1d5fbf}
+.p2{background:#ffe6c9;border-color:#ffc58a}.p2 .ptag{color:#c25a00}
+.p3{background:#fff2b8;border-color:#f3d462}.p3 .ptag{color:#8a6500}
+.p4{background:#dcf3df;border-color:#9fd8a6}.p4 .ptag{color:#23783a}
+.p5{background:#d3f0f3;border-color:#8fd3da}.p5 .ptag{color:#11707a}
 .legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:13px;color:var(--ink-soft)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:14px;height:14px;border-radius:4px;display:inline-block}
@@ -378,10 +386,12 @@ function map(){
   const nk=nextKey();
   return header('Paper Book')+`<p class="steptag" style="text-align:center">Step 1 of 3 · Paper Book</p><div class="paper stack"><div><h2>${esc(titleText())}</h2><p class="sub">Tap any page to scan it. You can scan in any order and rescan anytime.</p></div>${prog()}<button class="btn btn-white btn-sm" data-act="pdfimport">${I('upload')} A PDF of the whole book</button>
   <div class="map">
-    <span class="cap">Cover</span>${ORDER.slice(0,3).map(spread).join('')}
-    <span class="cap">Story</span>${ORDER.slice(3,12).map(spread).join('')}
-    <span class="cap">The end</span><div class="xrow"><div class="row" style="justify-content:center;gap:8px">${EXTRA.length<5?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} Add a page before the author page</button>`:''}${EXTRA.length?`<button class="btn btn-sm" style="color:#b3261e" data-act="delx">Remove ${NAME[EXTRA[EXTRA.length-1]].toLowerCase()}</button>`:''}</div><p class="note" style="color:var(--ink-soft);margin:6px 0 0">${EXTRA.length} of 5 extra pages${EXTRA.length>=5?' (the most a book can have)':' · new pages go before the author page'}</p></div>${ORDER.slice(12).map(spread).join('')}
-    <div class="legend"><span><i class="sw" style="background:var(--green)"></i>Scanned</span><span><i class="sw" style="border:3px solid var(--green)"></i>Next</span><span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span><span><i class="sw" style="background:var(--grey-page)"></i>Added by Tiny Star</span></div>
+    <div class="part p1"><span class="ptag">1 · Front pages</span>${ORDER.slice(0,3).map(spread).join('')}</div>
+    <div class="part p2"><span class="ptag">2 · Story pages</span>${ORDER.slice(3,12).map(spread).join('')}</div>
+    <div class="part p3"><span class="ptag">3 · Extra pages</span><div class="xrow"><div class="row" style="justify-content:center;gap:8px">${EXTRA.length<5?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} Add a page before the author page</button>`:''}${EXTRA.length?`<button class="btn btn-sm" style="color:#b3261e" data-act="delx">Remove ${NAME[EXTRA[EXTRA.length-1]].toLowerCase()}</button>`:''}</div><p class="note" style="color:var(--ink-soft);margin:6px 0 0">${EXTRA.length} of 5 extra pages${EXTRA.length>=5?' (the most a book can have)':' · new pages go before the author page'}</p></div>${ORDER.slice(12,-1).filter(p=>p.some(k=>k&&k[0]=='x')).map(p=>p.map(k=>k=='au'||k=='b2'?null:k)).map(spread).join('')}</div>
+    <div class="part p4"><span class="ptag">4 · Author page</span>${ORDER.slice(12,-1).filter(p=>p.includes('au')).map(p=>p.map(k=>k&&k[0]=='x'?null:k)).map(spread).join('')}</div>
+    <div class="part p5"><span class="ptag">5 · Back cover</span>${ORDER.slice(-1).map(spread).join('')}</div>
+    <div class="legend"><span><i class="sw" style="background:var(--green)"></i>Scanned</span><span><i class="sw" style="border:3px solid var(--green)"></i>Next</span><span><i class="sw" style="background:var(--grey-page)"></i>Added by Tiny Star</span></div>
   </div></div>
   <div class="paper stack" style="gap:10px;margin-top:16px">
     <p style="margin:0;font-weight:700">${count()} of ${CH.length} pages scanned</p>

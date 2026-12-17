@@ -17,6 +17,8 @@ The app is in three steps (tabs at the bottom):
 
 **Back button (Dec 17, 2026):** every screen has a round **Back** button at the top left. It goes back to the screen you were on before (for example Animation → Audio Book → Paper Book). On the first screen it shows the cover again. Full-screen panels (scanner, Make characters move) keep their ✕ close button.
 
+**Book map in 5 coloured parts (Dec 17, 2026):** the Paper Book map is split into 1 · Front pages (front cover, title, copyright, dedication) in light blue, 2 · Story pages in light orange, 3 · Extra pages in yellow, 4 · Author page in green and 5 · Back cover in aqua. The legend no longer shows "To scan".
+
 **Draw-a-loop hint (Dec 17, 2026):** "👆 Draw a loop around a character" is a big yellow, gently glowing box on the Animation step and in Make characters move, so children notice it.
 
 **Make characters move** (button on the book screen and in Read aloud):
