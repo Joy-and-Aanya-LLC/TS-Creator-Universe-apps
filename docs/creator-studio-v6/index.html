@@ -2789,11 +2789,10 @@ const DUO_NAME=['My Story Map','Story pages 1, 2, 3','Dedication + pages 4, 5, 6
 function duoOn(n){return n<=1}
 const duoEmoji=s=>String(s||'').replace(/^(?:\p{Extended_Pictographic}|[0-9#*]\uFE0F?\u20E3)\uFE0F?\s*/u,'');
 const duoCase=s=>{s=duoEmoji(s);return s&&s==s.toUpperCase()?s.charAt(0)+s.slice(1).toLowerCase():s};
-/* Star Bunny (Joy, Dec 17 9:51 AM): the main teaching bunny is the half-body talking bunny whose mouth moves, a little brighter.
-   Creating in silence keeps the calm sitting bunny. */
+/* Star Bunny (Joy, Dec 17 9:51 AM): the teaching bunny is always the half-body talking bunny whose mouth moves, a little brighter.
+   While the child creates in silence she keeps her eyes closed. */
 function duoPic(who,pose){
-  if(pose==='calm')return `<div class="bun bunpic" data-who="${who}" role="img" aria-label="Star Bunny creating in silence"><img src="bunny-meditating.webp" alt=""></div>`;
-  return `<div class="dhalf" role="img" aria-label="Star Bunny"><div class="dhalfin">${bunHTML(who).replace(' role="img" aria-label="Star Bunny"','')}</div></div>`}
+  return `<div class="dhalf${pose==='calm'?' calm':''}" role="img" aria-label="Star Bunny"><div class="dhalfin">${bunHTML(who).replace(' role="img" aria-label="Star Bunny"','')}</div></div>`}
 function duoBadge(n){return `<span class="dbadge"><img src="${LES_IMG['duo-badge']}" alt=""><b>Lesson ${n+1}</b></span>`}
 function duoBar(f){return `<div class="dbar" aria-hidden="true"><span style="width:${Math.round(Math.max(0,Math.min(1,f))*100)}%"></span></div>`}
 const duoFirst=t=>{t=String(t||'');const m=t.match(/^.*?[.!?]["'”’]?(?=\s|$)/);return (m?m[0]:t).trim()};
@@ -2822,7 +2821,7 @@ function tsDrawDuo(){const el=document.querySelector('.tsx');if(!el||!TS)return;
   ${cap&&!(st.quiet&&cap==duoEmoji(st.btn||'I did it!'))?`<div class="dbub">${st.quiet?'':bunPPHTML('ts','tssay','dspk')}<p class="tscap" data-cap="${esc(cap)}">${esc(cap)}</p></div>`:''}
   ${ex?`<div class="dex">${lab&&!st.quiet&&(st.words||st.tries)&&!/\?\s*$/.test(cap||"")&&!String(cap||"").toLowerCase().includes(String(lab).toLowerCase())?`<h3 class="dh">${esc(lab)}</h3>`:''}${ex}</div>`:''}
   <div class="tsfoot dfoot">${foot}${st.game&&TS.sil?`<button class="tsgame dwhite" data-act="gmopen">Play a Game</button>`:''}</div>`;
-  tsPhase(false);tsTick();bunPPSync()}
+  if(st.quiet)bunEyes('ts','happy_closed');tsPhase(false);tsTick();bunPPSync()}
 
 /* ---- a lesson page ---- */
 /* Lesson 1 opened again (path "Play again" or a preview link) starts from its first screen */
