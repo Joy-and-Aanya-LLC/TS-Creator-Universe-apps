@@ -148,6 +148,8 @@ def convert(name):
                 title, FAVICON, helmet.strip(), body, props, code, json.dumps(page_ids(t)))
     if 'tsr-rain"' in page:
         page = page.replace('</body>', TAP_BUNNY + '\n</body>')
+    if name == 'PlansRegister':
+        page = page.replace('</body>', PLAN_PICK + '\n</body>')
     page = re.sub(r'([A-Za-z][A-Za-z0-9]*)\.dc\.html(#[\w-]+)?', link, page)
     page = re.sub(r'/_blob/([a-f0-9]{32})', blob, page)
     return page
@@ -157,6 +159,20 @@ def page_ids(t):
     """ids this page's scripts can ask __A for (only those quoted as bare strings)."""
     ids = set(re.findall(r"'([a-f0-9]{32})'", t))
     return {i: blobs[i] for i in sorted(ids) if i in blobs}
+
+
+PLAN_PICK = """<script>
+(function(){
+  function note(){var r=document.querySelector('input[name=plan]:checked'),n=document.getElementById('pl-note');
+    if(n)n.textContent=(!r||r.value=='tiny')?'\u2B50 Free. No card needed.':'Payment comes next.';}
+  function pick(){var m=(location.hash||'').match(/^#plan-(tiny|super|universal)$/);
+    if(m){var r=document.querySelector('input[name=plan][value='+m[1]+']');if(r)r.checked=true;}note();}
+  document.addEventListener('change',function(e){if(e.target&&e.target.name=='plan')note();});
+  window.addEventListener('hashchange',pick);
+  var tries=0;(function w(){if(document.querySelector('input[name=plan]'))pick();else if(tries++<50)setTimeout(w,100);})();
+})();
+</script>"""
+# Joy (Dec 16): Free plan = just register, no payment; picked plan from the Plans page link
 
 
 FAVICON = blobs.get('9345c40db1b815dc81231d9e70b89e78', '')  # wand bunny
