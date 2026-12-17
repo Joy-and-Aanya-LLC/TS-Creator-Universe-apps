@@ -356,3 +356,5 @@ function lesEnd(n){LES_N=n;if(S.screen!=='lesson')go('lesson');else render(false
     ['💾 Save to my profile',()=>{if(!lesNeedSign(n,'save')){lesTick('save'+n);toast('Saved to your author profile!');lesStart(n+1)}}],
     [`Lesson ${n+2} ${I('right')}`,()=>lesStart(n+1)]]}],close:()=>render(false)});
   celebrate(3200,null,true)}
+/* the page started: hide the 'still loading' note */
+window.TS_READY=1;{const n=document.getElementById('tsboot');if(n)n.remove()}
