@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- ?game=1: only the falling-bunny book game, for Creator Studio's Play a Game button -->
+<script>if(/[?&]game=1\b/.test(location.search)){document.documentElement.classList.add('ts-game');try{sessionStorage.setItem('tsIntroSeen','1')}catch(e){}}</script>
+<style>html.ts-game .hd-page>*:not(.ftb-fall):not(.rd-wrap){display:none!important}html.ts-game .rd-end a,html.ts-game .rd-end span.bk-btn{display:none!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tiny Star — Explore Books</title>

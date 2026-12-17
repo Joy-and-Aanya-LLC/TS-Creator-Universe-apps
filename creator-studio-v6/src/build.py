@@ -50,7 +50,7 @@ import os
 import json
 BP=json.load(open('bunny/parts.json'))
 mod=mod+'\nconst BUN_ART={'+','.join('"%s":{d:"data:image/webp;base64,%s",x:%s,y:%s,w:%s,h:%s}'%(k,base64.b64encode(open('bunny/'+k+'.webp','rb').read()).decode(),v['x'],v['y'],v['w'],v['h']) for k,v in BP.items())+'};\n'+open('bunny.js',encoding='utf-8').read()
-mod=mod+'\nconst LES_IMG={'+','.join('"'+f[:-5]+'":"data:image/webp;base64,'+base64.b64encode(open('lessons/'+f,'rb').read()).decode()+'"' for f in sorted(os.listdir('lessons')) if f.endswith('.webp'))+'};\n'+open('lessons.js',encoding='utf-8').read()
+mod=mod+'\nconst LES_IMG={'+','.join('"'+f[:-5]+'":"data:image/webp;base64,'+base64.b64encode(open('lessons/'+f,'rb').read()).decode()+'"' for f in sorted(os.listdir('lessons')) if f.endswith('.webp'))+'};\n'+open('duo.js',encoding='utf-8').read()+'\n'+open('lessons.js',encoding='utf-8').read()
 def rep(o,n,cnt=1):
     global s
     c=s.count(o)

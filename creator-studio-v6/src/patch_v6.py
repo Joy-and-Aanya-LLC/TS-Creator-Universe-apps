@@ -23,7 +23,9 @@ rep("function newBookId(){try{return crypto.randomUUID()}catch(_){return 'b'+Dat
 rep("Math.random().toString(36).slice(2,8)","rnd36(6)",3)
 # 3. jsPDF from this folder, checked with its hash
 rep('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>',
-    '<script src="jspdf.umd.min.js" integrity="'+JSPDF_SRI+'"></script>')
+    '<script src="jspdf.umd.min.js" integrity="'+JSPDF_SRI+'" defer></script>')
+# 3b. Dec 17: nothing outside this page may hold up the first screen (a slow font or PDF file left Joy on an empty blue page)
+rep('&display=swap">','&display=swap" media="print" onload="this.media=\'all\'">')
 # 4. ask the browser to keep this app's saved books (helps Safari not clear them)
 rep("let confirmDel=false,CLEANED={};rebuild();render();",
     "let confirmDel=false,CLEANED={};rebuild();if(S.screen!=='lessons')render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}")

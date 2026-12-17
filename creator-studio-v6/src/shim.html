@@ -1,4 +1,14 @@
 <script>
+/* if the app cannot start (a file did not arrive, or an error), show a way to try again instead of an empty blue page */
+(function(){function show(msg){if(window.TS_READY||document.getElementById('tsboot'))return;const d=document.createElement('div');d.id='tsboot';d.setAttribute('role','alert');
+d.style.cssText='position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:99999;background:#fffbe6;color:#2a2a4a;border-radius:20px;padding:22px 26px;max-width:320px;text-align:center;font:600 17px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)';
+d.innerHTML='<div style="font-size:30px">⭐</div><p style="margin:8px 0 14px">'+msg+'</p><button style="font:700 17px sans-serif;background:#ff9f1c;color:#fff;border:0;border-radius:14px;padding:10px 22px;cursor:pointer">Try again</button>';
+d.querySelector('button').onclick=()=>location.reload();(document.body||document.documentElement).appendChild(d)}
+let err='';addEventListener('error',e=>{if(!window.TS_READY&&!err)err=(e.message||'')});
+addEventListener('load',()=>{if(!window.TS_READY)show('Tiny Star could not start.'+(err?'<br><small style="font-weight:400;opacity:.7">'+err.replace(/[<>&]/g,'')+'</small>':''))});
+setTimeout(()=>show('Tiny Star is still loading.'),15000)})();
+</script>
+<script>
 /* Tiny Star Creator Studio (web version): runs on its own page so the microphone works.
    Saving to Google Drive still goes through the Apps Script web app (doPost). */
 window.TS_API='https://script.google.com/macros/s/AKfycbz-e5nYTUxwmUMlufNmFEyDCV3ONTisI2Y6hBP4RkLBG9g7x2wVrVkm75tHeO6QUfF9/exec';
