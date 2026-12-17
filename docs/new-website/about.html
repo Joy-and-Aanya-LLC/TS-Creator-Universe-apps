@@ -122,6 +122,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="ts-wrap ts-yellow ts-inner" style="padding: 0 16px; box-shadow: 0 0 60px rgba(150,200,255,.35)">
 
 
+  <!-- VIDEO (Dr Meng, Dec 17: video at the very top) -->
+  <section class="ts-sec" style="padding: 20px 24px 6px">
+    <div class="ts-card ab-vcard" style="max-width: 1040px; margin: 0 auto; padding: 10px; border-radius: 26px">
+      <div class="ab-vwin" style="position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 16 / 7.2">
+      <video class="ab-vd" controls playsinline preload="metadata" poster="assets/e9de9b08ba03584b72f3177fa6a616fc.webp" style="display: block; width: 100%; aspect-ratio: 16/9; border-radius: 18px; background: #13246e"><source src="assets/02f44407e8e8afa87b4236be523dfa63.mp4" type="video/mp4"></video>
+      <video class="ab-vm" controls playsinline preload="none" poster="assets/296b35e17e7d688230dc026c6c31005c.webp" style="display: none; width: 100%; aspect-ratio: 790/444; border-radius: 18px; background: #13246e"><source src="assets/1d7290e78496e38ce8eafe750e3da207.mp4" type="video/mp4"></video>
+      </div>
+      <svg class="ab-sp ab-sp1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#ffc928" stroke="#e39b00" stroke-width="1" stroke-linejoin="round"/></svg>
+      <svg class="ab-sp ab-sp2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#7ec8ff" stroke="#2f7fd1" stroke-width="1" stroke-linejoin="round"/></svg>
+      <svg class="ab-sp ab-sp3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#ffc928" stroke="#e39b00" stroke-width="1" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
   <!-- HERO -->
   <section class="ts-sec" style="padding: 20px 24px 10px">
     <div class="ab-hero">
@@ -148,15 +161,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <!-- OUR STORY -->
   <section id="story" class="ts-sec" style="padding: 22px 24px">
     <p class="serif" style="text-align: center; margin: 0 0 18px; font-weight: 900; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; color: #16236b">Small Stories. <span class="ab-bl">Big Possibilities.</span></p>
-    <div class="ts-card ab-vcard" style="max-width: 1040px; margin: 0 auto 22px; padding: 10px; border-radius: 26px">
-      <div class="ab-vwin" style="position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 16 / 7.2">
-      <video class="ab-vd" controls playsinline preload="metadata" poster="assets/e9de9b08ba03584b72f3177fa6a616fc.webp" style="display: block; width: 100%; aspect-ratio: 16/9; border-radius: 18px; background: #13246e"><source src="assets/02f44407e8e8afa87b4236be523dfa63.mp4" type="video/mp4"></video>
-      <video class="ab-vm" controls playsinline preload="none" poster="assets/296b35e17e7d688230dc026c6c31005c.webp" style="display: none; width: 100%; aspect-ratio: 790/444; border-radius: 18px; background: #13246e"><source src="assets/1d7290e78496e38ce8eafe750e3da207.mp4" type="video/mp4"></video>
-      </div>
-      <svg class="ab-sp ab-sp1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#ffc928" stroke="#e39b00" stroke-width="1" stroke-linejoin="round"/></svg>
-      <svg class="ab-sp ab-sp2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#7ec8ff" stroke="#2f7fd1" stroke-width="1" stroke-linejoin="round"/></svg>
-      <svg class="ab-sp ab-sp3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#ffc928" stroke="#e39b00" stroke-width="1" stroke-linejoin="round"/></svg>
-    </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start">
       <div class="ts-card" style="padding: 22px 24px">
         <img src="assets/54db3c2de00e14f370d2967d7e4e60da.webp" alt="Aanya standing in front of a wall of books written and illustrated by Tiny Star young authors" style="display: block; width: 100%; height: auto; margin: 0 0 16px; border-radius: 18px; box-shadow: 0 0 0 3px #f6c15a">
@@ -252,5 +256,36 @@ class Component extends DCLogic {
 <script>window.DC_BLOBS={};window.__A=function(id){return "assets/"+(window.DC_BLOBS[id]||id)};</script>
 <script src="dc-lite.js"></script>
 <script src="ts-live.js"></script>
+<style>
+@media (max-width:700px){.tsr-rain .tsr-b:nth-child(n+4),.bn-drops:not(.bn-dyn)>.bn-fall:nth-child(n+4),.ftb-fall{display:none!important}}
+</style>
+<script>
+/* Joy (Dec 17): phones show only 3 falling bunnies; on computers the home-page bunnies disappear below Meet Young Creators */
+(function(){
+  if(window.innerWidth<=700)return;
+  var kf=null,ratio=0;
+  function apply(){
+    var stop=document.getElementById('creators'),layers=document.querySelectorAll('.bn-layer.bn-drops');
+    if(!stop||!layers.length)return;
+    if(!kf){kf=document.createElement('style');kf.textContent='@keyframes bnDropTS{from{top:-150px}to{top:100%}}';document.head.appendChild(kf);}
+    var b=stop.getBoundingClientRect().bottom+scrollY;
+    layers.forEach(function(l){
+      var top=l.getBoundingClientRect().top+scrollY,h=Math.max(200,Math.round(b-top));
+      if(!ratio&&!l.classList.contains('bn-dyn')&&l.offsetHeight>h)ratio=Math.max(.15,h/l.offsetHeight);
+      if(l.style.height!==h+'px'){l.style.bottom='auto';l.style.height=h+'px';}
+    });
+    if(!ratio)return;
+    document.querySelectorAll('.bn-drops .bn-fall').forEach(function(el){
+      if(el.dataset.tsS)return;el.dataset.tsS='1';
+      var n=(el.style.animationName||getComputedStyle(el).animationName).split(','),d=(el.style.animationDuration||getComputedStyle(el).animationDuration).split(',');
+      var k=n.map(function(x){return x.trim()}).indexOf('bnDrop');if(k<0||!d[k])return;
+      d[k]=Math.max(4,parseFloat(d[k])*ratio).toFixed(1)+'s';n[k]='bnDropTS';el.style.animationName=n.join(',');el.style.animationDuration=d.join(',');
+    });
+    var f=document.querySelector('.ftb-fall');
+    if(f){var y=stop.getBoundingClientRect().bottom,cut=Math.max(0,innerHeight-Math.max(0,y));f.style.clipPath='inset(0 0 '+cut+'px 0)';}
+  }
+  setInterval(apply,400);addEventListener('scroll',apply,{passive:true});addEventListener('resize',apply);
+})();
+</script>
 </body>
 </html>
