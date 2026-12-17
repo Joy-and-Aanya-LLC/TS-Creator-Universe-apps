@@ -1,8 +1,9 @@
 /* ========== App cover (shown when the app opens) ========== */
 (function(){
   const el=document.createElement('div');el.className='appcover';el.setAttribute('role','dialog');el.setAttribute('aria-label','Tiny Star Creator Studio');
-  el.innerHTML=`<img src="${COVER_IMG}" alt="Tiny Star Creator Studio: Creativity to Confidence"><button class="covergo" data-act="coverstart">${I('star')} Start</button>`;
+  el.innerHTML=`<video src="https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v4/cover.mp4" poster="${COVER_IMG}" autoplay muted loop playsinline preload="auto" aria-label="Tiny Star Creator Studio: the bunny waves its magic wand and the children's books appear"></video><button class="covergo" data-act="coverstart">${I('star')} Start</button>`;
   document.body.appendChild(el);document.body.style.overflow='hidden';
+  const cv=el.querySelector('video');if(cv){cv.muted=true;const pl=()=>{const p=cv.play();if(p&&p.catch)p.catch(()=>{})};pl();cv.addEventListener('canplay',pl,{once:true})}
   el.addEventListener('click',()=>{el.classList.add('out');document.body.style.overflow='';setTimeout(()=>el.remove(),450)});
 })();
 
