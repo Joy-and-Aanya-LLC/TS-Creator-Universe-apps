@@ -11,7 +11,7 @@ The app is in three steps (tabs at the bottom):
 3. **Animation**: choose moving characters, make the animation book, save it or share it. The same pass also makes a **50-second sample** (the first 47 seconds plus a 3-second "Watch the whole book!" card, voice fading out) for the Tiny Star YouTube channel; the full book is for the Tiny Star Creator Universe website. Publish sends both to Tiny Star; Share buttons share the sample. Books under 52 seconds have no separate sample.
 
 **Opening and publishing (Dec 2026):**
-- The app opens on the Tiny Star Creator Studio cover (`src/cover.jpg`); tap **Start** to go in.
+- The app opens on the animated Tiny Star Creator Studio cover: a 4-second looping video (`src/cover.mp4`, copied to `docs/creator-studio-v4/cover.mp4` by the build). The bunny looks down at the empty starry sky, waves its magic wand, the children's books appear, it jumps for joy and the title appears. `src/cover.jpg` is the still shown while the video loads (and inside the Google Apps Script version). Tap **Start** to go in.
 - The sign-up form asks for **My favorite color** from a list (no typing).
 - While a book is being published, a big **WAIT! Don't leave yet!** screen covers the app (the phone screen stays on and the browser warns before closing). When everything is sent it changes to **DONE! Now you can leave.** If something did not send, it shows **Oops! Not finished yet** with a **Try again** button.
 

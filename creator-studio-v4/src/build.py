@@ -174,9 +174,9 @@ rep('''<div style="text-align:center"><h1 class="logo-word" style="font-size:34p
 rep("${I('book')} Read and publish my book","${I('upload')} Publish my paper book")
 s=s.replace("S.screen=='read'","/^(read|audio|anim)$/.test(S.screen)")
 # Dec 2026: app cover, favorite colour, WAIT/DONE screen while publishing
-css2=""".appcover{position:fixed;inset:0;z-index:200;background:#0b1a5c;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .45s}
+css2=""".appcover{position:fixed;inset:0;z-index:200;background:#001450;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .45s}
 .appcover.out{opacity:0;pointer-events:none}
-.appcover img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;display:block}
+.appcover img,.appcover video{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;display:block;background:#001450}
 .covergo{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);border:0;border-radius:999px;padding:14px 34px;font:700 24px "Baloo 2",sans-serif;background:var(--gold);color:#1b2559;box-shadow:0 5px 0 var(--gold-deep),0 0 30px rgba(255,201,60,.6);display:flex;align-items:center;gap:8px;cursor:pointer;animation:coverpulse 1.6s ease-in-out infinite}
 .covergo svg{width:24px;height:24px}
 @keyframes coverpulse{50%{transform:translateX(-50%) scale(1.06)}}
@@ -230,4 +230,6 @@ shim=open('shim.html',encoding='utf-8').read()
 i=s.index('<body>\n')+len('<body>\n')
 out=sys.argv[1] if len(sys.argv)>1 else 'index.html'
 open(out,'w',encoding='utf-8').write(s[:i]+shim+s[i:])
+import os,shutil
+shutil.copyfile('cover.mp4',os.path.join(os.path.dirname(os.path.abspath(out)),'cover.mp4'))
 print('ok',len(s))
