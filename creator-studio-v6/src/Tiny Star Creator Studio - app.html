@@ -2824,12 +2824,12 @@ let DUO_OPEN=null;
 const DUO_X=[0,60,90,60,0,-60,-90,-60];
 function lessonsDuo(){const cur=lesNow(),allDone=lesDone(7),intro=!lesIntroDone()||LES_TALK;
   if(lesIntroDone()&&!LES_TALK)lesListSay(allDone?'lesauthor':'lesgo'+cur);
-  if(DUO_OPEN==null)DUO_OPEN=cur;
+  const openN=DUO_OPEN==null?cur:DUO_OPEN;
   const coins=Object.keys(LS().coins||{}).length;
   return header('Lessons').replace(/<span class="chip">[^<]*<\/span>/,'')+`<div class="duo dpath">
   <div class="dhero">${duoPic('les','star')}<div class="dbub"><p>${allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`}</p>${bunPPHTML('les','lesintro','lesrep dspk')}</div></div>
   ${intro?`${lesSteps()}${!lesIntroDone()?(setTimeout(()=>lesIntroMaybe(false),0),''):''}<button class="lesskip" data-act="lesskip">Skip ${I('right')}</button>`:`
-  <ol class="dnodes">${LES_PAGES.map((_,n)=>{const d=lesDone(n),c=!allDone&&n==cur,lock=!d&&n>cur,open=DUO_OPEN===n;
+  <ol class="dnodes">${LES_PAGES.map((_,n)=>{const d=lesDone(n),c=!allDone&&n==cur,lock=!d&&n>cur,open=openN===n;
     return `<li style="--x:${DUO_X[n]}px;--c:${LES_COL[n]}">
       <button class="dnode${d?' done':c?' now':lock?' lock':''}" data-act="dnode" data-n="${n}" aria-label="Lesson ${n+1}, ${esc(DUO_NAME[n])}${d?', done':c?', next':lock?', not yet':''}" aria-expanded="${open}">${d?I('check'):`<b>${n+1}</b>`}</button>
       ${open?`<div class="dpop" role="group" aria-label="Lesson ${n+1}"><h3>Lesson ${n+1}</h3><p>${esc(DUO_NAME[n])}</p>
@@ -2837,7 +2837,7 @@ function lessonsDuo(){const cur=lesNow(),allDone=lesDone(7),intro=!lesIntroDone(
     </li>`}).join('')}
     <li class="dend" style="--x:0px"><span class="dendc"><img src="${LES_IMG['duo-coin']}" alt=""></span><b>My book is published!</b><span>${coins}/8 Tiny Star coins</span></li></ol>`}
   </div>`}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-act="dnode"]');if(!a)return;const n=+a.dataset.n;DUO_OPEN=DUO_OPEN===n?-1:n;render(false)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act="dnode"]');if(!a)return;const n=+a.dataset.n;DUO_OPEN=(DUO_OPEN==null?lesNow():DUO_OPEN)===n?-1:n;render(false)});
 document.addEventListener('click',e=>{if(e.target.closest('[data-go="lessons"]'))DUO_OPEN=null},true);
 
 /* ---- the star chest at the end of a lesson: one Tiny Star coin ---- */
