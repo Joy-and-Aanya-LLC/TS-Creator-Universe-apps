@@ -2841,7 +2841,7 @@ function lessonsDuo(){const cur=lesNow(),allDone=lesDone(7),intro=!lesIntroDone(
   if(lesIntroDone()&&!LES_TALK)lesListSay(allDone?'lesauthor':'lesgo'+cur);
   if(DUO_OPEN==null)DUO_OPEN=cur;
   const coins=Object.keys(LS().coins||{}).length;
-  return header('Lessons')+`<div class="duo dpath">
+  return header('Lessons').replace(/<span class="chip">[^<]*<\/span>/,'')+`<div class="duo dpath">
   <div class="dhero">${duoPic('les','star')}<div class="dbub"><p>${allDone?'You are an author!':`Let's go to Lesson ${cur+1}!`}</p>${bunPPHTML('les','lesintro','lesrep dspk')}</div></div>
   ${intro?`${lesSteps()}${!lesIntroDone()?(setTimeout(()=>lesIntroMaybe(false),0),''):''}<button class="lesskip" data-act="lesskip">Skip ${I('right')}</button>`:`
   <ol class="dnodes">${LES_PAGES.map((_,n)=>{const d=lesDone(n),c=!allDone&&n==cur,lock=!d&&n>cur,open=DUO_OPEN===n;
