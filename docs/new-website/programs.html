@@ -241,5 +241,36 @@ class Component extends DCLogic {
 <script>window.DC_BLOBS={};window.__A=function(id){return "assets/"+(window.DC_BLOBS[id]||id)};</script>
 <script src="dc-lite.js"></script>
 <script src="ts-live.js"></script>
+<style>
+@media (max-width:700px){.tsr-rain .tsr-b:nth-child(n+4),.bn-drops:not(.bn-dyn)>.bn-fall:nth-child(n+4),.ftb-fall{display:none!important}}
+</style>
+<script>
+/* Joy (Dec 17): phones show only 3 falling bunnies; on computers the home-page bunnies disappear below Meet Young Creators */
+(function(){
+  if(window.innerWidth<=700)return;
+  var kf=null,ratio=0;
+  function apply(){
+    var stop=document.getElementById('creators'),layers=document.querySelectorAll('.bn-layer.bn-drops');
+    if(!stop||!layers.length)return;
+    if(!kf){kf=document.createElement('style');kf.textContent='@keyframes bnDropTS{from{top:-150px}to{top:100%}}';document.head.appendChild(kf);}
+    var b=stop.getBoundingClientRect().bottom+scrollY;
+    layers.forEach(function(l){
+      var top=l.getBoundingClientRect().top+scrollY,h=Math.max(200,Math.round(b-top));
+      if(!ratio&&!l.classList.contains('bn-dyn')&&l.offsetHeight>h)ratio=Math.max(.15,h/l.offsetHeight);
+      if(l.style.height!==h+'px'){l.style.bottom='auto';l.style.height=h+'px';}
+    });
+    if(!ratio)return;
+    document.querySelectorAll('.bn-drops .bn-fall').forEach(function(el){
+      if(el.dataset.tsS)return;el.dataset.tsS='1';
+      var n=(el.style.animationName||getComputedStyle(el).animationName).split(','),d=(el.style.animationDuration||getComputedStyle(el).animationDuration).split(',');
+      var k=n.map(function(x){return x.trim()}).indexOf('bnDrop');if(k<0||!d[k])return;
+      d[k]=Math.max(4,parseFloat(d[k])*ratio).toFixed(1)+'s';n[k]='bnDropTS';el.style.animationName=n.join(',');el.style.animationDuration=d.join(',');
+    });
+    var f=document.querySelector('.ftb-fall');
+    if(f){var y=stop.getBoundingClientRect().bottom,cut=Math.max(0,innerHeight-Math.max(0,y));f.style.clipPath='inset(0 0 '+cut+'px 0)';}
+  }
+  setInterval(apply,400);addEventListener('scroll',apply,{passive:true});addEventListener('resize',apply);
+})();
+</script>
 </body>
 </html>
