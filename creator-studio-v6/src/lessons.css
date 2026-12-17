@@ -223,3 +223,6 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .tssmap i{font-style:normal;font-size:17px}
 @media (max-height:700px){.tssmap{gap:4px;margin-top:5px}.tssmap span{min-height:30px;font-size:11.5px;border-width:2px}.tssmap i{font-size:14px}}
 .tssmap span.red{outline:4px solid #e5262e;outline-offset:2px}
+/* Story Map + example on one screen: keep Next in view on short phones */
+.tsx.tsshow:has(.tssmap) .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:32vh}
+@media (max-height:700px){.tsx.tsshow:has(.tssmap) .tsstage{flex-basis:12vh}.tsx.tsshow:has(.tssmap) .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:21vh}}
