@@ -1,11 +1,12 @@
 /* ========== App cover (shown when the app opens) ========== */
-(function(){
+function showCover(){
   const el=document.createElement('div');el.className='appcover';el.setAttribute('role','dialog');el.setAttribute('aria-label','Tiny Star Creator Studio');
   el.innerHTML=`<video src="https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v4/cover.mp4" poster="${COVER_IMG}" autoplay muted loop playsinline preload="auto" aria-label="Tiny Star Creator Studio: the bunny waves its magic wand and the children's books appear"></video><button class="covergo" data-act="coverstart">${I('star')} Start</button>`;
   document.body.appendChild(el);document.body.style.overflow='hidden';
   const cv=el.querySelector('video');if(cv){cv.muted=true;const pl=()=>{const p=cv.play();if(p&&p.catch)p.catch(()=>{})};pl();cv.addEventListener('canplay',pl,{once:true})}
   el.addEventListener('click',()=>{el.classList.add('out');document.body.style.overflow='';setTimeout(()=>el.remove(),450)});
-})();
+}
+showCover();
 
 /* ========== WAIT / DONE screen while a book is being published ========== */
 let WAITING=false,WLOCK=null;
@@ -48,3 +49,21 @@ window.addEventListener('beforeunload',e=>{if(WAITING){e.preventDefault();e.retu
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;
   if(a.dataset.act=='waitclose')waitClose();
   if(a.dataset.act=='waitretry'){waitClose();const b=document.querySelector('[data-act=publish]');if(b)publishBook(b);else go('map')}});
+
+/* ========== Back button on every screen ========== */
+const HIST=[];let LASTSCR=null,GOINGBACK=false;
+const _renderNoBack=render;
+render=function(scroll=true){
+  if(LASTSCR!==null&&S.screen!==LASTSCR&&!GOINGBACK){HIST.push(LASTSCR);if(HIST.length>40)HIST.shift()}
+  GOINGBACK=false;
+  _renderNoBack(scroll);
+  LASTSCR=S.screen;
+  const h=app.querySelector('header.top');
+  if(h&&!h.querySelector('.backbtn'))h.insertAdjacentHTML('afterbegin',`<button class="backbtn" data-act="goback" aria-label="Back">${I('left')}</button>`);
+};
+function goBack(){
+  while(HIST.length&&HIST[HIST.length-1]===S.screen)HIST.pop();
+  if(!HIST.length){showCover();return}   // first screen: back to the cover
+  GOINGBACK=true;go(HIST.pop());
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-act="goback"]')){e.stopPropagation();goBack()}},true);
