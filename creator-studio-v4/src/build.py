@@ -229,6 +229,27 @@ s=s[:i]+g+s[j:]
 rep("  put('kdp',S.kdp);\n  if(!kdpField('desc')&&window.claude)","  put('kdp',S.kdp);if(isGS())waitOpen();\n  if(!kdpField('desc')&&window.claude)")
 rep("await driveSave(['int','cov'],btn)}","await driveSave(['int','cov'],btn);if(WAITING)waitEnd(false)}")
 exec(open('patch_page.py',encoding='utf-8').read())
+# Dec 17 2026: book map in 5 coloured parts; legend without "To scan"
+rep("""    <span class="cap">Cover</span>${ORDER.slice(0,3).map(spread).join('')}
+    <span class="cap">Story</span>${ORDER.slice(3,12).map(spread).join('')}
+    <span class="cap">The end</span><div class="xrow">""","""    <div class="part p1"><span class="ptag">1 · Front pages</span>${ORDER.slice(0,3).map(spread).join('')}</div>
+    <div class="part p2"><span class="ptag">2 · Story pages</span>${ORDER.slice(3,12).map(spread).join('')}</div>
+    <div class="part p3"><span class="ptag">3 · Extra pages</span><div class="xrow">""")
+rep("""</p></div>${ORDER.slice(12).map(spread).join('')}
+    <div class="legend">""","""</p></div>${ORDER.slice(12,-1).filter(p=>p.some(k=>k&&k[0]=='x')).map(p=>p.map(k=>k=='au'||k=='b2'?null:k)).map(spread).join('')}</div>
+    <div class="part p4"><span class="ptag">4 · Author page</span>${ORDER.slice(12,-1).filter(p=>p.includes('au')).map(p=>p.map(k=>k&&k[0]=='x'?null:k)).map(spread).join('')}</div>
+    <div class="part p5"><span class="ptag">5 · Back cover</span>${ORDER.slice(-1).map(spread).join('')}</div>
+    <div class="legend">""")
+rep("""<span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span>""","")
+rep(".legend{",""".part{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 8px 16px;border-radius:20px;border:2px solid transparent}
+.part .xrow{width:100%}
+.ptag{display:inline-block;padding:5px 14px;border-radius:999px;background:#fff;font-weight:800;font-size:15px;color:#1b2559;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.p1{background:#dcecff;border-color:#a9cdfb}.p1 .ptag{color:#1d5fbf}
+.p2{background:#ffe6c9;border-color:#ffc58a}.p2 .ptag{color:#c25a00}
+.p3{background:#fff2b8;border-color:#f3d462}.p3 .ptag{color:#8a6500}
+.p4{background:#dcf3df;border-color:#9fd8a6}.p4 .ptag{color:#23783a}
+.p5{background:#d3f0f3;border-color:#8fd3da}.p5 .ptag{color:#11707a}
+.legend{""")
 exec(open('patch_review.py',encoding='utf-8').read())
 open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
 # web version: same page plus the Google Drive bridge
