@@ -647,8 +647,8 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .duo .dbar span{display:block;height:100%;border-radius:inherit;background:linear-gradient(#ffd54a,#ffc21a);box-shadow:inset 0 -4px 0 rgba(255,147,48,.45);transition:width .4s ease}
 .duo .dgoal{display:flex;justify-content:space-between;max-width:512px;width:calc(100% - 48px);margin:6px auto 0;font-size:15px;font-weight:700;color:#777}
 .duo .dgoal b{color:#ff9330}
-.duo .bunpic{display:flex;justify-content:center;align-items:flex-end;width:100%;height:100%}
-.duo .bunpic img{display:block;max-width:100%;max-height:100%;object-fit:contain;transform-origin:50% 100%}
+.duo .bunpic{aspect-ratio:auto;display:flex;justify-content:center;align-items:flex-end;width:100%;height:100%}
+.duo .bunpic img{position:static;display:block;max-width:100%;max-height:100%;object-fit:contain;transform-origin:50% 100%}
 .duo .bunpic.talking img{animation:dtalk .5s ease-in-out infinite alternate}
 @keyframes dtalk{from{transform:none}to{transform:translateY(-1.5%) scale(1.015)}}
 .duo .dbub{display:flex;align-items:center;gap:10px;max-width:512px;width:calc(100% - 32px);margin:8px auto 0;padding:10px 14px;background:#fff;border:2px solid #e5e5e5;border-radius:18px;flex:none}
@@ -699,7 +699,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 /* a lesson page */
 .dles{display:flex;flex-direction:column;min-height:calc(100dvh - 76px);background:#fffaf0;padding-bottom:6px}
 .dles .dmid{flex:1 1 auto;min-height:220px;max-height:52vh;display:flex;justify-content:center;padding:8px 16px 0}
-.dles .dmid .lesbun{position:relative;flex:1;min-height:0;cursor:pointer}
+.dles .dmid .lesbun{position:relative;flex:1;width:auto;min-height:0;cursor:pointer}
 .dles .dmid .bunpic{position:absolute;inset:0;height:auto}
 .dles .dpages{max-width:512px;width:calc(100% - 32px);margin:10px auto 0}
 .dles .bmmap,.dles .bmwrap{max-width:512px;width:calc(100% - 32px);margin:10px auto 0}
