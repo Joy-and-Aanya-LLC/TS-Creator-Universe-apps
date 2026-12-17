@@ -47,7 +47,7 @@ function lesPill(){const c=lesBookCount();
 function lesDots(n){const C=LES_CORE(),mine=n==null?[]:LES_PAGES[n];
   return `<div class="lesdots" aria-hidden="true">${C.map(k=>`<i class="${S.pages[k]?'on':''}${mine.includes(k)?' mine':''}"></i>`).join('')}</div>`}
 
-function lessons(){
+function lessons(){if(typeof lessonsDuo=='function')return lessonsDuo();
   const cur=lesNow(),allDone=lesDone(7);
   if(lesIntroDone()&&!LES_TALK)lesListSay(allDone?'lesauthor':'lesgo'+cur);
   return header('Lessons')+`<div class="stack lesbox">
@@ -61,7 +61,7 @@ function lessons(){
     return `<button class="lesbar${c?' now':''}" data-act="lesopen" data-n="${n}" aria-label="Lesson ${n+1}${d?', done':c?', next':''}"><img src="${LES_IMG['bar'+(n+1)]}" alt="">${d?`<span class="lesok">${I('check')}</span>`:c?'<span class="lesstar" aria-hidden="true">⭐</span>':''}</button>`}).join('')}</div>
   </div>`}`}
 
-function lesson(){
+function lesson(){if(duoOn(LES_N))return lessonDuo(LES_N);
   const n=LES_N,P=LES_PAGES[n],T=lesTasks(n),done=T.every(t=>t.done),L=LS();
   if(done&&!(L.yay||{})[n]){L.yay=L.yay||{};L.yay[n]=Date.now();put('lessons',L);setTimeout(()=>celebrate(2600),250)}
   const nx=n?lesNext(n):'';const lisn=n>0&&nx=='rec';const say=(nx&&LES_STEP_SAY[nx])||(done&&n?`Lesson ${n+1} done!`:'')||LES_SHOW[lesKey(n)]||BUN_SAY[lesKey(n)];
@@ -227,7 +227,7 @@ function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
   /* Lesson 2: after Option 1 and Option 2 (one screen each), the child picks; then only that option's examples */
   if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,half:true,steps:[{key:'les2go'+m,label:"IT'S YOUR TURN TO CREATE!",emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'Next'},...lesSilSteps(1)],done:lesTeachEnd,close:lesTeachEnd})};
     steps[steps.length-1].btn='Next';
-    steps.push({key:'les2pick',label:'TELL ME YOUR DECISION','emo':'🤔',color:LES_COL[1],btns:[['1️⃣ Draw, then write',()=>pick(1)],['2️⃣ Draw + write',()=>pick(2)]]})}
+    steps.push({key:'les2pick',label:'TELL ME YOUR DECISION','emo':'🤔',color:LES_COL[1],btns:[['Option 1: Draw, then write',()=>pick(1)],['Option 2: Draw + write',()=>pick(2)]]})}
   else if(n<7){steps[steps.length-1].btn='Next';steps.push(...lesSilSteps(n))}
   if(n==2)steps.find(s=>s.key=='les3de').btn='I finished';
   tsOpen({name:'Lesson '+(n+1),wait:0,half:true,steps,done:lesTeachEnd,close:lesTeachEnd})}
@@ -349,6 +349,9 @@ function lesOneStep(n,T,nx){const t=T.find(x=>x.id==nx);
 
 /* end of Lessons 2-7, like Lesson 1 (Joy, Dec 16 2:38 PM): Congratulations, then Save to my profile or the next lesson */
 function lesEnd(n){LES_N=n;if(S.screen!=='lesson')go('lesson');else render(false);
+  if(duoOn(n)){lesChest(n,()=>tsOpen({name:'Lesson '+(n+1)+' done',wait:0,steps:[{key:'ok'+(n+1),pri:1,btns:[
+    ['Save to my profile',()=>{if(!lesNeedSign(n,'save')){lesTick('save'+n);toast('Saved to your author profile!');lesStart(n+1)}}],
+    [`Lesson ${n+2}`,()=>lesStart(n+1)]]}],close:()=>render(false)}));return}
   tsOpen({name:'Lesson '+(n+1)+' done',wait:0,steps:[{key:'ok'+(n+1),color:LES_COL[n],btns:[
     ['💾 Save to my profile',()=>{if(!lesNeedSign(n,'save')){lesTick('save'+n);toast('Saved to your author profile!');lesStart(n+1)}}],
     [`Lesson ${n+2} ${I('right')}`,()=>lesStart(n+1)]]}],close:()=>render(false)});

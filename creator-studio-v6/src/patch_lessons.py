@@ -9,4 +9,4 @@ rep("function applyBook(all){S={screen:'home'","function applyBook(all){S={scree
 rep("S.prog=all.prog||{};","S.prog=all.prog||{};S.les=all.lessons||{t:{},yay:{}};")
 rep("saveMeta();saveBookEntry();put('@cur',BID);S.screen='map';render(false)});",
     "saveMeta();saveBookEntry();put('@cur',BID);if(LES_BACK){const b=LES_BACK;LES_BACK=null;S.screen=lesAfterSign(b)}else S.screen='map';render(false)});")
-rep('.kdpbody{display:flex;',open('lessons.css',encoding='utf-8').read()+open('bunny.css',encoding='utf-8').read()+'.kdpbody{display:flex;')
+rep('.kdpbody{display:flex;',open('lessons.css',encoding='utf-8').read()+open('bunny.css',encoding='utf-8').read()+open('duo.css',encoding='utf-8').read()+'.kdpbody{display:flex;')

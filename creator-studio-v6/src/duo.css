@@ -1,0 +1,124 @@
+/* Dec 17 2026: Lessons 1 and 2, Duolingo style (one font, one badge, a big bunny, one line, one big button) */
+.duo,.duo *{box-sizing:border-box;font-family:"Baloo 2",system-ui,sans-serif}
+.duo{color:#3c3c3c}
+.duo .dtop{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 6px;max-width:560px;width:100%;margin:0 auto}
+.duo .dsp{width:44px;flex:none}
+.duo .dx{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#afafaf;display:grid;place-items:center;cursor:pointer;flex:none}
+.duo .dx svg,.duo .dx .ico{width:28px;height:28px}
+.duo .dbadge{position:relative;display:block;flex:1;max-width:300px;margin:0 auto}
+.duo .dbadge img{display:block;width:100%;height:auto}
+.duo .dbadge b{position:absolute;left:24%;right:6%;top:0;bottom:4%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;letter-spacing:.3px;text-shadow:0 2px 0 rgba(197,90,0,.45)}
+.duo .dbar{height:14px;border-radius:999px;background:#ececec;max-width:512px;width:calc(100% - 48px);margin:4px auto 0;overflow:hidden;flex:none}
+.duo .dbar span{display:block;height:100%;border-radius:inherit;background:linear-gradient(#ffd54a,#ffc21a);box-shadow:inset 0 -4px 0 rgba(255,147,48,.45);transition:width .4s ease}
+.duo .dgoal{display:flex;justify-content:space-between;max-width:512px;width:calc(100% - 48px);margin:6px auto 0;font-size:15px;font-weight:700;color:#777}
+.duo .dgoal b{color:#ff9330}
+.duo .bunpic{display:flex;justify-content:center;align-items:flex-end;width:100%;height:100%}
+.duo .bunpic img{display:block;max-width:100%;max-height:100%;object-fit:contain;transform-origin:50% 100%}
+.duo .bunpic.talking img{animation:dtalk .5s ease-in-out infinite alternate}
+@keyframes dtalk{from{transform:none}to{transform:translateY(-1.5%) scale(1.015)}}
+.duo .dbub{display:flex;align-items:center;gap:10px;max-width:512px;width:calc(100% - 32px);margin:8px auto 0;padding:10px 14px;background:#fff;border:2px solid #e5e5e5;border-radius:18px;flex:none}
+.duo .dbub p,.duo .dbub .tscap{flex:1;margin:0;min-height:0;width:auto;text-align:left;font-weight:700;font-size:20px;line-height:1.25;color:#3c3c3c}
+.duo .dbub .tscap span.on{color:#ff9330}
+.duo .dspk{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:#ffc21a;color:#fff;box-shadow:0 4px 0 #e59a00;display:grid;place-items:center;cursor:pointer;margin:0}
+.duo .dspk svg{width:22px;height:22px}
+.duo .dfoot{display:flex;flex-direction:column;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin:auto auto 0;background:none;border-radius:0}
+.duo .dgo,.duo .dwhite{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;height:auto;max-width:none;border-radius:18px;font-weight:800;font-size:22px;line-height:1.1;padding:8px 14px 6px;cursor:pointer;text-transform:none;flex:none;text-align:center;margin:0}
+.duo .dgo{border:0;background:linear-gradient(#ffb31a,#ff9330);color:#fff;box-shadow:0 6px 0 #d96f12;text-shadow:0 1px 0 rgba(150,60,0,.3)}
+.duo .dgo:active{transform:translateY(4px);box-shadow:0 2px 0 #d96f12}
+.duo .dgo:disabled{background:#e5e5e5;color:#afafaf;box-shadow:0 6px 0 #cfcfcf;text-shadow:none;cursor:default}
+.duo .dwhite{border:2px solid #e5e5e5;background:#fff;color:#ff9330;box-shadow:0 4px 0 #e5e5e5;min-height:54px;font-size:20px}
+.duo .dwhite:active{transform:translateY(3px);box-shadow:0 1px 0 #e5e5e5}
+.duo .dgo:focus-visible,.duo .dwhite:focus-visible,.duo .dnode:focus-visible,.duo .dstart:focus-visible{outline:4px solid #2f9df4;outline-offset:3px}
+
+/* the talking screen */
+.tsx.duo{background:#fffaf0}
+.tsx.duo .dstage{flex:1 1 auto;min-height:0;align-items:flex-end;padding:6px 16px 0;cursor:pointer;container-type:normal}
+.tsx.duo .dstage::before{display:none}
+.tsx.duo .dstage .bunpic{height:100%}
+.tsx.duo .dstage.hasex{flex:1 1 26vh}
+.tsx.duo.tstalk .dstage.hasex{flex:1 1 auto}
+.tsx.duo.tstalk .dex .tsex,.tsx.duo.tstalk .dex .tsrules{display:none}
+.tsx.duo.tsshow .dstage{flex:0 0 18vh}
+.tsx.duo .dex{flex:none;display:flex;flex-direction:column;max-height:52vh;overflow:auto}
+.tsx.duo .dh{margin:10px auto 0;font-size:22px;font-weight:800;color:#3c3c3c;text-align:center}
+.tsx.duo .tswords span{border:2px solid #e5e5e5;background:#fff;color:#3c3c3c;font-size:18px;box-shadow:0 3px 0 #e5e5e5}
+.tsx.duo .tstries span{background:#fff;border:2px solid #e5e5e5;opacity:.5}
+.tsx.duo .tstries i{font-size:24px;font-weight:800;color:#f7826e}
+.tsx.duo .tstries span.yes i{color:#3cb371}
+.tsx.duo .tstries span.on{opacity:1;border-color:#ffc21a}
+.tsx.duo .tsrules{background:#fff;border:2px solid #e5e5e5;font-size:17px;color:#3c3c3c}
+.tsx.duo .tsrules li::marker{color:#ff9330}
+.tsx.duo .tsmins button{border:2px solid #e5e5e5;color:#3c3c3c;box-shadow:0 4px 0 #e5e5e5}
+.tsx.duo .tsmins button.on{background:#ffc21a;border-color:#ffc21a;color:#fff;box-shadow:0 4px 0 #e59a00}
+.tsx.duo .tstimer{top:6px;left:auto;right:14px;transform:none;width:min(30vw,120px)}
+.tsx.duo .dstage.quiet .bunpic img{max-height:100%}
+@media (max-height:700px){
+  .duo .dbub p,.duo .dbub .tscap{font-size:18px}
+  .duo .dgo{min-height:54px;font-size:20px}.duo .dwhite{min-height:48px;font-size:18px}
+  .tsx.duo .dfoot{gap:8px;padding-top:8px}
+  .tsx.duo .dh{font-size:19px;margin-top:6px}
+  .tsx.duo .tswords span{font-size:16px}
+  .tsx.duo .tsmins button{height:58px}
+}
+
+/* a lesson page */
+.dles{display:flex;flex-direction:column;min-height:calc(100dvh - 76px);background:#fffaf0;padding-bottom:6px}
+.dles .dmid{flex:1 1 auto;min-height:220px;max-height:52vh;display:flex;justify-content:center;padding:8px 16px 0}
+.dles .dmid .lesbun{width:100%;height:100%;cursor:pointer;display:flex}
+.dles .dmid .bunpic img{max-height:min(48vh,440px)}
+.dles .dpages{max-width:512px;width:calc(100% - 32px);margin:10px auto 0}
+.dles .bmmap,.dles .bmwrap{max-width:512px;width:calc(100% - 32px);margin:10px auto 0}
+.dles .dfoot{margin-top:auto}
+@media (max-height:700px){.dles .dmid{min-height:180px;max-height:42vh}}
+
+/* the lessons path */
+.dpath{background:#fffaf0;padding:6px 0 30px;min-height:calc(100dvh - 140px)}
+.dpath .dhero{display:flex;align-items:flex-end;gap:6px;max-width:512px;width:calc(100% - 24px);margin:0 auto}
+.dpath .dhero .bunpic{width:110px;height:130px;flex:none}
+.dpath .dhero .dbub{flex:1;margin:0 0 14px;width:auto}
+.dpath .lessteps,.dpath .lesskip{max-width:512px;margin-left:auto;margin-right:auto}
+.dnodes{list-style:none;margin:18px auto 0;padding:0;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.dnodes li{position:relative;transform:translateX(var(--x));display:flex;flex-direction:column;align-items:center}
+.dnode{width:76px;height:70px;border-radius:50%;border:0;background:var(--c);color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer;font-size:30px;font-weight:800;position:relative}
+.dnode b{line-height:1;padding-top:4px;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.dnode svg,.dnode .ico{width:36px;height:36px}
+.dnode.done{background:#58cc02;box-shadow:0 7px 0 #46a302}
+.dnode.lock{background:#e5e5e5;color:#afafaf;box-shadow:0 7px 0 #cfcfcf}
+.dnode.lock b{text-shadow:none}
+.dnode.now{box-shadow:0 7px 0 rgba(0,0,0,.2),0 0 0 8px #fffaf0,0 0 0 13px #ff9330}
+.dnode.now::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:4px solid #ff9330;opacity:.5;animation:dring 1.6s ease-out infinite}
+@keyframes dring{from{transform:scale(.9);opacity:.6}to{transform:scale(1.25);opacity:0}}
+.dnode:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.dpop{position:relative;z-index:3;margin-top:18px;width:min(300px,calc(100vw - 32px));transform:translateX(calc(var(--x) * -1));background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:12px 14px 14px;text-align:center;box-shadow:0 4px 0 #e5e5e5}
+.dpop::before{content:"";position:absolute;top:-10px;left:calc(50% + var(--x) - 9px);width:16px;height:16px;background:#fff;border-left:2px solid #e5e5e5;border-top:2px solid #e5e5e5;transform:rotate(45deg)}
+.dpop h3{margin:0;font-size:22px;font-weight:800;color:#3c3c3c}
+.dpop p{margin:0 0 10px;font-size:17px;font-weight:700;color:#777}
+.dpop .dlock{margin:0;color:#afafaf}
+.dstart{position:relative;display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:999px}
+.dstart img{display:block;width:100%;height:auto}
+.dstart b{position:absolute;left:24%;right:28%;top:0;bottom:4%;display:grid;place-items:center;color:#fff;font-size:24px;font-weight:800;text-shadow:0 2px 0 rgba(197,90,0,.45)}
+.dstart:active{transform:translateY(3px)}
+.dend{gap:2px;margin-top:6px;text-align:center}
+.dendc{width:76px;height:76px;border-radius:50%;background:#fff;border:2px solid #e5e5e5;display:grid;place-items:center}
+.dendc img{width:58px;height:58px}
+.dend b{font-size:18px;font-weight:800;color:#3c3c3c;margin-top:4px}
+.dend span{font-size:15px;font-weight:700;color:#777}
+
+/* the star chest */
+.chestx{position:fixed;inset:0;z-index:250;display:flex;flex-direction:column;align-items:center;background:#fffaf0;overflow:auto}
+.chestx .dtop{justify-content:center}
+.chestx .dbadge{flex:0 1 300px}
+.chestx .dh2{margin:10px 0 0;font-size:30px;font-weight:800;color:#3c3c3c;text-align:center}
+.dchestbox{position:relative;width:min(70vw,280px);margin:auto 0 0}
+.dchest{display:block;width:100%;height:auto;overflow:visible}
+.dchest .dlid{transform-box:fill-box;transform-origin:0% 100%;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.chestx:not(.open) .dchest{animation:dwiggle 1.4s ease-in-out infinite}
+@keyframes dwiggle{0%,70%,100%{transform:none}75%{transform:rotate(-4deg)}85%{transform:rotate(4deg)}}
+.chestx.open .dlid{transform:rotate(-28deg) translate(-6%,-18%)}
+.dcoin{position:absolute;left:50%;top:30%;width:42%;transform:translate(-50%,0) scale(.3);opacity:0;transition:transform .7s cubic-bezier(.3,1.6,.5,1) .2s,opacity .3s .2s}
+.chestx.open .dcoin{transform:translate(-50%,-95%) scale(1);opacity:1}
+.dcoins{min-height:64px;margin:14px 0 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.dcoins b{font-size:24px;font-weight:800;color:#ff9330}
+.dcoins span{font-size:17px;font-weight:700;color:#777}
+.chestx .dfoot{margin-top:auto}
+@media (prefers-reduced-motion:reduce){.duo .bunpic.talking img,.dnode.now::after,.chestx:not(.open) .dchest{animation:none}}
