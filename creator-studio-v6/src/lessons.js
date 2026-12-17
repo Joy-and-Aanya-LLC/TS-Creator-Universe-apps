@@ -171,11 +171,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
 /* Examples of each page type, shown under Star Bunny while she talks. One at a time: swipe, or tap for the next one.
    Files are in examples/ next to index.html. (Lessons 5-7 examples wait for Joy's OK.) */
 /* only the examples that are in examples/ show */
-const EX_HAVE={'story-spread':'story-spread-1','page-guide':'page-guide-1','story-draw':'story-1','story-write':'story-2','story-both':'story-3','dedication':'dedication-1','title':'title-1'};
+const EX_HAVE={'story-spread':'story-spread-1','page-guide':'page-guide-1','story-draw':'story-1','story-write':'story-2','story-both':'story-3','dedication':'dedication-1','dedication-mom':'dedication-mom','dedication-dad':'dedication-dad','title':'title-1'};
 /* the other 14 (covers, author pages, back covers, Joy's slides; names blurred) wait to be added: list them here once they're in examples/ */
 const exHave=L=>(L||[]).map(f=>EX_HAVE[f]).filter(Boolean);
 const EX_STORY=['story-draw','story-write','story-both'];
-const LES_EX={1:EX_STORY,2:['dedication',...EX_STORY],3:['title',...EX_STORY],4:EX_STORY,5:EX_STORY,6:EX_STORY,7:[]};
+const LES_EX={1:EX_STORY,2:['dedication-mom','dedication-dad',...EX_STORY],3:['title',...EX_STORY],4:EX_STORY,5:EX_STORY,6:EX_STORY,7:[]};
 const EX_LAB={'story-write':['✏️ Write','writing page'],'story-draw':['🖍️ Draw','drawing page']};
 function lesExGal(L,cls,c){const N=(L||[]).filter(f=>EX_HAVE[f]);L=exHave(L);if(!L.length)return '';
   if(L.length>1&&L.length<4){const lab=N.some(k=>EX_LAB[k]);
@@ -197,17 +197,20 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act="exnex
    one screen per page with its examples, and only then "I did it!" and the lesson page (Scan, read aloud, video). */
 const LES_INTRO={1:['pages 1, 2, 3'],2:['dedication + pages 4, 5, 6'],3:['title page + pages 7, 8, 9'],4:['front cover + pages 10, 11, 12'],
   5:['about the author + pages 13, 14, 15'],6:['back cover + pages 16, 17, 18'],7:['publish my book']};
-const LES_SPECIAL={de:['DEDICATION PAGE','💛',['dedication-slide','dedication']],ti:['FULL TITLE PAGE','📗',['title-slide-2','title','title-slide']],
+const LES_SPECIAL={de:['DEDICATION PAGE','💛',['dedication-mom','dedication-dad']],ti:['FULL TITLE PAGE','📗',['title-slide-2','title','title-slide']],
   fc:['FRONT COVER','📕',['cover-slide','cover','cover-slide-2']],au:['ABOUT THE AUTHOR','🙋',['author-slide','author','author-2']],bc:['BACK COVER','📘',['back-slide','back','back-slide-2']]};
 /* the child's pick in Lesson 2: 1 = draw on one page, write on the next (Joy, Dec 16 4:20 PM: drawing left, writing right); 2 = draw and write on the same page */
 const lesMode=()=>(LS().mode)||1;
 function lesSetMode(m){const L=LS();L.mode=m;put('lessons',L)}
 const EX_OPT1=['story-draw','story-write'],EX_OPT2=['story-both','story-slide','story-slide-2'];
+/* My Story Map on a page screen: the parts these pages are about get the red frame */
+const LES_SMAP={les3map:['when','where']};
 /* Lesson 2 (Joy, Dec 16 4:08 PM): the 4 things to remember before drawing and writing, with her page guide */
 const LES2_RULES=['Stay away from the edges','Leave space all around','Add the page number, away from the edge','Check: easy to see, inside the safe area?'];
 function lesTeachSteps(n){const [what]=LES_INTRO[n];const L=[['les'+(n+1),('LESSON '+(n+1)+' · '+what).toUpperCase(),'👋',null]];
   /* Lesson 3 (Joy, Dec 16 6:02 PM): her own opening, one step per screen, then the dedication examples, then Creating in Silence */
-  if(n==2){L.push(['les3gift','A GIFT FOR SOMEONE YOU LOVE','🎁',null],['les3think','WHO WILL YOU SURPRISE?','💭',null],['les3de','DEDICATION PAGE','💛',LES_SPECIAL.de[2]],['les3ready','READY TO CREATE YOURS?','⭐',null]);return L}
+  /* Joy, Dec 16 7:22 PM: make the dedication page first (examples, then "I finished"), then 3 more story pages with My Story Map, then Creating in Silence */
+  if(n==2){L.push(['les3gift','A GIFT FOR SOMEONE YOU LOVE','🎁',null],['les3think','WHO WILL YOU SURPRISE?','💭',null],['les3de','DEDICATION PAGE','💛',LES_SPECIAL.de[2]],['les3map','STORY PAGES 4, 5, 6','🗺️',['story-spread']]);return L}
   if(n==1){L[0][3]=['page-guide'];L.push(['les2rule','BEFORE YOU START','📏',['page-guide'],LES2_RULES],['les2how','HOW TO MAKE STORY PAGES','🖍️',EX_OPT1],['les2opt1','OPTION 1 · DRAW, THEN WRITE','1️⃣',EX_OPT1,null,['story-spread']],['les2opt2','OPTION 2 · DRAW + WRITE','2️⃣',EX_OPT2]);return L}
   const m=lesMode();
   LES_PAGES[n].forEach(k=>{if(LES_SPECIAL[k]){const [lab,emo,e]=LES_SPECIAL[k];L.push(['les'+(n+1)+k,lab,emo,e]);return}
@@ -220,12 +223,13 @@ const lesTeachEnd=()=>{if(S.screen=='lesson')render(false)};
 const lesSilSteps=n=>[{key:'silence',label:'CREATE IN SILENCE',emo:'🤫',mins:true,then:n==1?'waiting2':'waiting',color:LES_COL[n],btn:'Start!'},
   {key:'quiet'+(n+1),label:'CREATING IN SILENCE',emo:'🤫',quiet:true,game:true,color:LES_COL[n],btn:'I finished'}];
 function lesTeach(n){const S8=lesTeachSteps(n);if(!S8)return;
-  const steps=S8.map(([key,label,emo,ex,rules,ex2],i)=>({key,label,emo,ex,rules,ex2,color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
+  const steps=S8.map(([key,label,emo,ex,rules,ex2],i)=>({key,label,emo,ex,rules,ex2,smap:LES_SMAP[key],exNow:key=='les3de',color:LES_COL[n],btn:i<S8.length-1?'Next':(n==7?"Let's go!":'I finished')}));
   /* Lesson 2: after Option 1 and Option 2 (one screen each), the child picks; then only that option's examples */
   if(n==1){const pick=m=>{lesSetMode(m);tsOpen({name:'Lesson 2',wait:0,half:true,steps:[{key:'les2go'+m,label:"IT'S YOUR TURN TO CREATE!",emo:'⭐',ex:m==1?EX_OPT1:EX_OPT2,color:LES_COL[1],btn:'Next'},...lesSilSteps(1)],done:lesTeachEnd,close:lesTeachEnd})};
     steps[steps.length-1].btn='Next';
     steps.push({key:'les2pick',label:'TELL ME YOUR DECISION','emo':'🤔',color:LES_COL[1],btns:[['1️⃣ Draw, then write',()=>pick(1)],['2️⃣ Draw + write',()=>pick(2)]]})}
   else if(n<7){steps[steps.length-1].btn='Next';steps.push(...lesSilSteps(n))}
+  if(n==2)steps.find(s=>s.key=='les3de').btn='I finished';
   tsOpen({name:'Lesson '+(n+1),wait:0,half:true,steps,done:lesTeachEnd,close:lesTeachEnd})}
 /* open a lesson: Lesson 1 talks on its page; Lessons 2-8 start with the teaching */
 function lesStart(n){LES_N=n;go('lesson');if(n>0)lesTeach(n);else lesSay(true)}

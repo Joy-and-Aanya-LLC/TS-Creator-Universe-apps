@@ -12,7 +12,7 @@ const BUN_FILES=[['welcome','01-welcome'],['lessons','02-lessons'],['lesson1','0
   ['step_scan','75-step-scan'],['step_rec','76-step-read-aloud'],['step_anim','77-step-video'],['step_l8review','78-lesson8-review'],['step_l8check','79-lesson8-check'],
   ['step_l8pub','80-lesson8-publish'],['step_l8talk','81-lesson8-author-talk'],['step_l8photo','82-lesson8-photo'],
   ...[1,2,3,4,5,6,7].map(n=>['ldone'+n,(82+n)+'-lesson'+(n+1)+'-done-short']),...[0,1,2,3,4,5,6,7].map(n=>['lesgo'+n,(90+n)+'-go-to-lesson'+(n+1)]),['lesauthor','98-you-are-an-author'],
-  ['les3de','36-lesson3-dedication'],['les3gift','99-lesson3-gift'],['les3think','100-lesson3-who-to-surprise'],['les3ready','101-lesson3-ready'],['gametime','102-game-time'],['gamewin','103-game-win'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
+  ['les3de','36-lesson3-dedication'],['les3gift','99-lesson3-gift'],['les3think','100-lesson3-who-to-surprise'],['les3map','104-lesson3-story-map'],['gametime','102-catch-a-book'],['les4ti','37-lesson4-title'],['les5fc','38-lesson5-cover'],['les6au','39-lesson6-author'],['les7bc','40-lesson7-back'],['les8talk','41-lesson8-talk'],
   ...Array.from({length:15},(_,i)=>['pg'+(i+4),(42+i)+'-page-'+String(i+4).padStart(2,'0')]),...Array.from({length:15},(_,i)=>['pg'+(i+4)+'b',(57+i)+'-page-'+String(i+4).padStart(2,'0')+'-draw-write'])];
 const BUN_MP3={};
 BUN_FILES.forEach(([k,f])=>{const u='audio/'+f+'.mp3';try{fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))BUN_MP3[k]=u}).catch(()=>{})}catch(_){}});
@@ -36,12 +36,11 @@ const BUN_SAY={
   waiting2:"Click I finished when you finish your 3 story pages!",
   les2go1:"Great choice! Draw on one page, and write on the next page. It's your turn to create! Make pages 1, 2 and 3. Let's play the Creating in Silence game! Please click Next to start.",
   les2go2:"Great choice! Draw and write on the same page. It's your turn to create! Make pages 1, 2 and 3. Let's play the Creating in Silence game! Please click Next to start.",
-  les3de:"Let us see what other young authors created.",
+  les3de:"Let us see what other young authors created. Now it's time for you to create your dedication page! Click I finished when you are done.",
+  les3map:"Now create three more story pages: pages 4, 5 and 6. Look at your Story Map. Your whole story has 18 pages. Ready to create yours? OK, click the button below, and we'll play our Creating in Silence game.",
   les3gift:"Your book could be a gift for someone you love, such as your mom, dad, grandparents, brother, sister, teacher, best friend, or even your pet!",
   les3think:"Think about someone who makes your life brighter or inspires you. Who would you like to surprise with your very own published book?",
-  les3ready:"Ready to create yours? OK, click the button below, and we'll play our Creating in Silence game.",
-  gametime:"Game Time again! When you feel tired, we have a game for you. Click the bunnies, when you find the target book, you win!",
-  gamewin:"You found it! You win!",
+  gametime:"Catch a Book! When you feel tired, we have a game for you. Tap a falling bunny, and read a book!",
   les4ti:"First, your full title page. Write your book title and your full name, and draw a picture. No page number on this page!",
   les5fc:"First, your front cover. Write your book title and your full name. Draw a big picture, and color the whole background. No page number!",
   les6au:"First, your About the Author page. Draw yourself! Write your full name, how old you are, and what you love. No page number!",
@@ -236,9 +235,9 @@ function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;con
   <div class="tsstage${st.label?' withq':''}${st.quiet?' quiet':''}${!TS.half&&st.ex&&st.ex.includes('page-guide')?' small':''}" data-act="tssay">${st.quiet&&TS.sil?tsTimerHTML():''}<i class="tw" style="left:8%;top:10%"></i><i class="tw" style="left:86%;top:16%;animation-delay:.8s"></i><i class="tw" style="left:80%;top:60%;animation-delay:1.5s"></i><i class="tw" style="left:10%;top:56%;animation-delay:2.1s"></i><i class="tw" style="left:48%;top:4%;animation-delay:1.1s"></i>
     ${st.quiet&&TS.sil?`<img class="tsmed" src="bunny-meditating.webp" alt="Star Bunny creating in silence">`:`<div class="tsbun">${bunHTML('ts')}</div>`}
   </div>
-  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.rules?`<ol class="tsrules">${st.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:''}${st.mins?`<ol class="tsrules"><li>No talking.</li><li>Want to talk? Write it down.</li><li>Keep creating until the timer is up.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.ex?lesExGal(st.ex,st.ex.includes('page-guide')?'tsex guide':'tsex',st.color):''}${st.ex2?lesExGal(st.ex2,'tsex tsex2',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
+  ${st.label?`<div class="tsq"><span class="tsemo" aria-hidden="true">${st.emo||''}</span><span>${esc(st.label)}</span></div>${st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'❌':'✅'}</i></span>`).join('')}</div>`:''}${st.rules?`<ol class="tsrules">${st.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:''}${st.mins?`<ol class="tsrules"><li>No talking.</li><li>Want to talk? Write it down.</li><li>Keep creating until the timer is up.</li></ol>`:''}${st.mins?`<div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:''}${st.smap?tsSmapHTML(st.smap):''}${st.ex?lesExGal(st.ex,st.ex.includes('page-guide')?'tsex guide':'tsex',st.color):''}${st.ex2?lesExGal(st.ex2,'tsex tsex2',st.color):''}${st.words?`<div class="tswords">${st.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}`:''}
   ${st.quiet?'':tsPlayHTML(st)}
-  <div class="tsfoot">${st.game&&TS.sil?`<button class="tsgame" data-act="gmopen" aria-label="Game Time"><span aria-hidden="true">🐰</span>Game</button>`:''}${st.btns?`<div class="tsbtns${st.row?' tsrow':''}">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
+  <div class="tsfoot">${st.game&&TS.sil?`<button class="tsgame" data-act="gmopen" aria-label="Catch a Book"><span aria-hidden="true">📖</span>Catch a Book</button>`:''}${st.btns?`<div class="tsbtns${st.row?' tsrow':''}">${st.btns.map((b,i)=>`<button class="tsgo${i?'':' tsgo2'}" data-act="tsbtn" data-i="${i}">${b[0]}</button>`).join('')}</div>`:`<button class="tsgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${st.btn?esc(st.btn):(TS.i<n-1?'I did it!':'I did it!')}</button>`}</div>`;
   bunMouth('ts','rest');bunEyes('ts','open');tsPhase(false);tsTick();bunPPSync()}
 /* lessons (Joy, Dec 16 4:39 PM): Star Bunny talks big, half body; when she gets to the example, the example comes up big and she gets small */
 function tsPhase(show){const el=document.querySelector('.tsx');if(!el||!TS)return;const st=TS.steps[TS.i],on=!!TS.half&&!st.quiet&&!st.mins,has=!!(st.ex||st.ex2||st.rules);
@@ -252,7 +251,7 @@ function tsCaption(i){const el=document.querySelector('.tscap');if(!el||!BUNT)re
 function tsSay(auto,from){if(!TS)return;from=from||0;const el=document.querySelector('.tsx');if(!el)return;if(TS.steps[TS.i].quiet)return;const st=TS.steps[TS.i],n=TS.steps.length,base=TS.i/n,bar=el.querySelector('.tsbar span');
   el.classList.remove('needtap');
   if(TS.i===0&&!st.label&&!from)bunWave('ts');
-  tsPhase(false);tsPlayAt(from?Math.max(0,BUN_SAY[st.key]?bunTokens(BUN_SAY[st.key]).findIndex(t=>t.s>=from):0):0,0);
+  tsPhase(!!st.exNow&&!from);tsPlayAt(from?Math.max(0,BUN_SAY[st.key]?bunTokens(BUN_SAY[st.key]).findIndex(t=>t.s>=from):0):0,0);
   bunTalk('ts',st.key,{from,onWord:(i,m)=>{tsPlayAt(i,m);if(TS&&TS.steps[TS.i]===st&&BUNT){const a=BUNT.toks[i],b=BUNT.toks[i+1];if(a&&b&&/^(these|like)$/i.test(a.w)&&/^(examples?|this)$/i.test(b.w))tsPhase(true)}if(st.tries&&BUNT){const k=BUNT.toks.filter(t=>t.w==='Try'&&t.i<=i).length;document.querySelectorAll('.tstries span').forEach((c,j)=>c.classList.toggle('on',j<k))}if(bar&&n==1)bar.style.width=Math.round((i+1)/m*100)+'%';tsCaption(i);if(/^(uh|oh)$/i.test(BUNT&&BUNT.toks[i]?BUNT.toks[i].w:''))bunEyes('ts','surprised');else if(i>0&&BUNT&&/^(uh|oh)$/i.test(BUNT.toks[i-1].w))setTimeout(()=>bunEyes('ts','open'),400)},
     onEnd:()=>{if(TS&&TS.steps[TS.i]===st){tsPhase(true);tsPlayAt(-1,0)}if(st.tries)document.querySelectorAll('.tstries span').forEach(c=>c.classList.add('on'));if(bar&&n==1)bar.style.width='100%';const c=document.querySelector('.tscap');if(c)c.querySelectorAll('span').forEach(s=>s.classList.remove('on'));bunHappy('ts');bunHop('ts',14,1);if(TS&&TS.i===0&&!st.label)bunWave('ts');if(st.then&&TS&&TS.steps[TS.i]===st)setTimeout(()=>{if(TS&&TS.steps[TS.i]===st&&!BUNT)bunTalk('ts',st.then,{onWord:i=>tsCaption(i)})},500)},
     onFail:()=>{if(!auto)return;/* the phone wants a tap before the voice can play */
@@ -322,6 +321,9 @@ function tsStar(big){const el=document.createElement('div');el.className='tsstar
 /* Welcome screen: every time the app opens (not when an Adventure link opens a step) */
 function welcomeOpen(){tsOpen({name:'Welcome',steps:[{key:'welcome',btn:"Let's start!",color:'#ff9330'}],wait:600,
   done:()=>{if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true)},close:()=>{if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true)}})}
+/* My Story Map on a page screen (Joy, Dec 16 7:19 PM): seen while Star Bunny talks; red frame on the parts these pages are about */
+const BUN_SMAP=['who','when','where','doing','problem','try1','try2','try3','aha'];
+function tsSmapHTML(red){return `<div class="tssmap" role="img" aria-label="My Story Map. The red frame shows ${red.join(' and ')}.">${BUN_SMAP.map(k=>{const i=BUN_MAP.findIndex(m=>m[0]==k),[,lab,emo]=BUN_MAP[i];return `<span class="${red.includes(k)?'red':''}" style="--c:${BUN_MAPCOL[i]}"><i aria-hidden="true">${emo}</i>${esc(lab)}</span>`}).join('')}</div>`}
 /* Story Map: one question at a time */
 function storyMapOpen(){tsOpen({name:'Story Map',wait:0,steps:BUN_MAP.map(([key,label,emo,words,btn],i)=>({key,label,emo,words,btn,tries:key=='tries',mins:key=='silence',quiet:/^(try[123]|did)$/.test(key),color:BUN_MAPCOL[i]})),
   done:()=>{lesTick('l1map');const L=LS();L.yay=L.yay||{};if(!L.yay[0]){L.yay[0]=Date.now();put('lessons',L)}les1End()}})}
@@ -374,22 +376,27 @@ document.addEventListener('click',e=>{const b=e.target.closest('.bunpp,.les1bun'
   if(BUNT&&BUNT.who===who){e.stopImmediatePropagation();e.preventDefault();bunPause();return}
   if(BUN_PAUSED&&BUN_PAUSED.who===who){if(BUN_PAUSED.where===bunWhere()){e.stopImmediatePropagation();e.preventDefault();bunResume();return}BUN_PAUSED=null}},true);
 
-/* Game Time (Joy, Dec 16 6:02 PM): a break for a tired author. Tap the bunnies to find the book shown at the top. Optional: closing it goes back to where the child was. */
-let GM=null;const GM_BOOKS=['📕','📗','📘','📙'];
-function gmOpen(){bunStop();document.querySelector('.gmx')?.remove();const target=GM_BOOKS[Math.floor(Math.random()*4)],oth=GM_BOOKS.filter(b=>b!==target);
-  const cards=[...Array(9)].map((_,i)=>oth[(i+Math.floor(Math.random()*3))%3]);cards[Math.floor(Math.random()*9)]=target;
-  GM={target,cards,open:[],won:false,busy:false};const el=document.createElement('div');el.className='gmx';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Game Time');
-  document.body.appendChild(el);gmDraw();setTimeout(()=>{if(GM&&!GM.won)bunTalk('gm','gametime',{onEnd:()=>bunHappy('gm')})},350)}
-function gmDraw(){const el=document.querySelector('.gmx');if(!el||!GM)return;
-  el.innerHTML=`<div class="gmtop"><button class="tsxbtn" data-act="gmclose" aria-label="Close">${I('x')}</button><b class="gmttl">GAME TIME</b><span class="gmsp"></span></div>
-  <div class="gmhead"><div class="gmbun">${bunHTML('gm')}</div><div class="gmfind" aria-label="Find this book"><span aria-hidden="true">🔍</span><b>${GM.target}</b></div>${bunPPHTML('gm','gmsay','lesrep')}</div>
-  <div class="gmgrid">${GM.cards.map((c,i)=>{const o=GM.open.includes(i);return `<button class="gmcard${o?' open':''}${o&&c===GM.target?' win':''}" data-act="gmtap" data-i="${i}" aria-label="${o?(c===GM.target?'The book you were looking for':'Another book'):'Bunny '+(i+1)}"><span class="gmf" aria-hidden="true">🐰</span><span class="gmb" aria-hidden="true">${c}</span></button>`}).join('')}</div>
-  ${GM.won?`<div class="gmwon"><p>You win!</p><button class="tsgo" data-act="gmagain">Play again</button></div>`:''}`}
-function gmClose(){if(BUNT&&BUNT.who==='gm')bunStop();BUN_PAUSED=null;document.querySelector('.gmx')?.remove();GM=null;if(!document.querySelector('.tsx'))document.body.style.overflow=''}
-function gmTap(i){if(!GM||GM.won||GM.busy||GM.open.includes(i))return;const b=document.querySelector(`.gmcard[data-i="${i}"]`);if(!b)return;
-  GM.open.push(i);b.classList.add('open');
-  if(GM.cards[i]===GM.target){GM.won=true;b.classList.add('win');setTimeout(()=>{if(!GM)return;gmDraw();try{celebrate(2200,null,true)}catch(_){}bunTalk('gm','gamewin',{onEnd:()=>{bunHappy('gm');bunHop('gm',14,2)}})},500);return}
-  GM.busy=true;b.classList.add('no');setTimeout(()=>{if(!GM)return;GM.open=GM.open.filter(x=>x!==i);b.classList.remove('open','no');GM.busy=false},950)}
+/* Catch a Book (Joy, Dec 16 7:22 PM; named 7:27 PM): a break while creating in silence. Crayon bunnies from our website fall down;
+   tap one and a book opens to read: the child's own book so far (pages they scanned), or the example pages if none yet.
+   Closing it goes back to where the child was; the timer keeps running. */
+let GM=null;
+const GM_ORDER=()=>['fc','ti','de',...STORY,'au','bc'];
+function gmBook(){const own=GM_ORDER().map(k=>S.pages&&S.pages[k]).filter(Boolean);
+  return own.length?{own:true,pages:own}:{own:false,pages:['title-1','dedication-mom','dedication-dad','story-1','story-2','story-3'].map(f=>'examples/'+f+'.webp')}}
+function gmOpen(){bunStop();document.querySelector('.gmx')?.remove();GM={read:null,pg:0};
+  const el=document.createElement('div');el.className='gmx';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Catch a Book');
+  document.body.appendChild(el);gmDraw();setTimeout(()=>{if(GM&&!GM.read)bunTalk('gm','gametime',{onEnd:()=>bunHappy('gm')})},350)}
+function gmDraw(){const el=document.querySelector('.gmx');if(!el||!GM)return;const R=GM.read;
+  el.innerHTML=`<div class="gmtop"><button class="tsxbtn" data-act="gmclose" aria-label="${R?'Back to the bunnies':'Close'}">${I(R?'left':'x')}</button><b class="gmttl">CATCH A BOOK</b><span class="gmsp"></span></div>
+  ${R?`<div class="gmbook"><p class="gmbookttl">${R.own?'📖 My book':'📖 Young authors\' pages'}</p>
+    <div class="gmpage"><img src="${R.pages[GM.pg]}" alt="Page ${GM.pg+1} of ${R.pages.length}"></div>
+    <div class="gmturn"><button class="tsgo gmprev" data-act="gmpg" data-d="-1" aria-label="Previous page"${GM.pg?'':' disabled'}>${I('left')}</button><b>${GM.pg+1} / ${R.pages.length}</b><button class="tsgo" data-act="gmpg" data-d="1" aria-label="Next page"${GM.pg<R.pages.length-1?'':' disabled'}>${I('right')}</button></div></div>`
+  :`<div class="gmhead"><div class="gmbun">${bunHTML('gm')}</div>${bunPPHTML('gm','gmsay','lesrep')}</div>
+    <div class="gmsky">${[1,2,3,4,5,6,7].map((n,i)=>`<button class="gmfall" data-act="gmtap" style="left:${[4,60,30,74,14,46,82][i]}%;animation-duration:${[9,11,10,12,9.5,10.5,11.5][i]}s;animation-delay:${-[0,3,6,1.5,8,4.5,7][i]}s" aria-label="Bunny with a book"><img src="rain/b${n}.webp" alt=""><span aria-hidden="true">📖</span></button>`).join('')}</div>`}`}
+function gmClose(){if(GM&&GM.read){GM.read=null;gmDraw();return}if(BUNT&&BUNT.who==='gm')bunStop();BUN_PAUSED=null;document.querySelector('.gmx')?.remove();GM=null;if(!document.querySelector('.tsx'))document.body.style.overflow=''}
+function gmTap(b){if(!GM||GM.read||GM.busy)return;GM.busy=true;if(BUNT&&BUNT.who==='gm')bunStop();b.classList.add('hop');
+  setTimeout(()=>{if(!GM)return;GM.busy=false;GM.read=gmBook();GM.pg=0;gmDraw()},700)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
-  if(act=='gmopen')gmOpen();if(act=='gmclose')gmClose();if(act=='gmagain')gmOpen();if(act=='gmtap')gmTap(+a.dataset.i);
-  if(act=='gmsay'&&GM)bunTalk('gm',GM.won?'gamewin':'gametime',{onEnd:()=>bunHappy('gm')})});
+  if(act=='gmopen')gmOpen();if(act=='gmclose')gmClose();if(act=='gmtap')gmTap(a);
+  if(act=='gmpg'&&GM&&GM.read){GM.pg=Math.max(0,Math.min(GM.read.pages.length-1,GM.pg+(+a.dataset.d)));gmDraw()}
+  if(act=='gmsay'&&GM)bunTalk('gm','gametime',{onEnd:()=>bunHappy('gm')})});

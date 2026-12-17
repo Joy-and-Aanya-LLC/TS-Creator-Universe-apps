@@ -167,19 +167,22 @@
 .gmsp{width:44px}
 .gmhead{width:100%;max-width:528px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px}
 .gmbun{width:96px;flex:none}
-.gmfind{display:flex;align-items:center;gap:6px;background:#fff;border:4px solid #ff9330;border-radius:22px;padding:6px 16px;box-shadow:0 5px 0 rgba(255,147,48,.35)}
-.gmfind span{font-size:30px}.gmfind b{font-size:56px;line-height:1}
-.gmgrid{width:100%;max-width:min(420px,calc(100vh - 330px));max-width:min(420px,calc(100svh - 330px));min-width:240px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.gmcard{position:relative;aspect-ratio:1;border:0;border-radius:22px;background:#2f9df4;box-shadow:0 6px 0 #1d6fc0;cursor:pointer;padding:0;transition:transform .15s}
-.gmcard:active{transform:translateY(3px)}
-.gmcard span{position:absolute;inset:0;display:grid;place-items:center;font-size:min(13vw,58px);transition:opacity .2s,transform .25s}
-.gmcard .gmb{opacity:0;transform:scale(.4)}
-.gmcard.open{background:#fff}.gmcard.open .gmf{opacity:0;transform:scale(.4)}.gmcard.open .gmb{opacity:1;transform:none}
-.gmcard.no{animation:gmshake .4s}
-.gmcard.win{background:#ffd23f;box-shadow:0 6px 0 #e0a800,0 0 0 6px #fff,0 0 24px 8px #ffcf3f}
-@keyframes gmshake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
-.gmwon{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
-.gmwon p{margin:0;font:800 40px/1 "Baloo 2",sans-serif;color:#ff9330;text-shadow:0 3px 0 #fff}
-.gmwon .tsgo{width:100%;flex:none}
-@media (max-height:700px){.gmbun{width:72px}.gmfind b{font-size:44px}.gmttl{font-size:26px}}
-@media (prefers-reduced-motion:reduce){.gmcard.no{animation:none}}
+/* Catch a Book (Joy, Dec 16 7:22 PM) */
+.gmsky{position:relative;flex:1;width:100%;max-width:528px;overflow:hidden;margin-top:6px}
+.gmfall{position:absolute;top:0;width:86px;padding:0;border:0;background:none;cursor:pointer;animation:gmFall linear infinite;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.gmfall img{display:block;width:100%;height:auto;animation:gmSway 2.8s ease-in-out infinite alternate}
+.gmfall span{position:absolute;right:-2px;bottom:6px;font-size:30px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.gmfall.hop img{animation:gmShake .7s ease-in-out}
+@keyframes gmFall{from{transform:translateY(-130px)}to{transform:translateY(calc(100vh - 60px))}}
+@keyframes gmSway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes gmShake{0%,100%{transform:none}20%{transform:rotate(-22deg) scale(1.2)}40%{transform:rotate(22deg) scale(1.25)}60%{transform:rotate(-14deg) scale(1.2)}80%{transform:rotate(10deg) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.gmfall,.gmfall img{animation-play-state:paused}}
+.gmbook{flex:1;min-height:0;width:100%;max-width:528px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 12px}
+.gmbookttl{margin:0;font:800 22px/1 "Baloo 2",sans-serif;color:#26305a}
+.gmpage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.gmpage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.gmturn{display:flex;align-items:center;gap:18px;font:800 22px/1 "Baloo 2",sans-serif;color:#26305a}
+.gmturn .tsgo{width:72px;height:60px;padding:0;display:flex;align-items:center;justify-content:center}
+.gmturn .tsgo svg{width:30px;height:30px}
+.gmturn .tsgo[disabled]{opacity:.35}
+@media (max-height:700px){.gmbun{width:72px}.gmttl{font-size:26px}.gmfall{width:70px}}

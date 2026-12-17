@@ -217,3 +217,9 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .bminline .bmgrp .t-ts{font-size:9px}
 .bminline .bmgrp .badge.bmmic{width:16px;height:16px;font-size:9px;right:2px;bottom:2px}
 .bminline .bmgrp .spread.bmred{outline-width:3px;outline-offset:2px}
+/* My Story Map on a page screen (Joy, Dec 16 7:19 PM): stays in view while Star Bunny talks; red frame like the book map */
+.tssmap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px auto 0;max-width:528px;width:calc(100% - 32px);flex:none}
+.tssmap span{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:4px 6px;border-radius:12px;background:#fff;border:3px solid var(--c);font:800 13px/1.05 "Baloo 2",sans-serif;color:#26305a;text-align:center}
+.tssmap i{font-style:normal;font-size:17px}
+@media (max-height:700px){.tssmap{gap:4px;margin-top:5px}.tssmap span{min-height:30px;font-size:11.5px;border-width:2px}.tssmap i{font-size:14px}}
+.tssmap span.red{outline:4px solid #e5262e;outline-offset:2px}
