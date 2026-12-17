@@ -69,7 +69,7 @@
 .dles .dmid .bunpic{position:absolute;inset:0;height:auto}
 .dles .dpages{max-width:512px;width:calc(100% - 32px);margin:10px auto 0}
 .dles .bmmap,.dles .bmwrap{max-width:512px;width:calc(100% - 32px);margin:10px auto 0}
-.dles .dfoot{margin-top:auto}
+.dles .dfoot{margin-top:auto;position:sticky;bottom:76px;z-index:3;background:linear-gradient(rgba(255,250,240,0),#fffaf0 14px)}
 @media (max-height:700px){.dles .dmid{min-height:180px;max-height:42vh}}
 
 /* the lessons path */

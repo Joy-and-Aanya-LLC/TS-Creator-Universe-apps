@@ -53,7 +53,7 @@ function lessonDuo(n){const P=LES_PAGES[n],T=lesTasks(n),done=T.every(t=>t.done)
   lesAutoSay();
   return `<div class="duo dles${lisn?' leslisten':''}">
   <div class="dtop"><button class="dx lesback" data-go="lessons" aria-label="All lessons">${I('left')}</button>${duoBadge(n)}<span class="dsp"></span></div>
-  <div class="dgoal"><span>Today: ${esc(goal[0])}</span><b>${goal[1]}/${goal[2]}</b></div>${duoBar(f)}
+  <div class="dgoal"><span>Today: ${esc(goal[0])}</span><b>${goal[1]}/${goal[2]}</b></div>${duoBar(goal[2]?goal[1]/goal[2]:f)}
   <div class="dmid"><div class="lesbun les1bun" data-act="les1say">${duoPic('l1',done?'wand':n?'books':'star')}</div></div>
   <div class="dbub">${bunPPHTML('l1','les1say','lesrep les1rep dspk')}<p>${esc(say)}</p></div>
   ${n&&nx=='scan'&&sc.length?`<div class="lespages dpages">${sc.map(k=>`<button class="lespage on" data-act="lespage" data-k="${k}" aria-label="${esc(lesPageName(k))}, scanned. Tap to scan again"><img src="${S.pages[k]}" alt=""><span class="lesok sm">${I('check')}</span></button>`).join('')}</div>`:''}
