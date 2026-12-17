@@ -199,7 +199,13 @@ css2=""".appcover{position:fixed;inset:0;z-index:200;background:#001450;display:
 .waitpill{display:inline-block;background:#6b3fd4;color:#ffd84a;font:700 18px "Baloo 2",sans-serif;border-radius:999px;padding:6px 18px;margin:0 0 10px}
 .waitsmall{font-size:14px;color:#5a5f8a;margin:0;min-height:1.3em}
 .waitok{width:100%;font-size:22px}
-@media (prefers-reduced-motion:reduce){.wait .waithand,.waitrocket,.covergo{animation:none}.waitrocket{left:40%}}
+.backbtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff8e6;color:#1b2559;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #e0a100,0 0 0 2px #ffd84d;margin-right:2px}
+.backbtn svg{width:26px;height:26px}
+.backbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #e0a100,0 0 0 2px #ffd84d}
+.loophint{display:inline-block;margin:0;padding:10px 16px;border-radius:16px;background:#ffd84d;border:3px solid #f59e0b;box-shadow:0 4px 0 #e08a00,0 0 18px rgba(255,201,60,.55);color:#1b2559;font:700 19px/1.35 "Baloo 2",sans-serif;text-align:center;animation:loopglow 1.5s ease-in-out infinite}
+.loophint b{font-weight:800;color:#c2410c}
+@keyframes loopglow{50%{transform:scale(1.04);box-shadow:0 4px 0 #e08a00,0 0 30px rgba(255,201,60,.9)}}
+@media (prefers-reduced-motion:reduce){.wait .waithand,.waitrocket,.covergo,.loophint{animation:none}.waitrocket{left:40%}}
 """
 rep('.kdpbody{display:flex;',css2+'.kdpbody{display:flex;')
 FAV_OPTS=[('Red','🔴'),('Orange','🟠'),('Yellow','🟡'),('Green','🟢'),('Blue','🔵'),('Purple','🟣'),('Pink','💗'),('Brown','🟤'),('Black','⚫'),('White','⚪'),('Gold','⭐'),('Rainbow','🌈')]

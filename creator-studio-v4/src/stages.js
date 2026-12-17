@@ -38,7 +38,8 @@ function anim(){
   ${coverThumb()}
   <div class="paper stack" style="gap:10px;width:100%">
     <p style="margin:0;font-weight:700">1. Choose the moving characters</p>
-    <p class="sub" style="margin:0">On each page, draw a loop around a character and pick how it moves. ${n?`<b>${n} moving character${n==1?'':'s'}</b> so far.`:''}</p>
+    <p class="loophint">👆 <b>Draw a loop</b> around a character,<br>then pick how it moves!</p>
+    <p class="sub" style="margin:0">${n?`<b>${n} moving character${n==1?'':'s'}</b> so far.`:''}</p>
     <button class="btn btn-white" data-act="mvopen" ${count()?'':'disabled'}>✨ ${n?'Change moving characters':'Make characters move'}</button>
   </div>
   <div class="paper stack" style="gap:10px;width:100%">

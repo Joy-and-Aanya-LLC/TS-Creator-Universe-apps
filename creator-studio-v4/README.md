@@ -15,6 +15,10 @@ The app is in three steps (tabs at the bottom):
 - The sign-up form asks for **My favorite color** from a list (no typing).
 - While a book is being published, a big **WAIT! Don't leave yet!** screen covers the app (the phone screen stays on and the browser warns before closing). When everything is sent it changes to **DONE! Now you can leave.** If something did not send, it shows **Oops! Not finished yet** with a **Try again** button.
 
+**Back button (Dec 17, 2026):** every screen has a round **Back** button at the top left. It goes back to the screen you were on before (for example Animation → Audio Book → Paper Book). On the first screen it shows the cover again. Full-screen panels (scanner, Make characters move) keep their ✕ close button.
+
+**Draw-a-loop hint (Dec 17, 2026):** "👆 Draw a loop around a character" is a big yellow, gently glowing box on the Animation step and in Make characters move, so children notice it.
+
 **Make characters move** (button on the book screen and in Read aloud):
 1. On a page, the child draws a loop around a character with a finger.
 2. The app lifts that character's lines and colours off the page and fills the paper behind it. Lines that run out of the loop in another colour (like the ground) stay on the page.
