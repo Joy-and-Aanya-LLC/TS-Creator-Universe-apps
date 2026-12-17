@@ -1021,7 +1021,8 @@ const recOf=k=>(S.rec||{})[k];
 const recCount=()=>recPages().filter(k=>recOf(k)).length;
 function pickMime(list){if(!window.MediaRecorder)return '';for(const m of list){try{if(MediaRecorder.isTypeSupported(m))return m}catch(_){}}return ''}
 const AUDIO_TYPES=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
-const VIDEO_TYPES=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+// H.264+AAC first (plays everywhere). Plain 'video/mp4' last: in Chrome it means VP9+Opus inside MP4, which iPhone/QuickTime play with no sound.
+const VIDEO_TYPES=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm','video/mp4'];
 const extOf=m=>/mp4/.test(m)?(/^audio/.test(m)?'m4a':'mp4'):/ogg/.test(m)?'ogg':'webm';
 let RS=null;   // read-aloud studio state
 // Google's web app frame blocks the microphone (Permissions Policy). When that happens,
@@ -1189,6 +1190,7 @@ function drawSprite(g,img,x,y,h,rot,sy,alpha){if(!img)return;const w=h*img.width
 /* ---------- animation maker ---------- */
 const AW=720,AH=720,TURN=.75;
 function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+async function hasSound(b){const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!b)return null;const c=new AC();try{const ab=await b.arrayBuffer();const buf=await new Promise((res,rej)=>{const p=c.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)});let pk=0;for(let ch=0;ch<buf.numberOfChannels;ch++){const d=buf.getChannelData(ch);for(let i=0;i<d.length;i+=50){const v=Math.abs(d[i]);if(v>pk)pk=v}}return pk>.01}catch(_){return null}finally{try{c.close()}catch(_){}}}
 async function decodeAll(ctx,P){const out={};for(const k of P){const b=recOf(k);if(!b)continue;try{const ab=await b.arrayBuffer();out[k]=await new Promise((res,rej)=>{const p=ctx.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)})}catch(_){out[k]=null}}return out}
 function swooshBuf(ctx){const L=Math.floor(ctx.sampleRate*.55),b=ctx.createBuffer(1,L,ctx.sampleRate),d=b.getChannelData(0);let last=0;for(let i=0;i<L;i++){const w=Math.random()*2-1;last=last*.86+w*.14;d[i]=last*Math.pow(Math.sin(Math.PI*i/L),2)*1.6}return b}
 function drawCover(g,img,x,y,s,z,px,py){const w=s*z;g.drawImage(img,x+(s-w)/2+px*(w-s),y+(s-w)/2+py*(w-s),w,w)}
@@ -1218,7 +1220,7 @@ async function makeAnim(){
   const T=[];let t=.4;P.forEach((k,i)=>{const b=bufs[k];const len=b?b.duration+1.1:(i==0?3.2:2.6);const voice=t+(i?TURN*.7:.5);T.push({k,start:t,voice,end:t+Math.max(len,i?TURN+1.4:2)});t=T[i].end});
   const endStart=t,TOTAL=t+3.4;
   // audio graph -> one stream for the video, one recorder for the audiobook
-  const dest=ctx.createMediaStreamDestination();const sw=swooshBuf(ctx);
+  const dest=ctx.createMediaStreamDestination();const sw=swooshBuf(ctx);const mix=ctx.createGain();mix.connect(dest);try{const ka=ctx.createGain();ka.gain.value=.0001;mix.connect(ka);ka.connect(ctx.destination)}catch(_){}
   const vs=cv.captureStream(30);
   const stream=new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()]);
   let vr,ar;try{vr=new MediaRecorder(stream,{mimeType:vmime,videoBitsPerSecond:1400000,audioBitsPerSecond:96000})}catch(e){showAnim({err:'The video recorder could not start on this phone.'});ctx.close();return}
@@ -1230,8 +1232,8 @@ async function makeAnim(){
   if(imgs[P[0]]){g.fillStyle='#fff';g.fillRect(0,0,AW,AH);drawCover(g,imgs[P[0]],0,0,AW,1,0,0)}
   vr.start(1000);if(ar)ar.start(1000);
   const t0=ctx.currentTime+.15;
-  T.forEach((s,i)=>{const b=bufs[s.k];if(b){const src=ctx.createBufferSource();src.buffer=b;const gn=ctx.createGain();gn.gain.value=1.15;src.connect(gn).connect(dest);src.start(t0+s.voice)}
-    if(i){const n=ctx.createBufferSource();n.buffer=sw;const gn=ctx.createGain();gn.gain.value=.22;n.connect(gn).connect(dest);n.start(t0+s.start)}});
+  T.forEach((s,i)=>{const b=bufs[s.k];if(b){const src=ctx.createBufferSource();src.buffer=b;const gn=ctx.createGain();gn.gain.value=1.15;src.connect(gn).connect(mix);src.start(t0+s.voice)}
+    if(i){const n=ctx.createBufferSource();n.buffer=sw;const gn=ctx.createGain();gn.gain.value=.22;n.connect(gn).connect(mix);n.start(t0+s.start)}});
   AN.stage='making';showAnim();
   await new Promise(done=>{
     function frame(){if(!AN){done();return}
@@ -1266,8 +1268,10 @@ async function makeAnim(){
   if(!AN){try{vr.stop();ar&&ar.stop()}catch(_){}ctx.close();return}
   vr.stop();if(ar)ar.stop();await Promise.all([vDone,aDone]);ctx.close();vs.getTracks().forEach(x=>x.stop());
   const video=new Blob(vc,{type:(vr.mimeType||vmime).split(';')[0]}),audio=ar&&acks.length?new Blob(acks,{type:(ar.mimeType||amime).split(';')[0]}):null;
+  let warn='';if(P.some(k=>recOf(k))&&!P.some(k=>bufs[k]))warn='We could not hear the voice recordings on this device, so the video has no sound. Tap "Change a recording" and record the pages again.';
+  else if(P.some(k=>bufs[k])&&(await hasSound(video))===false)warn='This video came out with no sound on this device. Please tap "Make it again". If it is still quiet, use Safari on iPhone/iPad or Chrome on a computer.';
   ANIM={video,audio};put('anim',{video,audio,at:Date.now()});
-  AN={stage:'done',video,audio,url:URL.createObjectURL(video),drive:isGS()?'sending':''};showAnim();
+  AN={stage:'done',video,audio,warn,url:URL.createObjectURL(video),drive:isGS()?'sending':''};showAnim();
   if(isGS())sendAnim(video,audio)}
 function animName(kind,b){return `${fileBase()} - ${kind}.${extOf(b.type)}`}
 async function sendAnim(video,audio){
@@ -1302,7 +1306,7 @@ function showAnim(o){if(o)AN=Object.assign(AN||{},o);
   el.innerHTML=head+`<div class="recbody">
     <video class="animvid" src="${AN.url}" controls playsinline></video>
     <div class="paper stack" style="gap:10px">
-      <p style="margin:0;font-weight:700">${I('check')} Your animation book is ready!</p>
+      ${AN.warn?`<p style="margin:0;font-weight:700;color:#b42318" role="alert">${esc(AN.warn)}</p><button class="btn btn-white" data-act="animmake">Make it again</button>`:`<p style="margin:0;font-weight:700">${I('check')} Your animation book is ready!</p>`}
       <button class="btn btn-gold" data-act="animsave">${I('download')} Save animation book to my device</button>
       ${AN.audio?`<button class="btn btn-white" data-act="animsaveaudio">${I('download')} Save audiobook to my device</button>`:''}
       <p class="sub" id="anDrive" style="margin:0" aria-live="polite">${driveLine(AN.drive)}</p>
