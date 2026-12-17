@@ -8,8 +8,11 @@ const DUO_NAME=['My Story Map','Story pages 1, 2, 3','Dedication + pages 4, 5, 6
 function duoOn(n){return n<=1}
 const duoEmoji=s=>String(s||'').replace(/^(?:\p{Extended_Pictographic}|[0-9#*]\uFE0F?\u20E3)\uFE0F?\s*/u,'');
 const duoCase=s=>{s=duoEmoji(s);return s&&s==s.toUpperCase()?s.charAt(0)+s.slice(1).toLowerCase():s};
-/* Joy's own Star Bunny pictures: star = holding the star, books = with books, calm = creating in silence, wand = well done */
-function duoPic(who,pose){return `<div class="bun bunpic" data-who="${who}" role="img" aria-label="Star Bunny"><img src="${LES_IMG['duo-'+pose]}" alt=""></div>`}
+/* Star Bunny (Joy, Dec 17 9:51 AM): the main teaching bunny is the half-body talking bunny whose mouth moves, a little brighter.
+   Creating in silence keeps the calm sitting bunny. */
+function duoPic(who,pose){
+  if(pose==='calm')return `<div class="bun bunpic" data-who="${who}" role="img" aria-label="Star Bunny creating in silence"><img src="bunny-meditating.webp" alt=""></div>`;
+  return `<div class="dhalf" role="img" aria-label="Star Bunny"><div class="dhalfin">${bunHTML(who).replace(' role="img" aria-label="Star Bunny"','')}</div></div>`}
 function duoBadge(n){return `<span class="dbadge"><img src="${LES_IMG['duo-badge']}" alt=""><b>Lesson ${n+1}</b></span>`}
 function duoBar(f){return `<div class="dbar" aria-hidden="true"><span style="width:${Math.round(Math.max(0,Math.min(1,f))*100)}%"></span></div>`}
 const duoFirst=t=>{t=String(t||'');const m=t.match(/^.*?[.!?]["'”’]?(?=\s|$)/);return (m?m[0]:t).trim()};

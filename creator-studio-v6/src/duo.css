@@ -124,3 +124,11 @@
 .chestx .dfoot{margin-top:auto}
 @media (prefers-reduced-motion:reduce){.duo .bunpic.talking img,.dnode.now::after,.chestx:not(.open) .dchest{animation:none}}
 .duo .tscap span.on{background:none;color:#ff9330}
+
+/* the half-body talking Star Bunny (Dec 17): head, ears, star and arms; feet and the bottom of the cape stay below the edge */
+.duo .dhalf{position:relative;width:100%;height:100%;container-type:size;display:flex;justify-content:center;align-items:flex-end}
+.duo .dhalfin{position:relative;overflow:hidden;aspect-ratio:480/437;width:min(100cqw,calc(100cqh*480/437));flex:none}
+.duo .dhalfin .bun{position:absolute;left:0;top:0;width:100%;height:auto;filter:saturate(1.45) brightness(1.03) contrast(1.04)}
+.tsx.duo .dstage .dhalf{height:100%}
+.dles .dmid .dhalf{position:absolute;inset:0;height:auto}
+.dpath .dhero .dhalf{width:120px;height:110px;flex:none}
