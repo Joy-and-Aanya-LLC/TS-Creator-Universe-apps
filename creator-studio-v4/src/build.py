@@ -174,9 +174,9 @@ rep('''<div style="text-align:center"><h1 class="logo-word" style="font-size:34p
 rep("${I('book')} Read and publish my book","${I('upload')} Publish my paper book")
 s=s.replace("S.screen=='read'","/^(read|audio|anim)$/.test(S.screen)")
 # Dec 2026: app cover, favorite colour, WAIT/DONE screen while publishing
-css2=""".appcover{position:fixed;inset:0;z-index:200;background:#001450;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .45s}
+css2=""".appcover{position:fixed;inset:0;z-index:200;background:#001450 url("+COVER_SKY+") center/min(100vw,calc(100vh*.6462)) auto repeat;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .45s}
 .appcover.out{opacity:0;pointer-events:none}
-.appcover img,.appcover video{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;display:block;background:#001450}
+.appcover img,.appcover video{display:block;width:min(100vw,calc(100vh*.6462));height:auto;aspect-ratio:1008/1560;object-fit:cover;background:transparent;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}\n@supports (height:100dvh){.appcover img,.appcover video{width:min(100vw,calc(100dvh*.6462))}}
 .covergo{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);border:0;border-radius:999px;padding:14px 34px;font:700 24px "Baloo 2",sans-serif;background:var(--gold);color:#1b2559;box-shadow:0 5px 0 var(--gold-deep),0 0 30px rgba(255,201,60,.6);display:flex;align-items:center;gap:8px;cursor:pointer;animation:coverpulse 1.6s ease-in-out infinite}
 .covergo svg{width:24px;height:24px}
 @keyframes coverpulse{50%{transform:translateX(-50%) scale(1.06)}}
@@ -207,6 +207,7 @@ css2=""".appcover{position:fixed;inset:0;z-index:200;background:#001450;display:
 @keyframes loopglow{50%{transform:scale(1.04);box-shadow:0 4px 0 #e08a00,0 0 30px rgba(255,201,60,.9)}}
 @media (prefers-reduced-motion:reduce){.wait .waithand,.waitrocket,.covergo,.loophint{animation:none}.waitrocket{left:40%}}
 """
+css2=css2.replace('"+COVER_SKY+"','data:image/jpeg;base64,'+base64.b64encode(open('cover-sky.jpg','rb').read()).decode())
 rep('.kdpbody{display:flex;',css2+'.kdpbody{display:flex;')
 FAV_OPTS=[('Red','🔴'),('Orange','🟠'),('Yellow','🟡'),('Green','🟢'),('Blue','🔵'),('Purple','🟣'),('Pink','💗'),('Brown','🟤'),('Black','⚫'),('White','⚪'),('Gold','⭐'),('Rainbow','🌈')]
 rep('<div class="field"><label for="fav">My most favorite thing <span class="sub">(anything!)</span></label><input id="fav" maxlength="80" autocomplete="off" placeholder="My dog Honey, pizza, drawing cats..." required></div>',
