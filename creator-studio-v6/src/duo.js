@@ -14,6 +14,8 @@ function duoPic(who,pose){
   return `<div class="dhalf${pose==='calm'?' calm':''}" role="img" aria-label="Star Bunny"><div class="dhalfin">${bunHTML(who).replace(' role="img" aria-label="Star Bunny"','')}</div></div>`}
 function duoBadge(n){return `<span class="dbadge"><img src="${LES_IMG['duo-badge']}" alt=""><b>Lesson ${n+1}</b></span>`}
 function duoBar(f){return `<div class="dbar" aria-hidden="true"><span style="width:${Math.round(Math.max(0,Math.min(1,f))*100)}%"></span></div>`}
+/* the words under the bunny when she is not talking; Aha opens with the same "Congratulations!" as the end screen, so it shows its question */
+const DUO_CAP={aha:'Aha! What did you learn from your story?'};
 const duoFirst=t=>{t=String(t||'');const m=t.match(/^.*?[.!?]["'”’]?(?=\s|$)/);return (m?m[0]:t).trim()};
 function duoPose(st){const k=st.key||'';
   if(st.quiet||st.mins||/^(waiting|silence)/.test(k))return 'calm';
@@ -25,7 +27,7 @@ function duoPose(st){const k=st.key||'';
 /* ---- the talking screen, Duolingo style ---- */
 function tsDrawDuo(){const el=document.querySelector('.tsx');if(!el||!TS)return;const st=TS.steps[TS.i],n=TS.steps.length,q=st.quiet&&TS.sil;
   el.classList.add('duo');el.style.setProperty('--c','#ffc21a');
-  const lab=duoCase(st.label);const said=BUN_SAY[st.key];const cap=st.quiet||!said?lab:duoFirst(said);
+  const lab=duoCase(st.label);const said=BUN_SAY[st.key];const cap=st.quiet||!said?lab:(DUO_CAP[st.key]||duoFirst(said));
   const ex=[st.tries?`<div class="tstries">${['Try 1','Try 2','Try 3'].map((t,i)=>`<span class="${i<2?'no':'yes'}"><b>${t}</b><i aria-hidden="true">${i<2?'✗':'✓'}</i></span>`).join('')}</div>`:'',
     st.rules?`<ol class="tsrules">${st.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:'',
     st.mins?`<ol class="tsrules"><li>No talking.</li><li>Want to talk? Write it down.</li><li>Keep creating until the timer is up.</li></ol><div class="tsmins" role="group" aria-label="Pick your time">${[5,7,10].map(m=>`<button class="${TS.mins==m?'on':''}" data-act="tsmin" data-m="${m}" aria-pressed="${TS.mins==m}"><b>${m}</b><span>min</span></button>`).join('')}</div>`:'',
