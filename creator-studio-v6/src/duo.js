@@ -33,7 +33,7 @@ function tsDrawDuo(){const el=document.querySelector('.tsx');if(!el||!TS)return;
   const foot=B?[...(pri>=0?[pri]:[]),...B.map((_,i)=>i).filter(i=>i!==pri)].map(i=>`<button class="${i===pri?'tsgo dgo':'tsbtn2 dwhite'}" data-act="tsbtn" data-i="${i}">${duoEmoji(B[i][0])}</button>`).join('')
     :`<button class="tsgo dgo" data-act="tsnext"${st.mins&&!TS.mins?' disabled':''}>${esc(duoEmoji(st.btn||'I did it!'))}</button>`;
   el.innerHTML=`<div class="dtop"><button class="dx" data-act="tsclose" aria-label="Close">${I('x')}</button>${LES_N>=0&&TS.name!='Welcome'?duoBadge(LES_N):''}<span class="dsp"></span></div>
-  ${n>1?duoBar((TS.i+1)/n):''}
+  ${n>1?duoBar(TS.cont?1:(TS.i+1)/n):''}
   <div class="tsstage dstage${st.quiet?' quiet':''}${ex?' hasex':''}" data-act="tssay">${q?tsTimerHTML():''}${duoPic('ts',duoPose(st))}</div>
   ${cap&&!(st.quiet&&cap==duoEmoji(st.btn||'I did it!'))?`<div class="dbub">${st.quiet?'':bunPPHTML('ts','tssay','dspk')}<p class="tscap" data-cap="${esc(cap)}">${esc(cap)}</p></div>`:''}
   ${ex?`<div class="dex">${lab&&!st.quiet&&(st.words||st.tries)&&!/\?\s*$/.test(cap||"")&&!String(cap||"").toLowerCase().includes(String(lab).toLowerCase())?`<h3 class="dh">${esc(lab)}</h3>`:''}${ex}</div>`:''}

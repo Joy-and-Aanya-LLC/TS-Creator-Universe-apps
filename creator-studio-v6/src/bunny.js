@@ -225,7 +225,7 @@ async function bunMp3(T,src){
 
 /* ---- the big talking screen (Welcome, Story Map) ---- */
 let TS=null; // {steps:[{key,label,emo,color}],i,btn,done,who}
-function tsOpen(cfg){tsClose(true);TS={i:0,duo:duoOn(LES_N),...cfg};
+function tsOpen(cfg){const cont=!!(TS&&TS.duo&&document.querySelector('.tsx'));tsClose(true);TS={i:0,duo:duoOn(LES_N),cont,...cfg};
   const el=document.createElement('div');el.className='tsx';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',cfg.name||'Star Bunny');
   document.body.appendChild(el);document.body.style.overflow='hidden';tsDraw();if(cfg.wait===0)tsSay(true);else setTimeout(()=>tsSay(true),cfg.wait||350)}
 function tsDraw(){const el=document.querySelector('.tsx');if(!el||!TS)return;if(TS.duo)return tsDrawDuo();const st=TS.steps[TS.i],n=TS.steps.length;
