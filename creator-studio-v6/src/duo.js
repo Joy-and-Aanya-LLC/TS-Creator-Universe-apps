@@ -93,7 +93,7 @@ const DUO_CHEST=`<svg class="dchest" viewBox="0 0 200 170" aria-hidden="true">
 function lesChest(n,after){const L=LS();L.coins=L.coins||{};if(L.coins[n]){after&&after();return}
   bunStop();document.querySelector('.chestx')?.remove();
   const el=document.createElement('div');el.className='chestx duo';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Lesson '+(n+1)+' done');
-  el.innerHTML=`<div class="dtop">${duoBadge(n)}</div><h2 class="dh2">Lesson ${n+1} done!</h2>
+  el.innerHTML=`<h2 class="dh2">Lesson ${n+1} done!</h2>
   <div class="dchestbox">${DUO_CHEST}<img class="dcoin" src="${LES_IMG['duo-coin']}" alt=""></div>
   <p class="dcoins" aria-live="polite"></p>
   <div class="dfoot"><button class="dgo" data-act="chopen">Open the chest</button></div>`;
