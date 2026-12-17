@@ -2808,7 +2808,7 @@ function tsDrawDuo(){const el=document.querySelector('.tsx');if(!el||!TS)return;
   ${n>1?duoBar((TS.i+1)/n):''}
   <div class="tsstage dstage${st.quiet?' quiet':''}${ex?' hasex':''}" data-act="tssay">${q?tsTimerHTML():''}${duoPic('ts',duoPose(st))}</div>
   ${cap&&!(st.quiet&&cap==duoEmoji(st.btn||'I did it!'))?`<div class="dbub">${st.quiet?'':bunPPHTML('ts','tssay','dspk')}<p class="tscap">${esc(cap)}</p></div>`:''}
-  ${ex?`<div class="dex">${lab&&!st.quiet&&(st.words||st.tries)?`<h3 class="dh">${esc(lab)}</h3>`:''}${ex}</div>`:''}
+  ${ex?`<div class="dex">${lab&&!st.quiet&&(st.words||st.tries)&&!String(cap||"").toLowerCase().includes(String(lab).toLowerCase())?`<h3 class="dh">${esc(lab)}</h3>`:''}${ex}</div>`:''}
   <div class="tsfoot dfoot">${foot}${st.game&&TS.sil?`<button class="tsgame dwhite" data-act="gmopen">Play a Game</button>`:''}</div>`;
   tsPhase(false);tsTick();bunPPSync()}
 
