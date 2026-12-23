@@ -1,0 +1,61 @@
+// ---- Young reader profile (kept on this device until accounts are connected) ----
+const RL = 'tsReading';
+let reading = {}; try { reading = JSON.parse(localStorage.getItem(RL) || '{}') || {}; } catch (e) {}
+const saveReading = () => { try { localStorage.setItem(RL, JSON.stringify(reading)); } catch (e) {} };
+function noteRead(b, p) { if (!b) return; const r = reading[b.h] || { p: 0, t: 0, s: 0 }; r.p = p; r.t = Date.now(); reading[b.h] = r; saveReading(); }
+// Reading timer: counts the minutes while the book page is open and in use (stops after 2 minutes with no taps, or when the page is hidden).
+let sessBook = null, sessSec = 0;
+const fmt = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+setInterval(() => {
+  if (!cur || document.hidden || Date.now() - (window.__tsAct || 0) > 120000) return;
+  if (sessBook !== cur.h) { sessBook = cur.h; sessSec = 0; }
+  sessSec++;
+  const r = reading[cur.h] || (reading[cur.h] = { p: 0, t: Date.now(), s: 0 }); r.s = (r.s || 0) + 1; r.t = Date.now();
+  if (sessSec % 10 === 0) saveReading();
+  const el = $('tmrv'); if (el) el.textContent = fmt(sessSec);
+}, 1000);
+addEventListener('pagehide', saveReading);
+window.__tsAct = Date.now();
+['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, () => { window.__tsAct = Date.now(); }, { passive: true }));
+const ago = t => { const d = Math.floor((Date.now() - t) / 86400000); return d <= 0 ? 'Read today' : d === 1 ? 'Read yesterday' : d < 7 ? 'Read ' + d + ' days ago' : d < 14 ? 'Read last week' : 'Read a while ago'; };
+let renaming = false, pendName = '', meMsg = '';
+const EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>';
+function profile() {
+  if (!av.n) { location.hash = ''; return; }
+  const list = Object.entries(reading).filter(([h]) => byH[h]).sort((a, b) => b[1].t - a[1].t);
+  const mins = Math.round(list.reduce((s, [, r]) => s + (r.s || 0), 0) / 60);
+  $('ltiles').innerHTML = BOOKS.filter(x => x.a !== VERA).slice(0, 7).map(x => tile(x)).join('');
+  $('below').innerHTML = '';
+  $('main').innerHTML = `
+  <section class="me" aria-labelledby="men">
+    <div class="mecard">
+      <div class="meside">
+        <a class="mesb mecr" href="/create" aria-label="Create my own book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L15 9"/><path d="M14 4l1 2.5L17.5 7.5 15 8.5 14 11l-1-2.5L10.5 7.5 13 6.5z" fill="currentColor"/><path d="M19 12v3M17.5 13.5h3M7 4v2M6 5h2"/></svg><span>Create</span></a>
+        <button type="button" class="mesb" id="meedit" aria-label="Change my name">${EDIT}</button>
+        <button type="button" class="mesb" id="meout" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/></svg></button>
+      </div>
+      <img class="meava" src="${avSrc(av.b)}" alt="Your bunny">
+      <div class="mewho">
+        ${renaming ? `<div class="avname"><b id="men">${esc(pendName)}</b><button type="button" class="shuf" id="menb" aria-label="Show another name">${SHUF}</button></div>
+          <div class="merow"><button type="button" class="btn" id="mesave">Save name</button><button type="button" class="btn alt" id="mecancel">Cancel</button></div>`
+        : `<h1 id="men">${esc(av.n)}</h1>`}
+        <div class="mepills"><span><b>${list.length}</b> ${list.length === 1 ? 'book' : 'books'} read</span><span><b>${mins}</b> ${mins === 1 ? 'minute' : 'minutes'} reading</span></div>
+      </div>
+    </div>
+    <p class="memsg" id="memsg" role="status">${esc(meMsg)}</p>
+    <h2 class="sec">${list.length ? 'Ready for another book?' : 'Ready for your first book?'}</h2>
+    ${list.length ? `<div class="row4">${list.map(([h, r]) => { const b = byH[h]; return `<button type="button" class="card" data-go="${b.h}"><img src="${img(b.c)}" alt="" loading="lazy"><b>${esc(b.t)}</b><small>${ago(r.t)}</small></button>`; }).join('')}</div>`
+      : `<div class="row4">${BOOKS.filter(x => x.P).slice(0, 4).map(card).join('')}</div>`}
+    <button type="button" class="medel" id="medel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>Delete account</button>
+  </section>`;
+  meMsg = '';
+  $('meedit').onclick = () => { renaming = true; pendName = avName(); profile(); $('menb').focus(); };
+  $('meout').onclick = () => { $('memsg').textContent = 'Log out is coming soon.'; };
+  $('medel').onclick = () => { $('memsg').textContent = 'Delete account is coming soon.'; };
+  if (renaming) {
+    $('menb').onclick = () => { let n; do { n = avName(); } while (n === pendName); pendName = n; $('men').textContent = n; };
+    $('mesave').onclick = () => { av.n = pendName; try { localStorage.setItem('tsAvatar', JSON.stringify(av)); } catch (e) {} renaming = false; meMsg = 'Your new name is saved.'; avIcon(); profile(); };
+    $('mecancel').onclick = () => { renaming = false; profile(); };
+  }
+  if (typeof sndBtn === 'function') sndBtn();
+}

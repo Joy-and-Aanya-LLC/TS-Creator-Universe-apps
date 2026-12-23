@@ -1,0 +1,15 @@
+.me{background:#fff;border-radius:24px;padding:20px;box-shadow:0 6px 16px rgba(15,42,150,.1)}
+.mecard{display:flex;align-items:center;gap:22px;padding:22px;border-radius:22px;background:linear-gradient(135deg,#1d4fd8,#0f2a96);color:#fff}
+.meside{display:flex;flex-direction:column;gap:10px}
+.mesb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.mesb svg{width:22px;height:22px}.mesb:hover{background:rgba(255,255,255,.3)}
+.meava{flex:none;width:150px;height:150px;object-fit:contain;border-radius:50%;background:#e3f0ff;border:5px solid var(--gold)}
+.mewho{flex:1;display:flex;flex-direction:column;gap:12px}.mewho h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05;color:#fff;overflow-wrap:anywhere}
+.mewho .avname{background:#fff}.merow{display:flex;gap:10px}.merow .btn{width:auto;margin:0;padding:10px 18px;font-size:15px}
+.mepills{display:flex;flex-wrap:wrap;gap:10px}.mepills span{padding:8px 16px;border-radius:999px;background:#fff;color:var(--navy);font-weight:800}.mepills b{color:var(--orange)}
+.memsg{min-height:1.4em;margin:10px 0 0;font-weight:800;color:var(--soft)}
+.medel{display:flex;align-items:center;gap:8px;margin:30px auto 4px;padding:10px 18px;border:2px solid #f0d0c0;border-radius:999px;background:#fff;color:#b3401a;font-weight:800;cursor:pointer}.medel svg{width:22px;height:22px}
+.welc{text-align:center}.welc img{width:150px;height:150px;object-fit:contain;border-radius:50%;background:#e3f0ff;border:5px solid var(--gold);display:block;margin:4px auto 10px}.welc ul{list-style:none;margin:8px 0;padding:0;text-align:left;font-weight:800;color:var(--navy)}.welc li{display:flex;gap:10px;align-items:center;padding:6px 0}.welc li i{font-style:normal;font-size:22px}
+@media (max-width:760px){.mecard{flex-direction:column;text-align:center;padding:18px}.meside{flex-direction:row;order:3}.mepills{justify-content:center}.merow{justify-content:center}.meava{width:120px;height:120px}}
+.mesb.mecr{width:auto;height:auto;min-height:48px;padding:8px 14px;border-radius:999px;gap:6px;background:linear-gradient(#ff9a2e,#ea5a0c);border:3px solid var(--gold);font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 4px 0 #b84200}.mesb.mecr:hover{background:linear-gradient(#ffab4a,#f06a1c)}.meside{align-items:center}
+.avrow img,.meava,.welc img{padding:0;object-fit:cover;background:none}#acct img{padding:0;object-fit:cover;background:none}
+.act.tmr{cursor:default;color:var(--navy)}.act.tmr small{font-variant-numeric:tabular-nums}

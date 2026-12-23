@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Star book page and author page preview</title>
+<meta name="claude:search" content="A preview of two pages for a children's book website. The book page opens a picture book as a flipbook in a large starry frame, surrounded by square tiles of other books, like a game portal page. The author page looks like a video channel page, with a round picture, a name, one line about the author and a grid of her books.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--t:128px;--g:16px;--blue:#1d4fd8;--navy:#0f2a96;--ink:#16236b;--soft:#4a5590;--orange:#ff8a1f;--gold:#f6c15a;--sky:#d8ecff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:#f9e8bf;background-image:url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="520" height="360"%3E%3Cg fill="%23f0b43c" stroke="%23d6951c" stroke-width="1" stroke-linejoin="round" opacity=".75"%3E%3Cpolygon points="41.6,37.1 42.9,43.2 48.9,44.7 43.6,47.9 43.9,54.1 39.3,50.0 33.5,52.3 36.0,46.6 32.1,41.8 38.2,42.4"/%3E%3Cpolygon points="298.5,23.2 301.3,27.1 306.1,26.5 303.1,30.3 305.2,34.7 300.7,33.1 297.2,36.4 297.3,31.6 293.0,29.3 297.7,27.9"/%3E%3Cpolygon points="473.1,110.5 473.6,117.4 480.0,120.0 473.6,122.6 473.1,129.5 468.6,124.3 461.9,125.9 465.5,120.0 461.9,114.1 468.6,115.7"/%3E%3Cpolygon points="180.0,164.0 181.6,167.8 185.7,168.1 182.6,170.8 183.5,174.9 180.0,172.7 176.5,174.9 177.4,170.8 174.3,168.1 178.4,167.8"/%3E%3Cpolygon points="87.3,292.5 91.0,296.5 96.3,295.1 93.6,299.9 96.6,304.5 91.2,303.4 87.8,307.7 87.2,302.2 82.0,300.3 87.0,298.0"/%3E%3Cpolygon points="391.0,283.1 392.2,287.7 396.9,288.8 392.8,291.4 393.3,296.2 389.6,293.1 385.1,295.0 386.9,290.5 383.7,286.9 388.5,287.2"/%3E%3Cpolygon points="252.5,245.7 252.1,249.1 254.9,251.0 251.5,251.7 250.5,255.0 248.9,251.9 245.4,252.0 247.8,249.5 246.7,246.3 249.8,247.8"/%3E%3C/g%3E%3C/svg%3E"),url(img/paper.webp);background-size:520px 360px,750px 500px;color:var(--ink);font:16px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.hd{font-family:'Grandstander','Nunito',sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.note{margin:0;padding:8px 14px;background:var(--navy);color:#ffe08a;text-align:center;font-weight:800;font-size:14px}
+.note a{color:#fff}
+.pg{display:grid;grid-template-columns:var(--t) minmax(0,1fr);gap:var(--g);max-width:1420px;margin:0 auto;padding:20px}
+.lcol{display:flex;flex-direction:column;gap:var(--g)}
+.logo{width:var(--t);height:var(--t);border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(15,42,150,.14);display:grid;grid-template-rows:1fr 42px;overflow:hidden}
+.logo a.brand{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 6px 0;text-decoration:none;color:var(--navy)}
+.logo a.brand img{width:44px;height:44px}.logo a.brand img.bun{width:60px;height:auto}
+.logo a.brand b{font:900 15px/1 'Grandstander',sans-serif}
+.logo .ic{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #e8eefc}
+.logo .ic button{border:0;background:none;color:var(--blue);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.logo .ic button+button{border-left:2px solid #e8eefc}
+.logo .ic svg{width:22px;height:22px}
+/* logo tile stays in the top-left corner on the whole page (desktop); on phones it becomes a fixed top bar */
+.lhead{position:fixed;top:12px;left:max(20px,calc((100vw - 1420px) / 2 + 20px));z-index:25;display:flex;flex-direction:column;gap:10px;width:var(--t)}
+aside.lcol{padding-top:calc(var(--t) + var(--g))}
+.note{padding-left:calc(var(--t) + 48px);padding-right:calc(var(--t) + 48px)}
+.musicb{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:30;max-width:calc(100vw - 28px);display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 16px 6px 12px;border-radius:999px;border:3px solid var(--gold);background:#fff;color:var(--navy);font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(15,42,150,.18)}
+.musicb svg{flex:none;width:22px;height:22px;color:var(--blue)}.musicb[aria-pressed=true]{background:#eef2fb;color:var(--soft)}
+.tile{display:block;position:relative;width:100%;aspect-ratio:1;border:0;padding:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 6px 16px rgba(15,42,150,.16);cursor:pointer;transition:transform .15s}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 7px;background:linear-gradient(transparent,rgba(10,20,70,.82));color:#fff;font-weight:900;font-size:13px;line-height:1.2;text-align:center;opacity:0;transition:opacity .15s}
+.tile:hover,.tile:focus-visible{transform:scale(1.04)}.tile:hover span,.tile:focus-visible span{opacity:1}
+.tile.big span{opacity:1;font-size:16px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+/* book page */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) var(--t);gap:var(--g);align-items:start}
+.rcol{display:flex;flex-direction:column;gap:var(--g)}
+.bk>.cen{min-width:0}
+.frame{position:relative;border-radius:20px 20px 0 0;background:#0e1b59 url(img/night-sky-banner.webp) center/cover;min-height:360px;padding:26px 12px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.stage{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+.nav{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--gold);background:linear-gradient(#ff9a2e,#ea5a0c);color:#fff;font:900 20px 'Nunito',sans-serif;cursor:pointer;box-shadow:0 4px 0 #b84200}
+.nav[disabled]{opacity:.3;cursor:default}
+.count{margin:0;font-weight:800;font-size:15px;color:#eef2ff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.fb-book{position:relative;display:flex;perspective:2400px;transition:transform .6s ease-in-out}
+.fb-book.closed{transform:translateX(calc(var(--pw) / -2))}
+.fb-pg{position:relative;width:var(--pw);aspect-ratio:var(--ar);background-color:#fffdf6;background-repeat:no-repeat;cursor:pointer}
+.fb-l{border-radius:12px 2px 2px 12px;box-shadow:-3px 3px 0 #f3ead2,-6px 6px 0 #e6d9b6,-10px 16px 34px rgba(0,0,0,.45)}
+.fb-r{border-radius:2px 12px 12px 2px;box-shadow:3px 3px 0 #f3ead2,6px 6px 0 #e6d9b6,10px 16px 34px rgba(0,0,0,.45)}
+.fb-l::after,.fb-r::after{content:'';position:absolute;top:0;bottom:0;width:14%;pointer-events:none}
+.fb-l::after{right:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.22))}
+.fb-r::after{left:0;background:linear-gradient(270deg,transparent,rgba(0,0,0,.2))}
+.fb-hide{visibility:hidden}
+.closed .fb-r,.one .fb-r{border-radius:6px 12px 12px 6px}
+.closed .fb-r::after,.one .fb-r::after{width:5%}
+.fb-leaf{position:absolute;top:0;width:var(--pw);height:100%;transform-style:preserve-3d;z-index:3;pointer-events:none}
+.fb-leaf.nx{left:50%;transform-origin:0 50%;animation:fbNext .7s ease-in-out forwards}
+.fb-leaf.pv{left:0;transform-origin:100% 50%;animation:fbPrev .7s ease-in-out forwards}
+.one .fb-leaf.nx{left:0}
+.one .fb-leaf.pv{transform-origin:0 50%;animation:fbBack1 .7s ease-in-out forwards}
+.fb-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-color:#fffdf6;background-repeat:no-repeat;border-radius:2px 12px 12px 2px;overflow:hidden}
+.fb-back{transform:rotateY(180deg);border-radius:12px 2px 2px 12px}
+@keyframes fbNext{to{transform:rotateY(-180deg)}}
+@keyframes fbPrev{to{transform:rotateY(180deg)}}
+@keyframes fbBack1{from{transform:rotateY(-180deg)}to{transform:rotateY(0)}}
+.endp{width:min(100%,420px);padding:24px 20px;text-align:center;border-radius:24px;background:#16236b;border:4px solid var(--gold);color:#ffe08a}
+.endp h3{margin:0 0 14px;font-size:26px}
+.btn{display:block;width:100%;margin-top:10px;padding:12px 16px;border-radius:999px;border:3px solid var(--gold);background:linear-gradient(#ff9a2e,#ea5a0c);color:#fff;font-weight:900;font-size:17px;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #b84200}
+.btn.alt{background:#16236b;color:#ffe08a;box-shadow:none}
+.noflip{text-align:center;max-width:420px}.noflip img{display:block;width:min(64vw,300px);aspect-ratio:1;object-fit:cover;margin:0 auto 8px;border-radius:14px;border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}.noflip p{margin:8px 0 0;color:#eef2ff;font-weight:700;font-size:14px}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff6dc;border-radius:0 0 20px 20px;box-shadow:0 6px 16px rgba(15,42,150,.12)}
+.bar>img{flex:none;width:52px;height:52px;border-radius:12px;object-fit:cover}
+.bar .t{flex:1;display:flex;flex-direction:column}.bar .t b{font:900 20px/1.15 'Grandstander',sans-serif;color:var(--navy)}.bar .t a{font-weight:800;font-size:14px;color:var(--soft)}
+.acts{flex:none;display:flex;gap:4px}
+.act{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:6px 4px;border:0;border-radius:12px;background:none;color:var(--blue);font-weight:800;font-size:12px;cursor:pointer}
+.act svg{width:28px;height:28px}.act small{font:inherit;color:var(--soft)}
+.sndb svg{width:28px;height:28px}.whob{display:flex;align-items:center;gap:12px}.who .sndb{min-width:0;padding:2px 6px;flex-direction:row;gap:6px}.who .sndb svg{width:22px;height:22px}
+.fsnd{position:absolute;right:14px;bottom:12px;z-index:4;display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px 6px 10px;border-radius:999px;border:3px solid var(--gold);background:rgba(255,255,255,.95);color:var(--navy);font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.fsnd svg{width:24px;height:24px;color:var(--blue)}.fsnd small{font:inherit}.fsnd[aria-pressed=true]{background:#eef2fb;color:var(--soft)}
+@media (max-width:760px){.fsnd{right:8px;bottom:8px;min-height:40px;padding:4px 10px 4px 8px;font-size:13px}.frame{padding-bottom:58px!important}}
+.statlink{text-decoration:none;color:inherit;border-radius:14px;padding:4px 8px 4px 4px;margin:-4px}.statlink:hover b{text-decoration:underline}.tbl td a{color:var(--blue);font-weight:900}.buys{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.store{display:inline-block;padding:4px 12px;border-radius:999px;background:#fff;border:2px solid #c9d6f5;color:var(--navy);font:900 14px 'Nunito',sans-serif;text-decoration:none;cursor:pointer}.store:hover{border-color:var(--blue)}
+.buyrow{margin-top:6px}.soon{min-height:1.4em;margin:4px 0 0;font-weight:800;font-size:14px;color:var(--soft)}
+.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 4px}.buyc{padding:14px 16px 8px;border-radius:18px;background:#f6f9ff;border:2px solid #e3ecfb}.buyh{margin:0 0 10px;font:900 18px 'Grandstander',sans-serif;color:var(--navy)}
+@media (max-width:560px){.buy{grid-template-columns:1fr}}
+.act[aria-pressed=true]{background:#e3f0ff;color:var(--orange)}
+.rep{margin:10px 0 0;padding:12px 16px;border-radius:16px;background:#fff7e8;border:2px solid #f0d79a;font-weight:700}
+.panel{margin-top:calc(var(--g) * 2);padding:26px 26px 28px;border-radius:26px;background:#fff;box-shadow:0 8px 22px rgba(15,42,150,.10)}
+.panel .tbl th,.panel .tbl td{border-top-color:#eef2fb}
+@media (max-width:760px){.panel{padding:18px 14px 20px;border-radius:20px}}
+.below{max-width:1420px;margin:0 auto;padding:0 20px 96px calc(20px + var(--t) + var(--g))}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--t),1fr));grid-auto-flow:dense;gap:var(--g)}
+.shelf .tile.big{grid-column:span 2;grid-row:span 2}
+.shelfhd{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font:900 22px 'Grandstander',sans-serif;color:var(--navy)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--g);margin-top:calc(var(--g) * 2)}
+.shelf .catt{grid-column:span 2;min-height:100%}
+.catt{display:flex;align-items:center;gap:14px;padding:10px;border:0;border-radius:20px;background:#fff;cursor:pointer;text-align:left;box-shadow:0 6px 16px rgba(150,100,15,.14)}
+.catt img{flex:none;height:100%;max-height:calc(var(--t) - 20px);width:auto;aspect-ratio:1;border-radius:14px;object-fit:cover}
+.catt b{display:block;font:900 19px/1.1 'Grandstander',sans-serif;color:var(--navy)}.catt small{display:block;font-weight:800;color:var(--soft)}
+.catt[aria-pressed=true]{background:var(--navy)}.catt[aria-pressed=true] b{color:#ffe08a}.catt[aria-pressed=true] small{color:#eef2ff}
+.top{display:flex;gap:22px;align-items:flex-start}
+.top>img{flex:none;width:180px;aspect-ratio:1;object-fit:cover;border-radius:20px;box-shadow:0 6px 16px rgba(15,42,150,.18)}
+.crumb{margin:0;font-weight:900;font-size:13px;color:#7a84b8}.crumb a{text-decoration:none;color:var(--soft)}
+.top h2{margin:4px 0 0;font-size:clamp(26px,3vw,38px);line-height:1.1;color:var(--navy)}
+.by{margin:4px 0 0;font-weight:800;color:var(--soft)}.by a{color:var(--blue)}
+.desc{margin:10px 0 0;font-weight:700;font-size:17px;color:#1f3aa0}
+.more{border:0;background:none;padding:0;font-weight:900;color:var(--blue);cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 4px}
+.stat{display:flex;align-items:center;gap:10px}
+.stat i{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;color:#fff}
+.stat small{display:block;font-weight:900;font-size:12px;color:#7a84b8}.stat b{display:block;font-weight:900;font-size:18px;line-height:1.2;color:var(--navy)}
+h2.sec{margin:26px 0 10px;font-size:26px;color:var(--navy)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:13px 8px;border-top:2px solid rgba(190,140,40,.22);text-align:left;vertical-align:top;font-size:16px}
+.tbl th{width:36%;font-weight:900;color:var(--navy)}.tbl td{font-weight:700;color:#1f3aa0}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}.row4 .card b{font-size:15px}.row4 .card small{font-size:13px}
+@media (max-width:560px){.row4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:block;border:0;padding:0;background:none;text-align:left;cursor:pointer}
+.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;box-shadow:0 6px 16px rgba(15,42,150,.16)}
+.card b{display:block;margin-top:8px;font:900 17px/1.2 'Grandstander',sans-serif;color:var(--navy)}
+.card small{display:block;font-weight:800;font-size:14px;color:var(--soft)}
+/* author page */
+.chan{background:#fff;border-radius:24px;padding:16px;box-shadow:0 6px 16px rgba(15,42,150,.1)}
+.who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin:0 0 12px;padding:8px 14px;border-radius:999px;background:#e3f0ff;font-weight:800;font-size:14px;color:var(--soft)}.who b{color:var(--navy)}.who a{color:var(--blue);font-weight:900}
+.banner{aspect-ratio:6/1;min-height:110px;border-radius:18px;background:#0e1b59 url(img/night-sky-banner.webp) center/cover}
+.head{display:flex;align-items:center;gap:26px;padding:20px 8px 4px}
+.ava{flex:none;width:168px;height:168px;border-radius:50%;background:#e3f0ff url(img/avatar-bunny-blue.webp) center/78% no-repeat;border:5px solid var(--gold)}
+.head h1{margin:0;font-size:clamp(38px,5vw,58px);line-height:1.05;color:var(--navy)}
+.sub{margin:6px 0 0;font-weight:800;color:var(--orange)}
+.bio{margin:8px 0 0;font-weight:700;font-size:18px;color:#1f3aa0}
+.story{margin:12px 0 0;padding:14px 18px;border-radius:16px;background:#f3f8ff}.story p{margin:0 0 10px;font-weight:700;color:#1f3aa0}.story p:last-child{margin:0}
+.tabs{display:flex;gap:28px;margin:14px 8px 0;border-bottom:3px solid #eef2fb}
+.tabs b{padding:10px 2px;margin-bottom:-3px;border-bottom:4px solid var(--orange);font-size:18px;color:var(--navy)}
+.agrid{margin-top:var(--g)}
+.dlg{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:80px 16px;background:rgba(10,20,70,.5)}
+.dlg>div{width:min(100%,560px);padding:18px;border-radius:20px;background:#fff}
+.dlg input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid #c9d6f5;font:inherit;font-size:16px}
+.dlg ul{list-style:none;margin:10px 0 0;padding:0;max-height:50vh;overflow:auto}
+.dlg li button{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border:0;background:none;border-radius:12px;cursor:pointer;text-align:left;font-weight:800}
+.dlg li button:hover{background:#eef5ff}.dlg li img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+@media (max-width:760px){:root{--t:96px;--g:12px}.lhead{left:0;right:0;top:0;width:auto;flex-direction:row;align-items:center;padding:6px 12px;background:#fff;box-shadow:0 4px 14px rgba(15,42,150,.16)}.lhead .logo{width:auto;height:52px;display:flex;box-shadow:none;border-radius:0}.lhead .logo a.brand{padding:0 8px 0 0}.lhead .logo a.brand img{width:34px;height:34px}.lhead .logo a.brand img.bun{width:auto;height:44px}.lhead .logo .ic{display:flex;border:0}.lhead .logo .ic button{width:48px}.lhead .logo .ic button+button{border-left:0}body{padding-top:64px}aside.lcol{padding-top:0}.note{padding-left:14px;padding-right:14px}.musicb{width:auto;padding:6px 16px}.pg{grid-template-columns:1fr;padding:12px}.lcol .tile{display:none}.bk{grid-template-columns:1fr}.rcol{display:none}.below{padding:0 12px 96px}.catt img{width:72px;height:72px}.logo{grid-template-rows:1fr 34px}.logo a.brand img{width:34px;height:34px}.logo a.brand img.bun{width:46px;height:auto}
+.frame{min-height:0;height:auto!important;padding:18px 6px 10px}.nav{width:40px;height:40px;font-size:16px}.stage{gap:6px}
+.bar{flex-wrap:wrap}.acts{width:100%;justify-content:space-around;border-top:2px solid rgba(190,140,40,.22);padding-top:6px}
+.top{flex-direction:column;align-items:center;text-align:center}.top>img{width:150px}.stats{grid-template-columns:1fr}
+.head{flex-direction:column;text-align:center;margin-top:-56px;padding-top:0}.ava{width:112px;height:112px}.banner{aspect-ratio:3/1;background-image:url(img/night-sky-banner-s.webp)}.tabs{justify-content:center}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.row3.keep{grid-template-columns:1fr 1fr 1fr;gap:8px}.row3.keep .card b{font-size:14px}.row3.keep .card small{display:none}}
+@media (prefers-reduced-motion:reduce){.fb-book,.tile{transition:none}.fb-leaf{animation:none!important}}
+</style>
+</head>
+<body>
+<p class="note">Preview only · <a href="#the-new-member">What readers see after tapping a book</a> · <a href="#vera-m">What Vera sees when she logs in</a></p>
+<div class="pg">
+  <aside class="lcol" aria-label="More books">
+    <div class="lhead">
+    <div class="logo">
+      <a class="brand" href="#the-new-member" aria-label="Tiny Star home"><img src="img/afbc383f5076c382d58bb0a312d05c83.webp" alt=""><img class="bun" src="img/logo-bunny.webp" alt=""></a>
+      <div class="ic">
+        <button type="button" id="acct" aria-label="Log in or sign up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+        <button type="button" id="find" aria-label="Find a book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+      </div>
+    </div>
+    </div>
+    <div id="ltiles" class="lcol"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="below" class="below"></div>
+<div id="dlg"></div>
+<script>
+{
+const VERA = 'Vera M.';
+const BOOKS = [
+  { h: 'the-new-member', t: 'The New Member', a: VERA, co: 'Violet D.', c: 'e5b43e34fa9961e86899d6e4a04526f9.webp', s: '8759564fc3a1b1484a6c4773dc85295d.jpg', n: 12, ar: '800 / 800', buy: 'https://a.co/d/04EXioit', mu: 'farm',
+    d: 'A chicken named Fluffy Tofu learns the hard way about being a mom.', dm: 'Vera wrote this book with Violet D. It is the first book in a series, and the story goes on in Spaghetti and Meatball and the Lost Jewelry Box.',
+    st: [['📖', 'Free pages', '11', '#ff8a1f'], ['📚', 'Series', 'Book 1', '#1d4fd8'], ['🛒', 'Get the printed book', 'Amazon', '#22a06b']],
+    rows: [['Author', 'Vera M. and Violet D.'], ['Flipbook', '11 free pages to read here'], ['Get the printed book', 'stores'], ['Series', 'Book 1. The next book is Spaghetti and Meatball and the Lost Jewelry Box.'], ['Made in', 'A Tiny Star class']],
+    like: ['chicken-flop', 'four-friends', 'two-bunnies', 'super-bunny'] },
+  { h: 'spaghetti-and-meatball', t: 'Spaghetti and Meatball and the Lost Jewelry Box', a: VERA, c: '15670368ce4a61fd4d1b074d4a8faed8.webp', s: 'r/spaghetti-vera-12.webp', n: 12, ar: '800 / 800', mu: 'mystery', buy: 'https://www.amazon.com/dp/B0GT8ZPGPX',
+    d: 'A mystery about how two kids found a missing Christmas gift.', dm: 'It is the sequel to The New Member.',
+    st: [['🔎', 'Genre', 'Mystery', '#ff8a1f'], ['⭐', 'Tiny Star', 'Pick', '#e9a300'], ['📚', 'Series', 'Book 2', '#1d4fd8']],
+    rows: [['Author', 'Vera M.'], ['Genre', 'Mystery'], ['Flipbook', '11 free pages to read here'], ['Get the printed book', 'stores'], ['Series', 'Book 2, the sequel to The New Member'], ['Made in', 'A Tiny Star class']],
+    like: ['mustard-burglar', 'troubling-teachers', 'piano-mystery', 'b-38cfdc95'] },
+  { h: 'shelbe', t: 'Shelbe', a: VERA, c: '05dd8d90fcb8a0b26bc56a8e6b0be367-m.webp', s: '552a8450da89200019deb6fe6ca56843.webp', n: 13, ar: '800 / 800', mu: 'lullaby',
+    d: 'A two-inch-tall girl whose friend helps her find her true identity and confidence.', dm: 'Vera is writing the next book, Shelbe Has a New Baby Sister.',
+    st: [['📖', 'Free pages', '12', '#ff8a1f'], ['✨', 'On Tiny Star', 'New', '#22a06b'], ['✏️', 'Next book', 'Coming', '#1d4fd8']],
+    rows: [['Author', 'Vera M.'], ['Flipbook', '12 free pages to read here'], ['Next book', 'Shelbe Has a New Baby Sister'], ['Made in', 'A Tiny Star class']],
+    like: ['friendship-kindness', 'friend-and-love', 'super-bunny', 'two-bunnies'] },
+  { h: 'chicken-flop', t: 'Chicken Flop', a: 'Mateo H.', c: '37588e100569c9321d2cb95dd59ad389.webp', s: '72630f376af99d730c5b519763781657.webp', n: 13, ar: '800 / 811', tag: 'New' },
+  { h: 'four-friends', t: 'Four Friends', a: 'Emily C.', c: '8b1616ffa8f793b8b66e6474affcb628.jpg', s: '9e5e3b4c69ce5f846f3466a1b5e22fb5.jpg', n: 12, ar: '800 / 800', tag: 'New' },
+  { h: 'two-bunnies', t: 'The 2 Bunnies and the Fox Friends', a: 'Mccann Z.', c: 'ee2d77410600c1200d512edd4c1c8058-m.webp', s: '037d3a11744733725a373ff0b6195fe6.webp', n: 13, ar: '800 / 800', tag: 'New' },
+  { h: 'mustard-burglar', t: 'The Mustard Burglar', a: 'Miya R.', c: '9b66a421487e2351c13abe9d3a17c827-m.webp', s: 'c01b9bf2a80f987c40b0538ff4110e3a.webp', n: 13, ar: '800 / 800', tag: 'New' },
+  { h: 'troubling-teachers', t: 'The Case of Troubling Teachers', a: 'Clara L.', c: '6f5f9a000f33d232d534cea67c37940d-m.webp', s: 'cb326364246a62442cf3181c5cc2087e.webp', n: 13, ar: '800 / 800', tag: 'New' },
+  { h: 'piano-mystery', t: 'The Mystery of the Piano!', a: 'Augustine M.', c: 'a34f33f6d06d1f9d0d1ddc6a9e8720e5-m.webp', s: '733442d554d1d7f3396eca7167e4f725.webp', n: 13, ar: '800 / 800', tag: 'New' },
+  { h: 'friendship-kindness', t: 'Friendship Is Kindness', a: 'Reagan B.', c: '6778347c1612f98cc914fe9ba938b278.jpg', s: 'fcf6fcb732fb6e12c75b0ee4d31aca75.jpg', n: 13, ar: '800 / 800', tag: 'New' },
+  { h: 'friend-and-love', t: 'Friend and Love', a: 'Annie Z.', c: '0678c3c228ef48c6c9bb7c2fce1104f6-m.webp', s: 'f2c8231488c3cd0853ed4cd47faea579.webp', n: 13, ar: '800 / 800', tag: 'New' },
+  { h: 'super-bunny', t: 'The Super Bunny Book', a: 'Casilda G.', c: 'c1cded216d5837aa1ba923cf54171d82.webp', s: '0fb7c3409805b2422aed3ea8398ceec6.jpg', n: 12, ar: '800 / 800', tag: 'Tiny Star Pick' }
+];
+const MORE = [["f7e2e1a0", "Frenemy!", "Naomi J.", "new", "", ""],
+["692d0eae", "My Birthday!", "Adelina D.", "", "", ""],
+  ["ca1b03e9", "The Missing Child: Book 2", "Kiaan K.", "", "", ""],
+  ["763be63b", "The Hill", "Robert B.", "", "", ""],
+  ["e6b2c4aa", "A Princess Living in a Castle", "Emma L.", "", "", ""],
+  ["86270574", "A Snack Attack: 2 Cats", "Natalie S.", "", "", ""],
+  ["e328b370", "The Wild Ending!", "Aiden G.", "new", "https://www.amazon.com/dp/B0H5BS4BNR", "https://heyzine.com/flip-book/f8346ddb8d.html"],
+  ["1635a5ce", "The Big Game", "Asher G.", "new", "https://www.amazon.com/dp/B0H5C135W1", "https://heyzine.com/flip-book/0af2821ac3.html"],
+  ["30d58a8e", "Never Keep a Secret from a Wizard", "Arwen Z.", "new", "https://www.amazon.com/dp/B0HNG45JFQ", ""],
+  ["c19546e7", "The Epic Smoothie Smackdown", "Bennett O.", "new", "", "https://heyzine.com/flip-book/c784d20e1f.html"],
+  ["38cfdc95", "Emmi’s Mystery", "Emma S.", "new", "https://www.amazon.com/dp/B0HMJ75C9Q", "https://heyzine.com/flip-book/08471f7229.html"],
+  ["cb8012ab", "Emmie’s Escape", "Emma S.", "new", "https://www.amazon.com/dp/B0H58W16B8", "https://heyzine.com/flip-book/ce13ef15f3.html"],
+  ["f8c14c0d", "The Magical Rainbow", "Kiaan K.", "new", "https://a.co/d/05AP7SZt", "https://heyzine.com/flip-book/ceae686eb3.html"],
+  ["abddf4e9", "Can I Play Game Now?", "Ray L.", "new", "", "https://heyzine.com/flip-book/90f668b432.html"],
+  ["906c3879", "The Clan’s Journey", "Stella S.", "new", "https://www.amazon.com/dp/B0HLTCQ4SN", "https://heyzine.com/flip-book/322366c2e7.html"],
+  ["c936424c", "Missing", "Riya P.", "new", "", ""],
+  ["625859b6", "Saving Angel", "Valentina B.", "new", "https://www.amazon.com/dp/B0HLT192Q6", "https://heyzine.com/flip-book/fc4764eb7b.html"],
+  ["eaa90158", "Escape", "Amelia A.", "new", "https://a.co/d/0dGqLwe5", "https://heyzine.com/flip-book/91cd837d89.html"],
+  ["2b1722f2", "Plane Plain Accident", "Ben W.", "new", "", "https://heyzine.com/flip-book/9a2abc2c75.html"],
+  ["41ce7a03", "Music Is Not Boring", "Elon D.", "new", "", "https://heyzine.com/flip-book/672a102cdb.html"],
+  ["bac6599a", "Walking with Pebble and Poppy", "Ethan N.", "new", "https://a.co/d/036NFFPz", "https://heyzine.com/flip-book/76c6ceb3e6.html"],
+  ["e5e6a93e", "Where Are My Glasses?", "Lucas Z.", "new", "https://a.co/d/09BlPge8", "https://heyzine.com/flip-book/ee84c2bde6.html"],
+  ["8c654a33", "A Big Problem!", "Teddy L.", "new", "", "https://heyzine.com/flip-book/519be8a700.html"],
+  ["44f44169", "Waiting for Dad", "Ethan T.", "new", "", ""],
+  ["651c7612", "My Dog Duncan", "Cece G.", "new", "", ""],
+  ["fd8cd9eb", "Bunny and Cat", "Charlotte C.", "new", "", ""],
+  ["a7de08f7", "Elliott’s Adventure", "Elliott C.", "new", "", ""],
+  ["7af10fa7", "Ava Is Nervous", "Emma H.", "new", "", ""],
+  ["cdf4b1d4", "Jeet Doudou", "Evan Z.", "new", "", ""],
+  ["f466256d", "This Is Evan", "Jeet J.", "new", "", ""],
+  ["c48e2d79", "The Pirate in the Ice and Sand", "Jonas M.", "new", "", ""],
+  ["1498b34e", "The Magical Cloud", "Kiaan K.", "new", "", ""],
+  ["d82b394f", "My Cat Ender", "Mabel C.", "new", "", ""],
+  ["8fda8d27", "Mary and David and the Sacred Tunnel", "Nathan T.", "new", "", ""],
+  ["be546a45", "Someone Has Got Armor!", "Nirvan T.", "new", "", ""],
+  ["fb4c6b34", "The Paw-pular Game", "Sophie S.", "new", "", ""],
+  ["79932dbc", "Different Colors in You", "Penelope", "new", "", ""],
+  ["23589aa8", "Sihan and the Weird Game", "Sihan C.", "new", "", ""],
+  ["94580ac7", "Sparkle and Rainbow: Their Biggest Fear", "Shivaay K.", "new", "", ""],
+  ["ed918344", "Wolfs", "Kate D.", "new", "", ""],
+  ["bfc3332b", "The Castle That Shrank", "Ariana S.", "new", "", ""],
+  ["4ea6490c", "The Fox and the Mysterious Treasure", "Milo Z.", "new", "", ""],
+  ["b79276ae", "Bodhi’s Best Day", "Camryn B.", "new", "", ""],
+  ["82ddf1ab", "The Shyest Dog Cinnamon", "Ziva M.", "new", "", ""],
+  ["fc8f690c", "The Big Adventure", "Hélène G.", "new", "", ""],
+  ["e106fafb", "Cookie and Mochi", "Melinda C.", "new", "", ""],
+  ["0cc471e8", "The Tale of 2 Sisters and Indigo Got Hurt", "Misha R.", "new", "", ""],
+  ["1999014a", "Kat and Pen the Cat", "Joanna", "new", "", ""],
+  ["5eaae055", "Bob and Lina and the Spooky Adventure", "Kiran", "new", "", ""],
+  ["fb8f68b7", "The Stolen Cheese", "Alliee C.", "new", "", ""],
+  ["4c4d002f", "Ellie and Manie’s Day", "Anna L.", "new", "", ""],
+  ["37771352", "The Perfect Day", "Jakob I.", "new", "", ""],
+  ["051b281d", "Escape 2", "Amelia A.", "picks read", "https://a.co/d/0gNCyqAV", "https://heyzine.com/flip-book/4d46c0740f.html"],
+  ["b486b4cc", "Missy the Cat and Carl the Mean One", "Harper S.", "picks read anim", "https://www.amazon.com/dp/B0GRFS176J", "https://heyzine.com/flip-book/1d7a51a285.html"],
+  ["b16dce2c", "Ryan", "Oliver B.", "read", "https://www.amazon.com/dp/B0GSMSJB52", "https://heyzine.com/flip-book/836d7ae961.html"],
+  ["c0a8c290", "Drive", "Caroline P.", "picks read anim", "https://www.amazon.com/dp/B0GT5GLRRL", "https://heyzine.com/flip-book/f51cf6e5e6.html"],
+  ["5213ad73", "The Missing Child", "Kiaan K.", "read", "https://www.amazon.com/dp/B0G2B8PQNZ", "https://heyzine.com/flip-book/d5bc883a1a.html"],
+  ["aeb4468f", "VR Gone Bad", "Henry G.", "anim", "https://a.co/d/04Vay2MT", "https://heyzine.com/flip-book/67e2a72893.html"],
+  ["ee096855", "Classroom Chaos", "Lucas Z.", "picks anim", "https://a.co/d/03X1YKL8", "https://heyzine.com/flip-book/d764b130d6.html"],
+  ["318a4c65", "The Lost Snowboard", "Jayden Z.", "read anim", "https://www.amazon.com/dp/B0GPX34FVH", "https://heyzine.com/flip-book/bf259ebcdc.html"],
+  ["95e3379d", "Sonya and Gigi", "Serena G.", "", "https://www.amazon.com/dp/B0GPC977YP", "https://heyzine.com/flip-book/4d0fb1e08e.html"],
+  ["e550b7b3", "The Hit", "Robert B.", "read", "https://www.amazon.com/dp/B0GPXFFFJ4", "https://heyzine.com/flip-book/060ff7c7da.html"],
+  ["e6807f83", "Macy Is Missing", "Mackenzie H.", "read", "https://www.amazon.com/dp/B0GQ9ZQ6P4", "https://heyzine.com/flip-book/e1dee46f31.html"],
+  ["50f02867", "Bob’s Head Is Too Big", "Lincoln G.", "picks read", "https://a.co/d/06xPzkmp", "https://heyzine.com/flip-book/1078cd0477.html"],
+  ["212d6983", "The Dots", "Elise R.", "anim", "https://a.co/d/07hSeZSn", "https://heyzine.com/flip-book/be39364abc.html"],
+  ["bbc8bc93", "Food Fight!", "Lucas L.", "anim", "https://www.amazon.com/dp/B0GT9BMS85", "https://heyzine.com/flip-book/2e7b5a4098.html"],
+  ["81090220", "The Escape from Jail", "Lucas W.", "read", "https://a.co/d/05VSry7N", "https://heyzine.com/flip-book/fce34945a4.html"],
+  ["287726e5", "Cupcake and Limy and the Scary Night", "Uma C.", "picks read anim", "https://a.co/d/0cVELVXV", "https://heyzine.com/flip-book/ad15268547.html"],
+  ["bab8c00e", "The Chase", "Vera L.", "read", "https://a.co/d/03ULqS3h", "https://heyzine.com/flip-book/6439a356a3.html"],
+  ["319c3d20", "A Little Girl in a Big Rock Scramble", "Marea Z.", "read", "https://a.co/d/03Nzhe8P", ""],
+  ["f664cb29", "Three Hamsters’ Big Shower Day", "Aria G.", "read anim", "https://a.co/d/0efnFcNZ", "https://heyzine.com/flip-book/9fa7984ab3.html"],
+  ["84af2b4f", "A Horrible Day", "Julia B.", "", "https://a.co/d/0cu0C0sI", "https://heyzine.com/flip-book/37c978c48b.html"],
+  ["c503acea", "A Snack", "Natalie S.", "", "https://a.co/d/02LGYlSr", "https://heyzine.com/flip-book/d3fce9b3e5.html"],
+  ["9916a923", "A Terrific Day", "Julia B.", "", "https://a.co/d/0hHmkcHi", "https://heyzine.com/flip-book/16ab842dc3.html"],
+  ["93caa64c", "Cookie Is Lost", "Alex H.", "", "https://www.amazon.com/dp/B0G2GDS8BK", "https://heyzine.com/flip-book/8bbe14ae26.html"],
+  ["1cfc5b20", "Dangerous Trap", "Alex H.", "", "https://a.co/d/0bFPDzyX", "https://heyzine.com/flip-book/4b8a4f8fd8.html"],
+  ["6171b67d", "Demon vs Hunter", "Annabelle W.", "", "https://a.co/d/023FGYDK", "https://heyzine.com/flip-book/8c963df033.html"],
+  ["36ef5854", "Donuts", "Adora D.", "", "https://a.co/d/06BoiCVP", "https://heyzine.com/flip-book/a507bef44b.html"],
+  ["80b7376c", "Donuts", "Viviane M.", "", "https://a.co/d/0csZwH0g", "https://heyzine.com/flip-book/e1088c35d3.html"],
+  ["7c453353", "Emma Lives in Ruby Castle", "Emma L.", "", "https://a.co/d/0g8Tw2ac", "https://heyzine.com/flip-book/650466106f.html"],
+  ["032b2452", "Fun Birthday", "Adora D.", "", "https://a.co/d/08jrWGwN", "https://heyzine.com/flip-book/d5bdcdd3bf.html"],
+  ["690877c2", "It Is My Birthday", "Louisa B.", "", "https://a.co/d/0012uVqk", "https://heyzine.com/flip-book/78e4826320.html"],
+  ["b19b0940", "It’s My Birthday!", "Adelina D.", "", "https://a.co/d/0eTsB9gf", "https://heyzine.com/flip-book/ba59d69f6c.html"],
+  ["2479f632", "My Hobbies", "Levi Z.", "", "https://a.co/d/0iyV4qUJ", "https://heyzine.com/flip-book/a0cb10c83a.html"],
+  ["69bcbc71", "Noah and Jack’s Chromebook Adventures", "Noah P.", "", "https://a.co/d/07f0kn4W", "https://heyzine.com/flip-book/3fb89dddc6.html"],
+  ["341f7e19", "Strawberry + Elephant = ?", "Lucas Z.", "", "https://www.amazon.com/dp/B0G2BJDJMK", "https://heyzine.com/flip-book/ac8d89beaa.html"],
+  ["0a580f10", "The Child’s Guide to Time Travel", "Arjo C.", "", "https://www.amazon.com/dp/B0G1LLJXD8", "https://heyzine.com/flip-book/79d936e66e.html"],
+  ["7e709d91", "The Fort", "Adelina D.", "", "https://a.co/d/09OB9Urd", "https://heyzine.com/flip-book/ae40486dd4.html"],
+  ["2c09a37c", "The Kind Fish and the Mean Lobster", "Adrian C.", "", "https://a.co/d/05GPhZGJ", "https://heyzine.com/flip-book/26e9423824.html"],
+  ["67bc98c0", "The Pandas and the Dragon", "Natalia C.", "", "https://a.co/d/0fjZ8ly4", "https://heyzine.com/flip-book/b36fb03849.html"],
+  ["2537a10a", "The Penguin That Really Traveled", "Ethan C.", "", "https://a.co/d/085WVcjQ", "https://heyzine.com/flip-book/c581cd1ebf.html"],
+  ["977bcc29", "The Perfect Hamster", "Leonardo J.", "", "https://www.amazon.com/dp/B0FGJ17TQ2", "https://heyzine.com/flip-book/4163873bc0.html"],
+  ["5cf2aeab", "Tracy’s Dream", "Lisa G.", "", "", "https://heyzine.com/flip-book/fe12b9b5b4.html"],
+  ["4b3dadb6", "Oooo, Not Good", "Aden N.", "new", "", ""],
+  ["c48db497", "The Fairies at School", "Avi K.", "new", "", ""],
+  ["8cba2b44", "Cats", "Livanna N.", "new", "", ""],
+  ["7c320a25", "Minecraft: What It Feels Like to Be a Noob Muffin", "David Z.", "new", "", ""],
+  ["a02ca181", "A Day on Mars", "Derek T.", "new", "", ""],
+  ["d028f930", "Obi’s Big Day!", "Jaelyn G.", "new", "", ""],
+  ["64b38fd2", "Obi’s New Fence", "Jaelyn G.", "new", "", ""],
+  ["bbf0d991", "The Lonely Cheetah", "Laina K.", "new", "", ""],
+  ["22f0483c", "The Three Little Thieves", "Muhammad M.", "new", "", ""],
+  ["34383f93", "Life of a Dog #1", "Nadyia C.", "new", "", ""],
+  ["620196d9", "Square and Jim Bob Go to the Mountains", "Ricky W.", "new", "", ""],
+  ["7ecc4ab4", "Girl Power", "Rose Z.", "new", "", ""],
+  ["a40bad29", "Bob, Anna, and Caroline Together", "Stella L.", "new", "", ""],
+  ["79ede773", "The Boy in Time", "William L.", "new", "", ""],
+  ["511f195d", "School Escape", "Wyatt H.", "new", "", ""],
+  ["ed137acb", "The Mysterious Magic", "Zoe Z.", "new", "", ""],
+  ["b4aa856a", "Rabbit and the Missing Key", "Milo Z.", "new", "", ""],
+  ["96d0969e", "Intense Hockey Game", "Nirvan T.", "new", "", ""],
+  ["6ef8da71", "Where Is Bunbun?", "Sophia L.", "new", "", ""],
+  ["82303d3d", "Minecraft as a Noob", "Ethan L.", "new", "", ""],
+  ["c4e765dd", "Help Me! I’m Endangered!", "Girl Scout Troop 83280", "new", "", ""]
+];
+// Shelves (tags) come from the Books page: picks, read (audio), anim, new.
+const TAGS = { 'spaghetti-and-meatball': ['picks', 'anim'], 'super-bunny': ['picks', 'anim'] };
+BOOKS.forEach(b => { b.g = TAGS[b.h] || (b.tag === 'New' ? ['new'] : []); });
+// Own Tiny Star flipbooks (the same picture strips the Books page uses), so these books turn in the big frame too.
+const RD = {"30d58a8e":["wizard-12.webp",12,"800 / 800"],"c936424c":["missing-12.webp",12,"800 / 812"],"69bcbc71":["noah-jack-12.webp",12,"800 / 800"],"906c3879":["clans-journey-12.webp",12,"800 / 815"],"f7e2e1a0":["frenemy-12.webp",12,"800 / 800"],"319c3d20":["rock-scramble-12.webp",12,"800 / 800"],"e328b370":["wild-ending-12.webp",12,"800 / 800"],"38cfdc95":["emmis-mystery-12.webp",12,"800 / 816"],"692d0eae":["b67f74d86644d88dcb24233f6aa22cc9.jpg",12,"800 / 800"],"ca1b03e9":["7ccf19acc24b2569e49ff927071faa92.jpg",12,"800 / 800"],"763be63b":["4fae6d33fef9e474b17a7a22b4a4bf73.jpg",12,"800 / 800"],"e6b2c4aa":["cf0a723635b3b62722eb01a7b9f6417c.jpg",12,"800 / 800"],"86270574":["94c99e310aa1fcda51d0a836ac06f088.jpg",12,"800 / 800"],"c0a8c290":["drive-12.webp",12,"800 / 800"],"1635a5ce":["6203c4ba90d469c98cde561e653e5101.jpg",12,"800 / 800"],"c19546e7":["e76991276862e96578efa4a838aeaec9.jpg",12,"800 / 800"],"cb8012ab":["9fe9c36a02f0a46bc1475f94f9f8ce50.jpg",12,"800 / 800"],"f8c14c0d":["738eac13d58f7df38c0a551027b9aaf0.jpg",12,"800 / 800"],"abddf4e9":["96510c2a6d59af2598ad6d339804f56d.jpg",12,"800 / 800"],"625859b6":["61868e3a424cf6a5dea252c1e82954c0.jpg",12,"800 / 800"],"eaa90158":["8cd5f046161144f293d90d37b4f01855.jpg",13,"800 / 800"],"2b1722f2":["2f0c08464fa1429826a5354fbc3edfff.jpg",13,"800 / 800"],"41ce7a03":["3336c7e8c510f07a60508fdc5828e448.jpg",13,"800 / 800"],"bac6599a":["73b3bda7400559b85ad76b00487f73e5.jpg",13,"800 / 800"],"e5e6a93e":["66e9c464f5562201fcf3317c2053637b.jpg",13,"800 / 800"],"8c654a33":["102c913fd97a3066cf4a14fb8a175e70.jpg",13,"800 / 800"],"44f44169":["d06eb323767d6213b780f9877bf1ce54.webp",13,"800 / 811"],"651c7612":["078e06cabec68604b8c153e7b1e3e5ef.webp",13,"800 / 811"],"fd8cd9eb":["f06d23c379b663a987bbe51141639e3f.webp",13,"800 / 811"],"a7de08f7":["a0d7939d52774f2b3302f28b95e09bb2.webp",13,"800 / 811"],"7af10fa7":["b65408dfc5fe081c2d0807caf6e45534.webp",13,"800 / 811"],"cdf4b1d4":["56f23101e2c953d88af7c0de40c93465.webp",13,"800 / 811"],"f466256d":["5afbe72001085ae523266a3bc925ff55.webp",13,"800 / 811"],"c48e2d79":["4d17c398b9596efb476b0aadf2fa9868.webp",13,"800 / 811"],"1498b34e":["ec02ca87503f41d8b6a03d76f427cae6.webp",13,"800 / 811"],"d82b394f":["7401b47e21d55cbcf621a4c5a18684f9.webp",13,"800 / 811"],"8fda8d27":["6859d41da018f9cea3b37383c40fd0e7.webp",13,"800 / 811"],"be546a45":["fd20ef523209b4ba56c6d9889fb20d79.webp",13,"800 / 811"],"fb4c6b34":["01c2f1c8dd1da7173644ac62d32398ee.webp",13,"800 / 811"],"79932dbc":["2f8365b1c26be07643efbd71b8e2a24c.webp",13,"800 / 800"],"23589aa8":["4ddf7d7c446d175947424b8a0bcbfab9.webp",13,"800 / 812"],"94580ac7":["5f624f6f19045efcdaacb2cfca1fea3c.webp",13,"800 / 812"],"ed918344":["51dbed8ea1d89f6c942034df8dc97f71.webp",13,"800 / 812"],"bfc3332b":["7301d52f7c7d841f5e0e2b3086d0fe9c.webp",13,"800 / 812"],"4ea6490c":["ddcc304e7bd0355340b6ee7989c69a4f.webp",13,"800 / 812"],"b79276ae":["1ef092df008ff052b0ce8755abd4c926.webp",13,"800 / 812"],"82ddf1ab":["5f3ac60df95aeb2a35448fecdcc6e18e.webp",13,"800 / 800"],"fc8f690c":["db4bc7d70a07df15e7af0116a0dcf34b.webp",13,"800 / 800"],"e106fafb":["7168f4e41acd3f4e4ec2a6c5c437fe1d.webp",13,"800 / 800"],"0cc471e8":["a51b2950d0b6bd72fffa271c5ed1009f.webp",13,"800 / 800"],"1999014a":["d80df7965e714bee6a05d450db1cd93f.webp",13,"800 / 800"],"5eaae055":["df2e10c147bed8ec0ab80fd92687ca0a.webp",13,"800 / 800"],"fb8f68b7":["2740d0ca9e674c583741ff604351e617.webp",12,"800 / 811"],"4c4d002f":["1ee1a974846ac8b6de6220a3966fd7c8.webp",12,"800 / 811"],"37771352":["718fcefca3f354caefc6ad02289784b5.webp",12,"800 / 811"],"051b281d":["954c5e8d7d2bd304a76bde261cf13848.jpg",12,"800 / 800"],"b486b4cc":["5c21691bce950453df80a4fdf9d1372d.jpg",12,"800 / 800"],"b16dce2c":["adf3710e8e98344d531007a654c12d05.jpg",12,"800 / 800"],"5213ad73":["93453d57ebd9fb53a5d9bf5575ddaab1.jpg",12,"800 / 800"],"aeb4468f":["829f1ab5c32e852cf023bf3d73ff7987.jpg",12,"800 / 800"],"ee096855":["cc0b42299421e58c2d920a7e29ade638.jpg",12,"800 / 800"],"318a4c65":["fcf03d85b8465d07cfbebe05b5d7e137.jpg",12,"800 / 800"],"95e3379d":["565a7f18588d853181d9aceea6f104b8.jpg",12,"800 / 800"],"e550b7b3":["699e9d1c17cec7aaa5ca20123cbb0371.jpg",12,"800 / 800"],"e6807f83":["9e570fbeb66c506b2286dee652a1abdc.jpg",12,"800 / 800"],"50f02867":["eb85453d838f475b6fc992ce20293ca4.jpg",12,"800 / 800"],"212d6983":["744a8d480c7ca2c8272d3597cba61745.jpg",12,"800 / 800"],"bbc8bc93":["71f01fecf34351335bd2becce6583d01.jpg",12,"800 / 800"],"81090220":["18a0cf6d9c26e836305dfef6cbfc2921.jpg",12,"800 / 800"],"287726e5":["c9b8370b4cd1dad2b54bd7b49cb67b4a.jpg",12,"800 / 800"],"bab8c00e":["06bd704919d59b7c8455a1bdc3df5a2c.jpg",12,"800 / 800"],"f664cb29":["14ed5e8cb4ca1e769e6b475a07d69888.jpg",12,"800 / 800"],"84af2b4f":["9293bf4d658f858e937b5c379c33d5c3.jpg",12,"800 / 800"],"c503acea":["2c8162d11a9c8fe0a3181c482f2b6ad8.webp",12,"800 / 800"],"9916a923":["a89bed37f075bc4dd807d2b183619216.jpg",12,"800 / 800"],"93caa64c":["911e2a8e6ebe67ea71ba9b6e87b50e34.jpg",12,"800 / 800"],"1cfc5b20":["c1555b22897b773807fccc36a5fc63dd.jpg",12,"800 / 800"],"6171b67d":["8c7098f9cc650ff57149211364782e14.jpg",12,"800 / 800"],"36ef5854":["91200f78e9a41db3a7ef4bb52bb3d814.jpg",12,"800 / 800"],"80b7376c":["91200f78e9a41db3a7ef4bb52bb3d814.jpg",12,"800 / 800"],"7c453353":["ruby-castle-12.webp",12,"800 / 800"],"032b2452":["ed457bae18af0502216f7068fbbcb9ea.jpg",12,"800 / 800"],"690877c2":["d772769797f4560ca7bed404002287c7.jpg",12,"800 / 800"],"b19b0940":["d772769797f4560ca7bed404002287c7.jpg",12,"800 / 800"],"2479f632":["2148b3930871b6e948e3f1c0e0423299.jpg",12,"800 / 800"],"341f7e19":["91822c1afa565a1dd26bd581ff9e69b9.jpg",12,"800 / 800"],"0a580f10":["2204ca06b92d73d718a1dac5dad4493f.jpg",12,"800 / 800"],"7e709d91":["0829174066be219b32817f35fcff34ac.jpg",12,"800 / 800"],"2c09a37c":["45f63be3d8966c78e992109130b0f830.jpg",12,"800 / 800"],"67bc98c0":["38fc983954fe32d02b79c778d6ba52c4.jpg",12,"800 / 800"],"2537a10a":["71bc3fec8d83c21896ae209444c3504f.jpg",12,"800 / 800"],"977bcc29":["81026717a4eeffac3552a61efcd50417.jpg",12,"800 / 800"],"5cf2aeab":["d608050ec47e420137a3f7eb56153094.jpg",12,"800 / 800"],"4b3dadb6":["0f9ff68b5393d878bbcd0d0f17000f13.webp",13,"800 / 800"],"c48db497":["665e5996b6cd4d2d9cf940d115200980.webp",13,"800 / 800"],"8cba2b44":["dcde8c7152db1c26682d71becc5986b7.webp",13,"800 / 800"],"7c320a25":["b1a539d5c4bba2f89b37aa6bafbbcbc5.webp",13,"800 / 800"],"a02ca181":["7308663b9c3b28ea22133b9c38f76616.webp",13,"800 / 800"],"d028f930":["278ede86ea97c142de1e053a6addf4e5.webp",13,"800 / 800"],"64b38fd2":["84f5554624cc959d31fa8ef88ec0ae1f.webp",13,"800 / 800"],"bbf0d991":["20734304f760745c44a79d05a81a4b9c.webp",13,"800 / 800"],"22f0483c":["f90752f1def8252abde941de926f782c.webp",13,"800 / 800"],"34383f93":["f65821ddad5403f575d66011a666ba51.webp",13,"800 / 800"],"620196d9":["e21fb79d62fffa7beab01798887f0b0c.webp",13,"800 / 800"],"7ecc4ab4":["19b3a3918e959eebd4ea6341dd30564c.webp",13,"800 / 823"],"a40bad29":["d4f54b11d8ace8832039fff86970ca51.webp",13,"800 / 800"],"79ede773":["2e5aae10f5f2586e28b937cb99b98fef.webp",13,"800 / 800"],"511f195d":["1c7e18193b0428224fb6825a9dcbfd59.webp",13,"800 / 800"],"ed137acb":["e8b21ad9b9b4247f0c6ce2cb6a6194d7.webp",13,"800 / 825"],"b4aa856a":["096619749588f6525146d65338899fbe.webp",13,"800 / 820"],"96d0969e":["8f1471c17b1492fb725e7f689bf3151b.webp",13,"800 / 800"],"6ef8da71":["fcca5b4230f2d35e1a5199149be17878.webp",13,"800 / 800"],"82303d3d":["ba48138aedb3794bf2444144f1d21554.webp",13,"800 / 800"],"c4e765dd":["2b03b65af98496dda7c1b894435cde80.webp",13,"800 / 800"]};
+MORE.forEach(([id, t, a, g, buy, flip]) => { const r = RD[id]; BOOKS.push(Object.assign({ h: 'b-' + id, t, a, c: 'c/' + id + '.webp', g: g ? g.split(' ') : [], buy, flip }, r ? { s: 'r/' + r[0], n: r[1], ar: r[2] } : {})); });
+const CATS = [['picks', 'TS Picks'], ['read', 'Audio'], ['anim', 'Animated'], ['new', 'New']];
+let cat = '', R = 0;
+const byH = Object.fromEntries(BOOKS.map(b => [b.h, b]));
+const vera = BOOKS.filter(b => b.a === VERA);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const img = f => 'img/' + f;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let likes = {}; try { likes = JSON.parse(localStorage.getItem('tsBookLikes') || '{}') || {}; } catch (e) {}
+let cur = null, pg = 0, turn = null, showMore = false, showRep = false, storyOpen = false;
+const $ = id => document.getElementById(id);
+const tile = (b, big) => `<button type="button" class="tile${big ? ' big' : ''}" data-go="${b.h}" aria-label="Read ${esc(b.t)} by ${esc(b.a)}"><img src="${img(b.c)}" alt="" loading="lazy"><span>${esc(b.t)}</span></button>`;
+const card = b => `<button type="button" class="card" data-go="${b.h}"><img src="${img(b.c)}" alt="" loading="lazy"><b>${esc(b.t)}</b><small>by ${esc(b.a)}</small></button>`;
+const byLink = b => esc(b.a) + (b.co ? ' and ' + esc(b.co) : '');
+const one = () => innerWidth < 760;
+
+// How many tile rows the open book takes: fills the window height, but not taller than a two-page spread needs.
+function fitRows() {
+  if (one()) return 0;
+  const n = document.querySelector('.note'), w = Math.min(innerWidth, 1420) - 40 - 2 * 128 - 2 * 16;
+  const byHt = Math.floor((innerHeight - 40 - (n ? n.offsetHeight : 0) + 16) / 144);
+  const byW = Math.floor(((w - 124) / 2 + 76 + 80 + 16) / 144) + 1;
+  return Math.max(4, Math.min(byHt, byW));
+}
+function book(b) {
+  R = fitRows();
+  const pool = vera.filter(x => x !== b).concat(BOOKS.filter(x => x.a !== VERA && x !== b));
+  const left = pool.slice(0, Math.max(0, R - 1)), right = pool.slice(left.length, left.length + R);
+  const side = new Set(left.concat(right));
+  const C = CATS.find(c => c[0] === cat);
+  const shelf = C ? BOOKS.filter(x => x.g.includes(cat) && x !== b) : pool.filter(x => !side.has(x)).slice(0, one() ? 40 : 84);
+  const sim = BOOKS.filter(x => x !== b && x.g.some(t => b.g.includes(t)));
+  const k = BOOKS.indexOf(b) % Math.max(1, sim.length);
+  const likeB = b.like ? b.like.map(h => byH[h]) : sim.length >= 4 ? sim.slice(k).concat(sim).slice(0, 4) : [byH['chicken-flop'], byH['mustard-burglar'], byH['super-bunny'], byH['four-friends'], byH['two-bunnies']].filter(x => x !== b).slice(0, 4);
+  const lab = b.tag || (b.g.includes('picks') ? 'Tiny Star Pick' : b.g.includes('new') ? 'New' : '');
+  const also = [b.g.includes('read') ? 'Audio book' : '', b.g.includes('anim') ? 'Animated book' : ''].filter(Boolean).join(', ');
+  $('ltiles').innerHTML = left.map(x => tile(x)).join('');
+  const v = likes[b.h] || '';
+  const thumb = '<path d="M7 11v9H4v-9h3zm2 9h8.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.8-3.6A1.8 1.8 0 0 0 13 4.2L9 10.5V20z" fill="currentColor"/>';
+  const st = b.st || (b.n ? [['📖', 'Free pages', String(b.n - 1), '#ff8a1f'], lab ? ['✨', 'On Tiny Star', lab, '#22a06b'] : null, ['✏️', 'Author', b.a, '#1d4fd8']].filter(Boolean) :
+    [['✏️', 'Author', b.a, '#1d4fd8'], ['📖', 'Flipbook', b.flip ? 'Read online' : 'Not online yet', '#ff8a1f'], lab ? ['✨', 'On Tiny Star', lab, '#22a06b'] : b.buy ? ['🛒', 'Get the printed book', 'Amazon', '#22a06b'] : null].filter(Boolean));
+  const rows0 = b.rows || (b.n ? [['Author', b.a], ['Flipbook', (b.n - 1) + ' free pages to read here'], lab ? ['On Tiny Star', lab] : null, also ? ['Also as', also] : null].filter(Boolean) :
+    [['Author', b.a], ['Flipbook', b.flip ? 'Opens in a new tab' : 'Not online yet'], b.buy ? ['Get the printed book', 'stores'] : null, also ? ['Also as', also] : null, lab ? ['On Tiny Star', lab] : null].filter(Boolean));
+  const rows = rows0.filter(([k]) => k !== 'Get the printed book' && k !== 'Get the ebook');
+  const stv = st.filter(x => x[1] !== 'Get the printed book');
+  $('main').innerHTML = `
+  <div class="bk">
+    <div class="cen">
+      <div class="frame" id="frame" tabindex="0" aria-label="${esc(b.t)} flipbook"></div>
+      <div class="bar" id="bar">
+        <img src="${img(b.c)}" alt="">
+        <div class="t"><b>${esc(b.t)}</b><span class="by" style="margin:0">by ${byLink(b)}</span></div>
+        <div class="acts">
+          <button type="button" class="act" id="up" aria-pressed="${v === 'up'}" aria-label="Like this book"><svg viewBox="0 0 24 24">${thumb}</svg><small>${v === 'up' ? 'You like it' : 'Like'}</small></button>
+          <button type="button" class="act" id="down" aria-pressed="${v === 'down'}" aria-label="Dislike this book"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)">${thumb}</svg><small>${v === 'down' ? 'Not for me' : 'Dislike'}</small></button>
+          <button type="button" class="act" id="flag" aria-expanded="${showRep}" aria-label="Report a problem"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 3.5L16 11H7v10H5z" fill="currentColor"/></svg><small>Report</small></button>
+          <button type="button" class="act sndb" data-snd></button>
+        </div>
+      </div>
+    </div>
+    <div class="rcol">${right.map(x => tile(x)).join('')}</div>
+  </div>`;
+  $('below').innerHTML = `
+      ${showRep ? `<p class="rep">Something wrong with this book? Email <a href="mailto:joy@thetinystar.com?subject=${encodeURIComponent('Problem with ' + b.t)}">joy@thetinystar.com</a> and tell us what you saw.</p>` : ''}
+  <div class="shelf" id="shelf" aria-label="More books">${C ? `<div class="shelfhd"><span>${C[1]} · ${shelf.length} books</span><button type="button" class="more" data-cat="">Show all books</button></div>` : ''}${shelf.map((x, i) => tile(x, !C && i % 13 === 4)).join('')}${CATS.map(([key, name]) => { const list = BOOKS.filter(x => x.g.includes(key)); return list.length ? `<button type="button" class="catt" data-cat="${key}" aria-pressed="${cat === key}"><img src="${img(list[0].c)}" alt="" loading="lazy"><span><b>${name}</b><small>${list.length} books</small></span></button>` : ''; }).join('')}</div>
+  <section class="panel" aria-label="About ${esc(b.t)}">
+    <div class="top">
+      <img src="${img(b.c)}" alt="Cover of ${esc(b.t)}">
+      <div>
+        <p class="crumb"><a href="#the-new-member">Books</a> › ${esc(b.a)}</p>
+        <h2>${esc(b.t)}</h2>
+        <p class="by">by ${byLink(b)}</p>
+        ${b.d ? `<p class="desc">${esc(b.d)}${b.dm ? (showMore ? ' ' + esc(b.dm) + ' <button type="button" class="more" id="more">Show less −</button>' : ' <button type="button" class="more" id="more">Show more +</button>') : ''}</p>` : ''}
+      </div>
+    </div>
+    <div class="stats">${stv.map(([i, l, val, c]) => { const inner = `<i style="background:${c}" aria-hidden="true">${i}</i><span><small>${esc(l)}</small><b>${esc(val)}</b></span>`; return l === 'Get the printed book' && b.buy ? `<a class="stat statlink" href="${b.buy}" target="_blank" rel="noopener" aria-label="Get the printed book on Amazon (opens a new tab)">${inner}</a>` : `<div class="stat">${inner}</div>`; }).join('')}</div>
+    <div class="stats buyrow">${[['📕', 'Get the printed book', [['Amazon', b.buy], ['Lulu', b.lulu]], '#ff8a1f'], ['📱', 'Get the ebook', [['Google', b.google], ['Apple', b.apple], ['Amazon', b.kindle]], '#1d4fd8']].map(([ic, h, list, c]) => `<div class="stat"><i style="background:${c}" aria-hidden="true">${ic}</i><span><small>${h}</small><b class="buys">${list.map(([n, u]) => u ? `<a class="store" href="${u}" target="_blank" rel="noopener">${n}</a>` : `<button type="button" class="store" data-soon="${n}">${n}</button>`).join('')}</b></span></div>`).join('')}</div>
+    <p class="soon" id="soon" role="status"></p>
+    <h2 class="sec">About this book</h2>
+    <table class="tbl"><tbody>${rows.map(([k, val]) => `<tr><th scope="row">${esc(k)}</th><td>${k === 'Get the printed book' || k === 'Get the ebook' ? stores(b, k).map(([n, u]) => `<a class="store" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(' ') : esc(val)}</td></tr>`).join('')}</tbody></table>
+    <h2 class="sec">You may also like</h2>
+    <div class="row4">${likeB.map(card).join('')}</div>
+    ${b.a === VERA ? `<h2 class="sec">More books by Vera M.</h2><div class="row4">${vera.filter(x => x !== b).map(card).join('')}</div>` : ''}
+  </section>`;
+  $('frame').style.height = R ? (R * 144 - 16 - $('bar').offsetHeight) + 'px' : '';
+  if (typeof sndBtn === 'function') sndBtn();
+  $('up').onclick = () => vote('up'); $('down').onclick = () => vote('down');
+  $('flag').onclick = () => { showRep = !showRep; book(b); };
+  if ($('more')) $('more').onclick = () => { showMore = !showMore; book(b); };
+  $('frame').onkeydown = e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
+  draw();
+}
+function vote(x) { if (likes[cur.h] === x) delete likes[cur.h]; else likes[cur.h] = x; try { localStorage.setItem('tsBookLikes', JSON.stringify(likes)); } catch (e) {} book(cur); }
+
+// Only stores with a real link for this book are shown. Printed book: Amazon, Lulu. Ebook: Amazon, Google, Apple.
+const printed = b => [['Amazon', b.buy], ['Lulu', b.lulu]].filter(([, u]) => u);
+const ebook = b => [['Amazon', b.kindle], ['Google', b.google], ['Apple', b.apple]].filter(([, u]) => u);
+const stores = (b, k) => k === 'Get the ebook' ? ebook(b) : printed(b);
+const SNDB = '<button type="button" class="fsnd" data-snd></button>';
+function draw() {
+  const b = cur, f = $('frame'); if (!f) return;
+  if (!b.s) {
+    const sz = R ? Math.max(220, Math.min(f.clientHeight - (b.flip ? 150 : 90) - (b.buy ? 62 : 0), 400)) : 0;
+    f.innerHTML = `<div class="noflip"><img src="${img(b.c)}" alt="Cover of ${esc(b.t)}"${sz ? ` style="width:${sz}px"` : ''}>${b.flip ? `<a class="btn" href="${b.flip}" target="_blank" rel="noopener">📖 Open the Flipbook</a><p>This flipbook opens in a new tab.</p>` : '<p>This flipbook is not online yet.</p>'}</div>`;
+    return;
+  }
+  const o = one(), last = b.n - 1;
+  let p = Math.min(pg, b.n); if (!o && p > 0 && p <= last && p % 2 === 1) p++;
+  const end = p > last;
+  const fw = f.clientWidth || 800;
+  const [aw, ah] = b.ar.split('/').map(Number);
+  const pw = o ? Math.min(fw - 100, innerHeight - 230, 520) : Math.min((fw - 124) / 2, (f.clientHeight - 76) * aw / ah);
+  const ps = i => (i < 0 || i > last) ? 'background-image:none' : `background-image:url(${img(b.s)});background-size:100% ${b.n * 100}%;background-position:0 ${i / last * 100}%`;
+  const L = x => o ? -1 : (x === 0 ? -1 : x - 1);
+  let li = L(p), ri = p, fr = -1, bk = -1, leaf = '';
+  if (turn && !end) {
+    const a = turn.from, c = turn.to;
+    if (o) { if (c > a) { ri = c; fr = a; leaf = 'nx'; } else { ri = a; fr = c; leaf = 'pv'; } }
+    else if (c > a) { li = L(a); ri = c; fr = a; bk = L(c); leaf = 'nx'; }
+    else { li = L(c); ri = a; fr = L(a); bk = c; leaf = 'pv'; }
+  }
+  const closed = !o && !turn && p === 0;
+  const count = end ? 'Free preview finished' : p === 0 ? 'Cover · tap the page to turn it' : (o ? 'Page ' + p : 'Pages ' + (p - 1) + '–' + p) + ' of ' + last + ' free pages';
+  f.innerHTML = `<div class="stage">
+    <button type="button" class="nav" id="prev" aria-label="Previous page" ${p === 0 ? 'disabled' : ''}>◀</button>
+    ${end ? `<div class="endp"><h3>Free Preview Finished</h3><button type="button" class="btn alt" id="again">↺ Read Again</button></div>` :
+    `<div class="fb-book${o ? ' one' : ''}${closed ? ' closed' : ''}" style="--pw:${Math.round(pw)}px;--ar:${b.ar}">
+      ${o ? '' : `<div class="fb-pg fb-l${li < 0 ? ' fb-hide' : ''}" id="pl" style="${ps(li)}" role="img" aria-label="Page"></div>`}
+      <div class="fb-pg fb-r" id="pr" style="${ps(ri)}" role="img" aria-label="${ri === 0 ? 'Cover of ' + esc(b.t) : 'Page ' + ri}"></div>
+      ${leaf ? `<div class="fb-leaf ${leaf}" aria-hidden="true"><div class="fb-face" style="${ps(fr)}"></div><div class="fb-face fb-back" style="${ps(bk)}"></div></div>` : ''}
+    </div>`}
+    <button type="button" class="nav" id="next" aria-label="Next page" ${end ? 'disabled' : ''}>▶</button>
+  </div><p class="count">${count}</p>`;
+  $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+  if ($('pl')) $('pl').onclick = () => go(-1);
+  if ($('pr')) $('pr').onclick = () => go(1);
+  if ($('again')) $('again').onclick = () => { pg = 0; turn = null; draw(); };
+}
+function go(dir) {
+  const b = cur; if (!b || !b.s || turn) return;
+  const o = one(), last = b.n - 1, n = b.n;
+  let from = Math.min(pg, n); if (!o && from > 0 && from <= last && from % 2 === 1) from++;
+  let to;
+  if (dir > 0) { if (from > last) return; to = o ? (from + 1 > last ? n : from + 1) : ((from === 0 ? 2 : from + 2) - 1 > last ? n : (from === 0 ? 2 : from + 2)); }
+  else { if (from === 0) return; to = from > last ? (o ? last : (last % 2 === 0 ? last : last + 1)) : (o ? from - 1 : (from <= 2 ? 0 : from - 2)); }
+  if (still || to > last || from > last) { pg = to; draw(); return; }
+  turn = { from, to }; draw();
+  setTimeout(() => { pg = to; turn = null; draw(); }, 700);
+}
+
+function author() {
+  $('ltiles').innerHTML = BOOKS.filter(x => x.a !== VERA).slice(0, 7).map(x => tile(x)).join('');
+  $('main').innerHTML = `
+  <section class="chan" aria-labelledby="nm">
+    <div class="who"><span>Signed in as <b>Vera M.</b> · only you can see this page</span><span class="whob"><button type="button" class="act sndb" data-snd></button><a href="#the-new-member">Log out</a></span></div>
+    <div class="banner" role="img" aria-label="Starry night sky"></div>
+    <div class="head">
+      <div class="ava" role="img" aria-label="Tiny Star bunny picture"></div>
+      <div>
+        <h1 id="nm">Vera M.</h1>
+        <p class="sub">Tiny Star Young Author · 3 published books</p>
+        <p class="bio">I am an author with 3 published books and many unpublished stories! <button type="button" class="more" id="story">${storyOpen ? 'Show less' : '...more'}</button></p>
+        ${storyOpen ? `<div class="story">
+          <p>Hi, my name is Vera. I am an author with 3 published books and many unpublished stories.</p>
+          <p>Last year, I attended the Tiny Star after-school program. The program really helped me improve my writing and use my creativity. In the class, I wrote and illustrated three books.</p>
+          <p>My first book was called “The New Member,” which I wrote with Violet D. It was about a chicken named Fluffy Tofu who learned the hard way about being a mom. I wrote the sequel, “Spaghetti and Meatball and the Lost Jewelry Box,” which was a mystery book about how two kids found a missing Christmas gift. Lastly, I also wrote the story “Shelbe,” about a two-inch-tall girl whose friend helped her to find her true identity and confidence.</p>
+          <p>My next book will be the sequel, called “Shelbe Has a New Baby Sister.” My interests are reading, drawing, writing, dance, and gymnastics. In the future I want to be a doctor.</p>
+        </div>` : ''}
+      </div>
+    </div>
+    <div class="tabs"><b>Books</b></div>
+    <div class="row3 agrid">${vera.map(card).join('')}</div>
+  </section>`;
+  $('story').onclick = () => { storyOpen = !storyOpen; author(); };
+  if (typeof sndBtn === 'function') sndBtn();
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  $('dlg').innerHTML = '';
+  if (h === 'vera-m') { cur = null; $('below').innerHTML = ''; if (typeof setTune === 'function') setTune('lullaby'); author(); document.title = 'Vera M. · Tiny Star'; }
+  else { const b = byH[h] || byH['the-new-member']; if (b !== cur) { cur = b; pg = 0; turn = null; showMore = false; showRep = false; } book(b); if (typeof setTune === 'function') setTune(b.mu || 'box'); document.title = b.t + ' · Tiny Star'; }
+  scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cat]');
+  if (c && cur) { cat = cat === c.dataset.cat ? '' : c.dataset.cat; book(cur); $('shelf').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); return; }
+  const t = e.target.closest('[data-go]'); if (!t) return;
+  if (location.hash.slice(1) === t.dataset.go) route(); else location.hash = t.dataset.go;
+});
+function dialog(html) { $('dlg').innerHTML = `<div class="dlg" id="dbg"><div>${html}</div></div>`; $('dbg').onclick = e => { if (e.target.id === 'dbg') $('dlg').innerHTML = ''; }; }
+$('find').onclick = () => {
+  dialog(`<label for="q" class="hd" style="font-size:20px;color:var(--navy)">Find a book</label><input id="q" type="search" placeholder="Book or author name"><ul id="res"></ul><p style="margin:10px 0 0;font-size:13px;color:#7a84b8">In this preview you can search all ${BOOKS.length} books.</p>`);
+  const show = () => { const q = $('q').value.trim().toLowerCase(); $('res').innerHTML = BOOKS.filter(b => !q || (b.t + ' ' + b.a).toLowerCase().includes(q)).map(b => `<li><button type="button" data-go="${b.h}"><img src="${img(b.c)}" alt="">${esc(b.t)} · ${esc(b.a)}</button></li>`).join('') || '<li style="padding:8px">No books match yet.</li>'; };
+  $('q').oninput = show; show(); $('q').focus();
+};
+$('acct').onclick = () => dialog(`<p class="hd" style="margin:0;font-size:22px;color:var(--navy)">Parent log in or sign up</p><p style="margin:8px 0 0;font-weight:700">This button will open the parent account page. It is not connected in this preview.</p><button type="button" class="btn" onclick="document.getElementById('dlg').innerHTML=''">OK</button>`);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (cur) { if (fitRows() !== R) book(cur); else draw(); } }, 150); });
+
+// Soft background music, made in the page with the Web Audio API (a short music-box tune written for this preview).
+// On by default; browsers only allow sound after the first tap, so it starts then. The speaker button turns it off.
+const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';
+let muted = false; try { muted = localStorage.getItem('tsMusicOff') === '1'; } catch (e) {}
+let ac = null, master = null, timer = null, step = 0;
+// Each book has its own short tune, written for this preview and played by the page (Web Audio). No outside music files.
+const TUNES = {
+  box: { ms: 420, kind: 'sine', len: 1.4, vol: 0.09, top: true, tune: [[67, 60], [72, 0], [76, 0], [79, 64], [76, 0], [72, 0], [74, 62], [77, 0], [81, 65], [79, 0], [76, 0], [74, 0],
+         [72, 57], [76, 0], [79, 0], [84, 60], [81, 0], [79, 0], [77, 55], [76, 0], [74, 59], [72, 0], [71, 0], [72, 0]] },
+  farm: { ms: 300, kind: 'triangle', len: 0.35, vol: 0.08, tune: [[72, 48], [0, 0], [76, 0], [79, 55], [76, 0], [0, 0], [77, 53], [74, 0], [0, 0], [79, 55], [77, 0], [76, 0],
+         [74, 50], [0, 0], [77, 0], [81, 53], [79, 0], [0, 0], [76, 48], [72, 0], [74, 55], [71, 0], [72, 48], [0, 0]] },
+  mystery: { ms: 470, kind: 'sine', len: 1.6, vol: 0.085, top: true, tune: [[69, 57], [72, 0], [76, 0], [75, 0], [76, 53], [72, 0], [71, 0], [69, 0], [74, 50], [77, 0], [81, 0], [80, 0],
+         [81, 52], [77, 0], [76, 0], [74, 0], [72, 53], [76, 0], [79, 0], [76, 0], [74, 52], [71, 0], [68, 0], [69, 45]] },
+  lullaby: { ms: 640, kind: 'triangle', len: 2.2, vol: 0.06, tune: [[64, 48], [67, 0], [72, 0], [71, 55], [67, 0], [64, 0], [65, 53], [69, 0], [72, 0], [71, 55], [67, 0], [62, 0],
+         [64, 57], [67, 0], [76, 0], [74, 53], [72, 0], [69, 0], [67, 55], [71, 0], [74, 0], [72, 48], [67, 0], [0, 0]] }
+};
+let tn = 'box';
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+function note(m, t, len, vol) {
+  if (!m) return;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = TUNES[tn].kind; o.frequency.value = hz(m);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0008, t + len);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.05);
+}
+function tick() {
+  const T = TUNES[tn], t = ac.currentTime + 0.05, [m, b] = T.tune[step % T.tune.length];
+  note(m, t, T.len, T.vol); if (T.top) note(m + 12, t, 0.6, 0.015);
+  if (b) note(b - 12, t, 2.6, 0.05);
+  step++;
+}
+function startMusic() {
+  if (muted) return;
+  try {
+    if (!ac) {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = 0.7;
+      const d = ac.createDelay(); d.delayTime.value = 0.33; const fb = ac.createGain(); fb.gain.value = 0.28;
+      master.connect(ac.destination); master.connect(d); d.connect(fb); fb.connect(d); d.connect(ac.destination);
+    }
+    if (ac.state === 'suspended') ac.resume();
+    if (!timer) { tick(); timer = setInterval(tick, TUNES[tn].ms); }
+  } catch (e) {}
+}
+function setTune(k) { if (k === tn) return; tn = k; step = 0; if (timer) { clearInterval(timer); timer = null; startMusic(); } }
+function stopMusic() { clearInterval(timer); timer = null; try { if (ac) ac.suspend(); } catch (e) {} }
+function sndBtn() { document.querySelectorAll('[data-snd]').forEach(b => { b.innerHTML = (muted ? SPK_OFF : SPK_ON) + '<small>' + (muted ? 'off' : 'on') + '</small>'; b.setAttribute('aria-pressed', String(muted)); b.setAttribute('aria-label', muted ? 'Music is off. Turn music on' : 'Music is on. Turn music off'); }); }
+document.addEventListener('click', e => { const so = e.target.closest('[data-soon]'); if (so && $('soon')) { $('soon').textContent = so.dataset.soon + ' link coming soon.'; } });
+document.addEventListener('click', e => { if (!e.target.closest('[data-snd]')) return; muted = !muted; try { localStorage.setItem('tsMusicOff', muted ? '1' : '0'); } catch (e2) {} sndBtn(); if (muted) stopMusic(); else startMusic(); });
+addEventListener('pointerdown', e => { if (!e.target.closest('[data-snd]')) startMusic(); }, { once: true, capture: true });
+sndBtn();
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
