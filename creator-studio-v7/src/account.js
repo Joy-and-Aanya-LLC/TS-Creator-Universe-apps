@@ -41,7 +41,7 @@ window.v7Fill=function(){const f=document.getElementById('setup');if(!f)return;c
   const c=ACCT.on?ACCT.child:null,ed=!!S._prev;
   const pen=ed?!!S.pen:!!(c&&c.display_name);
   const r=f.querySelector('input[name="nmk"][value="'+(pen?'pen':'real')+'"]');if(r)r.checked=true;
-  if(ed){v('nm',S.pen?'':S.name);v('ln',S.pen?'':(S.last||'').slice(0,1));v('pn',S.pen?S.name:'');v('by',S.by);v('bm',S.bm)}
+  if(ed){const nm=S._prev.nm||S.name;v('nm',S.pen?'':nm);v('ln',S.pen?'':(S.last||'').slice(0,1));v('pn',S.pen?nm:'');v('by',S.by);v('bm',S.bm)}
   else if(c){v('nm',c.display_name?'':c.first_name);v('ln',(c.last_name||'').slice(0,1));v('pn',c.display_name||'');v('by',c.birth_year);v('bm',c.birth_month)}
   v7Name();
   const known=c&&!ed&&(c.display_name||c.first_name&&c.last_name)&&c.birth_year&&c.birth_month;
@@ -77,6 +77,48 @@ window.acctSaveBook=async function(){if(!ACCT.on||SAVING)return;if(CH.some(k=>!S
     say('✓ Saved to My creations');bar.classList.add('ok');setTimeout(()=>bar.remove(),3000);
   }catch(e){say(e.message=='signed out'?'Please open the app again from the Tiny Star website to save to My creations.':'We could not save to My creations just now. Tap Publish again to try again.');bar.classList.add('bad');setTimeout(()=>bar.remove(),6000)}
   SAVING=false};
+
+/* A way back on every screen (Joy, Dec 23: "you can't find how to get out"):
+   the round Back button goes to the screen before; on the first screen it goes home to the website.
+   The house button always goes home to the Tiny Star website. */
+const SITE_DEFAULT='https://tiny-star-website.web.app/';
+function siteHome(){try{const r=document.referrer?new URL(document.referrer):null;if(r&&/(^|\.)thetinystar\.com$|^tiny-star-website\.web\.app$/.test(r.hostname))localStorage.setItem('tsStudio.site',r.origin+'/')}catch(_){}
+  let h='';try{h=localStorage.getItem('tsStudio.site')||''}catch(_){}return /^https:\/\/([a-z0-9-]+\.)*(thetinystar\.com|tiny-star-website\.web\.app)\/$/.test(h)?h:SITE_DEFAULT}
+const HOME=siteHome();window.TS_HOME=HOME;
+const HIST=[];let LAST=null,BACKING=false;
+const _render=render;
+render=function(scroll=true){if(LAST!==null&&S.screen!==LAST&&!BACKING){HIST.push(LAST);if(HIST.length>40)HIST.shift()}BACKING=false;_render(scroll);LAST=S.screen;addNav()};
+function addNav(){const h=app.querySelector('header.top');if(!h)return;
+  if(!h.querySelector('.backbtn'))h.insertAdjacentHTML('afterbegin',`<button class="backbtn" type="button" data-act="goback" aria-label="Back">${I('left')}</button>`);
+  if(!h.querySelector('.homebtn')){const sp=h.querySelector('.sp');const html=`<a class="homebtn" href="${HOME}" aria-label="Back to the Tiny Star website">${I('home')}<span>Website</span></a>`;sp?sp.insertAdjacentHTML('afterend',html):h.insertAdjacentHTML('beforeend',html)}}
+function goBack(){while(HIST.length&&HIST[HIST.length-1]===S.screen)HIST.pop();if(!HIST.length){location.href=HOME;return}BACKING=true;go(HIST.pop())}
+document.addEventListener('click',e=>{if(e.target.closest('[data-act="goback"]')){e.preventDefault();e.stopPropagation();goBack()}},true);
+addNav();
+
+/* Minutes creating in the app (scanning, reading aloud, animating, lessons) go to the account:
+   a second counts only while the app is on screen and was touched in the last 2 minutes. */
+let SEC=0,ACT=Date.now();
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{ACT=Date.now()},{passive:true}));
+setInterval(()=>{if(ACCT.on&&!document.hidden&&Date.now()-ACT<120000&&typeof S!='undefined'&&S.screen!='books')SEC++;if(SEC>=60)flushTime()},1000);
+function flushTime(keep){if(!ACCT.on||SEC<5)return;const n=SEC;SEC=0;
+  fresh().then(()=>fetch(CFG.url+'/rest/v1/rpc/add_studio_time',{method:'POST',keepalive:!!keep,headers:{apikey:CFG.key,Authorization:'Bearer '+A.access_token,'Content-Type':'application/json'},body:JSON.stringify({p_child:ACCT.child.id,p_seconds:n})})).catch(()=>{SEC+=n})}
+addEventListener('pagehide',()=>flushTime(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushTime(true)});
+
+/* Start of "Publish your book" (Joy, Dec 23): two ways in.
+   "I don't know what to write yet" -> Star Bunny's lessons. "My pages are ready" -> skip the lessons and
+   scan the book page by page with the Book Map (the Info step first if the book has no author yet). */
+window.v7Start=function(){
+  const v=document.createElement('div');v.className='acctveil v7start';
+  v.innerHTML=`<div class="acctcard v7card"><img class="v7logo" src="${IMG.logo}" alt="Tiny Star"><b>Let's make your book!</b>
+    <button type="button" class="v7pick" data-p="ready"><span class="v7ico">📖</span><span><b>My pages are ready</b><small>Scan my book page by page, then publish</small></span></button>
+    <button type="button" class="v7pick v7b" data-p="learn"><span class="v7ico">🐰</span><span><b>I don't know what to write yet</b><small>Star Bunny teaches me, lesson by lesson</small></span></button>
+    <a class="v7home" href="${HOME}">${I('left')} Back to the Tiny Star website</a></div>`;
+  document.body.appendChild(v);setTimeout(()=>v.querySelector('.v7pick')?.focus(),50);
+  v.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;v.remove();
+    if(b.dataset.p=='learn'){welcomeOpen();return}
+    go(S.name?'map':'home')});
+};
 
 sync();
 const code=(location.search.match(/[?&]link=([0-9a-f]{36})\b/)||[])[1];

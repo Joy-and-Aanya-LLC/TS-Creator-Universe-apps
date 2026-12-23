@@ -139,7 +139,7 @@ function drawMove(){
     <div class="recdots" aria-hidden="true">${P.map((x,j)=>`<span class="${mvOf(x).length?'on':''}${j==MS.i?' cur':''}"></span>`).join('')}</div>
     <div class="recctl" style="gap:14px">
       <button class="navarrow" data-act="mvgo" data-d="-1" aria-label="Previous page" ${MS.i==0?'disabled':''}>${I('left')}</button>
-      <p class="rechint" style="flex:1;max-width:300px">${L.length>=MV_MAX?'This page has lots of moving characters! Tap ✕ to remove one.':sel?'Pick a move below, or tap ✕ to remove it. Draw another loop to add one more.':'<span class="loophint">👆 <b>Draw a loop</b> around a character</span>'}</p>
+      <p class="rechint" style="flex:1;max-width:300px">${L.length>=MV_MAX?'This page has lots of moving characters! Tap ✕ to remove one.':sel?'Pick a move below, or tap ✕ to remove it. Draw another loop to add one more.':'Use your finger to draw a loop around a character.'}</p>
       <button class="navarrow" data-act="mvgo" data-d="1" aria-label="Next page" ${MS.i>=P.length-1?'disabled':''}>${I('right')}</button>
     </div>
     ${L.length?`<div class="mvchars" role="group" aria-label="Characters on this page">${L.map((c,j)=>`<span class="mvchipw"><button class="mvchip${j==MS.sel?' on':''}" data-act="mvsel" data-j="${j}" aria-pressed="${j==MS.sel}">${j+1}. ${MOVE_NAME[c.m]||''}</button><button class="mvx" data-act="mvdel" data-j="${j}" aria-label="Remove character ${j+1}">${I('x')}</button></span>`).join('')}</div>`:''}

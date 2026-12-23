@@ -40,18 +40,26 @@ mrep("async function shareAnim(b,to){if(!b)return;const so=SOCIAL[to]||{},name=a
 mrep('<p class="sharettl">Share my animation book</p>','<p class="sharettl">${(ANIM&&ANIM.sample)||(AN&&AN.sample)?"Share my 50-second sample":"Share my animation book"}</p>')
 mod=mod+'\n'+open('motion.js',encoding='utf-8').read()+'\n'+open('stages.js',encoding='utf-8').read()
 import base64
-mod=mod+'\nconst COVER_IMG="data:image/jpeg;base64,'+base64.b64encode(open('cover.jpg','rb').read()).decode()+'";\n'+open('extra.js',encoding='utf-8').read()
+mod=mod+'\n'+open('extra.js',encoding='utf-8').read()
 exec(open('patch_mod.py',encoding='utf-8').read())
 mod=mod.replace("if(AB&&AB.url)URL.revokeObjectURL(AB.url);AB={blob,url:URL.createObjectURL(blob),drive:'',n:recCount()}}","if(AB&&AB.url)URL.revokeObjectURL(AB.url);AB={blob,url:URL.createObjectURL(blob),drive:'',n:recCount()};if(S.screen=='audio')render(false);celebrate(2000);return}",1)
 mod=mod.replace("Save audiobook to my device</button>\n      <button class=\"btn btn-gold\" data-act=\"absend\"","Save my audiobook to my device</button>\n      <button class=\"btn btn-gold\" data-act=\"absend\"",1)
 mod=mod+'\nconst STAR_IMG="data:image/webp;base64,'+base64.b64encode(open('mini-star.webp','rb').read()).decode()+'",FLOWER_IMG="data:image/webp;base64,'+base64.b64encode(open('mini-flower.webp','rb').read()).decode()+'";\n'+open('steps2.js',encoding='utf-8').read()
+# Dec 16 2026: Lessons (8-Lesson Creator Journey) with Joy's lesson buttons and Star Bunny
+import os
+import json
+BP=json.load(open('bunny/parts.json'))
+mod=mod+'\nconst BUN_ART={'+','.join('"%s":{d:"data:image/webp;base64,%s",x:%s,y:%s,w:%s,h:%s}'%(k,base64.b64encode(open('bunny/'+k+'.webp','rb').read()).decode(),v['x'],v['y'],v['w'],v['h']) for k,v in BP.items())+'};\n'+open('bunny.js',encoding='utf-8').read()
+mod=mod+'\nconst LES_IMG={'+','.join('"'+f[:-5]+'":"data:image/webp;base64,'+base64.b64encode(open('lessons/'+f,'rb').read()).decode()+'"' for f in sorted(os.listdir('lessons')) if f.endswith('.webp'))+'};\n'+open('lessons.js',encoding='utf-8').read()
 def rep(o,n,cnt=1):
     global s
     c=s.count(o)
     if c!=cnt: sys.exit(f'COUNT {c}: {o[:80]}')
     s=s.replace(o,n)
 # names
-rep('<title>Tiny Star Book Scanner</title>','<title>Tiny Star Creator Studio v4</title>')
+rep('<title>Tiny Star Book Scanner</title>','<title>Tiny Star Creator Studio v6</title>')
+# Joy, Dec 16 2026 4:20 PM: each story sentence is a drawing page (left) then a writing page (right)
+rep("STORY.push('w'+i,'d'+i)","STORY.push('d'+i,'w'+i)")
 # icons
 rep("const P={home:",
  "const P={mic:'<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>',play:'<path d=\"M7 5l12 7-12 7z\"/>',film:'<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4\"/>',home:")
@@ -174,13 +182,7 @@ rep('''<div style="text-align:center"><h1 class="logo-word" style="font-size:34p
 rep("${I('book')} Read and publish my book","${I('upload')} Publish my paper book")
 s=s.replace("S.screen=='read'","/^(read|audio|anim)$/.test(S.screen)")
 # Dec 2026: app cover, favorite colour, WAIT/DONE screen while publishing
-css2=""".appcover{position:fixed;inset:0;z-index:200;background:#001450 url("+COVER_SKY+") center/min(100vw,calc(100vh*.6462)) auto repeat;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .45s}
-.appcover.out{opacity:0;pointer-events:none}
-.appcover img,.appcover video{display:block;width:min(100vw,calc(100vh*.6462));height:auto;aspect-ratio:1008/1560;object-fit:cover;background:transparent;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}\n@supports (height:100dvh){.appcover img,.appcover video{width:min(100vw,calc(100dvh*.6462))}}
-.covergo{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);border:0;border-radius:999px;padding:14px 34px;font:700 24px "Baloo 2",sans-serif;background:var(--gold);color:#1b2559;box-shadow:0 5px 0 var(--gold-deep),0 0 30px rgba(255,201,60,.6);display:flex;align-items:center;gap:8px;cursor:pointer;animation:coverpulse 1.6s ease-in-out infinite}
-.covergo svg{width:24px;height:24px}
-@keyframes coverpulse{50%{transform:translateX(-50%) scale(1.06)}}
-.waitbox{position:fixed;inset:0;z-index:150;background:rgba(11,20,70,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+css2=""".waitbox{position:fixed;inset:0;z-index:150;background:rgba(11,20,70,.88);display:flex;align-items:center;justify-content:center;padding:16px}
 .waitcard{position:relative;width:min(100%,400px);background:var(--cream);color:#1b2559;border-radius:28px;border:8px solid #ff5a5f;padding:44px 20px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .waitcard.done{border-color:#3cc46b}.waitcard.oops{border-color:var(--gold-deep)}
 .waitbanner{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:#ff5a5f;color:#fff;font:800 40px/1 "Baloo 2",sans-serif;letter-spacing:.06em;padding:12px 30px 8px;border-radius:999px;box-shadow:0 5px 0 #c9393e;white-space:nowrap}
@@ -199,15 +201,8 @@ css2=""".appcover{position:fixed;inset:0;z-index:200;background:#001450 url("+CO
 .waitpill{display:inline-block;background:#6b3fd4;color:#ffd84a;font:700 18px "Baloo 2",sans-serif;border-radius:999px;padding:6px 18px;margin:0 0 10px}
 .waitsmall{font-size:14px;color:#5a5f8a;margin:0;min-height:1.3em}
 .waitok{width:100%;font-size:22px}
-.backbtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff8e6;color:#1b2559;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #e0a100,0 0 0 2px #ffd84d;margin-right:2px}
-.backbtn svg{width:26px;height:26px}
-.backbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #e0a100,0 0 0 2px #ffd84d}
-.loophint{display:inline-block;margin:0;padding:10px 16px;border-radius:16px;background:#ffd84d;border:3px solid #f59e0b;box-shadow:0 4px 0 #e08a00,0 0 18px rgba(255,201,60,.55);color:#1b2559;font:700 19px/1.35 "Baloo 2",sans-serif;text-align:center;animation:loopglow 1.5s ease-in-out infinite}
-.loophint b{font-weight:800;color:#c2410c}
-@keyframes loopglow{50%{transform:scale(1.04);box-shadow:0 4px 0 #e08a00,0 0 30px rgba(255,201,60,.9)}}
-@media (prefers-reduced-motion:reduce){.wait .waithand,.waitrocket,.covergo,.loophint{animation:none}.waitrocket{left:40%}}
+@media (prefers-reduced-motion:reduce){.wait .waithand,.waitrocket{animation:none}.waitrocket{left:40%}}
 """
-css2=css2.replace('"+COVER_SKY+"','data:image/jpeg;base64,'+base64.b64encode(open('cover-sky.jpg','rb').read()).decode())
 rep('.kdpbody{display:flex;',css2+'.kdpbody{display:flex;')
 FAV_OPTS=[('Red','🔴'),('Orange','🟠'),('Yellow','🟡'),('Green','🟢'),('Blue','🔵'),('Purple','🟣'),('Pink','💗'),('Brown','🟤'),('Black','⚫'),('White','⚪'),('Gold','⭐'),('Rainbow','🌈')]
 rep('<div class="field"><label for="fav">My most favorite thing <span class="sub">(anything!)</span></label><input id="fav" maxlength="80" autocomplete="off" placeholder="My dog Honey, pizza, drawing cats..." required></div>',
@@ -230,28 +225,9 @@ s=s[:i]+g+s[j:]
 rep("  put('kdp',S.kdp);\n  if(!kdpField('desc')&&window.claude)","  put('kdp',S.kdp);if(isGS())waitOpen();\n  if(!kdpField('desc')&&window.claude)")
 rep("await driveSave(['int','cov'],btn)}","await driveSave(['int','cov'],btn);if(WAITING)waitEnd(false)}")
 exec(open('patch_page.py',encoding='utf-8').read())
-# Dec 17 2026: book map in 5 coloured parts; legend without "To scan"
-rep("""    <span class="cap">Cover</span>${ORDER.slice(0,3).map(spread).join('')}
-    <span class="cap">Story</span>${ORDER.slice(3,12).map(spread).join('')}
-    <span class="cap">The end</span><div class="xrow">""","""    <div class="part p1"><span class="ptag">1 · Front pages</span>${ORDER.slice(0,3).map(spread).join('')}</div>
-    <div class="part p2"><span class="ptag">2 · Story pages</span>${ORDER.slice(3,12).map(spread).join('')}</div>
-    <div class="part p3"><span class="ptag">3 · Extra pages</span><div class="xrow">""")
-rep("""</p></div>${ORDER.slice(12).map(spread).join('')}
-    <div class="legend">""","""</p></div>${ORDER.slice(12,-1).filter(p=>p.some(k=>k&&k[0]=='x')).map(p=>p.map(k=>k=='au'||k=='b2'?null:k)).map(spread).join('')}</div>
-    <div class="part p4"><span class="ptag">4 · Author page</span>${ORDER.slice(12,-1).filter(p=>p.includes('au')).map(p=>p.map(k=>k&&k[0]=='x'?null:k)).map(spread).join('')}</div>
-    <div class="part p5"><span class="ptag">5 · Back cover</span>${ORDER.slice(-1).map(spread).join('')}</div>
-    <div class="legend">""")
-rep("""<span><i class="sw" style="background:#fff;border:2px dashed #c9cde3"></i>To scan</span>""","")
-rep(".legend{",""".part{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 8px 16px;border-radius:20px;border:2px solid transparent}
-.part .xrow{width:100%}
-.ptag{display:inline-block;padding:5px 14px;border-radius:999px;background:#fff;font-weight:800;font-size:15px;color:#1b2559;box-shadow:0 2px 0 rgba(0,0,0,.08)}
-.p1{background:#dcecff;border-color:#a9cdfb}.p1 .ptag{color:#1d5fbf}
-.p2{background:#ffe6c9;border-color:#ffc58a}.p2 .ptag{color:#c25a00}
-.p3{background:#fff2b8;border-color:#f3d462}.p3 .ptag{color:#8a6500}
-.p4{background:#dcf3df;border-color:#9fd8a6}.p4 .ptag{color:#23783a}
-.p5{background:#d3f0f3;border-color:#8fd3da}.p5 .ptag{color:#11707a}
-.legend{""")
 exec(open('patch_review.py',encoding='utf-8').read())
+exec(open('patch_lessons.py',encoding='utf-8').read())
+exec(open('patch_v6.py',encoding='utf-8').read())
 exec(open('patch_v7.py',encoding='utf-8').read())
 open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
 # web version: same page plus the Google Drive bridge
@@ -259,6 +235,6 @@ shim=open('shim.html',encoding='utf-8').read()
 i=s.index('<body>\n')+len('<body>\n')
 out=sys.argv[1] if len(sys.argv)>1 else 'index.html'
 open(out,'w',encoding='utf-8').write(s[:i]+shim+s[i:])
-import os,shutil
-shutil.copyfile('cover.mp4',os.path.join(os.path.dirname(os.path.abspath(out)),'cover.mp4'))
 print('ok',len(s))
+import os,shutil
+shutil.copyfile('blue-night.webp',os.path.join(os.path.dirname(os.path.abspath(out)),'blue-night.webp'))

@@ -24,4 +24,9 @@ rep("""    <button class="btn btn-gold" data-act="publish" ${count()?'':'disable
 rep("function go(s){","function go(s){if(s=='read')setProg('read');")
 rep("S.mv={};S.rec={};ANIM=all.anim","S.prog=all.prog||{};S.mv={};S.rec={};ANIM=all.anim")
 rep('.kdpbody{display:flex;',open('steps2.css',encoding='utf-8').read()+'.kdpbody{display:flex;')
-# v7 (Dec 23 2026): no Adventure tab; the bottom bar has 4 tabs (Info, Paper Book, Audio Book, Animation).
+# Adventure: fifth tab opens the Young Author Adventure map; #info/#paper/#audio/#anim open a step
+s=s.replace("const NAV=[['home','Info','home'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];",
+            "const NAV=[['home','Info','home'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film'],['adventure','Adventure','star']];",1)
+assert "['adventure','Adventure','star']" in s
+rep("function go(s){if(s=='read')setProg('read');","function go(s){if(s=='adventure'){location.href='../adventure/';return}if(s=='read')setProg('read');")
+rep(".tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}",".tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}")
