@@ -1,5 +1,5 @@
 -- New website accounts: reading record, My creations, phone hand-off, real delete (Dec 23, 2026)
--- Applied to Supabase on 2026-12-23 (migrations 008_website_accounts, 008b, 008c).
+-- Applied to Supabase on 2026-12-23 (migrations 008_website_accounts, 008b, 008c, 008d).
 -- Run AFTER 007_admin.sql. Additive only: no table, row or rule is dropped or changed. Safe to run again.
 --
 -- What it adds
@@ -211,3 +211,29 @@ revoke all on function creation_age() from public, anon, authenticated;
 drop trigger if exists creation_age on creations;
 create trigger creation_age before insert or update on creations
   for each row execute function creation_age();
+
+-- ---------- 008d (Joy, Dec 23): minutes creating in Creator Studio, per young author per day ----------
+create table if not exists studio_time (
+  child_id  uuid not null references children(id) on delete cascade,
+  family_id uuid not null references families(id) on delete cascade,
+  day       date not null,
+  seconds   integer not null default 0 check (seconds between 0 and 86400),
+  primary key (child_id, day)
+);
+alter table studio_time enable row level security;
+revoke all on studio_time from anon, authenticated;
+grant select on studio_time to authenticated;
+drop policy if exists "family reads own studio time" on studio_time;
+create policy "family reads own studio time" on studio_time for select to authenticated using (family_id = auth.uid());
+
+create or replace function add_studio_time(p_child uuid, p_seconds int) returns void
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  if auth.uid() is null or p_seconds is null or p_seconds <= 0 then return; end if;
+  if not exists (select 1 from children c where c.id = p_child and c.family_id = auth.uid()) then return; end if;
+  insert into studio_time (child_id, family_id, day, seconds)
+  values (p_child, auth.uid(), ts_today(), least(p_seconds, 600))
+  on conflict (child_id, day) do update set seconds = least(86400, studio_time.seconds + least(excluded.seconds, 600));
+end $$;
+revoke all on function add_studio_time(uuid, int) from public, anon;
+grant execute on function add_studio_time(uuid, int) to authenticated;
