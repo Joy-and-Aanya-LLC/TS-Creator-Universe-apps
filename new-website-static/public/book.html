@@ -557,19 +557,21 @@ function book(b) {
   $('main').innerHTML = `
   <div class="bk">
     <div class="cen">
+      <button type="button" class="fullbtn" id="full" aria-label="Close reader" hidden>✕</button>
       <div class="frame" id="frame" tabindex="0" aria-label="${esc(b.t)} flipbook"></div>
       <div class="bar" id="bar">
         <img src="${img(b.c)}" alt="">
         <div class="t"><b>${esc(b.t)}</b><span class="by" style="margin:0">by ${byLink(b)}</span></div>
         <div class="acts">
-          <button type="button" class="act" id="up" aria-pressed="${v === 'up'}" aria-label="Like this book"><svg viewBox="0 0 24 24">${thumb}</svg><small>${v === 'up' ? 'You like it' : 'Like'}</small></button>
-          <button type="button" class="act" id="down" aria-pressed="${v === 'down'}" aria-label="Dislike this book"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)">${thumb}</svg><small>${v === 'down' ? 'Not for me' : 'Dislike'}</small></button>
+          <button type="button" class="act" id="up" aria-pressed="${v === 'up'}" aria-label="Love this book"><svg viewBox="0 0 24 24">${thumb}</svg><small>${v === 'up' ? 'You love it' : 'Love'}</small></button>
+          <button type="button" class="act" id="cmt" aria-expanded="false" aria-controls="picker" aria-label="Leave a comment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><small>Comment</small></button>
           <button type="button" class="act" id="flag" aria-expanded="${showRep}" aria-label="Report a problem"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 3.5L16 11H7v10H5z" fill="currentColor"/></svg><small>Report</small></button>
           <div class="act tmr" role="timer" aria-label="Reading time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><small id="tmrv">${typeof sessSec !== "undefined" && sessBook === b.h ? fmt(sessSec) : "0:00"}</small></div>
           ${b.au ? `<a class="act med" href="${esc(b.au)}" target="_blank" rel="noopener" aria-label="Listen to the audio book">${HEADI}<small>Audio book</small></a>` : `<button type="button" class="act med soonm" data-media="Audio book" aria-label="Audio book coming soon">${HEADI}<small>Audio book</small></button>`}
           ${b.an ? `<a class="act med" href="${esc(b.an)}" target="_blank" rel="noopener" aria-label="Watch the animated book">${FILMI}<small>Animated book</small></a>` : `<button type="button" class="act med soonm" data-media="Animated book" aria-label="Animated book coming soon">${FILMI}<small>Animated book</small></button>`}
           <button type="button" class="act sndb" data-snd></button>
         </div>
+        <div class="picker" id="picker" hidden></div>
       </div>
     </div>
     <div class="rcol">${right.map(x => tile(x)).join('')}</div>
@@ -588,7 +590,7 @@ function book(b) {
       </div>
     </div>
     <div class="stats">${stv.map(([i, l, val, c]) => { const inner = `<i style="background:${c}" aria-hidden="true">${i}</i><span><small>${esc(l)}</small><b>${esc(val)}</b></span>`; return l === 'Get the printed book' && b.buy ? `<a class="stat statlink" href="${b.buy}" target="_blank" rel="noopener" aria-label="Get the printed book on Amazon (opens a new tab)">${inner}</a>` : `<div class="stat">${inner}</div>`; }).join('')}</div>
-    <div class="stats buyrow">${[['📕', 'Get the printed book', [['Amazon', b.buy], ['Lulu', b.lulu]], '#ff8a1f'], ['📱', 'Get the ebook', [['Google', b.google], ['Apple', b.apple], ['Amazon', b.kindle]], '#1d4fd8']].map(([ic, h, list, c]) => `<div class="stat"><i style="background:${c}" aria-hidden="true">${ic}</i><span><small>${h}</small><b class="buys">${list.map(([n, u]) => u ? `<a class="store" href="${u}" target="_blank" rel="noopener">${n}</a>` : `<button type="button" class="store" data-soon="${n}">${n}</button>`).join('')}</b></span></div>`).join('')}</div>
+    <div class="stats buyrow">${[['📕', 'Get the printed book', [['Amazon', b.buy], ['Lulu', b.lulu]], '#ff8a1f'], ['📱', 'Get the ebook', [['Google', b.google], ['Apple', b.apple], ['Amazon', b.kindle]], '#1d4fd8']].filter(([, , list]) => list.some(([, u]) => u)).map(([ic, h, list, c]) => `<div class="stat"><i style="background:${c}" aria-hidden="true">${ic}</i><span><small>${h}</small><b class="buys">${list.filter(([, u]) => u).map(([n, u]) => `<a class="store" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</b></span></div>`).join('')}</div>
     <p class="soon" id="soon" role="status"></p>
     <h2 class="sec">About this book</h2>
     <table class="tbl"><tbody>${rows.map(([k, val]) => `<tr><th scope="row">${esc(k)}</th><td>${k === 'Get the printed book' || k === 'Get the ebook' ? stores(b, k).map(([n, u]) => `<a class="store" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(' ') : esc(val)}</td></tr>`).join('')}</tbody></table>
@@ -598,11 +600,39 @@ function book(b) {
   </section>`;
   $('frame').style.height = R ? (R * 144 - 16 - $('bar').offsetHeight) + 'px' : '';
   if (typeof sndBtn === 'function') sndBtn();
-  $('up').onclick = () => vote('up'); $('down').onclick = () => vote('down');
+  $('up').onclick = () => vote('up');
+  bindPhase0();
   $('flag').onclick = () => { showRep = !showRep; book(b); };
   if ($('more')) $('more').onclick = () => { showMore = !showMore; book(b); };
   $('frame').onkeydown = e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
   draw();
+}
+const PHRASES = ['I loved this story!', 'The pictures are amazing!', 'I want to read more!', "You're a great author!", 'Your drawings made me smile!', 'This made me laugh!', 'I learned something new!', 'The ending was surprising!', 'Keep writing!', 'Thank you for sharing!'];
+function phase0Save(kind, value) { try { const k = 'tsPhase0'; const d = JSON.parse(localStorage.getItem(k) || '{}'); const key = cur.h; d[key] = d[key] || { cheer: [], comment: [] }; d[key][kind].push(value); localStorage.setItem(k, JSON.stringify(d)); } catch (e) {} }
+function bindPhase0() {
+  const pk = $('picker'), cmt = $('cmt'), full = $('full');
+  const open = (kind) => {
+    const isOpen = !pk.hidden && pk.dataset.kind === kind;
+    pk.hidden = isOpen; cmt.setAttribute('aria-expanded', String(!isOpen));
+    if (isOpen) return;
+    pk.dataset.kind = kind;
+    pk.innerHTML = '<p class="pk-h">Choose a kind message</p><div class="cmts">' + PHRASES.map((x, i) => '<button type="button" data-i="' + i + '">' + x + '</button>').join('') + '</div><p class="pk-n" id="pkn" role="status"></p>';
+    pk.querySelectorAll('button[data-i]').forEach(btn => btn.onclick = () => {
+      const i = +btn.dataset.i;
+      phase0Save('comment', PHRASES[i]);
+      $('pkn').textContent = 'Saved on this device.';
+    });
+  };
+  cmt.onclick = () => open('comment');
+  const setFs = (on) => {
+    $('frame').classList.toggle('fs', on);
+    full.hidden = !on; full.classList.toggle('on', on);
+    if (!on) $('frame').style.height = '';
+    document.body.style.overflow = on ? 'hidden' : '';
+  };
+  full.onclick = () => setFs(false);
+  // phones: the book opens full screen; the X closes it
+  setFs(matchMedia('(max-width:600px)').matches);
 }
 function vote(x) { if (likes[cur.h] === x) delete likes[cur.h]; else likes[cur.h] = x; try { localStorage.setItem('tsBookLikes', JSON.stringify(likes)); } catch (e) {} book(cur); }
 
@@ -653,8 +683,14 @@ function draw() {
   if (b.P) [p + 1, p + 2, p + 3].forEach(i => { if (b.P[i]) { const im = new Image(); im.src = img(b.P[i]); } });
   $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
   if ($('pl')) $('pl').onclick = () => go(-1);
-  if ($('pr')) $('pr').onclick = () => go(1);
+  if ($('pr')) $('pr').onclick = (e) => { if (o) { const r = $('pr').getBoundingClientRect(); go((e.clientX - r.left) < r.width * 0.5 ? -1 : 1); } else go(1); };
+  bindSwipe();
   if ($('again')) $('again').onclick = () => { pg = 0; turn = null; draw(); };
+}
+function bindSwipe() {
+  const f = $('frame'); if (!f || f._swipe) return; f._swipe = true; let x0 = null, y0 = null;
+  f.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  f.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); }, { passive: true });
 }
 function go(dir) {
   const b = cur; if (!b || !b.s || turn) return;
@@ -956,5 +992,40 @@ addEventListener('resize',q);addEventListener('load',q);q();
 })();</script>
 <script id="ts-join">(function(){function j(){if(location.hash==='#join'){var r=null;try{r=JSON.parse(localStorage.getItem('tsAvatar')||'null')}catch(e){}if(r&&r.n){location.replace('#me');return}history.replaceState(null,'',location.pathname+location.search);setTimeout(function(){var a=document.getElementById('acct');if(a)a.click()},120)}}addEventListener('hashchange',j);if(document.readyState==='complete')j();else addEventListener('load',j)})();</script>
 <script id="ts-foot-move">(function(){var f=document.getElementById("ts-book-foot"),c=document.getElementById("catpage");if(f&&c&&c.parentNode)c.parentNode.insertBefore(f,c.nextSibling)})();</script>
+<style id="ts-phase0-bar">
+@media (max-width:600px){
+  .bar{gap:6px;padding:10px 8px}
+  .bar>img{width:44px;height:44px}
+  .bar .t b{font-size:17px}
+  .acts{gap:0}
+  .act{min-width:0;padding:6px 2px;font-size:11px}
+  .act svg{width:22px;height:22px}
+}
+</style>
+<style id="ts-phase0-ui">
+.bar{position:relative}
+.cen{position:relative}
+.picker{position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:6px;padding:12px;border-radius:18px;background:#fffaf0;border:3px solid #f6c15a;box-shadow:0 8px 20px rgba(15,42,150,.2)}
+.picker[hidden]{display:none}
+.picker .pk-h{margin:0 0 8px;font:900 17px 'Grandstander',sans-serif;color:var(--navy)}
+.picker .pk-n{min-height:1.3em;margin:8px 0 0;font-weight:800;font-size:14px;color:var(--soft)}
+.cmts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cmts button{min-height:44px;padding:6px 8px;border:2px solid #c9d6f5;border-radius:14px;background:#fff;color:var(--navy);font:800 14px/1.2 'Nunito',sans-serif;text-align:left;cursor:pointer}
+.fullbtn{position:absolute;top:8px;right:8px;z-index:6;min-width:64px;min-height:44px;padding:0 14px;border:3px solid #f6c15a;border-radius:999px;background:#fff;color:var(--navy);font:900 16px 'Nunito',sans-serif;cursor:pointer}
+.fullbtn.on{position:fixed;top:12px;right:12px;z-index:260;background:#16236b;color:#ffe08a;border-color:#16236b}
+.frame.fs{position:fixed!important;inset:0;z-index:200;width:100vw!important;height:100vh!important;max-width:none!important;background:#fff;border-radius:0!important}
+@media (max-width:760px){
+  .logo a.brand img.bun{display:none}
+  .cmts{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .picker{position:fixed;left:8px;right:8px;top:auto;bottom:8px}
+}
+@media (max-width:600px){
+  .frame .stage .nav{display:none!important}
+}
+.frame.fs .fb-book.one{--pw:min(calc(100vw - 12px),calc(100vh - 96px))!important}
+@media (max-width:600px){.frame.fs{padding:12px 0 8px}.frame.fs .stage{gap:0}}
+</style>
 </body>
 </html>
