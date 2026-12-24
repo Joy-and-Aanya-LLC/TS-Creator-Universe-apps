@@ -55,5 +55,6 @@ Read this first in a new chat. Everything below is pushed to GitHub (repo Joy-an
 - Review before publishing: every uploaded work is reviewed before it goes public. An AI reviews first; if the AI sees a problem, it goes to human review (Joy confirmed).
 - Review checks: the review specifically looks for sexual content, violent content, advertising, and works that include contact details. Doubtful cases go to human review (Joy approved on the call).
 - Ads: advertising is Tiny Star's own revenue model. Tiny Star sells and places the ads itself. Outside advertisers cannot place ads on the site (Joy said this on the call). Review must also catch ads disguised as books or other works (Joy said this on the call).
+- Scan tips (text only, no example pages): 1) lay the paper flat, parallel to the table, not tilted; 2) no shadows on the page. The scanner already crops and cleans the page (Joy said this on the call). Scan changes are not to be resubmitted for now.
 - Back cover: no colour at all, it is the child's own original. Scan screen back-cover band is plain white (Joy confirmed).
 - Reader comments/counts ARE shown on the public book page, anonymous, preset sentences only, to encourage children (Joy confirmed). Author sees them in their profile.
