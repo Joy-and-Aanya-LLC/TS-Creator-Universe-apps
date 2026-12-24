@@ -64,3 +64,12 @@ answers the publishing and passport consents for each child, and can turn text m
 - [ ] Sign out, then reload: signed out.
 - [ ] Newsletter on the home page: a valid email shows "Thank you"; the same email again shows "Thank you" with no duplicate row.
 - [ ] Open the browser console during all of the above: no email, phone number or child name appears.
+
+## Website family account and Creator Studio v7 (Dec 23, 2026)
+`008_website_accounts.sql` (applied): reading record (`reading_log`), My creations (`creations`, only an admin approves),
+a PRIVATE `creations` bucket (`<family id>/<book id>/…`), one-time "Scan to Create" codes (`studio_links`, 10 minutes, used once),
+birth year and month on the young author, age at upload, and minutes creating (`studio_time`).
+Edge functions: `studio-link` (code -> sign-in on the phone, no email sent) and `delete-account` (deletes the family's files and login).
+
+Joy clicks (Supabase > Authentication > URL Configuration): Site URL `https://tiny-star-website.web.app` (later `https://thetinystar.com`),
+and Redirect URLs `https://tiny-star-website.web.app/**` and `https://thetinystar.com/**`.
