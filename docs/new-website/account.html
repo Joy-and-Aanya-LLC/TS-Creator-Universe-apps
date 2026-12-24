@@ -163,7 +163,7 @@ class Component extends DCLogic {
         try {
           const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
           const sb = createClient('https://tcapttqgrawicidacnnn.supabase.co', 'sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl');
-          const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/account.html' } });
+          const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: new URL('account.html', location.href).href } });
           if (error) throw error;
           this.setState({ loginSent: true });
           if (msg) msg.textContent = 'Check your email for your login link!';
