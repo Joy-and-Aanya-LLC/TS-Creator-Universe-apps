@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="pwa/apple-touch-icon.png"><meta name="theme-color" content="#1d3fae"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Creator Studio"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Joy, Dec 23: the website's "blue night" picture behind the app, instead of the drawn starry sky */
 body{background:#0d1856 url(blue-night.webp) center/cover fixed no-repeat}
 body::before{background:transparent}
@@ -2627,7 +2627,7 @@ function tsStar(big){const el=document.createElement('div');el.className='tsstar
   document.body.appendChild(el);setTimeout(()=>el.remove(),big?2400:1100)}
 
 /* Welcome screen: every time the app opens (not when an Adventure link opens a step) */
-function welcomeOpen(){tsOpen({name:'Welcome',steps:[{key:'welcome',btn:"Let's start!",color:'#ff9330'}],wait:600,
+function welcomeOpen(){if(localStorage.getItem('ts9Welcomed')){if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true);return}try{localStorage.setItem('ts9Welcomed','1')}catch(e){}tsOpen({name:'Welcome',steps:[{key:'welcome',btn:"Let's start!",color:'#ff9330'}],wait:600,
   done:()=>{if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true)},close:()=>{if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true)}})}
 /* My Story Map on a page screen (Joy, Dec 16 7:19 PM): seen while Star Bunny talks; red frame on the parts these pages are about */
 const BUN_SMAP=['who','when','where','doing','problem','try1','try2','try3','aha'];

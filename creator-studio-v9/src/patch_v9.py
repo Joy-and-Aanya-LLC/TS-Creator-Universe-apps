@@ -11,3 +11,11 @@ def v9(o, n, cnt=1):
 v9("const NAV=[['lessons','Lessons','les'],['home','Info','home'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];",
    "const NAV=[['lessons','Lessons','les'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];")
 v9("repeat(5,minmax(0,1fr));gap:4px}", "repeat(4,minmax(0,1fr));gap:4px}")
+
+# ---------- welcome animation: only the first time on this device (Joy's plan: V9) ----------
+v9("function welcomeOpen(){tsOpen(",
+   "function welcomeOpen(){if(localStorage.getItem('ts9Welcomed')){if(S.screen!=='lessons')go('lessons');lesIntroMaybe(true);return}try{localStorage.setItem('ts9Welcomed','1')}catch(e){}tsOpen(")
+
+# ---------- install as an app, same look as the website (manifest + icons + head tags) ----------
+v9('<head><meta charset=utf8>',
+   '<head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="pwa/apple-touch-icon.png"><meta name="theme-color" content="#1d3fae"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Creator Studio">')
