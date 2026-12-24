@@ -487,7 +487,7 @@ function book(b) {
   $('main').innerHTML = `
   <div class="bk">
     <div class="cen">
-      <button type="button" class="fullbtn" id="full" aria-pressed="false">Full</button>
+      <button type="button" class="fullbtn" id="full" aria-label="Close reader" hidden>✕</button>
       <div class="frame" id="frame" tabindex="0" aria-label="${esc(b.t)} flipbook"></div>
       <div class="bar" id="bar">
         <img src="${img(b.c)}" alt="">
@@ -552,13 +552,15 @@ function bindPhase0() {
     });
   };
   cmt.onclick = () => open('comment');
-  full.onclick = () => {
-    const on = !$('frame').classList.contains('fs');
+  const setFs = (on) => {
     $('frame').classList.toggle('fs', on);
-    full.setAttribute('aria-pressed', String(on)); full.classList.toggle('on', on); full.textContent = on ? 'Exit' : 'Full';
-    if (!on) { $('frame').style.height = ''; }
+    full.hidden = !on; full.classList.toggle('on', on);
+    if (!on) $('frame').style.height = '';
     document.body.style.overflow = on ? 'hidden' : '';
   };
+  full.onclick = () => setFs(false);
+  // phones: the book opens full screen; the X closes it
+  setFs(matchMedia('(max-width:600px)').matches);
 }
 function vote(x) { if (likes[cur.h] === x) delete likes[cur.h]; else likes[cur.h] = x; try { localStorage.setItem('tsBookLikes', JSON.stringify(likes)); } catch (e) {} book(cur); }
 
@@ -602,12 +604,11 @@ function draw() {
       ${leaf ? `<div class="fb-leaf ${leaf}" aria-hidden="true"><div class="fb-face" style="${ps(fr)}"></div><div class="fb-face fb-back" style="${ps(bk)}"></div></div>` : ''}
     </div>`}
     <button type="button" class="nav" id="next" aria-label="Next page" ${end ? 'disabled' : ''}>▶</button>
-  </div><p class="count">${count}${p > 0 && !end ? ' <button type="button" class="backbtn" id="back">↩ Back</button>' : ''}</p>`;
+  </div><p class="count">${count}</p>`;
   if (b.P) [p + 1, p + 2, p + 3].forEach(i => { if (b.P[i]) { const im = new Image(); im.src = img(b.P[i]); } });
   $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
   if ($('pl')) $('pl').onclick = () => go(-1);
-  if ($('pr')) $('pr').onclick = (e) => { if (o) { const r = $('pr').getBoundingClientRect(); go((e.clientX - r.left) < r.width * 0.35 ? -1 : 1); } else go(1); };
-  if ($('back')) $('back').onclick = () => go(-1);
+  if ($('pr')) $('pr').onclick = (e) => { if (o) { const r = $('pr').getBoundingClientRect(); go((e.clientX - r.left) < r.width * 0.5 ? -1 : 1); } else go(1); };
   bindSwipe();
   if ($('again')) $('again').onclick = () => { pg = 0; turn = null; draw(); };
 }
@@ -930,10 +931,8 @@ addEventListener('resize',q);addEventListener('load',q);q();
 @media (max-width:600px){
   .picker{position:fixed;left:8px;right:8px;top:auto;bottom:8px}
 }
-.backbtn{display:none;margin-left:8px;min-height:40px;padding:0 14px;border:3px solid #f6c15a;border-radius:999px;background:#fff;color:var(--navy);font:900 15px 'Nunito',sans-serif;cursor:pointer;vertical-align:middle}
 @media (max-width:600px){
   .frame .stage .nav{display:none!important}
-  .backbtn{display:inline-flex;align-items:center}
 }
 </style>
 </body>
