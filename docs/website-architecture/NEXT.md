@@ -23,3 +23,13 @@ Read STATUS.md for the full picture. This is only what to do next, in order.
 - Copy an app before changing it; leave V8 untouched.
 - Back cover: no purple (cream is used). Colours: starlight blue, sunshine yellow, orange.
 - Call her Joy. Report only what is actually done; say what was not browser-tested.
+
+## Quick reference (added for a fresh chat)
+
+- Opening line: "Read docs/website-architecture/NEXT.md and STATUS.md on branch claude/website-architecture in Joy-and-Aanya-LLC/TS-Creator-Universe-apps, then continue. First say in one sentence which item you are doing."
+- Branches to attach: claude/website-architecture, claude/creator-studio-v9-entry, claude/creator-studio-v9-scan. Use add_repo before reading them.
+- Colours: base #16236B, cards #FDF3DC, cream #FFFAF0, gold #F6C15A, orange #E0520A, links #1d3fae. No purple (bunny cape excepted). Back cover cream.
+- Build checks: `python3 build.py` in creator-studio-v9-scan/src; `node --check` on the changed function; `python3 new-website-src/copy_static.py docs/new-website` must report no broken links.
+- Browser testing is not possible from the sandbox. Say "not browser-tested" until Joy or a browser check confirms.
+- Known issues: docs/new-website pages were written directly (should come from source); no PRs opened yet; Ready/Help not live until merge; 008_artworks.sql is a draft, not applied; single-page scan app not yet confirmed (candidate: docs/creator-studio-v5/).
+- Decisions waiting for Joy: merge v9-entry to main; change homepage "Create" link; show reader comment counts publicly; open collaboration to members first; back cover colour.
