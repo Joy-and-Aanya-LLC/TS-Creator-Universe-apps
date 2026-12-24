@@ -1429,7 +1429,7 @@ async function publishBook(btn){
   if(!kdpField('desc')&&window.claude){const label=btn.innerHTML;try{await aiWrite(btn,true)}catch(_){}if(document.body.contains(btn))btn.innerHTML=label}
   await driveSave(['int','cov'],btn);if(WAITING)waitEnd(false)}
 /* ---------- router ---------- */
-const NAV=[['lessons','Lessons','les'],['home','Info','home'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film'],['adventure','Adventure','star']];
+const NAV=[['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];
 function books(){
   return header('Authors')+`<div class="stack"><div class="paper stack"><h2>Authors on this device</h2><p class="sub">Tap an author to open their book. Each book is saved separately.</p>
   <div class="blist">${BOOKS.length?BOOKS.map(b=>`<button class="fcard" data-act="openbook" data-id="${esc(b.id)}"><span class="av">${esc((b.name||'?')[0].toUpperCase())}</span><span class="info"><b>${esc((b.name||'New author')+(b.last?' '+b.last:''))}${b.id===BID?' <span class="opentag">open now</span>':''}</b><span class="meta">${esc(b.title||'Untitled book')}${b.city?' · '+esc(b.city):''}${b.state?', '+esc(b.state):''}</span></span>${I('right')}</button>`).join(''):'<p class="sub">No authors yet.</p>'}</div>
