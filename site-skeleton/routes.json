@@ -77,7 +77,7 @@
     {
       "path": "/invite/",
       "page": "invite",
-      "status": "placeholder",
+      "status": "placeholder page",
       "purpose": "A child invites a friend; the friend's parent signs up"
     },
     {
