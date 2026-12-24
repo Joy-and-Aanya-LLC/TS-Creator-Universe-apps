@@ -82,7 +82,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 <script src="js/qrcode.js"></script>
 <script src="js/ts-account.js"></script>
-<script>window.addEventListener("load",function(){var t=0,iv=setInterval(function(){t++;var c=window.TSAcct&&window.TSAcct.child&&window.TSAcct.child();var h=[].slice.call(document.querySelectorAll("h2")).filter(function(x){return x.textContent.trim()==="Log In"})[0];if(c&&h){clearInterval(iv);var box=h.parentNode;box.innerHTML='<h2 class="serif" style="margin:0;font-weight:900;font-size:28px;color:#0f2a96">Welcome back, '+(window.TSAcct.authorName(c)||"")+'!</h2><p style="margin:12px 0 0;font-weight:800;color:#0f2a96">You are signed in on this device.</p><button type="button" class="hd-ob" id="tsLogOut" style="margin-top:16px">Log out</button>';document.getElementById("tsLogOut").onclick=function(){window.TSAcct.logOut();};}if(t>40)clearInterval(iv);},250);});</script>
+<script>window.addEventListener("load",function(){
+function show(c){
+  var h=[].slice.call(document.querySelectorAll("h2")).filter(function(x){return x.textContent.trim()==="Log In"})[0];
+  if(!h)return;
+  var box=h.parentNode;
+  var nm=(window.TSAcct&&window.TSAcct.authorName(c))||"";
+  box.innerHTML='<h2 class="serif" style="margin:0;font-weight:900;font-size:28px;color:#0f2a96">Welcome back'+(nm?', '+nm:'')+'!</h2>'+
+    '<p style="margin:12px 0 0;font-weight:800;color:#0f2a96">You are signed in on this device.</p>'+
+    '<button type="button" class="hd-ob" id="tsLogOut" style="margin-top:16px">Log out</button>';
+  document.getElementById("tsLogOut").onclick=function(){window.TSAcct.logOut();};
+}
+var t=0,iv=setInterval(function(){t++;if(window.TSAcct&&window.TSAcct.needChild){clearInterval(iv);window.TSAcct.needChild(show);}if(t>40)clearInterval(iv);},250);
+});</script>
 </head>
 <body>
 <div id="dc-app"></div>
