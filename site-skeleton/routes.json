@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "note": "Skeleton only. Layout, colours and copy are decided later from Joy's written feedback. Source of truth for the plan: docs/website-architecture/ARCHITECTURE.md.",
+  "routes": [
+    {"path": "/", "page": "home", "status": "exists", "purpose": "Public front: About, Most Popular, Create, Find a book, My account"},
+    {"path": "/book.html", "page": "book", "status": "exists", "purpose": "Public book page, reader counts with preset sentences only"},
+    {"path": "/account.html", "page": "account", "status": "exists", "purpose": "Parent sign-up and login; Create goes here first"},
+    {"path": "/creator-start.html", "page": "creator-start", "status": "static", "purpose": "Ready or Help choice"},
+    {"path": "/help-video.html", "page": "help-video", "status": "static", "purpose": "Prepare Your Pages video, then Studio"},
+    {"path": "/creator-studio-v9-entry/", "page": "creator-studio", "status": "static", "purpose": "The Creator Studio app (scan, audio, animation, publish)"},
+    {"path": "/my-creations.html", "page": "my-creations", "status": "static", "purpose": "Placeholder: a child's own works"},
+    {"path": "/publish-drawing.html", "page": "publish-drawing", "status": "static", "purpose": "Placeholder: publish a drawing, asks a grown-up"},
+    {"path": "/publish-book.html", "page": "publish-book", "status": "static", "purpose": "Placeholder: publish a book, asks a grown-up"},
+    {"path": "/child-profile.html", "page": "child-profile", "status": "static", "purpose": "Placeholder: child profile (pen name, rabbit avatar)"},
+    {"path": "/community/", "page": "community", "status": "planned", "purpose": "Members-only community; collaboration starts here"},
+    {"path": "/collaborate/", "page": "collaborate", "status": "planned", "purpose": "I Write You Draw, Take Turns, Creator Match (members only, preset phrases only)"},
+    {"path": "/invite/", "page": "invite", "status": "planned", "purpose": "A child invites a friend; the friend's parent signs up"}
+  ]
+}
