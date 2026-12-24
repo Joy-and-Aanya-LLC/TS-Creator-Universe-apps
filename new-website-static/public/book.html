@@ -492,8 +492,7 @@ function book(b) {
         <img src="${img(b.c)}" alt="">
         <div class="t"><b>${esc(b.t)}</b><span class="by" style="margin:0">by ${byLink(b)}</span></div>
         <div class="acts">
-          <button type="button" class="act" id="up" aria-pressed="${v === 'up'}" aria-label="Like this book"><svg viewBox="0 0 24 24">${thumb}</svg><small>${v === 'up' ? 'You like it' : 'Like'}</small></button>
-          <button type="button" class="act" id="down" aria-pressed="${v === 'down'}" aria-label="Dislike this book"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)">${thumb}</svg><small>${v === 'down' ? 'Not for me' : 'Dislike'}</small></button>
+          <button type="button" class="act" id="up" aria-pressed="${v === 'up'}" aria-label="Love this book"><svg viewBox="0 0 24 24">${thumb}</svg><small>${v === 'up' ? 'You love it' : 'Love'}</small></button>
           <button type="button" class="act" id="flag" aria-expanded="${showRep}" aria-label="Report a problem"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 3.5L16 11H7v10H5z" fill="currentColor"/></svg><small>Report</small></button>
           <div class="act tmr" role="timer" aria-label="Reading time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><small id="tmrv">${typeof sessSec !== "undefined" && sessBook === b.h ? fmt(sessSec) : "0:00"}</small></div>
           <button type="button" class="act sndb" data-snd></button>
@@ -526,7 +525,7 @@ function book(b) {
   </section>`;
   $('frame').style.height = R ? (R * 144 - 16 - $('bar').offsetHeight) + 'px' : '';
   if (typeof sndBtn === 'function') sndBtn();
-  $('up').onclick = () => vote('up'); $('down').onclick = () => vote('down');
+  $('up').onclick = () => vote('up');
   $('flag').onclick = () => { showRep = !showRep; book(b); };
   if ($('more')) $('more').onclick = () => { showMore = !showMore; book(b); };
   $('frame').onkeydown = e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
@@ -866,5 +865,15 @@ addEventListener('resize',q);addEventListener('load',q);q();
 })();</script>
 <script id="ts-join">(function(){function j(){if(location.hash==='#join'){var r=null;try{r=JSON.parse(localStorage.getItem('tsAvatar')||'null')}catch(e){}if(r&&r.n){location.replace('#me');return}history.replaceState(null,'',location.pathname+location.search);setTimeout(function(){var a=document.getElementById('acct');if(a)a.click()},120)}}addEventListener('hashchange',j);if(document.readyState==='complete')j();else addEventListener('load',j)})();</script>
 <script id="ts-foot-move">(function(){var f=document.getElementById("ts-book-foot"),c=document.getElementById("catpage");if(f&&c&&c.parentNode)c.parentNode.insertBefore(f,c.nextSibling)})();</script>
+<style id="ts-phase0-bar">
+@media (max-width:600px){
+  .bar{gap:6px;padding:10px 8px}
+  .bar>img{width:44px;height:44px}
+  .bar .t b{font-size:17px}
+  .acts{gap:0}
+  .act{min-width:0;padding:6px 2px;font-size:11px}
+  .act svg{width:22px;height:22px}
+}
+</style>
 </body>
 </html>
