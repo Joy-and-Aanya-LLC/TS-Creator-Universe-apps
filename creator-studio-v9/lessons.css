@@ -1,0 +1,228 @@
+.lesbox{max-width:520px;margin:0 auto;width:100%}
+.lescard{position:relative;display:flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);border:5px solid var(--c,var(--gold));border-radius:26px;padding:10px 14px 10px 8px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.lescard::after{content:"✨";position:absolute;right:10px;top:-14px;font-size:24px}
+.lesbun{width:96px;height:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.lesbun.big{width:120px;margin:0 auto;display:block}
+.lesbubble{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.lesbubble p{font:800 24px/1.15 "Baloo 2",sans-serif;color:var(--ink);margin:0}
+.lesbubble p.long{font-size:18px;line-height:1.25}
+.lespill{display:inline-flex;align-items:baseline;gap:4px;background:#2f6fe0;color:#fff;border-radius:999px;padding:4px 16px 2px;font:800 22px/1.2 "Baloo 2",sans-serif;box-shadow:0 3px 0 #1d4fae;font-variant-numeric:tabular-nums}
+.lespill b{color:#ffd84a;font-weight:800}.lespill span{font-size:18px}
+.lesdots{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:3px}
+.lesdots i{height:10px;border-radius:999px;background:rgba(255,255,255,.2)}
+.lesdots i.on{background:var(--gold)}
+.lesdots i.mine{outline:2px solid #fff;outline-offset:1px}
+.lesgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px}
+.lesbar{position:relative;border:0;background:none;padding:0 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:22px;transition:transform .12s}
+.lesbar img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.lesbar:active{transform:scale(.96)}
+.lesbar.now img{animation:lesglow 1.6s ease-in-out infinite}
+@keyframes lesglow{50%{filter:drop-shadow(0 0 14px rgba(255,216,74,.95)) drop-shadow(0 4px 0 rgba(0,0,0,.25))}}
+.lesok{position:absolute;right:2px;top:-4px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lesok .ico{width:20px;height:20px;stroke-width:3}
+.lesok.sm{width:28px;height:28px;right:3px;top:3px}.lesok.sm .ico{width:16px;height:16px}
+.lesstar{position:absolute;right:0;top:-8px;font-size:28px;animation:lesbob 1.4s ease-in-out infinite}
+@keyframes lesbob{50%{transform:translateY(-4px) rotate(10deg)}}
+.lesgoal{font:700 14px "Baloo 2",sans-serif;color:var(--sky)}
+.lestop{display:flex;align-items:center;gap:8px}
+.lesback{background:#fff;color:var(--ink)}
+.lesbig{width:min(60vw,240px);height:auto;margin:0 auto;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.lessp{width:44px;flex:none}
+.lespages{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.lespage{position:relative;width:74px;aspect-ratio:1;border-radius:14px;background:#fff;border:3px dashed var(--c);color:var(--ink);display:grid;place-items:center;overflow:hidden;padding:0;cursor:pointer}
+.lespage.on{border:3px solid var(--c)}
+.lespage img{width:100%;height:100%;object-fit:cover;display:block}
+.lesnum{font:800 30px/1 "Baloo 2",sans-serif;color:var(--c)}
+.lespage.sp .lesnum{font-size:14px;line-height:1.05;padding:0 4px;text-align:center}
+.lestag{position:absolute;left:3px;bottom:3px;min-width:22px;height:22px;border-radius:999px;background:var(--c);color:#fff;font:800 14px/22px "Baloo 2",sans-serif;padding:0 6px}
+.lestasks{display:flex;flex-direction:column;gap:10px}
+.lestask{display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 12px 8px 14px;border-radius:22px;background:#fff;color:var(--ink);border:4px solid var(--c);box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;text-align:left;transition:transform .12s}
+.lestask:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lestask.off{opacity:.55}
+.lestask.done{background:#eafbe9}
+.lesemo{font-size:32px;line-height:1;flex:none}
+.lestxt{flex:1;min-width:0;font:800 22px/1.15 "Baloo 2",sans-serif}
+.lescheck{width:36px;height:36px;border-radius:50%;flex:none;border:3px dashed #c9cde3;display:grid;place-items:center}
+.lestask.done .lescheck{border:0;background:var(--green);color:#fff}
+.lestask.done .lescheck .ico{width:22px;height:22px;stroke-width:3}
+.lesfoot{display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:18px;padding:10px 12px}
+.lesfoot .lesdots{width:100%}
+.lessheet{position:fixed;inset:0;z-index:70;background:rgba(11,20,70,.86);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.lessheetin{position:relative;width:min(100%,420px);max-height:100%;overflow:auto;background:var(--cream);color:var(--ink);border:6px solid var(--c,var(--gold));border-radius:28px;padding:18px 16px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.lesx{position:absolute;right:10px;top:10px;background:rgba(27,33,82,.08);color:var(--ink)}
+.lesh{font:800 28px/1.1 "Baloo 2",sans-serif;margin:6px 0 10px}
+.lesbig2{font:800 24px/1.2 "Baloo 2",sans-serif;margin:0 0 8px}
+.lesnote{font:700 18px/1.3 "Baloo 2",sans-serif;margin:0 0 8px;color:var(--ink-soft)}
+.lesmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.lesmap span{background:#fff;border:3px solid var(--c);border-radius:14px;padding:10px 6px;font:800 16px/1.15 "Baloo 2",sans-serif;display:grid;place-items:center;min-height:52px}
+.leslines{text-align:left;margin:4px 0 14px;padding-left:26px;font:700 18px/1.35 "Baloo 2",sans-serif}
+.leslines li{margin:4px 0}
+.lesokbtn{width:100%;font-size:22px}
+@media (prefers-reduced-motion:reduce){.lesbar.now img,.lesstar{animation:none}}
+.lesphoto{background:#0a1240}
+.lesphwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.lesphstage{position:relative;width:min(100%,calc((100dvh - 230px)*.75));aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#000}
+.lesphstage video{width:100%;height:100%;object-fit:cover;display:block}
+.lesphstage video.mirror{transform:scaleX(-1)}
+.lesphbun{position:absolute;right:3%;top:2.25%;height:24%;max-width:28%;width:auto;object-fit:contain;object-position:right top;pointer-events:none}
+.lesphguide{position:absolute;left:20%;right:20%;top:50%;bottom:6%;border:4px dashed rgba(255,255,255,.9);border-radius:16px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.lesphguide span{margin-top:-15px;background:var(--gold);color:#3b2400;font:800 14px/1 "Baloo 2",sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.lesphshot{width:100%;height:100%;object-fit:cover;display:block}
+.lesphnocam{background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
+.lesphctl{display:flex;align-items:center;justify-content:center;gap:28px;padding-bottom:6px}
+.lesshutter{width:84px;height:84px;border-radius:50%;background:#fff;border:6px solid var(--gold);display:grid;place-items:center;box-shadow:0 5px 0 var(--gold-deep);cursor:pointer}
+.lesshutter span{width:56px;height:56px;border-radius:50%;background:#ff8a3d}
+.lesshutter:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-deep)}
+.lesphbtns{display:flex;gap:10px}.lesphbtns .btn{flex:1}
+/* Lessons use TheTinyStar.com background yellow #fff2ac (Joy, Dec 16) */
+body:has(.lesbox),body:has(.lesbox)::before{background:#fff2ac}
+body:has(.lesbox) #sky{display:none}
+body:has(.lesbox) .top .logo-word{color:#202f5a;text-shadow:none}
+.lesbox .lesgoal{color:#202f5a}
+.lesbox .lesdots i{background:rgba(32,47,90,.15)}
+.lesbox .lesdots i.on{background:#2f6fe0}
+.lesbox .lesdots i.mine{outline-color:#202f5a}
+.lesbox .lesbar img,.lesbox .lesbig{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 4px 0 rgba(0,0,0,.22))}
+.lesbox .lesbar.now img{animation:lesglow2 1.6s ease-in-out infinite}
+@keyframes lesglow2{50%{filter:drop-shadow(0 0 12px #fff) drop-shadow(0 4px 0 rgba(0,0,0,.22))}}
+.lesbox .lesfoot{background:rgba(255,255,255,.4)}
+.lesbox .lescard{box-shadow:0 6px 0 rgba(120,70,0,.25)}
+.lesphoto{background:#fff2ac}
+.lesphoto .lesh{color:#202f5a!important}
+.lesphoto .closebtn,.lesphoto .navarrow{background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.lesphoto .lesshutter{border-color:#2f6fe0;box-shadow:0 5px 0 #1d4fae}
+.lesphoto .lesphnocam{background:rgba(255,255,255,.45)}
+@media (prefers-reduced-motion:reduce){.lesbox .lesbar.now img{animation:none}}
+/* v6: grown-up sign-up */
+.lesgrown{margin:0;align-self:flex-start;background:#2f6fe0;color:#fff;font:800 14px "Baloo 2",sans-serif;border-radius:999px;padding:4px 12px}
+.lesagree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;background:#fff6d6;border:2px solid #ffc93c;border-radius:12px;padding:10px;color:#1b2559}
+.lesagree input{width:24px;height:24px;flex:none;margin-top:1px}
+/* Dec 16 (Joy 8:26-8:33): page examples, lesson read-aloud + video in pale yellow, the 5-colour book map */
+.lesex{position:relative;background:#fff;border:4px solid var(--c,var(--gold));border-radius:24px;padding:8px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.lesexlab{position:absolute;left:14px;top:14px;z-index:2;background:var(--c,var(--gold));color:#fff;font:800 13px/1 "Baloo 2",sans-serif;padding:6px 10px;border-radius:99px;letter-spacing:.02em}
+.lesexwin{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lesexwin::-webkit-scrollbar{display:none}
+.lesexwin img{flex:0 0 100%;width:100%;max-height:34vh;object-fit:contain;scroll-snap-align:center;background:#fff;cursor:pointer;display:block}
+.lesexdots{display:flex;justify-content:center;gap:7px;padding:8px 0 2px}
+.lesexdots i{width:9px;height:9px;border-radius:50%;background:#e3dcc4}
+.lesexdots i.on{background:var(--c,var(--gold));transform:scale(1.25)}
+.lestask.next{border-color:#ff9330!important;box-shadow:0 5px 0 #e07412;animation:lesNext 1.6s ease-in-out infinite}
+@keyframes lesNext{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.lestask.next{animation:none}}
+button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;position:relative}
+.lesmapic{position:absolute;right:12px;top:10px;font-size:22px}
+/* the read-aloud and video sheets inside a lesson: pale yellow, dark text */
+.scan.lesy{background:#fff6d6;color:#202f5a}
+.scan.lesy .label{color:#8a7a45!important}
+.scan.lesy h2{color:#202f5a}
+.scan.lesy .closebtn,.scan.lesy .navarrow{background:rgba(32,47,90,.08);color:#202f5a}
+.scan.lesy .navarrow:disabled{opacity:.3}
+.scan.lesy .recpage{box-shadow:0 8px 22px rgba(32,47,90,.18);border-color:#fff}
+.scan.lesy .recpage.live{border-color:#ff5a5f}
+.scan.lesy .recdots span{background:#e3dcc4}
+.scan.lesy .recdots span.on{background:#2bb673}
+.scan.lesy .rechint{color:#3a4a7a}
+.scan.lesy .recfile{color:#8a7a45}
+.scan.lesy .recerr{color:#c0392b}
+.scan.lesy .paper{background:#fff;color:#202f5a;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.scan.lesy .anbar{background:#efe6c8}
+.bmbig{width:100%;min-height:58px;font-size:20px}
+/* book map */
+.bmsheet{background:#fff6d6;padding:0;align-items:flex-start}
+.bmsheet [data-act=bmnext]{position:sticky;bottom:14px;z-index:3;margin-top:14px;box-shadow:0 8px 22px rgba(32,47,90,.25)}
+.bmsheet .bmin{overflow:visible;width:100%;max-width:520px;max-height:none;min-height:100%;border:0;border-radius:0;box-shadow:none;background:#fff6d6;padding-bottom:24px}
+.bmlegend{display:flex;justify-content:center;gap:14px;font-size:14px;font-weight:700;color:#3a4a7a;margin:-2px 0 10px}
+.bmmap{gap:8px;margin-top:10px}
+.bmgrp{width:100%;background:var(--bg);border-radius:20px;padding:8px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bmgrp .cap{color:var(--fg);margin:2px 0 0;font-weight:800}
+.bmgrp .spread{max-width:240px}
+.bmgrp .tile{font-size:13px;font-weight:700}
+.bmgrp .t-blank{background:rgba(255,255,255,.75);border:2px dashed var(--fg);color:var(--fg)}
+.bmgrp .t-done{background:#fff;border:2px solid var(--fg);padding:0}
+.bmgrp .t-ts{background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08);color:#8a8fae;font-size:12px}
+.bmgrp .badge.bmmic{position:absolute;right:4px;bottom:4px;width:24px;height:24px;border-radius:50%;background:#2bb673;display:grid;place-items:center;font-size:13px}
+.bmgrp .bmnow{outline:4px solid #ff9330;outline-offset:-4px;z-index:1}
+.bmstar{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:24px;animation:tsBob 1.6s ease-in-out infinite}
+/* Dec 16 (Joy 9:43): example gallery with arrows; in the big teaching screen too */
+.lesexarr{position:absolute;top:calc(50% - 30px);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--c,#ff9330);box-shadow:0 3px 0 rgba(0,0,0,.14);display:grid;place-items:center;cursor:pointer;padding:0}
+.lesexarr svg{width:24px;height:24px}
+.lesexarr.l{left:6px}.lesexarr.r{right:6px}
+.tsx .tsex{max-width:528px;width:calc(100% - 32px);margin:10px auto 8px;flex:0 0 auto}
+.tsx .tsex .lesexwin img{max-height:30vh}
+@media (max-height:700px){.tsx .tsex .lesexwin img{max-height:24vh}}
+/* one step at a time (Dec 16 2:35 PM) */
+.lesticks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 2px}
+.lesticks span{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#3d8b3d;background:#eaf7e6;border-radius:999px;padding:4px 10px}
+.lesticks i svg{width:14px;height:14px}
+.lesmapbtn{align-self:center;min-width:140px}
+/* examples side by side: writing left, drawing right, nothing to tap through */
+.lesexgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px}
+.lesexgrid figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.lesexgrid figcaption{font:800 15px/1.2 "Baloo 2",sans-serif;color:#202f5a;background:#fff6d8;border-radius:999px;padding:2px 12px}
+.lesexgrid img{width:100%;max-height:30vh;object-fit:contain;display:block;border-radius:12px;background:#fff;border:2px solid #f1ead2}
+.lesexrow{padding-top:30px}.lesexrow.lab{padding-top:8px}
+.tsx .tsex.lesexrow .lesexgrid img{max-height:28vh}
+@media (max-height:700px){.tsx .tsex.lesexrow .lesexgrid img{max-height:22vh}}
+/* Lesson 2 Option 1 (Joy, Dec 16 4:09 PM): two example sets on one screen, so each is a bit smaller */
+.tsx .tsex2{margin-top:0}.tsx .tsex2 .lesexwin img{max-height:19vh}
+.tsx:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:17vh}
+@media (max-height:700px){.tsx .tsex2 .lesexwin img{max-height:15vh}.tsx:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:14vh}}
+/* Lesson 2 (Joy, Dec 16 4:09 PM): while the bunny talks, her page guide is big and the bunny small */
+.tsx .tsstage.small{flex:0 0 20vh}
+.tsx .tsex.guide{margin-top:auto;margin-bottom:auto}
+.tsx .tsex.guide .lesexwin img{max-height:46vh}
+.tsx .tsrules + .tsex.guide .lesexwin img{max-height:34vh}
+@media (max-height:700px){.tsx .tsstage.small{flex-basis:16vh}.tsx .tsex.guide .lesexwin img{max-height:38vh}.tsx .tsrules + .tsex.guide .lesexwin img{max-height:26vh}}
+
+/* lessons: big half-body bunny while she talks (Joy, Dec 16 4:39 PM), then the example big */
+.tsx.tstalk .tsex,.tsx.tstalk .tsrules{display:none}
+.tsx.tstalk .tsstage{align-items:flex-start;container-type:size}
+.tsx.tstalk .tsstage::before{display:none}
+.tsx.tstalk .tsbun{height:auto;max-height:none;max-width:none;flex:none;width:min(135vw,74vh);width:min(138cqw,110cqh);margin-top:-2%}
+.tsx.tstalk .tsbun .bun{width:100%;height:auto}
+.tsx.tsshow .tsstage{flex:0 0 20vh}
+.tsx.tsshow .tsex,.tsx.tsshow .tsrules{animation:tsexin .35s ease-out}
+@keyframes tsexin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.tsx.tsshow .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:42vh}
+.tsx.tsshow .tsex.lesexrow:not(.tsex2) .lesexgrid img{max-height:38vh}
+.tsx.tsshow:has(.tsex2) .tsstage{flex-basis:13vh}
+.tsx.tsshow:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:21vh}
+.tsx.tsshow .tsex2 .lesexwin img{max-height:17vh}
+.tsx.tsshow .tsplay{margin-top:auto}
+@media (max-height:700px){.tsx.tsshow .tsstage{flex-basis:16vh}.tsx.tsshow .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:34vh}.tsx.tsshow .tsex.lesexrow:not(.tsex2) .lesexgrid img{max-height:30vh}.tsx.tsshow:has(.tsex2) .tsex.lesexrow .lesexgrid img{max-height:15vh}.tsx.tsshow .tsex2 .lesexwin img{max-height:15vh}}
+@media (prefers-reduced-motion:reduce){.tsx.tsshow .tsex,.tsx.tsshow .tsrules{animation:none}}
+/* Lessons 2-8 page: Star Bunny big, from the waist up, with what she says under her (Joy, Dec 16 5:40 PM) */
+.lesbox .lescard.lesbigbun{flex-direction:column;align-items:stretch;gap:4px;padding:0}
+.lescard.lesbigbun .les1bun{width:100%;height:min(38vh,340px);overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+.lescard.lesbigbun .les1bun .bun{width:min(40vh,360px);flex:none;margin-top:-2%}
+.lescard.lesbigbun .lesbubble{align-items:center;text-align:center;padding:0 58px}
+.lescard.lesbigbun .lesbubble p{font-size:26px}
+.lescard.lesbigbun .lesbubble p.long{font-size:21px}
+.lescard.lesbigbun .les1rep{position:absolute;right:0;bottom:0}
+@media (max-height:700px){.lescard.lesbigbun .les1bun{height:30vh}.lescard.lesbigbun .les1bun .bun{width:32vh}}
+/* "Listen to your story" screen (Joy, Dec 16 5:49 PM): Audio button, the book map right here, red frame = this lesson's pages */
+.lescard .lesaudio{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;margin:6px auto 0;min-width:190px;height:64px;padding:0 26px;border:0;border-radius:40px;background:#2f9df4;color:#fff;font:800 26px/1 "Baloo 2",sans-serif;box-shadow:0 5px 0 #1d6fc0;cursor:pointer}
+.lescard .lesaudio span{font-size:30px}
+.lescard .lesaudio:active{transform:translateY(3px);box-shadow:0 2px 0 #1d6fc0}
+.leslisten .lescard.lesbigbun .lesbubble{padding:0 8px}
+.leslisten .lescard.lesbigbun{gap:8px}
+.lesbox .bminline{margin-top:4px}
+.bmgrp .spread.bmred{outline:4px solid #e8262b;outline-offset:3px;border-radius:6px}
+.lescard .les1bun[data-act]{cursor:pointer}
+/* the map under "Listen to your story": small, three spreads to a row, so the red frame shows without much scrolling */
+.bminline .bmgrp{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 8px;padding:6px 8px 10px}
+.bminline .bmgrp .cap{flex:0 0 100%;text-align:center;font-size:14px}
+.bminline .bmgrp .spread{flex:0 0 calc(33.3% - 8px);max-width:150px}
+.bminline .bmgrp .tile{font-size:10px}
+.bminline .bmgrp .t-ts{font-size:9px}
+.bminline .bmgrp .badge.bmmic{width:16px;height:16px;font-size:9px;right:2px;bottom:2px}
+.bminline .bmgrp .spread.bmred{outline-width:3px;outline-offset:2px}
+/* My Story Map on a page screen (Joy, Dec 16 7:19 PM): stays in view while Star Bunny talks; red frame like the book map */
+.tssmap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px auto 0;max-width:528px;width:calc(100% - 32px);flex:none}
+.tssmap span{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:4px 6px;border-radius:12px;background:#fff;border:3px solid var(--c);font:800 13px/1.05 "Baloo 2",sans-serif;color:#26305a;text-align:center}
+.tssmap i{font-style:normal;font-size:17px}
+@media (max-height:700px){.tssmap{gap:4px;margin-top:5px}.tssmap span{min-height:30px;font-size:11.5px;border-width:2px}.tssmap i{font-size:14px}}
+.tssmap span.red{outline:4px solid #e5262e;outline-offset:2px}
+/* Story Map + example on one screen: keep Next in view on short phones */
+.tsx.tsshow:has(.tssmap) .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:32vh}
+@media (max-height:700px){.tsx.tsshow:has(.tssmap) .tsstage{flex-basis:12vh}.tsx.tsshow:has(.tssmap) .tsex:not(.guide):not(.tsex2) .lesexwin img{max-height:21vh}}
