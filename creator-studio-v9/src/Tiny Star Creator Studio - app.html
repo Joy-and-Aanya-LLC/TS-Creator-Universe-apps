@@ -31,7 +31,7 @@ body::before{background:transparent}
 .v7ico{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#fff2ac;font-size:30px}
 .v7home{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:#1d3f8f;font-weight:800;text-decoration:none}.v7home svg{width:20px;height:20px}
 .acctbar.ok{background:#1f7a3a;color:#fff;border-color:#9fe0ad}.acctbar.bad{background:#fff3e6;color:#8a3b00;border-color:#ff9a4a;border-radius:20px}
-.stage .camwrap .tips{color:#1b2559 !important;font-weight:700}.stage .camwrap .tips .ico{color:#d98a00 !important}</style></head><body>
+.stage .camwrap .tips{color:#1b2559 !important;font-weight:700}.stage .camwrap .tips .ico{color:#d98a00 !important}.v9choice{display:flex;flex-direction:column;gap:10px}.v9vid{width:100%;max-width:560px;border-radius:16px;background:#000}</style></head><body>
 <script>var ACCT={on:false,email:"",child:null};</script>
 <title>Tiny Star Creator Studio v6</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -706,7 +706,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .two{display:grid;gap:16px}
 @media (min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.stage .camwrap .tips{color:#1b2559 !important;font-weight:700}.stage .camwrap .tips .ico{color:#d98a00 !important}</style>
+.stage .camwrap .tips{color:#1b2559 !important;font-weight:700}.stage .camwrap .tips .ico{color:#d98a00 !important}.v9choice{display:flex;flex-direction:column;gap:10px}.v9vid{width:100%;max-width:560px;border-radius:16px;background:#000}</style>
 
 <canvas id="sky" aria-hidden="true"></canvas>
 <main class="app" id="app"></main>
@@ -805,7 +805,7 @@ ${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost
 
 function map(){
   const nk=nextKey();
-  return header('Paper Book')+`<p class="steptag" style="text-align:center">Step 1 of 3 · Paper Book</p><div class="paper stack"><div><h2>${esc(titleText())}</h2><p class="sub">Tap any page to scan it. You can scan in any order and rescan anytime.</p></div>${prog()}<button class="btn btn-white btn-sm" data-act="pdfimport">${I('upload')} A PDF of the whole book</button>
+  return header('Paper Book')+`<p class="steptag" style="text-align:center">Step 1 of 3 · Paper Book</p><div class="paper stack"><div><h2>${esc(titleText())}</h2><p class="sub">Tap any page to scan it. You can scan in any order and rescan anytime.</p></div>${prog()}<div class="v9choice stack"><button class="btn btn-gold" data-act="pdfimport">${I('upload')} My book is ready</button><button class="btn btn-white" onclick="const v=this.parentNode.querySelector('video');v.hidden=false;v.play&&v.play().catch(()=>{});this.hidden=true">${I('star')} I need help to get my book ready</button><video class="v9vid" controls playsinline preload="metadata" hidden src="prepare-your-pages.mp4"></video></div>
   <div class="map">
     <span class="cap">Cover</span>${ORDER.slice(0,3).map(spread).join('')}
     <span class="cap">Story</span>${ORDER.slice(3,12).map(spread).join('')}
