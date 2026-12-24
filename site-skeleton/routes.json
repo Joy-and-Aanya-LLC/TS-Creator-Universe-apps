@@ -79,6 +79,24 @@
       "page": "invite",
       "status": "placeholder",
       "purpose": "A child invites a friend; the friend's parent signs up"
+    },
+    {
+      "path": "/collaborate/i-write-you-draw/",
+      "page": "collab-write-draw",
+      "status": "planned",
+      "purpose": "I write, you draw (members only, preset phrases only)"
+    },
+    {
+      "path": "/collaborate/take-turns/",
+      "page": "collab-turns",
+      "status": "planned",
+      "purpose": "Take turns making one work (members only, preset phrases only)"
+    },
+    {
+      "path": "/collaborate/creator-match/",
+      "page": "collab-match",
+      "status": "planned",
+      "purpose": "Creator Match: find a partner (members only, preset phrases only)"
     }
   ]
 }
