@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <rect width="800" height="400" rx="28" fill="#FDF3DC"/>
+  <!-- wrong: tilted paper (trapezoid) -->
+  <rect x="20" y="20" width="370" height="360" rx="22" fill="#FFFFFF" stroke="#16236B" stroke-width="4"/>
+  <polygon points="90,110 330,70 330,290 90,330" fill="#B9DDFF" stroke="#16236B" stroke-width="5"/>
+  <circle cx="210" cy="200" r="34" fill="#FFE27A" stroke="#16236B" stroke-width="4"/>
+  <circle cx="330" cy="330" r="0" fill="none"/>
+  <circle cx="335" cy="60" r="36" fill="#E0520A"/>
+  <path d="M322 47 L348 73 M348 47 L322 73" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <!-- right: square paper -->
+  <rect x="410" y="20" width="370" height="360" rx="22" fill="#FFFFFF" stroke="#16236B" stroke-width="4"/>
+  <rect x="450" y="70" width="290" height="260" rx="8" fill="#B9DDFF" stroke="#16236B" stroke-width="5"/>
+  <circle cx="595" cy="200" r="34" fill="#FFE27A" stroke="#16236B" stroke-width="4"/>
+  <circle cx="725" cy="60" r="36" fill="#3A4785"/>
+  <path d="M707 60 L720 73 L745 46" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
