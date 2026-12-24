@@ -494,7 +494,6 @@ function book(b) {
         <div class="t"><b>${esc(b.t)}</b><span class="by" style="margin:0">by ${byLink(b)}</span></div>
         <div class="acts">
           <button type="button" class="act" id="up" aria-pressed="${v === 'up'}" aria-label="Love this book"><svg viewBox="0 0 24 24">${thumb}</svg><small>${v === 'up' ? 'You love it' : 'Love'}</small></button>
-          <button type="button" class="act" id="cheer" aria-expanded="false" aria-controls="picker" aria-label="Cheer for this author"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3.1-5.4 3.1 1.2-6-4.5-4.1 6.1-.7z"/></svg><small>Cheer</small></button>
           <button type="button" class="act" id="cmt" aria-expanded="false" aria-controls="picker" aria-label="Leave a comment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><small>Comment</small></button>
           <button type="button" class="act" id="flag" aria-expanded="${showRep}" aria-label="Report a problem"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 3.5L16 11H7v10H5z" fill="currentColor"/></svg><small>Report</small></button>
           <div class="act tmr" role="timer" aria-label="Reading time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><small id="tmrv">${typeof sessSec !== "undefined" && sessBook === b.h ? fmt(sessSec) : "0:00"}</small></div>
@@ -537,25 +536,21 @@ function book(b) {
   draw();
 }
 const PHRASES = ['I loved this story!', 'The pictures are amazing!', 'I want to read more!', "You're a great author!", 'Your drawings made me smile!', 'This made me laugh!', 'I learned something new!', 'The ending was surprising!', 'Keep writing!', 'Thank you for sharing!'];
-const STICKERS = ['⭐', '🌈', '🦋', '🎉', '💖', '👏'];
 function phase0Save(kind, value) { try { const k = 'tsPhase0'; const d = JSON.parse(localStorage.getItem(k) || '{}'); const key = cur.h; d[key] = d[key] || { cheer: [], comment: [] }; d[key][kind].push(value); localStorage.setItem(k, JSON.stringify(d)); } catch (e) {} }
 function bindPhase0() {
-  const pk = $('picker'), cheer = $('cheer'), cmt = $('cmt'), full = $('full');
+  const pk = $('picker'), cmt = $('cmt'), full = $('full');
   const open = (kind) => {
     const isOpen = !pk.hidden && pk.dataset.kind === kind;
-    pk.hidden = isOpen; cheer.setAttribute('aria-expanded', String(!isOpen && kind === 'cheer')); cmt.setAttribute('aria-expanded', String(!isOpen && kind === 'comment'));
+    pk.hidden = isOpen; cmt.setAttribute('aria-expanded', String(!isOpen));
     if (isOpen) return;
     pk.dataset.kind = kind;
-    pk.innerHTML = kind === 'cheer'
-      ? '<p class="pk-h">Pick a sticker for the author</p><div class="stk">' + STICKERS.map((x, i) => '<button type="button" data-i="' + i + '" aria-label="Sticker ' + (i + 1) + '">' + x + '</button>').join('') + '</div><p class="pk-n" id="pkn" role="status"></p>'
-      : '<p class="pk-h">Choose a kind message</p><div class="cmts">' + PHRASES.map((x, i) => '<button type="button" data-i="' + i + '">' + x + '</button>').join('') + '</div><p class="pk-n" id="pkn" role="status"></p>';
+    pk.innerHTML = '<p class="pk-h">Choose a kind message</p><div class="cmts">' + PHRASES.map((x, i) => '<button type="button" data-i="' + i + '">' + x + '</button>').join('') + '</div><p class="pk-n" id="pkn" role="status"></p>';
     pk.querySelectorAll('button[data-i]').forEach(btn => btn.onclick = () => {
       const i = +btn.dataset.i;
-      phase0Save(kind === 'cheer' ? 'cheer' : 'comment', kind === 'cheer' ? STICKERS[i] : PHRASES[i]);
+      phase0Save('comment', PHRASES[i]);
       $('pkn').textContent = 'Saved on this device.';
     });
   };
-  cheer.onclick = () => open('cheer');
   cmt.onclick = () => open('comment');
   full.onclick = () => {
     const on = !$('frame').classList.contains('fs');
@@ -923,8 +918,6 @@ addEventListener('resize',q);addEventListener('load',q);q();
 .picker[hidden]{display:none}
 .picker .pk-h{margin:0 0 8px;font:900 17px 'Grandstander',sans-serif;color:var(--navy)}
 .picker .pk-n{min-height:1.3em;margin:8px 0 0;font-weight:800;font-size:14px;color:var(--soft)}
-.stk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.stk button{height:48px;font-size:26px;border:2px solid #f6c15a;border-radius:14px;background:#fff;cursor:pointer}
 .cmts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .cmts button{min-height:44px;padding:6px 8px;border:2px solid #c9d6f5;border-radius:14px;background:#fff;color:var(--navy);font:800 14px/1.2 'Nunito',sans-serif;text-align:left;cursor:pointer}
 .fullbtn{position:absolute;top:8px;right:8px;z-index:6;min-width:64px;min-height:44px;padding:0 14px;border:3px solid #f6c15a;border-radius:999px;background:#fff;color:var(--navy);font:900 16px 'Nunito',sans-serif;cursor:pointer}
@@ -936,7 +929,6 @@ addEventListener('resize',q);addEventListener('load',q);q();
 }
 @media (max-width:600px){
   .picker{position:fixed;left:8px;right:8px;top:auto;bottom:8px}
-  .stk{grid-template-columns:repeat(3,1fr)}
 }
 .backbtn{display:none;margin-left:8px;min-height:40px;padding:0 14px;border:3px solid #f6c15a;border-radius:999px;background:#fff;color:var(--navy);font:900 15px 'Nunito',sans-serif;cursor:pointer;vertical-align:middle}
 @media (max-width:600px){
