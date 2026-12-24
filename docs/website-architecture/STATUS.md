@@ -44,3 +44,8 @@ Read this first in a new chat. Everything below is pushed to GitHub (repo Joy-an
 - Ads and parent-account revenue share only after COPPA review (Stage 4).
 - Stages: 0 fix mobile reading now; 1 (V9–V10) simplify Studio, home and guided steps, six-colour scan, installable web app; 2 (V11) one account, cloud saving, parent area, bookshelf; 3 (V12–V13) daily missions, stars, friends, fan mail, collaboration, Creator Match with parent approval; 4 ads, revenue, native apps (after COPPA).
 - Stages 0 and 1 can run in parallel.
+
+## Joy's decisions (Dec 24, by voice)
+- Put the new Creator Studio on the official site: built app copied to docs/creator-studio-v9-entry/ (index.html + media/prepare-your-pages.mp4) on branch claude/official-site-entry; PR to main for Joy to merge. Ready/Help point there.
+- "Create" button (homepage): goes to the login page first; creating needs sign-in.
+- Author and reader comments are NOT shown on the public book page (overrides the suggestion document's point 1).
