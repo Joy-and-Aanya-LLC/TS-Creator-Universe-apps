@@ -1,0 +1,14 @@
+{
+  "name": "Tiny Star Creator Studio",
+  "short_name": "Creator Studio",
+  "description": "Make your own book: write, draw, scan and publish. Every word and every drawing is yours.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1856",
+  "theme_color": "#1d3fae",
+  "icons": [
+    {"src": "pwa/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "pwa/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
