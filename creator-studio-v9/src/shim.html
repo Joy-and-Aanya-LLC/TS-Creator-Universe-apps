@@ -1,0 +1,15 @@
+<script>
+/* Tiny Star Creator Studio (web version): runs on its own page so the microphone works.
+   Saving to Google Drive still goes through the Apps Script web app (doPost). */
+window.TS_API='https://script.google.com/macros/s/AKfycbz-e5nYTUxwmUMlufNmFEyDCV3ONTisI2Y6hBP4RkLBG9g7x2wVrVkm75tHeO6QUfF9/exec';
+window.google=window.google||{};
+window.google.script={get run(){let ok=()=>{},fail=()=>{};
+  const p=new Proxy({},{get(_,fn){
+    if(fn==='withSuccessHandler')return f=>{ok=f;return p};
+    if(fn==='withFailureHandler')return f=>{fail=f;return p};
+    return (...args)=>{fetch(window.TS_API,{method:'POST',body:JSON.stringify({fn,args})})
+      .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+      .then(j=>j&&j.ok?ok(j.result):fail(new Error((j&&j.error)||'Tiny Star did not answer')))
+      .catch(e=>fail(e))}}});
+  return p}};
+</script>
