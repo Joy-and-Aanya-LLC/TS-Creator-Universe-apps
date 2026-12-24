@@ -48,4 +48,5 @@ Read this first in a new chat. Everything below is pushed to GitHub (repo Joy-an
 ## Joy's decisions (Dec 24, by voice)
 - Put the new Creator Studio on the official site: built app copied to docs/creator-studio-v9-entry/ (index.html + media/prepare-your-pages.mp4) on branch claude/official-site-entry; PR to main for Joy to merge. Ready/Help point there.
 - "Create" button (homepage): goes to the login page first; creating needs sign-in.
+- Collaboration (I Write You Draw, Take Turns, Creator Match) opens to the members-only community first (Joy confirmed).
 - Reader comments/counts ARE shown on the public book page, anonymous, preset sentences only, to encourage children (Joy confirmed). Author sees them in their profile.
