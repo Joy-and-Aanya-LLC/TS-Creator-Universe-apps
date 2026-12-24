@@ -29,3 +29,9 @@ v9('<div class="stage">${body}</div>',
 # the scan tips sit on the coloured stage now: dark text so they can be read
 CSS_V9 = ".stage .camwrap .tips{color:#1b2559 !important;font-weight:700}.stage .camwrap .tips .ico{color:#d98a00 !important}"
 v9('</style>', CSS_V9 + '</style>', cnt=s.count('</style>'))
+
+# ---------- Paper Book start: two choices (Joy, Dec 24) ----------
+# "My book is ready" -> upload the 23-page book now; "I need help" -> show Maya's Prepare Your Pages video.
+v9('${prog()}<button class="btn btn-white btn-sm" data-act="pdfimport">${I(\'upload\')} A PDF of the whole book</button>',
+   '${prog()}<div class="v9choice stack"><button class="btn btn-gold" data-act="pdfimport">${I(\'upload\')} My book is ready</button><button class="btn btn-white" onclick="const v=this.parentNode.querySelector(\'video\');v.hidden=false;v.play&&v.play().catch(()=>{});this.hidden=true;this.parentNode.querySelector(\'.v9ready\').hidden=false">${I(\'star\')} I need help to get my book ready</button><video class="v9vid" controls playsinline preload="metadata" hidden src="prepare-your-pages.mp4"></video><button class="btn btn-gold v9ready" data-act="pdfimport" hidden>${I(\'upload\')} OK, I\'m ready to upload my book</button></div>')
+v9('</style>', '.v9choice{display:flex;flex-direction:column;gap:10px}.v9vid{width:100%;max-width:560px;border-radius:16px;background:#000}</style>', cnt=s.count('</style>'))
