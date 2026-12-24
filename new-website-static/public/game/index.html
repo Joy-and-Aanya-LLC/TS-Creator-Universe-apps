@@ -249,7 +249,7 @@ const ready=Promise.all([
 let muted=false,ac=null;
 const sndUI=()=>{$('sndIc').innerHTML=muted?SPK_OFF:SPK_ON;$('sndTx').textContent=muted?'off':'on';};
 sndUI();
-$('snd').onclick=()=>{muted=!muted;sndUI();};
+$('snd').onclick=()=>{muted=!muted;sndUI();if(muted){try{bgm.pause()}catch(e){}}else music();};
 const audio=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});};
 function tone(f1,f2,dur,type,vol){if(muted||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02);}
 function squirt(){if(muted||!ac)return;const t=ac.currentTime,n=Math.floor(ac.sampleRate*.12),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2400;g.gain.value=.25;s.connect(f).connect(g).connect(ac.destination);s.start(t);}
@@ -257,7 +257,7 @@ const sHit=()=>{tone(420,900,.18,'triangle',.14);setTimeout(()=>tone(700,1300,.1
 const MEL=[523,659,784,659,880,784,659,587,523,659,784,1047,988,784,659,0,587,698,880,698,988,880,698,659,523,659,784,659,587,494,523,0];
 const BASS=[131,131,98,131];
 let mStep=0,mT=0;
-function music(){const i=mStep++;if(muted||!ac)return;const f=MEL[i%32];if(f)tone(f,f*1.001,.17,'square',.022);if(i%4===0){const b=BASS[Math.floor(i/8)%4];tone(b,b*1.001,.34,'triangle',.07);}}
+const bgm=new Audio('../music/ethernight-club.mp3');bgm.loop=true;bgm.preload='none';bgm.volume=.32; function music(){mStep++;if(muted||S.screen!=='play'){if(!bgm.paused)bgm.pause();return}if(bgm.paused){const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{});}}
 const sBook=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f*1.01,.22,'triangle',.1),i*90));
 
 /* canvas */
@@ -289,10 +289,10 @@ function startPlay(keep){
  S.shown=S.books.length;S.lit=S.toward;
  S.bunnies=[];S.streams=[];S.parts=[];S.rewards=[];S.flyers=[];S.spawnIn=.3;S.endIn=0;S.clock=0;mStep=0;mT=0;
  S.px=W*.5;S.py=H*.4;S.gx=W/2;S.ang=-Math.PI/2;
- stars();hud();show('play');
+ stars();hud();show('play');music();
 }
 function endGame(){
- show('end');
+ show('end');try{bgm.pause()}catch(e){}
  $('endN').textContent=S.books.length;
  const list=S.books.slice(0,8);
  const sv=c=>`<svg viewBox="0 0 40 40"><path d="${STAR_PATH}" fill="${c}" stroke="#c9661a" stroke-width="2.5" stroke-linejoin="round"/></svg>`,COLS=['#f2c14e','#fff4c2','#5ec8ff','#f08a24'],R=(a,b)=>a+Math.random()*(b-a);

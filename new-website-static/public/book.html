@@ -168,6 +168,31 @@ h2.sec{margin:26px 0 10px;font-size:26px;color:var(--navy)}
 .mesb.mecr{width:auto;height:auto;min-height:48px;padding:8px 14px;border-radius:999px;gap:6px;background:linear-gradient(#ff9a2e,#ea5a0c);border:3px solid var(--gold);font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 4px 0 #b84200}.mesb.mecr:hover{background:linear-gradient(#ffab4a,#f06a1c)}.meside{align-items:center}
 .avrow img,.meava,.welc img{padding:0;object-fit:cover;background:none}#acct img{padding:0;object-fit:cover;background:none}
 .act.tmr{cursor:default;color:var(--navy)}.act.tmr small{font-variant-numeric:tabular-nums}
+
+.me3{display:flex;flex-direction:column}
+.me3ban{position:relative;height:190px;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 18% 30%,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle at 62% 22%,rgba(255,236,150,.95) 0 2px,transparent 3px),radial-gradient(circle at 82% 64%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 36% 72%,rgba(255,236,150,.9) 0 2px,transparent 3px),radial-gradient(circle at 50% 120%,#3d6fe0 0%,#1a2f9a 45%,#101c6b 100%);box-shadow:inset 0 -6px 0 rgba(255,200,60,.55)}
+.me3ban img{position:absolute;right:24px;bottom:-6px;height:140px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.me3head{position:relative;display:flex;align-items:center;gap:28px;padding:0 10px;margin-top:-70px}
+.me3ava{flex:none;width:184px;height:184px;border-radius:50%;object-fit:cover;border:6px solid #ffd23f;background:#fff;box-shadow:0 10px 0 -4px rgba(15,42,150,.15)}
+.me3who{flex:1;min-width:0;padding-top:70px}
+.me3who h1{margin:0;font:900 clamp(28px,3vw,40px)/1.1 Grandstander,sans-serif;color:#13246e;overflow-wrap:anywhere}
+.me3handle{margin:4px 0 0;font-weight:800;color:#4a5ba8}
+.me3sw{border:0;background:none;padding:0;font:inherit;color:#ea5a0c;text-decoration:underline;cursor:pointer}
+.me3stats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:10px 0 0;font-weight:700;color:#2b3a86}
+.me3stats b{color:#13246e;font-weight:900}.me3stats i{font-style:normal;color:#f0a400;font-weight:900}
+.me3head .me2dots{position:absolute;top:78px;right:4px}.me3head .me2menu{top:126px;right:4px}
+.me3tabs{display:flex;gap:6px;margin:20px 0 16px;border-bottom:3px solid #ffe08a}
+.me3tabs button{position:relative;padding:10px 18px 12px;border:0;background:none;font:900 19px Nunito,sans-serif;color:#4a5ba8;cursor:pointer}
+.me3tabs button span{display:inline-block;min-width:26px;margin-left:6px;padding:1px 8px;border-radius:999px;background:#e6efff;color:#13246e;font-size:15px}
+.me3tabs button[aria-selected=true]{color:#13246e}.me3tabs button[aria-selected=true]::after{content:'';position:absolute;left:10px;right:10px;bottom:-3px;height:5px;border-radius:5px;background:#ff8a00}
+.me3tabs button[aria-selected=true] span{background:#ffd23f}
+.me3grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-bottom:18px}
+.me3st{font-weight:800;font-size:13px;color:#ea5a0c}
+.me3pane a.me2bk .me2im{border:5px solid #ffc93c;box-shadow:0 8px 18px rgba(15,42,150,.2),0 0 0 3px #fff}
+.me3pane a.me2bk:nth-child(3n+2) .me2im{border-color:#ff8a00}.me3pane a.me2bk:nth-child(3n) .me2im{border-color:#4f8cff}
+.me3pane .mestudio2{margin-top:8px}.me3pane .msc{border:0;cursor:pointer;font:inherit;text-align:center}
+.me3pane > .btn{align-self:flex-start}
+@media (max-width:700px){.me3ban{height:120px}.me3ban img{height:100px}.me3head{flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:-64px}.me3ava{width:136px;height:136px}.me3who{padding-top:0}.me3stats{justify-content:center}.me3head .me2dots{top:66px}.me3grid{grid-template-columns:repeat(2,minmax(0,1fr))}.me3tabs button{flex:1;font-size:16px;padding:10px 6px}}
 </style>
 <style id="ts-wand">/* magic-wand mouse pointer (computers only; phones have no pointer) */html{cursor:url(/assets/wand-cursor.png) 11 10,auto}body *{cursor:inherit!important}a,button,[role=button],label,summary,select,.fb-pg,.hm-t,[onclick]{cursor:url(/assets/wand-cursor-hover.png) 11 10,pointer!important}input,textarea,[contenteditable=true]{cursor:text!important}input[type=checkbox],input[type=radio],input[type=range],input[type=submit],input[type=button]{cursor:url(/assets/wand-cursor-hover.png) 11 10,pointer!important}</style>
 <style>#tsGame{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(10,18,70,.82);padding:10px}#tsGame iframe{width:min(1180px,100%);height:min(820px,100%);border:0;border-radius:24px;background:#f6ecd2;box-shadow:0 18px 50px rgba(0,0,0,.45)}</style>
@@ -242,6 +267,49 @@ h2.sec{margin:26px 0 10px;font-size:26px;color:var(--navy)}
 .mkown b{display:block;font:900 26px/1.15 Grandstander,sans-serif}.mkown small{display:block;margin:6px 0 12px;font-weight:800;color:#4a5a9a;font-size:15px}
 .mkown i{display:inline-block;font-style:normal;padding:10px 20px;border-radius:999px;background:linear-gradient(#ff9a2e,#ea5a0c);color:#fff;font-weight:900;box-shadow:0 4px 0 #b84200}
 @media (max-width:760px){.mkown{grid-column:1/-1!important;flex-direction:column;text-align:center}}</style>
+<style id="ts-mcred-css">.mcred{position:relative;z-index:3;max-width:1240px;margin:0 auto 10px;padding:0 24px;text-align:center;color:#cdd6ff;font-size:13px;font-weight:700}.mcred summary{cursor:pointer;display:inline-block;padding:4px 14px;border-radius:999px;border:2px solid rgba(255,210,63,.6);color:#ffe28a;list-style:none}.mcred summary::-webkit-details-marker{display:none}.mcred summary::before{content:"\266A  "}.mcred[open] summary{background:rgba(255,210,63,.15)}.mcred p{margin:10px auto 6px;max-width:760px}.mcred ul{list-style:none;margin:0 auto;padding:0;max-width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}.mcred a{color:#ffe28a!important}</style>
+<style id="ts-studio2-css">.mestudio2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.msc{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 20px 20px;border-radius:26px;text-decoration:none;text-align:center;border:5px solid;box-shadow:0 8px 0 rgba(0,0,0,.08),0 12px 24px rgba(15,42,150,.14);transition:transform .15s}
+.msc:hover{transform:translateY(-5px) rotate(-.5deg)}.msc:active{transform:scale(.98)}
+.msc1{background:linear-gradient(180deg,#ffe58a,#ffc93c);border-color:#ff9a2e}.msc2{background:linear-gradient(180deg,#bfe0ff,#8cc4ff);border-color:#1d4fd8}
+.mscart{display:flex;align-items:center;justify-content:center;width:150px;height:130px}.mscart img{max-width:100%;max-height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.mscrib{display:inline-block;padding:8px 22px;border-radius:999px;background:#fff8e1;border:3px solid #13246e;color:#13246e;font:900 22px/1.15 Grandstander,sans-serif;box-shadow:0 4px 0 #13246e}
+.msc small{display:inline-block;margin-top:4px;padding:3px 14px;border-radius:999px;background:#13246e;color:#ffd23f;font:900 16px/1.3 Nunito,sans-serif}
+.msteps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}.msteps i{font-style:normal;padding:4px 10px;border-radius:12px;background:#fffdf4;color:#13246e;font-weight:800;font-size:13px}
+.mgo{margin-top:6px;padding:10px 34px;border-radius:999px;background:linear-gradient(#ff9a2e,#ea5a0c);color:#fff;font:900 18px Nunito,sans-serif;box-shadow:0 4px 0 #b84200}
+.msc2 .mgo{background:linear-gradient(#3d6ff0,#1d4fd8);box-shadow:0 4px 0 #0f2a96}
+@media (max-width:760px){.mestudio2{grid-template-columns:1fr}}</style>
+<style id="ts-me-panel">
+.mep{position:fixed;inset:0;z-index:45;display:none}.mep.on{display:block}
+.mep .sh{position:absolute;inset:0;background:rgba(10,20,70,.5)}
+.mep .pn2{position:absolute;top:0;bottom:0;left:0;width:min(94vw,760px);background:radial-gradient(90% 40% at 80% 0,rgba(255,214,90,.45),rgba(255,214,90,0) 70%),linear-gradient(180deg,#d6e7ff,#bcd6ff);box-shadow:8px 0 30px rgba(5,10,40,.4)}
+.mep #mepn{height:100%;overflow:auto;padding:26px 28px 40px;box-sizing:border-box}
+.meback{position:absolute;top:30px;right:-30px;z-index:2;width:60px;height:60px;border-radius:50%;border:3px solid #ffd23f;background:#fff;color:#1d4fd8;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .15s}.meback svg{width:28px;height:28px}.meback:hover{transform:scale(1.08)}
+.me2card{position:relative;display:flex;align-items:center;gap:30px;padding:34px 30px 30px;border-radius:28px;background:linear-gradient(160deg,#f3f8ff,#e4efff);box-shadow:0 10px 24px rgba(15,42,150,.15),inset 0 -5px 0 rgba(255,200,60,.35)}
+.me2dots{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;border:0;background:#1d4fd8;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(29,79,216,.35)}.me2dots svg{width:22px;height:22px}
+.me2menu{position:absolute;top:64px;left:14px;z-index:3;display:flex;flex-direction:column;min-width:210px;padding:8px;border-radius:18px;background:#fff;box-shadow:0 12px 30px rgba(15,42,150,.25)}
+.me2menu button{display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;border-radius:12px;background:none;color:#13246e;font:800 16px Nunito,sans-serif;cursor:pointer;text-align:left}.me2menu button:hover{background:#eef4ff}.me2menu svg{width:20px;height:20px}.me2menu .del{color:#c2410c}
+.me2ava{flex:none;width:200px;height:200px;border-radius:50%;object-fit:cover;border:6px solid #ffd23f;background:#fff;box-shadow:0 14px 0 -6px rgba(15,42,150,.12)}
+.me2who{min-width:0}.me2who h1{margin:0;font:900 34px/1.1 Grandstander,sans-serif;color:#13246e;overflow-wrap:anywhere}
+.me2sub{margin:6px 0 0;font-weight:700;color:#4a5a9a}
+.me2pills{display:flex;gap:10px;margin-top:16px}.me2pills span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#fff;color:#13246e;box-shadow:0 4px 10px rgba(15,42,150,.12)}.me2pills svg{width:24px;height:24px}.me2pills b{font:900 24px/1 Grandstander,sans-serif}
+.me2who .avname{margin-bottom:10px}.me2who .merow{display:flex;gap:8px}
+.mep .memsg{margin:10px 4px 0;min-height:1.2em;font-weight:800;color:#c2410c}
+.me2h{margin:18px 0 12px;font:900 26px/1.1 Grandstander,sans-serif;color:#13246e}
+.mep .mestudio2{gap:16px}.mep .msc{padding:16px 14px 16px}.mep .mscart{width:120px;height:96px}.mep .mscrib{font-size:18px;padding:6px 14px}.mep .msteps{display:none}.mep .mgo{padding:8px 28px;font-size:16px}
+.me2row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.me2bk{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;cursor:pointer;text-align:left}
+.me2im{position:relative;display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 8px 18px rgba(15,42,150,.18);transition:transform .15s}.me2bk:hover .me2im{transform:translateY(-4px)}
+.me2im img{width:100%;height:100%;object-fit:cover;display:block}
+.me2im .tag{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.95);color:#13246e;font:800 12px Nunito,sans-serif}.me2im .tag svg{width:14px;height:14px}
+.me2im .re{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:#fff;color:#1d4fd8;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.15)}.me2im .re svg{width:18px;height:18px}
+.me2bk b{font:900 15px/1.2 Grandstander,sans-serif;color:#13246e}
+@media (max-width:760px){.meback{right:10px;top:10px;width:46px;height:46px}.me2card{flex-direction:column;text-align:center}.me2pills{justify-content:center}.me2ava{width:150px;height:150px}.mep .mestudio2{grid-template-columns:1fr}.me2row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style id="ts-crea-css">.me2cnt{margin-left:10px;padding:4px 12px;border-radius:999px;background:#fff;color:#1d4fd8;font:800 14px Nunito,sans-serif;vertical-align:middle}.me2empty{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.75);border:3px dashed #8cb4ff}.me2empty img{width:84px;height:auto;flex:none}.me2empty b{display:block;font:900 20px/1.2 Grandstander,sans-serif;color:#13246e}.me2empty span{display:block;font-weight:700;color:#4a5a9a}.mep .me2row+.mestudio2{margin-top:14px}</style>
+<script src="/js/qrcode.js"></script>
+<script src="/js/ts-account.js"></script>
+<style id="ts-media-btns">.bar .act.med{text-decoration:none}.bar .act.soonm{opacity:.5;filter:grayscale(.6)}.bar .act.soonm.said{opacity:1;filter:none}.bar .act.soonm.said small{color:#e8501d!important}.bar .act.med small{white-space:nowrap}@media (max-width:760px){.bar .acts{gap:0;justify-content:space-between}.bar .acts .act{min-width:0;flex:1 1 0;padding:6px 1px}.bar .acts .act svg{width:24px;height:24px}.bar .acts .act small{font-size:10.5px}.bar .act.med small{white-space:normal;line-height:1.05;text-align:center}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -280,10 +348,12 @@ h2.sec{margin:26px 0 10px;font-size:26px;color:var(--navy)}
         <div><h3>Get to Know Us</h3><a href="/about">About</a><a href="/create">Create</a><a href="/creator-studio">Creator Studio</a><a href="/programs">Programs</a></div>
       </nav>
     </div>
+    <details class="mcred" id="ts-music-credits"><summary>Music credits</summary><p>Background music by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>). Licensed under Creative Commons: By Attribution 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">creativecommons.org/licenses/by/4.0</a>).</p><ul><li>&ldquo;Adventures in Adventureland&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Ancient Mystery Waltz Vivace&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Aquarium&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Dance of the Sugar Plum Fairies&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Ethernight Club&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Evening&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Fox Tale Waltz - Part 1&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Jesu, Joy of Man&#39;s Desiring&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Jingle Bells&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Melodie Victoria&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Morning&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li><li>&ldquo;Onion Capers&rdquo; Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)</li></ul></details>
     <p style="margin: 0; padding: 0 24px 18px; text-align: center; font-weight: 700; font-size: 13px; color: #cdd6ff">© 2026 Joy and Aanya (Tiny Star)</p>
   </footer>
+<div class="mep" id="mep" aria-hidden="true"><div class="sh" data-meclose></div><div class="pn2" role="dialog" aria-modal="true" aria-label="My profile"><button type="button" class="meback" data-meclose aria-label="Close my profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div id="mepn"></div></div></div>
 <div id="dlg"></div>
-<div class="acctp" id="acctp" aria-hidden="true"><div class="sh" data-close></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="acctt"><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="aclogo"><img src="/assets/afbc383f5076c382d58bb0a312d05c83.webp" alt="Tiny Star"><img class="abun" src="/book-img/logo-bunny.webp" alt=""></div><div class="accard"><div id="av0"><h2 id="acctt">Join Tiny Star</h2><p>Read, create, and keep your own bunny.</p><button type="button" class="mbtn" id="reg" aria-label="Register"><img src="/assets/btn-register-maya-1.webp" alt=""></button><button type="button" class="mbtn" id="login" aria-label="Log in"><img src="/assets/btn-login-maya-1.webp" alt=""></button><p class="soon2" id="loginsoon" role="status"></p><p class="acfine">For now, your bunny and reading list stay on this device.</p></div><div id="av1" hidden><h2 tabindex="-1" id="avt">Meet your avatar</h2><div class="avrow"><img id="avimg" src="/book-img/av/bunny-01-512.webp" alt="Your bunny avatar"><button type="button" class="shuf" id="avb" aria-label="Show another bunny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button></div><p class="avlab">Your name</p><div class="avname"><b id="avn">HoppingRabbit27</b><button type="button" class="shuf" id="avnb" aria-label="Show another name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button></div><button type="button" class="btn" id="keep">Keep it</button><button type="button" class="more skip" id="skip">Skip</button></div><div id="av2" class="welc" hidden><img id="wimg" src="/book-img/av/bunny-01-512.webp" alt=""><h2 tabindex="-1" id="wt">You're all set!</h2><ul><li><i aria-hidden="true">📖</i>Pick up where you left off</li><li><i aria-hidden="true">✏️</i>Change your name anytime</li></ul><a class="btn" href="#me" id="seeme">See my profile</a><button type="button" class="btn alt" id="startread">Start reading</button></div></div></div></div>
+<div class="acctp" id="acctp" aria-hidden="true"><div class="sh" data-close></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="acctt"><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="aclogo"><img src="/assets/afbc383f5076c382d58bb0a312d05c83.webp" alt="Tiny Star"><img class="abun" src="/book-img/logo-bunny.webp" alt=""></div><div class="accard"><div id="av0"><h2 id="acctt">Join Tiny Star</h2><p>Read, create, and keep your own bunny.</p><button type="button" class="mbtn" id="reg" aria-label="Register"><img src="/assets/btn-register-maya-1.webp" alt=""></button><button type="button" class="mbtn" id="login" aria-label="Log in"><img src="/assets/btn-login-maya-1.webp" alt=""></button><p class="soon2" id="loginsoon" role="status"></p><p class="acfine">Reading is free for everyone. A grown-up's account keeps your bunny, your reading record and your own books.</p></div><div id="av1" hidden><h2 tabindex="-1" id="avt">Meet your avatar</h2><div class="avrow"><img id="avimg" src="/book-img/av/bunny-01-512.webp" alt="Your bunny avatar"><button type="button" class="shuf" id="avb" aria-label="Show another bunny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button></div><p class="avlab">Your name</p><div class="avname"><b id="avn">HoppingRabbit27</b><button type="button" class="shuf" id="avnb" aria-label="Show another name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button></div><button type="button" class="btn" id="keep">Keep it</button><button type="button" class="more skip" id="skip">Skip</button></div><div id="av2" class="welc" hidden><img id="wimg" src="/book-img/av/bunny-01-512.webp" alt=""><h2 tabindex="-1" id="wt">You're all set!</h2><ul><li><i aria-hidden="true">📖</i>Pick up where you left off</li><li><i aria-hidden="true">✏️</i>Change your name anytime</li></ul><a class="btn" href="#me" id="seeme">See my profile</a><button type="button" class="btn alt" id="startread">Start reading</button></div></div></div></div>
 
 <script>
 {
@@ -496,6 +566,8 @@ function book(b) {
           <button type="button" class="act" id="down" aria-pressed="${v === 'down'}" aria-label="Dislike this book"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)">${thumb}</svg><small>${v === 'down' ? 'Not for me' : 'Dislike'}</small></button>
           <button type="button" class="act" id="flag" aria-expanded="${showRep}" aria-label="Report a problem"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 3.5L16 11H7v10H5z" fill="currentColor"/></svg><small>Report</small></button>
           <div class="act tmr" role="timer" aria-label="Reading time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><small id="tmrv">${typeof sessSec !== "undefined" && sessBook === b.h ? fmt(sessSec) : "0:00"}</small></div>
+          ${b.au ? `<a class="act med" href="${esc(b.au)}" target="_blank" rel="noopener" aria-label="Listen to the audio book">${HEADI}<small>Audio book</small></a>` : `<button type="button" class="act med soonm" data-media="Audio book" aria-label="Audio book coming soon">${HEADI}<small>Audio book</small></button>`}
+          ${b.an ? `<a class="act med" href="${esc(b.an)}" target="_blank" rel="noopener" aria-label="Watch the animated book">${FILMI}<small>Animated book</small></a>` : `<button type="button" class="act med soonm" data-media="Animated book" aria-label="Animated book coming soon">${FILMI}<small>Animated book</small></button>`}
           <button type="button" class="act sndb" data-snd></button>
         </div>
       </div>
@@ -538,6 +610,9 @@ function vote(x) { if (likes[cur.h] === x) delete likes[cur.h]; else likes[cur.h
 const printed = b => [['Amazon', b.buy], ['Lulu', b.lulu]].filter(([, u]) => u);
 const ebook = b => [['Amazon', b.kindle], ['Google', b.google], ['Apple', b.apple]].filter(([, u]) => u);
 const stores = (b, k) => k === 'Get the ebook' ? ebook(b) : printed(b);
+const HEADI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg>';
+const FILMI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>';
+document.addEventListener('click', e => { const m = e.target.closest('[data-media]'); if (!m) return; const sm = m.querySelector('small'); if (!sm) return; sm.textContent = 'Coming soon'; m.classList.add('said'); clearTimeout(m._t); m._t = setTimeout(() => { sm.textContent = m.dataset.media; m.classList.remove('said'); }, 1800); });
 const SNDB = '<button type="button" class="fsnd" data-snd></button>';
 function draw() {
   const b = cur, f = $('frame'); if (!f) return;
@@ -595,14 +670,15 @@ function go(dir) {
 
 function author() {}
 
-window.TSB={CATS:CATS,BOOKS:BOOKS,tile:tile,img:img,esc:esc,CATPIC:(typeof CATPIC!=="undefined"?CATPIC:{})};
+window.TSB={setTune:setTune,CATS:CATS,BOOKS:BOOKS,tile:tile,img:img,esc:esc,CATPIC:(typeof CATPIC!=="undefined"?CATPIC:{})};
 function route() {
   const h = location.hash.slice(1);
   $('dlg').innerHTML = '';
-  if (h === 'me') { cur = null; profile(); document.title = 'My profile · Tiny Star'; }
+  if (h !== 'me') closeMe();
+  if (h === 'me') { if (!cur) { const b0 = byH['the-new-member']; cur = b0; pg = 0; turn = null; showMore = false; showRep = false; book(b0); } setTune('profile'); profile(); document.title = 'My profile · Tiny Star'; return; }
   else if (false) { cur = null; $('below').innerHTML = ''; if (typeof setTune === 'function') setTune('lullaby'); author(); document.title = 'Vera M. · Tiny Star'; }
   else if (h.startsWith('cat-') && CATS.some(c => c[0] === h.slice(4))) { cat = h.slice(4); const b = BOOKS.find(x => x.g.includes(cat)) || byH['the-new-member']; if (b !== cur) { cur = b; turn = null; pg = 0; showMore = false; showRep = false; } book(b); document.title = b.t + ' · Tiny Star'; setTimeout(() => $('shelf').scrollIntoView({ block: 'start' }), 60); return; }
-  else { const b = byH[h] || byH['the-new-member']; if (b !== cur) { cur = b; pg = reading[b.h] && reading[b.h].p <= b.n - 1 ? reading[b.h].p : 0; turn = null; showMore = false; showRep = false; } book(b); if (typeof setTune === 'function') setTune(b.mu || 'box'); document.title = b.t + ' · Tiny Star'; }
+  else { const b = byH[h] || byH['the-new-member']; if (b !== cur) { cur = b; pg = reading[b.h] && reading[b.h].p <= b.n - 1 ? reading[b.h].p : 0; turn = null; showMore = false; showRep = false; } book(b); if (typeof setTune === 'function') setTune(trackFor(b)); document.title = b.t + ' · Tiny Star'; }
   scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
 }
 document.addEventListener('click', e => {
@@ -622,7 +698,7 @@ $('acct').onclick = () => { if (av.n) location.hash = 'me'; else acct(true); };
 $('pop').onclick = () => { if (!cur) { location.hash = ''; } setTimeout(() => { if (!cur) return; cat = 'picks'; book(cur); $('shelf').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }, 30); };
 $('acctp').addEventListener('click', e => { if (e.target.closest('[data-close]')) acct(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('acctp').classList.contains('on')) acct(false); });
-$('login').onclick = () => { $('loginsoon').innerHTML = 'Log in is coming soon. Tap <b>Register</b> to get your bunny now.'; };
+$('login').onclick = () => { acct(false); TSAcct.open('login'); };
 const AVW = ['Jumping', 'Hopping', 'Dancing', 'Sweet', 'Happy', 'Sunny', 'Sparkly', 'Bouncy', 'Cozy', 'Brave', 'Giggly', 'Fluffy', 'Starry', 'Snuggly', 'Twinkly', 'Cheery'];
 let av = { b: 1, n: '' }; try { av = Object.assign(av, JSON.parse(localStorage.getItem('tsAvatar') || '{}')); } catch (e) {}
 const avName = () => AVW[Math.floor(Math.random() * AVW.length)] + 'Rabbit' + (10 + Math.floor(Math.random() * 90));
@@ -633,20 +709,34 @@ const avSrc = (b, big) => '/book-img/av/bunny-' + String(((b - 1) % AVN + AVN) %
 let pickB = av.b, pickN = av.n || avName();
 function avDraw() { $('avimg').src = avSrc(pickB); $('avn').textContent = pickN; }
 function avIcon() { if (av.n) { $('acct').innerHTML = '<img src="' + avSrc(av.b, false) + '" alt="">'; $('acct').setAttribute('aria-label', av.n + ': account'); } }
-$('reg').onclick = () => { $('av0').hidden = true; $('av1').hidden = false; avDraw(); $('avt').focus(); };
+$('reg').onclick = () => { acct(false); TSAcct.open('register'); };
 $('avb').onclick = () => { let b; do { b = 1 + Math.floor(Math.random() * AVN); } while (b === pickB && AVN > 1); pickB = b; avDraw(); };
 $('avnb').onclick = () => { let n; do { n = avName(); } while (n === pickN); pickN = n; avDraw(); };
-function welcome() { av = { b: pickB, n: pickN }; try { localStorage.setItem('tsAvatar', JSON.stringify(av)); } catch (e) {} avIcon(); $('av1').hidden = true; $('av2').hidden = false; $('wimg').src = avSrc(av.b); $('wt').textContent = 'You’re all set, ' + av.n + '!'; $('wt').focus(); }
+function welcome() { av = { b: pickB, n: pickN }; try { localStorage.setItem('tsAvatar', JSON.stringify(av)); } catch (e) {} avIcon(); if (window.TSAcct) TSAcct.setAvatar(av.b, av.n); $('av1').hidden = true; $('av2').hidden = false; $('wimg').src = avSrc(av.b); $('wt').textContent = 'You’re all set, ' + av.n + '!'; $('wt').focus(); }
 $('keep').onclick = welcome;
 $('skip').onclick = () => { pickB = 1 + Math.floor(Math.random() * AVN); welcome(); };
 $('seeme').onclick = () => acct(false);
 $('startread').onclick = () => acct(false);
 avIcon();
+let meTab = 'read', meStats = null;
+function syncAcct() {
+  TSAcct.loadReading(reading).then(r => { if (r && r !== reading) { reading = r; try { localStorage.setItem(RL, JSON.stringify(reading)); } catch (e) {} } if (location.hash === '#me') profile(); });
+  TSAcct.loadCreations().then(list => { if (list) { try { localStorage.setItem('tsCreations', JSON.stringify(list)); } catch (e) {} if (location.hash === '#me') profile(); } });
+  TSAcct.loadStats().then(st => { meStats = st; if (location.hash === '#me') profile(); });
+}
+if (TSAcct.linkError()) TSAcct.open('login');
+TSAcct.ready.then(() => {
+  if (!TSAcct.signedIn()) return;
+  TSAcct.needChild(c => {
+    if (c.avatar && c.nickname) { av = { b: c.avatar, n: c.nickname }; try { localStorage.setItem('tsAvatar', JSON.stringify(av)); } catch (e) {} avIcon(); syncAcct(); if (TSAcct.justSignedIn() || location.hash === '#me') profile(); }
+    else { pickB = av.b || 1 + Math.floor(Math.random() * AVN); pickN = av.n || avName(); acct(true); $('av0').hidden = true; $('av1').hidden = false; avDraw(); $('avt').focus(); syncAcct(); }
+  });
+});
 const SHUF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>';
 // ---- Young reader profile (kept on this device until accounts are connected) ----
 const RL = 'tsReading';
 let reading = {}; try { reading = JSON.parse(localStorage.getItem(RL) || '{}') || {}; } catch (e) {}
-const saveReading = () => { try { localStorage.setItem(RL, JSON.stringify(reading)); } catch (e) {} };
+const saveReading = () => { try { localStorage.setItem(RL, JSON.stringify(reading)); } catch (e) {} if (window.TSAcct) TSAcct.saveReading(reading); };
 // ---- Reading reward: every 3 books finished on this device, the 3-minute "Splash the Bunny!" game opens, then back to reading ----
 const GK = 'tsGameCount';
 function bookDone(b) {
@@ -680,54 +770,81 @@ setInterval(() => {
   if (sessSec % 10 === 0) saveReading();
   const el = $('tmrv'); if (el) el.textContent = fmt(sessSec);
 }, 1000);
-addEventListener('pagehide', saveReading);
+addEventListener('pagehide', () => { saveReading(); if (window.TSAcct) TSAcct.flushReading(); });
 window.__tsAct = Date.now();
 ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, () => { window.__tsAct = Date.now(); }, { passive: true }));
 const ago = t => { const d = Math.floor((Date.now() - t) / 86400000); return d <= 0 ? 'Read today' : d === 1 ? 'Read yesterday' : d < 7 ? 'Read ' + d + ' days ago' : d < 14 ? 'Read last week' : 'Read a while ago'; };
 let renaming = false, pendName = '', meMsg = '';
 const EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>';
+let meMenu = false;
+const DOTS = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>';
+const OUTI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/></svg>';
+const BINI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>';
+const BOOKI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>';
+const CLOCKI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const REDOI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
+function closeMe() { const m = $('mep'); if (m && m.classList.contains('on')) { m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = ''; } meMenu = false; renaming = false; }
 function profile() {
   if (!av.n) { location.hash = ''; return; }
+  const acc = window.TSAcct && TSAcct.signedIn(), kid = acc ? TSAcct.child() : null;
   const list = Object.entries(reading).filter(([h]) => byH[h]).sort((a, b) => b[1].t - a[1].t);
   const mins = Math.round(list.reduce((s, [, r]) => s + (r.s || 0), 0) / 60);
-  $('ltiles').innerHTML = BOOKS.filter(x => x.a !== VERA).slice(0, 7).map(x => tile(x)).join('');
-  { const pool = BOOKS.filter(x => !reading[x.h] && x.a !== VERA); const o = (av.b * 7) % Math.max(1, pool.length - 28); $('below').innerHTML = `<h2 class="mehd">More books to read</h2><div class="shelf" id="shelf" aria-label="More books">${pool.slice(o, o + 26).map((x, i) => tile(x, i % 13 === 4)).join('')}${CATS.filter(([k]) => BOOKS.some(x => x.g.includes(k))).map(([key, name]) => { const l = BOOKS.filter(x => x.g.includes(key)); return `<a class="catt" href="#cat-${key}"><img src="${img((CATPIC[key] || l[0]).c)}" alt="" loading="lazy"><span><b>${name}</b><small>${l.length} books</small></span></a>`; }).join('')}</div>`; }
-  $('main').innerHTML = `
-  <section class="me" aria-labelledby="men">
-    <div class="mecard">
-      <div class="meside">
-        <a class="mesb mecr" href="/create" aria-label="Create my own book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L15 9"/><path d="M14 4l1 2.5L17.5 7.5 15 8.5 14 11l-1-2.5L10.5 7.5 13 6.5z" fill="currentColor"/><path d="M19 12v3M17.5 13.5h3M7 4v2M6 5h2"/></svg><span>Create</span></a>
-        <button type="button" class="mesb" id="meedit" aria-label="Change my name">${EDIT}</button>
-        <button type="button" class="mesb" id="meout" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/></svg></button>
-      </div>
-      <img class="meava" src="${avSrc(av.b)}" alt="Your bunny">
-      <div class="mewho">
+  let crea = []; try { crea = JSON.parse(localStorage.getItem('tsCreations') || '[]') || []; } catch (e) {} if (!Array.isArray(crea) || !acc) crea = [];
+  const hm = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min';
+  const pubB = crea.filter(c => c.type === 'book' && c.status !== 'private').length, pubD = crea.filter(c => c.type === 'drawing' && c.status !== 'private').length;
+  const cmin = meStats ? Math.round(meStats.createSec / 60) : 0;
+  const shown = kid ? TSAcct.authorName(kid) : av.n;
+  const picks = BOOKS.filter(x => !reading[x.h] && x.a !== VERA).slice(0, 6);
+  const stat = (n, t) => `<span><b>${n}</b> ${t}</span>`;
+  const st = [stat(list.length, list.length === 1 ? 'book read' : 'books read'), stat(hm(mins), 'reading')].concat(acc ? [stat(pubB, pubB === 1 ? 'book published' : 'books published'), stat(pubD, pubD === 1 ? 'drawing published' : 'drawings published'), stat(hm(cmin), 'creating')] : []).join('<i aria-hidden="true">·</i>');
+  const studio = `<div class="mestudio2"><button type="button" class="msc msc1" id="mepubb"><span class="mscart"><img src="/game/img/book.webp" alt=""></span><b class="mscrib">Publish your book</b><small>23+ pages</small><span class="msteps"><i>Scan</i><i>Read aloud</i><i>Animate</i><i>Publish</i></span><span class="mgo">Start</span></button><button type="button" class="msc msc2" id="mepubd"><span class="mscart"><img src="/book-img/logo-bunny.webp" alt=""></span><b class="mscrib">Publish your drawing</b><small>1 page</small><span class="msteps"><i>Scan</i><i>Read aloud</i><i>Animate</i><i>Share</i></span><span class="mgo">Start</span></button></div>`;
+  const STAT = { submitted: 'Waiting for Tiny Star', approved: 'Published', rejected: 'Needs a fix', private: 'Only us' };
+  const readGrid = list.length ? `<div class="me3grid">${list.map(([h, r]) => `<button type="button" class="me2bk" data-go="${h}" aria-label="Read ${esc(byH[h].t)}"><span class="me2im"><img src="${img(byH[h].c)}" alt="" loading="lazy"><span class="tag">${CLOCKI}${ago(r.t)}</span></span><b>${esc(byH[h].t)}</b></button>`).join('')}</div>`
+    : `<div class="me2empty"><img src="/book-img/logo-bunny.webp" alt=""><div><b>No books yet!</b><span>Pick a book and start reading.</span></div></div><div class="me3grid">${picks.map(b => `<button type="button" class="me2bk" data-go="${b.h}" aria-label="Read ${esc(b.t)}"><span class="me2im"><img src="${img(b.c)}" alt="" loading="lazy"></span><b>${esc(b.t)}</b></button>`).join('')}</div>`;
+  const creaGrid = !acc ? `<div class="me2empty"><img src="/book-img/logo-bunny.webp" alt=""><div><b>Ready to create?</b><span>A grown-up signs up once, then you can publish your own books and drawings.</span></div></div><button type="button" class="btn" id="mesign">Sign up with a grown-up</button>`
+    : (crea.length ? `<div class="me3grid">${crea.map(c => `<a class="me2bk" href="${esc(c.url || '#')}" target="_blank" rel="noopener"><span class="me2im"><img src="${esc(c.img || '')}" alt="" loading="lazy"><span class="tag">${c.type === 'book' ? 'Book' : 'Drawing'}</span></span><b>${esc(c.title || '')}</b><small class="me3st">${esc(STAT[c.status] || '')}</small></a>`).join('')}</div>`
+      : `<div class="me2empty"><img src="/book-img/logo-bunny.webp" alt=""><div><b>Nothing here yet!</b><span>Publish a drawing or a book, and it will show up here.</span></div></div>`) + studio;
+  $('mepn').innerHTML = `
+  <section class="me3" aria-labelledby="men">
+    <div class="me3ban" aria-hidden="true"><img src="/book-img/logo-bunny.webp" alt=""></div>
+    <div class="me3head">
+      <img class="me3ava" src="${avSrc(av.b)}" alt="Your bunny">
+      <div class="me3who">
         ${renaming ? `<div class="avname"><b id="men">${esc(pendName)}</b><button type="button" class="shuf" id="menb" aria-label="Show another name">${SHUF}</button></div>
           <div class="merow"><button type="button" class="btn" id="mesave">Save name</button><button type="button" class="btn alt" id="mecancel">Cancel</button></div>`
-        : `<h1 id="men">${esc(av.n)}</h1>`}
-        <div class="mepills"><span><b>${list.length}</b> ${list.length === 1 ? 'book' : 'books'} read</span><span><b>${mins}</b> ${mins === 1 ? 'minute' : 'minutes'} reading</span></div>
+        : `<h1 id="men">${esc(shown)}</h1><p class="me3handle">${kid ? '@' + esc(av.n) : 'Your bunny is saved on this device'}${acc && TSAcct.kids().length > 1 ? ' · <button type="button" class="me3sw" id="mesw">Switch author</button>' : ''}</p>`}
+        <p class="me3stats">${st}</p>
       </div>
+      <button type="button" class="me2dots" id="medots" aria-label="Profile options" aria-expanded="${meMenu}">${DOTS}</button>
+      ${meMenu ? `<div class="me2menu"><button type="button" id="meedit">${EDIT}<span>Change my bunny name</span></button>${acc ? `<button type="button" id="meout">${OUTI}<span>Log out</span></button><button type="button" id="medel" class="del">${BINI}<span>Delete account</span></button>` : `<button type="button" id="mein">${OUTI}<span>Log in with a grown-up</span></button>`}</div>` : ''}
     </div>
-    <h2 class="sec">My Studio</h2>
-    <div class="mestudio"><a class="mest s1" href="/creator-studio"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M4 12h16"/></svg></i><b>Scan my book</b><small>Turn your drawings into pages</small></a><a class="mest s2" href="/creator-studio"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><b>Make an audiobook</b><small>Read your story out loud</small></a><a class="mest s3" href="/creator-studio"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></i><b>Make an animated book</b><small>Make your drawings move</small></a></div>
     <p class="memsg" id="memsg" role="status">${esc(meMsg)}</p>
-    <h2 class="sec">${list.length ? 'Ready for another book?' : 'Ready for your first book?'}</h2>
-    ${list.length ? `<div class="row4">${list.map(([h, r]) => { const b = byH[h]; return `<button type="button" class="card" data-go="${b.h}"><img src="${img(b.c)}" alt="" loading="lazy"><b>${esc(b.t)}</b><small>${ago(r.t)}</small></button>`; }).join('')}${BOOKS.filter(x => !reading[x.h] && x.a !== VERA).slice(0, (4 - list.length % 4) % 4).map(card).join('')}</div>`
-      : `<div class="row4">${(BOOKS.filter(x => x.P).length >= 4 ? BOOKS.filter(x => x.P) : BOOKS.filter(x => x.a !== VERA)).slice(0, 4).map(card).join('')}</div>`}
-    <button type="button" class="medel" id="medel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>Delete account</button>
+    <div class="me3tabs" role="tablist"><button type="button" role="tab" id="metr" aria-selected="${meTab === 'read'}">Books I read <span>${list.length}</span></button><button type="button" role="tab" id="metc" aria-selected="${meTab === 'crea'}">My creations <span>${crea.length}</span></button></div>
+    <div class="me3pane" role="tabpanel">${meTab === 'read' ? readGrid : creaGrid}</div>
   </section>`;
   meMsg = '';
-  $('meedit').onclick = () => { renaming = true; pendName = avName(); profile(); $('menb').focus(); };
-  $('meout').onclick = () => { $('memsg').textContent = 'Log out is coming soon.'; };
-  $('medel').onclick = () => { $('memsg').textContent = 'Delete account is coming soon.'; };
+  const m = $('mep'); if (!m.classList.contains('on')) { m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden'; setTimeout(() => { const d = $('medots'); if (d) d.focus(); }, 60); }
+  $('medots').onclick = () => { meMenu = !meMenu; profile(); };
+  $('metr').onclick = () => { meTab = 'read'; profile(); }; $('metc').onclick = () => { meTab = 'crea'; profile(); };
+  if ($('mepubb')) $('mepubb').onclick = () => TSAcct.publishBook();
+  if ($('mepubd')) $('mepubd').onclick = () => TSAcct.publishDrawing();
+  if ($('mesign')) $('mesign').onclick = () => TSAcct.open('register');
+  if ($('mesw')) $('mesw').onclick = () => TSAcct.switchKid(c => { av = { b: c.avatar || 1, n: c.nickname || avName() }; try { localStorage.setItem('tsAvatar', JSON.stringify(av)); localStorage.removeItem(RL); localStorage.removeItem('tsCreations'); } catch (e) {} reading = {}; meStats = null; avIcon(); syncAcct(); profile(); });
+  if (meMenu) {
+    $('meedit').onclick = () => { meMenu = false; renaming = true; pendName = avName(); profile(); $('menb').focus(); };
+    if ($('meout')) $('meout').onclick = () => { meMenu = false; TSAcct.logOut(); };
+    if ($('medel')) $('medel').onclick = () => { meMenu = false; profile(); TSAcct.deleteAccount(); };
+    if ($('mein')) $('mein').onclick = () => { meMenu = false; profile(); TSAcct.open('login'); };
+  }
   if (renaming) {
     $('menb').onclick = () => { let n; do { n = avName(); } while (n === pendName); pendName = n; $('men').textContent = n; };
-    $('mesave').onclick = () => { av.n = pendName; try { localStorage.setItem('tsAvatar', JSON.stringify(av)); } catch (e) {} renaming = false; meMsg = 'Your new name is saved.'; avIcon(); profile(); };
+    $('mesave').onclick = () => { av.n = pendName; try { localStorage.setItem('tsAvatar', JSON.stringify(av)); } catch (e) {} if (window.TSAcct) TSAcct.setAvatar(av.b, av.n); renaming = false; meMsg = 'Your new name is saved.'; avIcon(); profile(); };
     $('mecancel').onclick = () => { renaming = false; profile(); };
   }
-  requestAnimationFrame(() => setTimeout(() => { const L = $('ltiles'), M = $('main'); if (!L || !M) return; while (L.children.length > 2 && L.lastElementChild.getBoundingClientRect().bottom > (M.querySelector('.me') || M).getBoundingClientRect().bottom + 4) L.lastElementChild.remove(); }, 400));
-  if (typeof sndBtn === 'function') sndBtn();
 }
+document.addEventListener('click', e => { if (e.target.closest('[data-meclose]')) { location.hash = cur ? cur.h : ''; } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('mep') && $('mep').classList.contains('on')) location.hash = cur ? cur.h : ''; });
+
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (cur) { if (fitRows() !== R) book(cur); else draw(); } }, 150); });
 
 // Soft background music, made in the page with the Web Audio API (a short music-box tune written for Tiny Star).
@@ -736,47 +853,20 @@ const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';
 let muted = false; try { muted = localStorage.getItem('tsMusicOff') === '1'; } catch (e) {}
 let ac = null, master = null, timer = null, step = 0;
-// Each book has its own short tune, written for Tiny Star and played by the page (Web Audio). No outside music files.
-const TUNES = {
-  box: { ms: 420, kind: 'sine', len: 1.4, vol: 0.09, top: true, tune: [[67, 60], [72, 0], [76, 0], [79, 64], [76, 0], [72, 0], [74, 62], [77, 0], [81, 65], [79, 0], [76, 0], [74, 0],
-         [72, 57], [76, 0], [79, 0], [84, 60], [81, 0], [79, 0], [77, 55], [76, 0], [74, 59], [72, 0], [71, 0], [72, 0]] },
-  farm: { ms: 300, kind: 'triangle', len: 0.35, vol: 0.08, tune: [[72, 48], [0, 0], [76, 0], [79, 55], [76, 0], [0, 0], [77, 53], [74, 0], [0, 0], [79, 55], [77, 0], [76, 0],
-         [74, 50], [0, 0], [77, 0], [81, 53], [79, 0], [0, 0], [76, 48], [72, 0], [74, 55], [71, 0], [72, 48], [0, 0]] },
-  mystery: { ms: 470, kind: 'sine', len: 1.6, vol: 0.085, top: true, tune: [[69, 57], [72, 0], [76, 0], [75, 0], [76, 53], [72, 0], [71, 0], [69, 0], [74, 50], [77, 0], [81, 0], [80, 0],
-         [81, 52], [77, 0], [76, 0], [74, 0], [72, 53], [76, 0], [79, 0], [76, 0], [74, 52], [71, 0], [68, 0], [69, 45]] },
-  lullaby: { ms: 640, kind: 'triangle', len: 2.2, vol: 0.06, tune: [[64, 48], [67, 0], [72, 0], [71, 55], [67, 0], [64, 0], [65, 53], [69, 0], [72, 0], [71, 55], [67, 0], [62, 0],
-         [64, 57], [67, 0], [76, 0], [74, 53], [72, 0], [69, 0], [67, 55], [71, 0], [74, 0], [72, 48], [67, 0], [0, 0]] }
-};
-let tn = 'box';
-const hz = m => 440 * 2 ** ((m - 69) / 12);
-function note(m, t, len, vol) {
-  if (!m) return;
-  const o = ac.createOscillator(), g = ac.createGain();
-  o.type = TUNES[tn].kind; o.frequency.value = hz(m);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0008, t + len);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.05);
-}
-function tick() {
-  const T = TUNES[tn], t = ac.currentTime + 0.05, [m, b] = T.tune[step % T.tune.length];
-  note(m, t, T.len, T.vol); if (T.top) note(m + 12, t, 0.6, 0.015);
-  if (b) note(b - 12, t, 2.6, 0.05);
-  step++;
-}
+// Background music: Kevin MacLeod (incompetech.com), CC BY 4.0. Each category has its own track; credits are in the footer.
+const MUSIC = { animal: 'fox-tale-waltz', mystery: 'ancient-mystery-waltz', magic: 'sugar-plum', adventure: 'adventureland', space: 'aquarium', games: 'ethernight-club', friends: 'morning', birthdays: 'jingle-bells', food: 'onion-capers', spooky: 'ancient-mystery-waltz', me: 'melodie-victoria', profile: 'evening', other: 'jesu' };
+const trackFor = b => MUSIC[((typeof TSC !== 'undefined' && TSC[b.h]) || [])[0]] || MUSIC.other;
+let tn = MUSIC.other;
+const mus = new Audio(); mus.loop = true; mus.preload = 'none'; mus.volume = 0.4;
 function startMusic() {
   if (muted) return;
-  try {
-    if (!ac) {
-      ac = new (window.AudioContext || window.webkitAudioContext)();
-      master = ac.createGain(); master.gain.value = 0.7;
-      const d = ac.createDelay(); d.delayTime.value = 0.33; const fb = ac.createGain(); fb.gain.value = 0.28;
-      master.connect(ac.destination); master.connect(d); d.connect(fb); fb.connect(d); d.connect(ac.destination);
-    }
-    if (ac.state === 'suspended') ac.resume();
-    if (!timer) { tick(); timer = setInterval(tick, TUNES[tn].ms); }
-  } catch (e) {}
+  const src = 'music/' + tn + '.mp3';
+  if (!mus.getAttribute('src') || mus.getAttribute('src') !== src) mus.setAttribute('src', src);
+  timer = true;
+  const pr = mus.play(); if (pr && pr.catch) pr.catch(() => { timer = null; });
 }
-function setTune(k) { if (k === tn) return; tn = k; step = 0; if (timer) { clearInterval(timer); timer = null; startMusic(); } }
-function stopMusic() { clearInterval(timer); timer = null; try { if (ac) ac.suspend(); } catch (e) {} }
+function setTune(k) { k = MUSIC[k] || (Object.values(MUSIC).includes(k) ? k : MUSIC.other); if (k === tn) return; tn = k; if (timer) { mus.pause(); startMusic(); } }
+function stopMusic() { timer = null; mus.pause(); }
 function sndBtn() { document.querySelectorAll('[data-snd]').forEach(b => { b.innerHTML = (muted ? SPK_OFF : SPK_ON) + '<small>' + (muted ? 'off' : 'on') + '</small>'; b.setAttribute('aria-pressed', String(muted)); b.setAttribute('aria-label', muted ? 'Music is off. Turn music on' : 'Music is on. Turn music off'); }); }
 document.addEventListener('click', e => { const so = e.target.closest('[data-soon]'); if (so && $('soon')) { $('soon').textContent = so.dataset.soon + ' link coming soon.'; } });
 document.addEventListener('click', e => { if (!e.target.closest('[data-snd]')) return; muted = !muted; try { localStorage.setItem('tsMusicOff', muted ? '1' : '0'); } catch (e2) {} sndBtn(); if (muted) stopMusic(); else startMusic(); });
@@ -833,7 +923,7 @@ var box=document.getElementById('catpage');
 function show(){var h=location.hash.slice(1),key=h.indexOf('cat-')===0?h.slice(4):'',C=CATS.find(function(c){return c[0]===key});
  var lst=C?BOOKS.filter(function(x){return x.g.indexOf(key)>-1}):[];
  if(!C||!lst.length){document.body.classList.remove('catview');return}
- document.body.classList.add('catview');
+ document.body.classList.add('catview');if(T.setTune)T.setTune(key==='all'||key==='new'||key==='picks'||key==='read'||key==='anim'?'other':key);
  var tiles=lst.map(function(b,i){return tile(b,lst.length>=10&&(i===0||i%11===6))}).join('');
  var rest=BOOKS.filter(function(x){return lst.indexOf(x)<0}),off=0;for(var q=0;q<key.length;q++)off+=key.charCodeAt(q)*7;var need=lst.length<14?21:14,more=rest.slice(off%Math.max(1,rest.length-need)).concat(rest).slice(0,need).map(function(b,i){return tile(b,i===3)}).join('');
  var others=CATS.map(function(c){var l=BOOKS.filter(function(x){return x.g.indexOf(c[0])>-1});if(!l.length)return '';return '<a class="catt" href="#cat-'+c[0]+'" aria-pressed="'+(c[0]===key)+'"><img src="'+img((CATPIC[c[0]]||l[0]).c)+'" alt="" loading="lazy"><span><b>'+c[1]+'</b><small>'+l.length+' books</small></span></a>'}).join('');
