@@ -31,7 +31,7 @@ body::before{background:transparent}
 .v7ico{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#fff2ac;font-size:30px}
 .v7home{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:#1d3f8f;font-weight:800;text-decoration:none}.v7home svg{width:20px;height:20px}
 .acctbar.ok{background:#1f7a3a;color:#fff;border-color:#9fe0ad}.acctbar.bad{background:#fff3e6;color:#8a3b00;border-color:#ff9a4a;border-radius:20px}
-</style></head><body>
+.stage .camwrap .tips{color:#1b2559 !important;font-weight:700}.stage .camwrap .tips .ico{color:#d98a00 !important}</style></head><body>
 <script>var ACCT={on:false,email:"",child:null};</script>
 <title>Tiny Star Creator Studio v6</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -706,7 +706,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .two{display:grid;gap:16px}
 @media (min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-</style>
+.stage .camwrap .tips{color:#1b2559 !important;font-weight:700}.stage .camwrap .tips .ico{color:#d98a00 !important}</style>
 
 <canvas id="sky" aria-hidden="true"></canvas>
 <main class="app" id="app"></main>
@@ -898,7 +898,7 @@ function drawScanner(){
     foot=`<div class="seg" role="group" aria-label="Look"><button data-act="mode" data-m="scan" aria-pressed="${SC.mode=='scan'}">Clean scan</button><button data-act="mode" data-m="orig" aria-pressed="${SC.mode=='orig'}">Original</button></div>
       <div class="row" style="justify-content:center;width:100%"><button class="btn btn-white btn-sm" data-act="recrop">${I('crop')} Adjust corners</button><button class="btn btn-white btn-sm" data-act="retake">${I('camera')} Retake</button><button class="btn btn-green" data-act="savepage">${I('check')} Save page</button></div>`}
   el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"><span class="label" style="color:var(--muted)">${k?'Scan page':'Scanned PDF'}</span><h2>${k?NAME[k]:'Upload my whole book'}</h2></div><button class="closebtn" data-act="closescan" aria-label="Close scanner">${I('x')}</button></div>
-  <div class="stage">${body}</div>${SC.step=='crop'?'<p class="hint">Drag the yellow corners onto the corners of the page.</p>':''}${foot?`<div class="scan-foot">${foot}</div>`:''}`;
+  <div class="stage" style="background:${({fc:'#fff1b8',ti:'#cfe6ff',de:'#ffd6e7',au:'#ffd9a8'})[k]||(STORY.includes(k)?'#c9f5dc':'')}">${body}</div>${SC.step=='crop'?'<p class="hint">Drag the yellow corners onto the corners of the page.</p>':''}${foot?`<div class="scan-foot">${foot}</div>`:''}`;
   if(SC.step=='crop')setupCrop();
   if(SC.step=='shoot'){const b=el.querySelector('#camIn');b&&b.focus({preventScroll:true})}}
 
