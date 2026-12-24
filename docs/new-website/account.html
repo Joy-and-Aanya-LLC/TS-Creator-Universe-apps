@@ -127,7 +127,7 @@ var t=0,iv=setInterval(function(){t++;if(window.TSAcct&&window.TSAcct.needChild)
           <label for="liEmail" style="display: block; margin: 12px 0 6px; font-weight: 800; color: #0f2a96">Parent email</label><input id="liEmail" class="hd-input" type="email" autocomplete="email" required placeholder="you@example.com" style="width: 100%">
           <button type="submit" class="hd-ob" style="margin-top: 16px">Email Me a Login Link</button>
         </form>
-        <template data-if="loginSent"><p role="status" style="margin: 12px 0 0; font-weight: 800; color: #b85a00">Check your email for your login link! (Preview only: log in is not connected yet.)</p></template>
+        <template data-if="loginSent"><p role="status" style="margin: 12px 0 0; font-weight: 800; color: #b85a00">Check your email for your login link!</p></template>
       </div>
       <div id="signup" class="ts-card" style="padding: 24px 26px">
         <h2 class="serif" style="margin: 0; font-weight: 900; font-size: 28px; color: #0f2a96">Parent Sign Up</h2>
@@ -168,11 +168,11 @@ var t=0,iv=setInterval(function(){t++;if(window.TSAcct&&window.TSAcct.needChild)
 <script id="dc-logic" type="text/x-dc" data-props='{"$preview": {"width": 1440, "height": 1700}}'>
 class Component extends DCLogic {
   nlSub(e) { if (e && e.preventDefault) e.preventDefault(); this.setState({ nlDone: true }); }
+  doLogin(e) { if (e && e.preventDefault) e.preventDefault(); var f = e.target; var em = ((f.querySelector("input[type=email]") || {}).value || "").trim().toLowerCase(); if (!em) return; fetch("https://tcapttqgrawicidacnnn.supabase.co/auth/v1/otp?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", headers: { apikey: "sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl", "Content-Type": "application/json" }, body: JSON.stringify({ email: em, create_user: false }) }).then((r) => { if (!r.ok) throw new Error("not sent"); this.setState({ loginSent: true }); }).catch(function () { window.alert("We could not send the link. Check the email, or sign up first."); }); }
   renderVals() { return Object.assign({}, this._rv0(), { nlSub: (e) => this.nlSub(e), nlDone: !!(this.state && this.state.nlDone) }); }
   _rv0() {
     const s = this.state || {};
     return { loginSent: !!s.loginSent, signedUp: !!s.signedUp,
-      doLogin: (e) => { if (e && e.preventDefault) e.preventDefault(); if (window.TSAcct) window.TSAcct.open("login"); },
       doSignup: (e) => { if (e && e.preventDefault) e.preventDefault(); if (window.TSAcct) window.TSAcct.open("register"); } };
   }
   _old_rv0() { return {}; }
