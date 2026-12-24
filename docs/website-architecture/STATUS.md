@@ -51,6 +51,6 @@ Read this first in a new chat. Everything below is pushed to GitHub (repo Joy-an
 - Collaboration (I Write You Draw, Take Turns, Creator Match) opens to the members-only community first (Joy confirmed).
 - Invites: a child invites a friend. No parent approval on the inviting side. The friend's own parent signs the friend up to join the community. Once joined, the friend is a member. People outside the community cannot see or receive the invite (Joy confirmed).
 - Interaction: children can only send preset encouraging sentences. No free text, no direct messages. Collaboration creation is the only other interaction (Joy confirmed).
-- Moderation: the website keeps its own review permission over uploaded work, so the team can check and remove inappropriate content, e.g. anything posted by someone pretending to be a parent (Joy said this on the call).
+- Moderation: the website keeps its own review permission over uploaded work, so the team can check and remove inappropriate content, e.g. anything posted by someone pretending to be a parent (Joy said this on the call). Any work can be taken down at any time, including when someone reports it (Joy said this on the call).
 - Back cover: no colour at all, it is the child's own original. Scan screen back-cover band is plain white (Joy confirmed).
 - Reader comments/counts ARE shown on the public book page, anonymous, preset sentences only, to encourage children (Joy confirmed). Author sees them in their profile.
