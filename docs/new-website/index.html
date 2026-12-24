@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tiny Star — Explore Books</title>
 <link rel="icon" href="assets/9345c40db1b815dc81231d9e70b89e78.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">
+<meta name="theme-color" content="#1d3fae">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tiny Star">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800;900&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
@@ -128,7 +133,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @keyframes fbPrev{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
 @keyframes fbBack1{from{transform:rotateY(-180deg)}to{transform:rotateY(0)}}
 @keyframes fbShade{0%,100%{opacity:0}50%{opacity:1}}
-@media (max-width:600px){.fb-book.one{--pw:min(74vw,calc(64vh * 800 / 811))}}
+@media (max-width:600px){.fb-book.one{--pw:min(92vw,calc(72vh * 800 / 811))}}
 .bk-acts{display:flex;flex-direction:column;gap:12px;margin-top:16px}.bk-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;border-radius:999px;text-decoration:none;font-family:'Grandstander','Nunito',sans-serif;font-weight:900;font-size:21px;transition:transform .18s}.bk-btn:hover{transform:translateY(-2px)}
 .bk-flip{background:linear-gradient(#ff8a26,#ea5a0c);color:#fff;box-shadow:0 4px 0 #b84200;text-shadow:0 1px 2px rgba(150,55,0,.5)}.bk-buy{background:#fffaf0;color:#16236b;border:3px solid #f6c15a;box-shadow:0 4px 0 #e2b04a}
 
@@ -493,8 +498,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <h2 class="hd" style="margin: 6px 44px 0 0; font-weight: 900; font-size: 30px; line-height: 1.1; color: #16236b">{{sel.title}}</h2>
           <p style="margin: 0; font-weight: 800; font-size: 17px; color: #4a5590">{{sel.by}}</p>
           <template data-if="sel.hasReader"><button type="button" onClick="{{openReader}}" class="dr-row dr-orange"><img class="dr-ic" src="assets/369511a9600862324cd2e3c1ef48cc80.webp" alt=""><span class="dr-lbl">Flipbook</span></button></template><template data-if="sel.hasFlip"><a href="{{sel.flip}}" target="_blank" rel="noopener" class="dr-row dr-orange"><img class="dr-ic" src="assets/369511a9600862324cd2e3c1ef48cc80.webp" alt=""><span class="dr-lbl">Flipbook</span></a></template><template data-if="sel.noFlip"><span class="dr-row dr-orange dr-off" aria-disabled="true"><img class="dr-ic" src="assets/369511a9600862324cd2e3c1ef48cc80.webp" alt=""><span class="dr-lbl">Flipbook</span></span></template>
-          <template data-if="sel.hasAnimUrl"><a href="{{sel.animUrl}}" target="_blank" rel="noopener" class="dr-row dr-orange"><img class="dr-ic" src="assets/1bc00eecf19c2f9d3bdb9e6d52ebfc60.webp" alt=""><span class="dr-lbl">Animated Book</span></a></template><template data-if="sel.noAnimUrl"><span class="dr-row dr-orange dr-off" aria-disabled="true"><img class="dr-ic" src="assets/1bc00eecf19c2f9d3bdb9e6d52ebfc60.webp" alt=""><span class="dr-lbl">Animated Book</span></span></template>
-          <template data-if="sel.hasAudioUrl"><a href="{{sel.audioUrl}}" target="_blank" rel="noopener" class="dr-row dr-orange"><img class="dr-ic" src="assets/35959227ebb6f3cbbd2e962fc1ae0136.webp" alt=""><span class="dr-lbl">Audio Book <small style="font-size: 15px; font-weight: 800">· Read by the Author</small></span></a></template><template data-if="sel.noAudioUrl"><span class="dr-row dr-orange dr-off" aria-disabled="true"><img class="dr-ic" src="assets/35959227ebb6f3cbbd2e962fc1ae0136.webp" alt=""><span class="dr-lbl">Audio Book <small style="font-size: 15px; font-weight: 800">· Read by the Author</small></span></span></template>
+          <template data-if="sel.hasAnimUrl"><a href="{{sel.animUrl}}" target="_blank" rel="noopener" class="dr-row dr-orange"><img class="dr-ic" src="assets/1bc00eecf19c2f9d3bdb9e6d52ebfc60.webp" alt=""><span class="dr-lbl">Animated Book</span></a></template>
+          <template data-if="sel.hasAudioUrl"><a href="{{sel.audioUrl}}" target="_blank" rel="noopener" class="dr-row dr-orange"><img class="dr-ic" src="assets/35959227ebb6f3cbbd2e962fc1ae0136.webp" alt=""><span class="dr-lbl">Audio Book <small style="font-size: 15px; font-weight: 800">· Read by the Author</small></span></a></template>
           <button type="button" class="dr-row dr-white" onClick="{{sel.save}}"><img class="dr-ic" src="assets/74571ac2924dcd21771e01c1ee577725.webp" alt=""><span class="dr-lbl">Save this Book</span></button>
           <a href="programs.html" class="dr-row dr-gold"><img class="dr-ic" src="assets/0e386cc6dbaf645d1c02c9283218d609.webp" alt=""><span class="dr-lbl">Create Your Own Book Now</span></a>
           <img src="{{sel.rabbit}}" alt="" aria-hidden="true" style="display: block; align-self: flex-end; height: 64px; width: auto; margin-top: auto; pointer-events: none">

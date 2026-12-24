@@ -140,7 +140,7 @@ def convert(name):
 
     page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<title>%s</title>\n<link rel="icon" href="assets/%s">\n%s\n</head>\n<body>\n'
+            '<title>%s</title>\n<link rel="icon" href="assets/%s">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">\n<meta name="theme-color" content="#1d3fae">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Tiny Star">\n%s\n</head>\n<body>\n'
             '<div id="dc-app"></div>\n<template id="dc-template">%s</template>\n'
             '<script id="dc-logic" type="text/x-dc" data-props=\'%s\'>%s</script>\n'
             '<script>window.DC_BLOBS=%s;window.__A=function(id){return "assets/"+(window.DC_BLOBS[id]||id)};</script>\n'
