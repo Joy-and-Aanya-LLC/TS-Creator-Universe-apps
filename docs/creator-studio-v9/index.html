@@ -176,7 +176,7 @@ p{margin:0}
 @keyframes sp{to{transform:rotate(360deg)}}
 /* tabbar, toast */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;color:var(--ink);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-shadow:0 -4px 20px rgba(0,0,0,.25)}
-.tabbar .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.tabbar .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 @media (max-width:420px){.tabbar button{font-size:11.5px;line-height:1.15;padding:6px 0}.tabbar button .ico{width:24px;height:24px}}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;font-size:13px;font-weight:600;color:var(--ink-soft);min-height:58px}
 .tabbar button .ico{width:26px;height:26px}
@@ -1460,7 +1460,7 @@ async function publishBook(btn){
   if(!kdpField('desc')&&window.claude){const label=btn.innerHTML;try{await aiWrite(btn,true)}catch(_){}if(document.body.contains(btn))btn.innerHTML=label}
   await driveSave(['int','cov'],btn);if(WAITING)waitEnd(false)}
 /* ---------- router ---------- */
-const NAV=[['lessons','Lessons','les'],['home','Info','home'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];
+const NAV=[['lessons','Lessons','les'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];
 function books(){
   return header('Authors')+`<div class="stack"><div class="paper stack"><h2>Authors on this device</h2><p class="sub">Tap an author to open their book. Each book is saved separately.</p>
   <div class="blist">${BOOKS.length?BOOKS.map(b=>`<button class="fcard" data-act="openbook" data-id="${esc(b.id)}"><span class="av">${esc((b.name||'?')[0].toUpperCase())}</span><span class="info"><b>${esc((b.name||'New author')+(b.last?' '+b.last:''))}${b.id===BID?' <span class="opentag">open now</span>':''}</b><span class="meta">${esc(b.title||'Untitled book')}${b.city?' · '+esc(b.city):''}${b.state?', '+esc(b.state):''}</span></span>${I('right')}</button>`).join(''):'<p class="sub">No authors yet.</p>'}</div>
