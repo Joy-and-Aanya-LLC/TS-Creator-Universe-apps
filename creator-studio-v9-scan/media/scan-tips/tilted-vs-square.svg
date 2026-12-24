@@ -11,4 +11,6 @@
   <rect x="450" y="70" width="290" height="260" rx="8" fill="#B9DDFF" stroke="#16236B" stroke-width="5"/>
   <circle cx="725" cy="60" r="36" fill="#3A4785"/>
   <path d="M707 60 L720 73 L745 46" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="205" y="366" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="900" text-anchor="middle" fill="#16236B">Tilted</text>
+  <text x="595" y="366" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="900" text-anchor="middle" fill="#16236B">Square</text>
 </svg>
