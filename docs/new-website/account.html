@@ -112,7 +112,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <label for="liEmail" style="display: block; margin: 12px 0 6px; font-weight: 800; color: #0f2a96">Parent email</label><input id="liEmail" class="hd-input" type="email" autocomplete="email" required placeholder="you@example.com" style="width: 100%">
           <button type="submit" class="hd-ob" style="margin-top: 16px">Email Me a Login Link</button>
         </form>
-        <template data-if="loginSent"><p role="status" style="margin: 12px 0 0; font-weight: 800; color: #b85a00">Check your email for your login link! (Preview only: log in is not connected yet.)</p></template>
+        <p id="liMsg" role="status" style="margin: 12px 0 0; font-weight: 800; color: #0f2a96"></p>
       </div>
       <div id="signup" class="ts-card" style="padding: 24px 26px">
         <h2 class="serif" style="margin: 0; font-weight: 900; font-size: 28px; color: #0f2a96">Parent Sign Up</h2>
@@ -157,7 +157,17 @@ class Component extends DCLogic {
   _rv0() {
     const s = this.state || {};
     return { loginSent: !!s.loginSent, signedUp: !!s.signedUp,
-      doLogin: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ loginSent: true }); },
+      doLogin: async (e) => { if (e && e.preventDefault) e.preventDefault();
+        const msg = document.getElementById('liMsg'); const email = (document.getElementById('liEmail')||{}).value || '';
+        if (msg) { msg.style.color = '#0f2a96'; msg.textContent = 'Sending your login link…'; }
+        try {
+          const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+          const sb = createClient('https://tcapttqgrawicidacnnn.supabase.co', 'sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl');
+          const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/account.html' } });
+          if (error) throw error;
+          this.setState({ loginSent: true });
+          if (msg) msg.textContent = 'Check your email for your login link!';
+        } catch (err) { if (msg) { msg.style.color = '#b3261e'; msg.textContent = 'Sorry, the login link did not send: ' + (err && err.message || err); } } },
       doSignup: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ signedUp: true }); } };
   }
   _old_rv0() { return {}; }
