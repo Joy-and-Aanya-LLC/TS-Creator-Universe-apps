@@ -53,6 +53,6 @@ Read this first in a new chat. Everything below is pushed to GitHub (repo Joy-an
 - Interaction: children can only send preset encouraging sentences. No free text, no direct messages. Collaboration creation is the only other interaction (Joy confirmed).
 - Moderation: the website keeps its own review permission over uploaded work, so the team can check and remove inappropriate content, e.g. anything posted by someone pretending to be a parent (Joy said this on the call). Any work can be taken down at any time, including when someone reports it (Joy said this on the call).
 - Review before publishing: every uploaded work is reviewed before it goes public. An AI reviews first; if the AI sees a problem, it goes to human review (Joy confirmed).
-- Review checks: the review specifically looks for sexual content, violent content, and works that include contact details. Doubtful cases go to human review (Joy approved on the call).
+- Review checks: the review specifically looks for sexual content, violent content, advertising, and works that include contact details. Doubtful cases go to human review (Joy approved on the call).
 - Back cover: no colour at all, it is the child's own original. Scan screen back-cover band is plain white (Joy confirmed).
 - Reader comments/counts ARE shown on the public book page, anonymous, preset sentences only, to encourage children (Joy confirmed). Author sees them in their profile.
