@@ -607,12 +607,19 @@ function draw() {
       ${leaf ? `<div class="fb-leaf ${leaf}" aria-hidden="true"><div class="fb-face" style="${ps(fr)}"></div><div class="fb-face fb-back" style="${ps(bk)}"></div></div>` : ''}
     </div>`}
     <button type="button" class="nav" id="next" aria-label="Next page" ${end ? 'disabled' : ''}>▶</button>
-  </div><p class="count">${count}</p>`;
+  </div><p class="count">${count}${p > 0 && !end ? ' <button type="button" class="backbtn" id="back">↩ Back</button>' : ''}</p>`;
   if (b.P) [p + 1, p + 2, p + 3].forEach(i => { if (b.P[i]) { const im = new Image(); im.src = img(b.P[i]); } });
   $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
   if ($('pl')) $('pl').onclick = () => go(-1);
-  if ($('pr')) $('pr').onclick = () => go(1);
+  if ($('pr')) $('pr').onclick = (e) => { if (o) { const r = $('pr').getBoundingClientRect(); go((e.clientX - r.left) < r.width * 0.35 ? -1 : 1); } else go(1); };
+  if ($('back')) $('back').onclick = () => go(-1);
+  bindSwipe();
   if ($('again')) $('again').onclick = () => { pg = 0; turn = null; draw(); };
+}
+function bindSwipe() {
+  const f = $('frame'); if (!f || f._swipe) return; f._swipe = true; let x0 = null, y0 = null;
+  f.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  f.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); }, { passive: true });
 }
 function go(dir) {
   const b = cur; if (!b || !b.s || turn) return;
@@ -930,6 +937,11 @@ addEventListener('resize',q);addEventListener('load',q);q();
 @media (max-width:600px){
   .picker{position:fixed;left:8px;right:8px;top:auto;bottom:8px}
   .stk{grid-template-columns:repeat(3,1fr)}
+}
+.backbtn{display:none;margin-left:8px;min-height:40px;padding:0 14px;border:3px solid #f6c15a;border-radius:999px;background:#fff;color:var(--navy);font:900 15px 'Nunito',sans-serif;cursor:pointer;vertical-align:middle}
+@media (max-width:600px){
+  .frame .stage .nav{display:none!important}
+  .backbtn{display:inline-flex;align-items:center}
 }
 </style>
 </body>
