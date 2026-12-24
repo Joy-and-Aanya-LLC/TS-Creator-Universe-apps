@@ -44,16 +44,18 @@ Design rule for children: few words, big image-led buttons, one job per screen.
 
 Not built as pages, only as design assets: Artboard-299c, BunnyRain (background art).
 
-### 3b. Planned pages (not yet built)
+### 3b. Planned pages (static v1 built, source in new-website-src/static/)
+
+Built as plain static pages by `new-website-src/copy_static.py` (copies to docs/new-website and checks links). Not yet wired to Supabase, not yet in the design tool, not browser-tested.
 
 | Planned page | Purpose | Depends on |
 |---|---|---|
-| `my-creations.html` (parent + child) | Lists the child's books and drawings with status | Supabase `books`, `artworks` |
-| `creator-start.html` | Child's start screen: two big buttons, **Ready** and **Help** | Creator Studio v9 entry (done on branch) |
-| `help-video.html` | Plays "Prepare Your Pages" video, then goes on to scanning | Video file |
-| `publish-book.html` | Submit step for a 23+ page book | `books`, consent |
-| `publish-drawing.html` | Submit step for a drawing | `artworks`, consent `publish_artwork` |
-| `child-profile.html` | Child's public profile page (only approved, consented work) | `artworks`, `books` |
+| `my-creations.html` (parent + child) | Lists the child's books and drawings with status (static placeholder) | Supabase `books`, `artworks` |
+| `creator-start.html` | Child's start screen: two big buttons, **Ready** and **Help** (built) | Ready points to `../creator-studio-v9/` on main, which does not yet have the v9 entry change (on branch) |
+| `help-video.html` | Plays "Prepare Your Pages" video, then goes on to scanning (built) | `docs/creator-studio-v9/prepare-your-pages.mp4` |
+| `publish-book.html` | Submit step for a 23+ page book (placeholder, asks a grown-up) | `books`, consent |
+| `publish-drawing.html` | Submit step for a drawing (placeholder, asks a grown-up) | `artworks`, consent `publish_artwork` |
+| `child-profile.html` | Child's public profile page (placeholder) | `artworks`, `books` |
 
 ### 3c. Navigation (planned)
 
@@ -94,8 +96,7 @@ Child data rules (from the team's standing rules): no real names, ages, schools,
 
 ## 7. Next build steps (in order)
 
-1. Add the planned pages as design sources (stub text, real layout later).
-2. Add their entries to `PAGES` in `build_site.py` and rebuild.
-3. Link-check the generated site (every href resolves to a file).
-4. Connect Creator Studio buttons to the planned start page.
-5. Connect the Supabase account after Joy approves the migration.
+1. Move the six static pages into the design tool (optional; they work as they are).
+2. Merge the v9 entry branch into main so Ready reaches the Ready/Help start, then re-check the links.
+3. Connect my-creations and the publish pages to Supabase after Joy approves the migration.
+4. Browser-test every page on the live site before calling it done.
