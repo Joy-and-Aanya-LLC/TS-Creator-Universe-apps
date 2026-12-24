@@ -1,6 +1,40 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#16236B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Creator Studio">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Joy, Dec 23: the website's "blue night" picture behind the app, instead of the drawn starry sky */
+body{background:#0d1856 url(blue-night.webp) center/cover fixed no-repeat}
+body::before{background:transparent}
+#sky{display:none !important}
+#setup [hidden],.acctwho[hidden]{display:none !important}
+.nmopt{display:flex;gap:8px;flex-wrap:wrap}
+.nmopt label{flex:1;min-width:140px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;border:2.5px solid #eadfb6;background:#fff;font-weight:800;font-size:15px;color:#1b2559;cursor:pointer}
+.nmopt label:has(input:checked){border-color:#ffb000;background:#fff6d6;box-shadow:0 3px 0 rgba(214,140,0,.25)}
+.nmopt input{width:20px;height:20px;accent-color:#ff8a00;flex:none}
+.flabel{font-weight:800;font-size:15px;color:#3b4472}
+.acctwho{margin:0;padding:10px 14px;border-radius:16px;background:#e6f0ff;border:2px solid #a9cdfb;font-weight:800;color:#1d3f8f}
+.acctnote{margin:0;padding:10px 14px;border-radius:16px;background:#fff6d6;border:2px dashed #ffc93c;color:#6b4e00 !important;font-weight:700}
+.acctveil{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 30%,#2b4fb8 0%,#14206b 70%)}
+.acctcard{max-width:340px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:28px 22px;border-radius:28px;background:#fffaf0;border:4px solid #ffc93c;box-shadow:0 10px 0 rgba(0,0,0,.18);font-family:inherit;color:#1b2559}
+.acctcard b{font-size:21px;line-height:1.25}.acctcard span{font-size:16px;line-height:1.4}
+.acctok{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#ffc93c;color:#14206b;font-size:36px !important;font-weight:900}
+.acctspin{width:56px;height:56px;border-radius:50%;border:7px solid #ffe7a0;border-top-color:#ff8a00;animation:acctspin 1s linear infinite}
+@keyframes acctspin{to{transform:rotate(360deg)}}
+.acctbar{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:9998;max-width:calc(100% - 32px);padding:12px 20px;border-radius:999px;background:#14206b;color:#ffe08a;border:3px solid #ffc93c;font-weight:800;font-size:15px;box-shadow:0 6px 0 rgba(0,0,0,.2);text-align:center}
+.backbtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff8e6;color:#1b2559;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #e0a100,0 0 0 2px #ffd84d;margin-right:4px}
+.backbtn svg{width:26px;height:26px}.backbtn:active,.homebtn:active{transform:translateY(2px)}
+.homebtn{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;margin-right:8px;border-radius:999px;background:#ffc93c;color:#14206b;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 3px 0 #d98a00;white-space:nowrap}
+.homebtn svg{width:22px;height:22px}
+@media (max-width:480px){.homebtn{width:40px;padding:0;justify-content:center}.homebtn span{display:none}header.top .logo-word{font-size:clamp(20px,6.4vw,30px)}}
+.v7card{gap:14px;max-width:400px}.v7logo{width:72px;height:72px}
+.v7pick{display:flex;align-items:center;gap:14px;width:100%;padding:16px 16px;border-radius:22px;border:3px solid #ffc93c;background:#fff;color:#1b2559;text-align:left;cursor:pointer;box-shadow:0 5px 0 #e0a100;font:inherit}
+.v7pick.v7b{border-color:#9ec2ff;box-shadow:0 5px 0 #6f9be8}
+.v7pick:active{transform:translateY(3px);box-shadow:0 2px 0 #e0a100}
+.v7pick b{display:block;font-size:19px;line-height:1.2}.v7pick small{display:block;margin-top:3px;font-size:14px;color:#5a5f8a;font-weight:700}
+.v7ico{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#fff2ac;font-size:30px}
+.v7home{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:#1d3f8f;font-weight:800;text-decoration:none}.v7home svg{width:20px;height:20px}
+.acctbar.ok{background:#1f7a3a;color:#fff;border-color:#9fe0ad}.acctbar.bad{background:#fff3e6;color:#8a3b00;border-color:#ff9a4a;border-radius:20px}
+</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#16236B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Creator Studio">
 <style>#app{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}</style>
 </head><body>
+<script>var ACCT={on:false,email:"",child:null};</script>
 <title>Tiny Star Creator Studio v6</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Patrick+Hand&family=Gochi+Hand&family=Nunito+Sans:wght@700&display=swap">
@@ -130,7 +164,7 @@ p{margin:0}
 @keyframes sp{to{transform:rotate(360deg)}}
 /* tabbar, toast */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;color:var(--ink);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-shadow:0 -4px 20px rgba(0,0,0,.25)}
-.tabbar .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.tabbar .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 @media (max-width:420px){.tabbar button{font-size:11.5px;line-height:1.15;padding:6px 0}.tabbar button .ico{width:24px;height:24px}}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;font-size:13px;font-weight:600;color:var(--ink-soft);min-height:58px}
 .tabbar button .ico{width:26px;height:26px}
@@ -754,17 +788,8 @@ function home(){
   return header()+`<div class="two"><div class="stack">
   ${setup&&BOOKS.filter(b=>b.id!==BID&&b.name).length?`<button class="btn btn-gold" data-go="books">${I('left')} Back to all authors (${BOOKS.filter(b=>b.id!==BID&&b.name).length})</button>`:''}
   ${setup?`<form class="paper stack" id="setup"><p class="lesgrown">👨‍👩‍👧 Grown-up step</p><h2>Sign up with a grown-up</h2><p class="sub">A parent or guardian fills this in with the young author.</p>
-    <div class="row" style="gap:10px;align-items:flex-end"><div class="field" style="flex:1;min-width:130px"><label for="nm">First name</label><input id="nm" maxlength="20" autocomplete="off" placeholder="Mira" required></div>
-    <div class="field" style="flex:1;min-width:130px"><label for="ln">Last name</label><input id="ln" maxlength="30" autocomplete="off" placeholder="Chen" required></div></div>
-    <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:nowrap"><div class="field" style="flex:0 0 86px;width:86px;min-width:0"><label for="ag">Age</label><input id="ag" maxlength="2" inputmode="numeric" autocomplete="off" placeholder="8" required></div><div class="field" style="flex:1;min-width:0"><label for="fav">My favorite color</label><select id="fav" required><option value="">Choose a color</option><option value="Red">🔴 Red</option><option value="Orange">🟠 Orange</option><option value="Yellow">🟡 Yellow</option><option value="Green">🟢 Green</option><option value="Blue">🔵 Blue</option><option value="Purple">🟣 Purple</option><option value="Pink">💗 Pink</option><option value="Brown">🟤 Brown</option><option value="Black">⚫ Black</option><option value="White">⚪ White</option><option value="Gold">⭐ Gold</option><option value="Rainbow">🌈 Rainbow</option></select></div></div>
-    <div class="field"><label for="tl">Book title</label><input id="tl" maxlength="80" autocomplete="off" placeholder="A Little Girl in A Big Rock Scramble"></div>
-    <div class="row" style="gap:10px;align-items:flex-end"><div class="field" style="flex:2;min-width:130px"><label for="ct">Town</label><select id="ct"><option value="">Choose a town</option>${TOWNS.map(t=>`<option>${esc(t)}</option>`).join('')}<option value="__other">Other</option></select></div>
-    <div class="field" style="flex:1;min-width:90px"><label for="stt">State</label><input id="stt" maxlength="30" autocomplete="off" placeholder="MA" value="MA" required></div></div>
-    <div class="field" id="ctOtherWrap" hidden><label for="ctOther">Town name</label><input id="ctOther" maxlength="40" autocomplete="off" placeholder="Type the town"></div>
-    <div class="field"><label for="sch">School</label><select id="sch" disabled><option value="">Choose a town first</option></select></div>
-    <div class="field" id="schOtherWrap" hidden><label for="schOther">School name</label><input id="schOther" maxlength="60" autocomplete="off" placeholder="Type the school"></div>
-    <div class="field"><label for="cty">Country</label><input id="cty" maxlength="40" autocomplete="off" value="USA" required></div>
-    <div class="paper-note" style="border-top:2px dashed rgba(255,201,60,.5);padding-top:10px;display:flex;flex-direction:column;gap:10px"><p class="sub" style="margin:0">For a grown-up: where Tiny Star sends news about this book.</p><div class="field"><label for="pem">Parent email</label><input id="pem" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="parent@example.com" required></div><div class="field"><label for="pph">Parent mobile <span class="sub">(for text messages)</span></label><input id="pph" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(617) 555-0123"></div><label style="display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:14px;line-height:1.35"><input id="psms" type="checkbox" style="width:22px;height:22px;flex:none;margin-top:1px"> Text me about this book (for example, if a page needs fixing). Message and data rates may apply. Reply STOP to stop.</label></div>
+    <p class="acctwho" id="acctWho" hidden>⭐ Author: <b></b></p><div id="nameBlock" class="stack" style="gap:12px"><div class="field"><span class="flabel">My author name</span><div class="nmopt" role="radiogroup" aria-label="My author name"><label><input type="radio" name="nmk" value="real" checked><span>First name + last initial</span></label><label><input type="radio" name="nmk" value="pen"><span>Pen name</span></label></div></div><div class="row" id="realWrap" style="gap:10px;align-items:flex-end;flex-wrap:nowrap"><div class="field" style="flex:1;min-width:0"><label for="nm">First name</label><input id="nm" maxlength="20" autocomplete="off" placeholder="Mira"></div><div class="field" style="flex:0 0 104px;width:104px;min-width:0"><label for="ln">Last initial</label><input id="ln" maxlength="1" autocomplete="off" placeholder="C" style="text-transform:uppercase"></div></div><div class="field" id="penWrap" hidden><label for="pn">Pen name</label><input id="pn" maxlength="30" autocomplete="off" placeholder="Star Writer"></div><div class="row" style="gap:10px;align-items:flex-end;flex-wrap:nowrap"><div class="field" style="flex:1;min-width:0"><label for="by">Birth year</label><select id="by"><option value="">Year</option>${Array.from({length:16},(_,i)=>new Date().getFullYear()-3-i).map(y=>`<option>${y}</option>`).join('')}</select></div><div class="field" style="flex:1.3;min-width:0"><label for="bm">Birth month</label><select id="bm"><option value="">Month</option>${['January','February','March','April','May','June','July','August','September','October','November','December'].map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></div></div></div><div class="field"><label for="tl">Book title</label><input id="tl" maxlength="80" autocomplete="off" placeholder="A Little Girl in A Big Rock Scramble"></div>
+    ${ACCT.on?'<p class="sub acctnote">✓ Signed in to your Tiny Star account. Your book will be saved to My creations.</p>':''}<div class="paper-note" ${ACCT.on?'hidden':''} style="border-top:2px dashed rgba(255,201,60,.5);padding-top:10px;display:flex;flex-direction:column;gap:10px"><p class="sub" style="margin:0">For a grown-up: where Tiny Star sends news about this book.</p><div class="field"><label for="pem">Parent email</label><input id="pem" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="parent@example.com"></div><div class="field"><label for="pph">Parent mobile <span class="sub">(for text messages)</span></label><input id="pph" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(617) 555-0123"></div><label style="display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:14px;line-height:1.35"><input id="psms" type="checkbox" style="width:22px;height:22px;flex:none;margin-top:1px"> Text me about this book (for example, if a page needs fixing). Message and data rates may apply. Reply STOP to stop.</label></div>
     <label class="lesagree"><input id="pagree" type="checkbox" required> <span><b>I agree.</b> I'm this child's parent or guardian. My child may record their voice in this app, and Tiny Star may keep the pages and recordings to make this book.</span></label>
     <button class="btn btn-gold">${I('star')} Start my book</button>
 ${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost btn-sm" data-go="books">${I('left')} Back to all authors</button>`:''}</form>`
@@ -1437,7 +1462,7 @@ function books(){
   return header('Authors')+`<div class="stack"><div class="paper stack"><h2>Authors on this device</h2><p class="sub">Tap an author to open their book. Each book is saved separately.</p>
   <div class="blist">${BOOKS.length?BOOKS.map(b=>`<button class="fcard" data-act="openbook" data-id="${esc(b.id)}"><span class="av">${esc((b.name||'?')[0].toUpperCase())}</span><span class="info"><b>${esc((b.name||'New author')+(b.last?' '+b.last:''))}${b.id===BID?' <span class="opentag">open now</span>':''}</b><span class="meta">${esc(b.title||'Untitled book')}${b.city?' · '+esc(b.city):''}${b.state?', '+esc(b.state):''}</span></span>${I('right')}</button>`).join(''):'<p class="sub">No authors yet.</p>'}</div>
   <button class="btn btn-gold" data-act="newbook">${I('plus')} New author</button></div></div>`}
-function render(scroll=true){if(S.screen=='books'&&!BOOKS.length)S.screen='home';app.innerHTML=({home,map,read,books,audio,anim,lessons,lesson,publish:publishPage})[S.screen]();tab.innerHTML=`<div class="in">${NAV.map(n=>`<button data-go="${n[0]}" ${(S.screen==='read'?'map':S.screen==='lesson'?'lessons':S.screen)==n[0]?'aria-current="page"':''}>${I(n[2])}${n[1]}</button>`).join('')}</div>`;if(scroll)scrollTo({top:0})}
+function render(scroll=true){if(S.screen=='books'&&!BOOKS.length)S.screen='home';app.innerHTML=({home,map,read,books,audio,anim,lessons,lesson,publish:publishPage})[S.screen]();if(document.getElementById('setup'))v7Fill();tab.innerHTML=`<div class="in">${NAV.map(n=>`<button data-go="${n[0]}" ${(S.screen==='read'?'map':S.screen==='lesson'?'lessons':S.screen)==n[0]?'aria-current="page"':''}>${I(n[2])}${n[1]}</button>`).join('')}</div>`;if(scroll)scrollTo({top:0})}
 function go(s){if(s=='adventure'){location.href='../adventure/?from=v6';return}if(s=='read')setProg('read');if(S._prev&&!S.name){S.name=S._prev.nm;S.title=S._prev.tl}S._prev=null;S.screen=s;render()}
 
 document.addEventListener('click',e=>{
@@ -1463,7 +1488,7 @@ document.addEventListener('click',e=>{
   if(act=='kdp')openKdp();
   if(act=='aiwrite'){aiWrite(a);return}
   if(act=='pdf'){makePdf(a);return}
-  if(act=='publish'){publishBook(a);return}
+  if(act=='publish'){publishBook(a);acctSaveBook();return}
   if(act=='newbook'){if(S.name)saveBookEntry();BID='b'+Date.now().toString(36);put('@cur',BID);S={screen:'lessons',name:'',title:'',pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;CLEANED={};rebuild();render();setTimeout(()=>document.getElementById('nm')?.focus(),50)}
   if(act=='openbook'){openBook(a.dataset.id)}
   if(act=='addx'){if((S.extra|0)>=5){toast('A book can have up to 5 extra pages.');return}S.extra=Math.min(5,(S.extra|0)+1);rebuild();saveMeta();render(false);toast(`${NAME[EXTRA[EXTRA.length-1]]} added. Tap it to scan.`);if(S.screen=='home')openScanner(EXTRA[EXTRA.length-1])}
@@ -1475,7 +1500,7 @@ document.addEventListener('click',e=>{
   if(act=='kdpfolder'){if(setDriveFolder(document.getElementById('kFolder').value)){KD.drive=null;drawKdp();toast('Folder set')}}
   if(act=='kdpfolderreset'){DRIVE=null;put('@drive',null);drawKdp()}
   if(act=='kdplogo'){S.kdp.logo=a.dataset.p;put('kdp',S.kdp);document.querySelectorAll('[data-act="kdplogo"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==S.kdp.logo));kdpPreviews()}
-  if(act=='edit'){S.editing=true;const keep={nm:S.name,tl:S.title};const v={nm:S.name,ln:S.last,ag:S.age,tl:S.title,ct:S.city,stt:S.state,cty:S.country||'USA',fav:S.fav,pem:S.pemail,pph:S.pphone};S.name='';render(false);for(const id in v){const f=document.getElementById(id);if(f)f.value=v[id]||''}{const c=document.getElementById('psms');if(c)c.checked=!!S.psms}{const c=document.getElementById('pagree');if(c)c.checked=!!S.pagree}setTownSchool(S.city,S.school);document.getElementById('nm')?.focus();S._prev=keep}
+  if(act=='edit'){S.editing=true;const keep={nm:S.name,tl:S.title};const v={nm:S.name,ln:S.last,ag:S.age,tl:S.title,ct:S.city,stt:S.state,cty:S.country||'USA',fav:S.fav,pem:S.pemail,pph:S.pphone};S.name='';render(false);for(const id in v){const f=document.getElementById(id);if(f)f.value=v[id]||''}{const c=document.getElementById('psms');if(c)c.checked=!!S.psms}{const c=document.getElementById('pagree');if(c)c.checked=!!S.pagree}S._prev=keep;v7Fill();document.getElementById(S.pen?'pn':'nm')?.focus()}
 });
 document.addEventListener('change',e=>{if(!SC)return;if(e.target.id=='camIn'||e.target.id=='libIn')loadFile(e.target.files&&e.target.files[0]);if(e.target.id=='pdfIn'){SC.err='';importPdf(e.target.files&&e.target.files[0])}});
 /* ---------- Town and school dropdowns ---------- */
@@ -1496,28 +1521,31 @@ document.addEventListener('change',e=>{const id=e.target.id;
     (v=='__other'?document.getElementById('ctOther'):document.getElementById('sch'))?.focus()}
   if(id=='sch'){syncOther();if(e.target.value=='__other')document.getElementById('schOther')?.focus()}});
 document.addEventListener('submit',e=>{if(e.target.id!='setup')return;e.preventDefault();const g=id=>((document.getElementById(id)||{}).value||'').trim();
-  const pem=g('pem').toLowerCase(),pph=g('pph'),psms=!!(document.getElementById('psms')||{}).checked,fav=g('fav'),n=g('nm'),l=g('ln'),ag=g('ag').replace(/\D/g,''),t=g('tl'),ctSel=g('ct'),ct=ctSel=='__other'?g('ctOther'):ctSel,schSel=g('sch'),sc=schSel=='__other'?g('schOther'):schSel,st=g('stt'),co=g('cty')||'USA';
-  const miss=[[n,'first name','nm'],[l,'last name','ln'],[ag,'age','ag'],[ct,ctSel=='__other'?'town name':'town',ctSel=='__other'?'ctOther':'ct'],[sc,schSel=='__other'?'school name':'school',schSel=='__other'?'schOther':'sch'],[st,'state','stt'],[co,'country','cty'],[fav,'favorite color','fav'],[pem,'parent email','pem']].find(x=>!x[0]);
-  if(miss){toast((['ct','sch','fav'].includes(miss[2])?'Please choose the ':'Please type the ')+miss[1]);document.getElementById(miss[2])?.focus();return}
+  const pen=(document.querySelector('input[name="nmk"]:checked')||{}).value=='pen';
+  const pem=ACCT.on?ACCT.email:g('pem').toLowerCase(),pph=ACCT.on?'':g('pph'),psms=!ACCT.on&&!!(document.getElementById('psms')||{}).checked,t=g('tl'),by=g('by'),bm=g('bm');
+  const n=pen?g('pn').replace(/\s+/g,' '):g('nm'),l=pen?'':g('ln').replace(/[^A-Za-z]/g,'').slice(0,1).toUpperCase();
+  const miss=[[n,pen?'pen name':'first name',pen?'pn':'nm'],[pen||l,'first letter of the last name','ln'],[by,'birth year','by'],[bm,'birth month','bm'],[pem,'parent email','pem']].find(x=>!x[0]);
+  if(miss){const nb=document.getElementById('nameBlock');if(nb&&['nm','ln','pn','by','bm'].includes(miss[2]))nb.hidden=false;toast((['by','bm'].includes(miss[2])?'Please choose the ':'Please type the ')+miss[1]);document.getElementById(miss[2])?.focus();return}
   if(!(document.getElementById('pagree')||{}).checked){toast('A grown-up needs to tick "I agree"');document.getElementById('pagree')?.focus();return}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pem)){toast('Please check the parent email');document.getElementById('pem')?.focus();return}if(pph&&pph.replace(/\D/g,'').length<10){toast('Please check the mobile number');document.getElementById('pph')?.focus();return}if(+ag<3||+ag>18){toast('Please check the age');document.getElementById('ag')?.focus();return}
-  S.name=n.split(/\s+/)[0].slice(0,20);S.last=l.slice(0,30);S.age=ag;S.title=t;S.city=ct.slice(0,40);S.school=sc.slice(0,60);S.state=st.slice(0,30);S.country=co.slice(0,40);S.fav=fav.slice(0,80);S.pemail=pem.slice(0,120);S.pphone=pph.slice(0,20);S.psms=psms&&!!pph;S.pagree=S.pagree||{at:new Date().toISOString(),v:'2026-12-16'};S.uid=S.uid||newBookId();
-  S.kdp=S.kdp||{};const full=(n+' '+l).replace(/\s+/g,' ').trim();if(!S.kdp.author||S.kdp.author==S.kdp._autoAuthor){S.kdp.author=full;S.kdp._autoAuthor=full}S.kdp.age=ag;put('kdp',S.kdp);
-  saveMeta();saveBookEntry();put('@cur',BID);if(LES_BACK){const b=LES_BACK;LES_BACK=null;S.screen=lesAfterSign(b)}else S.screen='map';render(false)});
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pem)){toast('Please check the parent email');document.getElementById('pem')?.focus();return}if(pph&&pph.replace(/\D/g,'').length<10){toast('Please check the mobile number');document.getElementById('pph')?.focus();return}
+  const now=new Date();let ag=now.getFullYear()-(+by);if(now.getMonth()+1<(+bm))ag--;
+  S.pen=pen;S.name=pen?n.slice(0,30):n.split(/\s+/)[0].slice(0,20);S.last=l;S.by=+by;S.bm=+bm;S.age=String(ag);S.title=t;S.city='';S.school='';S.state='';S.country='';S.fav='';S.pemail=pem.slice(0,120);S.pphone=pph.slice(0,20);S.psms=psms&&!!pph;S.pagree=S.pagree||{at:new Date().toISOString(),v:'2026-12-16'};S.uid=S.uid||newBookId();
+  S.kdp=S.kdp||{};const full=pen?S.name:(S.name+' '+l+'.');if(!S.kdp.author||S.kdp.author==S.kdp._autoAuthor){S.kdp.author=full;S.kdp._autoAuthor=full}S.kdp.age=String(ag);put('kdp',S.kdp);
+  saveMeta();saveBookEntry();put('@cur',BID);if(LES_BACK){const b=LES_BACK;LES_BACK=null;S.screen=lesAfterSign(b)}else S.screen='map';render(false);if(ACCT.on)acctSaveProfile()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&SC)closeScanner();else if(e.key=='Escape'&&KD)closeKdp()});
 
 let confirmDel=false,CLEANED={};rebuild();if(S.screen!=='lessons')render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
 function bookData(all,id){const out={};for(const k in all){if(k[0]=='@')continue;const i=k.indexOf('|');if(id){if(i>0&&k.slice(0,i)==id)out[k.slice(i+1)]=all[k]}else if(i<0)out[k]=all[k]}return out}
 function listBooks(all){let L=all['@books'];if(!Array.isArray(L)){L=[];const m=all.meta;if(m&&m.name)L.push({id:'',name:m.name,title:m.title||''})}return L}
 function applyBook(all){S={screen:hashGo(),name:'',title:'',pages:{},bp:0,extra:0};CLEANED={};
-if(all.meta){S.pemail=all.meta.pemail||'';S.pphone=all.meta.pphone||'';S.psms=!!all.meta.psms;S.pagree=all.meta.pagree||null;S.uid=all.meta.uid||'';S.name=all.meta.name||'';S.title=all.meta.title||'';S.extra=all.meta.extra|0;S.city=all.meta.city||'';S.school=all.meta.school||'';S.zip=all.meta.zip||'';S.last=all.meta.last||'';S.age=all.meta.age||'';S.state=all.meta.state||'';S.country=all.meta.country||'';S.fav=all.meta.fav||''}rebuild();if(all.kdp)S.kdp=all.kdp;S.prog=all.prog||{};S.les=all.lessons||{t:{},yay:{}};S.mv={};S.rec={};ANIM=all.anim&&all.anim.video?all.anim:null;Object.keys(all).forEach(k=>{if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];if(k.startsWith('page:')&&['x1','x2'].concat(CH).includes(k.slice(5)))S.pages[k.slice(5)]=all[k]});render(false);
+if(all.meta){S.pemail=all.meta.pemail||'';S.pphone=all.meta.pphone||'';S.psms=!!all.meta.psms;S.pagree=all.meta.pagree||null;S.uid=all.meta.uid||'';S.pen=!!all.meta.pen;S.by=all.meta.by||'';S.bm=all.meta.bm||'';S.name=all.meta.name||'';S.title=all.meta.title||'';S.extra=all.meta.extra|0;S.city=all.meta.city||'';S.school=all.meta.school||'';S.zip=all.meta.zip||'';S.last=all.meta.last||'';S.age=all.meta.age||'';S.state=all.meta.state||'';S.country=all.meta.country||'';S.fav=all.meta.fav||''}rebuild();if(all.kdp)S.kdp=all.kdp;S.prog=all.prog||{};S.les=all.lessons||{t:{},yay:{}};S.mv={};S.rec={};ANIM=all.anim&&all.anim.video?all.anim:null;Object.keys(all).forEach(k=>{if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];if(k.startsWith('page:')&&['x1','x2'].concat(CH).includes(k.slice(5)))S.pages[k.slice(5)]=all[k]});render(false);
   // one-time cleanup of pages saved before the "perfect page" cleanup existed
   const done=all.cleaned||{};CLEANED=done;const todo=Object.keys(S.pages).filter(k=>done[k]!==2&&!['fc','bc'].includes(k));
   if(todo.length){toast(`Cleaning up ${todo.length} page${todo.length>1?'s':''}...`);(async()=>{for(const k of todo){try{const src=S.pages[k];const im=await loadImg(src);const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);perfectPage(c);const u=c.toDataURL('image/jpeg',.9);if(S.pages[k]===src){S.pages[k]=u;await put('page:'+k,u)}done[k]=2;await put('cleaned',done)}catch(_){}await new Promise(r=>setTimeout(r,30))}
     if(!SC&&!KD)render(false);toast('Pages cleaned up')})()}}
 loadAll().then(all=>{if(!all){stored=false;return}if(all['@drive'])DRIVE=all['@drive'];BOOKS=listBooks(all);BID=all['@cur']!=null&&(BOOKS.some(b=>b.id===all['@cur'])||all['@cur']==='')?all['@cur']:(BOOKS[0]?BOOKS[0].id:'');applyBook(bookData(all,BID));if(BOOKS.length>1&&!S.name)render(false)});
 async function openBook(id){const all=await loadAll()||{};BID=id;await put('@cur',id);applyBook(bookData(all,id));S.screen='home';render()}
-function saveMeta(){put('meta',{name:S.name,last:S.last||'',age:S.age||'',title:S.title,extra:S.extra|0,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||'',fav:S.fav||'',pemail:S.pemail||'',pphone:S.pphone||'',psms:!!S.psms,pagree:S.pagree||null,uid:S.uid||''})}
+function saveMeta(){put('meta',{name:S.name,last:S.last||'',age:S.age||'',title:S.title,extra:S.extra|0,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||'',fav:S.fav||'',pemail:S.pemail||'',pphone:S.pphone||'',psms:!!S.psms,pagree:S.pagree||null,uid:S.uid||'',pen:!!S.pen,by:S.by||'',bm:S.bm||''})}
 function rnd36(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')}
 function newBookId(){try{return crypto.randomUUID()}catch(_){return 'b'+Date.now().toString(36)+rnd36(8)}}
 function bookId(){if(!S.uid){S.uid=newBookId();saveMeta()}return S.uid}
@@ -3036,7 +3064,7 @@ if(S.screen==='lessons')render();
 /* v6: Star Bunny's Welcome screen every time the app opens (not when an Adventure link opens a step) */
 {const m=location.search.match(/[?&]lesson=([1-8])\b/);
   if(LES_PREVIEW&&m){LES_N=+m[1]-1;lesDemo();HASH_GO='lesson';go('lesson');if(LES_N&&!/[?&]demo=done\b/.test(location.search))setTimeout(()=>lesTeach(LES_N),700)}
-  else if(!/^#(info|paper|audio|anim)$/.test(location.hash))welcomeOpen()}
+  else if(!/^#(info|paper|audio|anim)$/.test(location.hash))setTimeout(()=>window.v7Start?v7Start():welcomeOpen(),0)}
 
 /* Lessons 2-8 (Joy, Dec 16 2:35 PM): one step at a time. Finished steps are small ticks; only the next step is a button. */
 function lesOneStep(n,T,nx){const t=T.find(x=>x.id==nx);
@@ -3049,6 +3077,135 @@ function lesEnd(n){LES_N=n;if(S.screen!=='lesson')go('lesson');else render(false
     ['💾 Save to my profile',()=>{if(!lesNeedSign(n,'save')){lesTick('save'+n);toast('Saved to your author profile!');lesStart(n+1)}}],
     [`Lesson ${n+2} ${I('right')}`,()=>lesStart(n+1)]]}],close:()=>render(false)});
   celebrate(3200,null,true)}
+
+
+/* Creator Studio v7: the young author's Tiny Star account (Dec 23, 2026)
+   Opened from the website ("Publish your book" or the Scan to Create QR) with ?link=<one-time code>:
+   the code is swapped for a sign-in to the same family account (edge function studio-link), so the
+   grown-up does not type an email again, and the Info form only asks what the account doesn't know.
+   When the book is published it is also saved to the account: page pictures go to the family's
+   PRIVATE folder and the book appears in My creations on the website, waiting for Tiny Star.
+   Opened on its own (no code), the app works as before. Nothing here logs names or emails. */
+(function(){
+const CFG={url:'https://tcapttqgrawicidacnnn.supabase.co',key:'sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl'};
+const KEY='tsStudio.acct';
+let A=null;try{A=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}
+const keep=()=>{try{A?localStorage.setItem(KEY,JSON.stringify(A)):localStorage.removeItem(KEY)}catch(_){}};
+function sync(){ACCT.on=!!(A&&A.access_token&&A.child);ACCT.email=A&&A.email||'';ACCT.child=A&&A.child||null}
+
+async function j(r){let b={};try{b=await r.json()}catch(_){}if(!r.ok){const e=new Error(b.error||b.msg||b.message||('HTTP '+r.status));e.status=r.status;throw e}return b}
+function session(t){A=Object.assign(A||{},{access_token:t.access_token,refresh_token:t.refresh_token,expires_at:Date.now()+(+t.expires_in||3600)*1000,uid:t.user&&t.user.id||A&&A.uid,email:t.user&&t.user.email||A&&A.email});keep()}
+async function fresh(){if(!A||!A.refresh_token)throw new Error('signed out');if(A.expires_at>Date.now()+60000)return;
+  try{session(await j(await fetch(CFG.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:A.refresh_token})})))}
+  catch(e){if(e.status==400||e.status==401){A=null;keep();sync()}throw e}}
+async function api(path,opt={}){await fresh();const h=Object.assign({apikey:CFG.key,Authorization:'Bearer '+A.access_token,'Content-Type':'application/json'},opt.headers||{});
+  const r=await fetch(CFG.url+'/rest/v1/'+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined});
+  if(r.status==204||(r.status==201&&!/representation/.test(h.Prefer||'')))return null;return j(r)}
+const COLS='id,first_name,last_name,display_name,birth_year,birth_month';
+async function loadChild(id){const q=id?'children?select='+COLS+'&id=eq.'+id:'children?select='+COLS+'&order=created_at&limit=1';const rows=await api(q);return rows&&rows[0]||null}
+
+/* the hand-off: ?link=<code> */
+async function linkIn(code){
+  const veil=document.createElement('div');veil.className='acctveil';veil.innerHTML='<div class="acctcard"><div class="acctspin"></div><b>Connecting to your Tiny Star account…</b></div>';document.body.appendChild(veil);
+  try{
+    const r=await j(await fetch(CFG.url+'/functions/v1/studio-link',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({code})}));
+    A=null;session(await j(await fetch(CFG.url+'/auth/v1/verify',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({type:'magiclink',token_hash:r.token_hash})})));
+    A.child=await loadChild(r.child_id);keep();sync();
+    veil.innerHTML='<div class="acctcard"><span class="acctok">✓</span><b>You\'re connected!</b><span>Your book will be saved to your Tiny Star account.</span></div>';
+    setTimeout(()=>veil.remove(),1600);
+  }catch(e){veil.innerHTML='<div class="acctcard"><b>'+(e.status==410||e.status==400?'This code has run out.':'We could not connect just now.')+'</b><span>Please go back to the computer and scan the new code. You can still make your book here.</span><button class="btn btn-gold" type="button">OK</button></div>';veil.querySelector('button').onclick=()=>veil.remove()}
+  if(typeof render=='function'&&typeof S!='undefined'&&S.screen=='home')render(false);
+}
+
+/* fill the Info form from the account; hide what the account already knows */
+window.v7Fill=function(){const f=document.getElementById('setup');if(!f)return;const v=(id,x)=>{const el=document.getElementById(id);if(el&&x!=null&&x!=='')el.value=x};
+  const c=ACCT.on?ACCT.child:null,ed=!!S._prev;
+  const pen=ed?!!S.pen:!!(c&&c.display_name);
+  const r=f.querySelector('input[name="nmk"][value="'+(pen?'pen':'real')+'"]');if(r)r.checked=true;
+  if(ed){const nm=S._prev.nm||S.name;v('nm',S.pen?'':nm);v('ln',S.pen?'':(S.last||'').slice(0,1));v('pn',S.pen?nm:'');v('by',S.by);v('bm',S.bm)}
+  else if(c){v('nm',c.display_name?'':c.first_name);v('ln',(c.last_name||'').slice(0,1));v('pn',c.display_name||'');v('by',c.birth_year);v('bm',c.birth_month)}
+  v7Name();
+  const known=c&&!ed&&(c.display_name||c.first_name&&c.last_name)&&c.birth_year&&c.birth_month;
+  const nb=document.getElementById('nameBlock'),who=document.getElementById('acctWho');
+  if(nb)nb.hidden=!!known;
+  if(who){who.hidden=!ACCT.on;who.querySelector('b').textContent=c?(c.display_name||((c.first_name||'')+(c.last_name?' '+c.last_name.slice(0,1)+'.':''))):''}
+};
+window.v7Name=function(){const pen=(document.querySelector('input[name="nmk"]:checked')||{}).value=='pen';const a=document.getElementById('realWrap'),b=document.getElementById('penWrap');if(a)a.hidden=pen;if(b)b.hidden=!pen};
+document.addEventListener('change',e=>{if(e.target.name=='nmk')v7Name()});
+
+/* the first book from the website also fills in what the account didn't know yet */
+window.acctSaveProfile=async function(){if(!ACCT.on)return;const c=ACCT.child,b={};
+  if(!c.birth_year&&S.by)b.birth_year=+S.by;if(!c.birth_month&&S.bm)b.birth_month=+S.bm;
+  if(!c.last_name&&!c.display_name&&!S.pen&&S.last)b.last_name=S.last.slice(0,1);
+  if(!Object.keys(b).length)return;
+  try{await api('children?id=eq.'+c.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:b});Object.assign(c,b);A.child=c;keep()}catch(_){}};
+
+/* save the published paper book to My creations */
+function jpeg(url,max){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('jpeg')),'image/jpeg',.82)};i.onerror=rej;i.src=url})}
+async function up(path,blob){await fresh();const r=await fetch(CFG.url+'/storage/v1/object/creations/'+path,{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+A.access_token,'x-upsert':'true','Content-Type':'image/jpeg'},body:blob});await j(r)}
+let SAVING=false;
+window.acctSaveBook=async function(){if(!ACCT.on||SAVING)return;if(CH.some(k=>!S.pages[k]))return;
+  SAVING=true;const id=bookId(),keys=CH.filter(k=>S.pages[k]),dir=A.uid+'/'+id+'/',files=[];
+  const bar=document.createElement('div');bar.className='acctbar';bar.setAttribute('role','status');document.body.appendChild(bar);
+  const say=t=>bar.textContent=t;
+  try{
+    for(let n=0;n<keys.length;n++){say('Saving to My creations… '+(n+1)+' / '+keys.length);const name=String(n+1).padStart(2,'0')+'-'+keys[n]+'.jpg';await up(dir+name,await jpeg(S.pages[keys[n]],1500));files.push(name)}
+    const cov='cover.jpg';await up(dir+cov,await jpeg(S.pages.fc,600));
+    const row={title:(S.title||'My Book').slice(0,80),page_count:files.length,cover_path:dir+cov,files,status:'draft'};
+    const old=await api('creations?select=id&source_id=eq.'+encodeURIComponent(id));
+    if(old&&old.length)await api('creations?id=eq.'+old[0].id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:row});
+    else await api('creations',{method:'POST',headers:{Prefer:'return=minimal'},body:Object.assign({family_id:A.uid,child_id:ACCT.child.id,kind:'book',source_id:id},row)});
+    say('✓ Saved to My creations');bar.classList.add('ok');setTimeout(()=>bar.remove(),3000);
+  }catch(e){say(e.message=='signed out'?'Please open the app again from the Tiny Star website to save to My creations.':'We could not save to My creations just now. Tap Publish again to try again.');bar.classList.add('bad');setTimeout(()=>bar.remove(),6000)}
+  SAVING=false};
+
+/* A way back on every screen (Joy, Dec 23: "you can't find how to get out"):
+   the round Back button goes to the screen before; on the first screen it goes home to the website.
+   The house button always goes home to the Tiny Star website. */
+const SITE_DEFAULT='https://tiny-star-website.web.app/';
+function siteHome(){try{const r=document.referrer?new URL(document.referrer):null;if(r&&/(^|\.)thetinystar\.com$|^tiny-star-website\.web\.app$/.test(r.hostname))localStorage.setItem('tsStudio.site',r.origin+'/')}catch(_){}
+  let h='';try{h=localStorage.getItem('tsStudio.site')||''}catch(_){}return /^https:\/\/([a-z0-9-]+\.)*(thetinystar\.com|tiny-star-website\.web\.app)\/$/.test(h)?h:SITE_DEFAULT}
+const HOME=siteHome();window.TS_HOME=HOME;
+const HIST=[];let LAST=null,BACKING=false;
+const _render=render;
+render=function(scroll=true){if(LAST!==null&&S.screen!==LAST&&!BACKING){HIST.push(LAST);if(HIST.length>40)HIST.shift()}BACKING=false;_render(scroll);LAST=S.screen;addNav()};
+function addNav(){const h=app.querySelector('header.top');if(!h)return;
+  if(!h.querySelector('.backbtn'))h.insertAdjacentHTML('afterbegin',`<button class="backbtn" type="button" data-act="goback" aria-label="Back">${I('left')}</button>`);
+  if(!h.querySelector('.homebtn')){const sp=h.querySelector('.sp');const html=`<a class="homebtn" href="${HOME}" aria-label="Back to the Tiny Star website">${I('home')}<span>Website</span></a>`;sp?sp.insertAdjacentHTML('afterend',html):h.insertAdjacentHTML('beforeend',html)}}
+function goBack(){while(HIST.length&&HIST[HIST.length-1]===S.screen)HIST.pop();if(!HIST.length){location.href=HOME;return}BACKING=true;go(HIST.pop())}
+document.addEventListener('click',e=>{if(e.target.closest('[data-act="goback"]')){e.preventDefault();e.stopPropagation();goBack()}},true);
+addNav();
+
+/* Minutes creating in the app (scanning, reading aloud, animating, lessons) go to the account:
+   a second counts only while the app is on screen and was touched in the last 2 minutes. */
+let SEC=0,ACT=Date.now();
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{ACT=Date.now()},{passive:true}));
+setInterval(()=>{if(ACCT.on&&!document.hidden&&Date.now()-ACT<120000&&typeof S!='undefined'&&S.screen!='books')SEC++;if(SEC>=60)flushTime()},1000);
+function flushTime(keep){if(!ACCT.on||SEC<5)return;const n=SEC;SEC=0;
+  fresh().then(()=>fetch(CFG.url+'/rest/v1/rpc/add_studio_time',{method:'POST',keepalive:!!keep,headers:{apikey:CFG.key,Authorization:'Bearer '+A.access_token,'Content-Type':'application/json'},body:JSON.stringify({p_child:ACCT.child.id,p_seconds:n})})).catch(()=>{SEC+=n})}
+addEventListener('pagehide',()=>flushTime(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushTime(true)});
+
+/* Start of "Publish your book" (Joy, Dec 23): two ways in.
+   "I don't know what to write yet" -> Star Bunny's lessons. "My pages are ready" -> skip the lessons and
+   scan the book page by page with the Book Map (the Info step first if the book has no author yet). */
+window.v7Start=function(){
+  const v=document.createElement('div');v.className='acctveil v7start';
+  v.innerHTML=`<div class="acctcard v7card"><img class="v7logo" src="${IMG.logo}" alt="Tiny Star"><b>Let's make your book!</b>
+    <button type="button" class="v7pick" data-p="ready"><span class="v7ico">📖</span><span><b>My pages are ready</b><small>Scan my book page by page, then publish</small></span></button>
+    <button type="button" class="v7pick v7b" data-p="learn"><span class="v7ico">🐰</span><span><b>I don't know what to write yet</b><small>Star Bunny teaches me, lesson by lesson</small></span></button>
+    <a class="v7home" href="${HOME}">${I('left')} Back to the Tiny Star website</a></div>`;
+  document.body.appendChild(v);setTimeout(()=>v.querySelector('.v7pick')?.focus(),50);
+  v.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;v.remove();
+    if(b.dataset.p=='learn'){welcomeOpen();return}
+    go(S.name?'map':'home')});
+};
+
+sync();
+const code=(location.search.match(/[?&]link=([0-9a-f]{36})\b/)||[])[1];
+if(code){history.replaceState(null,'',location.pathname+location.hash);linkIn(code)}
+else if(A&&A.refresh_token){fresh().then(()=>loadChild(A.child&&A.child.id)).then(c=>{if(c){A.child=c;keep()}sync()}).catch(()=>sync())}
+})();
 
 })();
 </script>

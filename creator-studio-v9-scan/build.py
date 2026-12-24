@@ -235,6 +235,7 @@ exec(open('patch_nav.py',encoding='utf-8').read())
 exec(open('patch_reading.py',encoding='utf-8').read())
 exec(open('patch_pwa.py',encoding='utf-8').read())
 exec(open('patch_tabpad.py',encoding='utf-8').read())
+exec(open('patch_v7.py',encoding='utf-8').read())
 open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
 # web version: same page plus the Google Drive bridge
 shim=open('shim.html',encoding='utf-8').read()
