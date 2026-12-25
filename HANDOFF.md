@@ -16,6 +16,12 @@ Opening line for a new chat: "Read HANDOFF.md in Joy-and-Aanya-LLC/TS-Creator-Un
 - Studio: opens without the bunny lesson. Sign-up asks for first name, birth year, parent mobile, consent only. Age is worked out from the birth year.
 - Fixed: the sign-up check still demanded the hidden fields, so nobody could pass it.
 
+- Homepage preview, second page (`book.html`, any book): wider page, bigger book, covers fill the right side, arrow buttons gone (tap the left half to go back, the right half to go on).
+
+## Colour rule for backgrounds (Joy, Dec 25)
+- Website pages: warm yellow (#F3D15D). Only the rectangle behind the open flipbook is starry blue.
+- The Creator Studio app: starry blue.
+
 ## Tested
 - Local Chrome, desktop and phone size: form, then straight to the scan page.
 - Not tested: camera scanning on a real phone, publishing a book end to end.
