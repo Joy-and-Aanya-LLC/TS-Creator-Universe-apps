@@ -15,6 +15,7 @@
   var KEY = 'sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl';
   var V7 = 'https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v7/';
   var V5 = 'https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v5/';
+  var NEW_BOOK = 'https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v9-ready/';
   var SK = 'ts.family.session', CK = 'ts.family.child';
   var CONSENT_V = '2026-12-23';
   var CONSENT = "I'm this young author's parent or guardian. Tiny Star may keep my child's author name, birth year and month, reading record and the books and drawings we upload, to show them to our family and, once we choose to publish and Tiny Star approves, on the Tiny Star website. I can delete our account any time.";
@@ -244,10 +245,8 @@
     },
     switchKid: function (done) { ready.then(function () { if (S) pickKid(done); }); },
     publishBook: function () {
-      if (!S) { emailStep('register'); return; }
-      if (!CHILD) { this.needChild(function () { window.TSAcct.publishBook(); }); return; }
-      var w = isPhone() ? window.open('', '_blank') : null;
-      studioUrl().then(function (u) { if (w) w.location = u; else qrStep(u); }, function () { if (w) w.close(); show('<h2>Oops!</h2><p>We could not open Creator Studio just now. Please try again.</p><button class="go go2" type="button" data-x>OK</button>'); });
+      /* Joy (Dec 25): Publish your book goes to the new creator page, not the old v7 studio; children log in again */
+      window.open(NEW_BOOK, '_blank', 'noopener');
     },
     publishDrawing: function () { window.open(V5, '_blank', 'noopener'); },
     logOut: function () {
