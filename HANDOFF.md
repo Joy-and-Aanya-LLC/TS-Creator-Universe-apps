@@ -37,3 +37,13 @@ Nobody types the parent's details again: a one-time code from the website signs 
 - Do not publish, share or send anything without her clear yes. Send nothing to Maya.
 - Children use preset sentences only: no direct messages, no free text.
 - Few words, big pictures. Colours: navy #16236B, yellow #F3D15D, orange. No purple.
+
+
+## Three separate books (Joy, Dec 25, by voice)
+- Order: scan the WHOLE book first (one day's work). The audiobook and the animated book are separate jobs for another day, each with its own button, never chained. After scanning, the Studio shows "Great work today! Next time, you can make:" with the two buttons.
+- Flipping book and print book are the same book.
+- `docs/new-website/my-page.html` shows "Working on now": cover plus three bars (Flipping book / Audiobook / Animated book, n of 23). Each bar opens that job: Studio with `?b=<book id | - | new>&to=book|audio|anim`. Tapping a book in My creations shows its bars.
+- The bars are counted from the Studio's IndexedDB (`tinystar-scanner`) on the same device. A book scanned on another device shows only what the account knows. Pages, voices and moves are not synced between devices yet.
+- Audiobook and animated book stay locked until every page is scanned. The animated bar counts pages with a moving character, and is full once the film is made.
+- `docs/creator-studio-v9-ready/index.html` is now edited directly (no generator script).
+- The private homepage preview's panel does not have this card yet.

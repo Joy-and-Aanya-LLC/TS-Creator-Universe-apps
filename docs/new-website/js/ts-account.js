@@ -102,10 +102,10 @@
       .then(function (list) { var m = {}; (list || []).forEach(function (x) { if (x.signedURL) m[x.path] = URL0 + '/storage/v1' + x.signedURL; }); return m; });
   }
   function loadCreations() {
-    return api('creations?select=id,kind,title,page_count,cover_path,status,updated_at&child_id=eq.' + CHILD.id + '&order=updated_at.desc&limit=60').then(function (rows) {
+    return api('creations?select=id,source_id,kind,title,page_count,cover_path,status,updated_at&child_id=eq.' + CHILD.id + '&order=updated_at.desc&limit=60').then(function (rows) {
       rows = rows || [];
       return signed(rows.map(function (r) { return r.cover_path; }).filter(Boolean)).then(function (m) {
-        return rows.map(function (r) { return { type: r.kind, title: r.title || (r.kind === 'book' ? 'My book' : 'My drawing'), img: m[r.cover_path] || '', url: m[r.cover_path] || '#', status: r.status, pages: r.page_count }; });
+        return rows.map(function (r) { return { type: r.kind, src: r.source_id, title: r.title || (r.kind === 'book' ? 'My book' : 'My drawing'), img: m[r.cover_path] || '', url: m[r.cover_path] || '#', status: r.status, pages: r.page_count }; });
       });
     });
   }

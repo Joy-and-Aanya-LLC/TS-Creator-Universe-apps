@@ -60,6 +60,14 @@
   .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px}.pick button{padding:0;border:5px solid #fff;border-radius:50%;background:#fff;cursor:pointer;overflow:hidden;aspect-ratio:1;box-shadow:0 4px 10px rgba(19,36,110,.18);transition:transform .12s}.pick button:hover{transform:scale(1.08)}.pick button[aria-pressed=true]{border-color:#1d2a7a}.pick img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:480px){.kols{gap:7px;flex-wrap:nowrap}.kol{width:30px;height:30px;border-width:3px}.pick{grid-template-columns:repeat(4,1fr);gap:9px}}
   .avb{position:relative;flex:none}.avb i{position:absolute;right:2px;bottom:2px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sky);color:#fff;border:4px solid #fff;font-style:normal;font-size:19px;pointer-events:none}@media (max-width:480px){.avb i{width:34px;height:34px;font-size:15px}}
+  .now2{display:flex;align-items:center;gap:16px;margin:4px 0 14px}.ncov{flex:none;width:96px;height:96px;border-radius:16px;border:4px solid #fff;background:#fff center/cover no-repeat;box-shadow:0 4px 12px rgba(19,36,110,.22)}.ntx{display:grid;gap:4px;min-width:0;color:#1d2a7a}.ntx b{font-size:24px;line-height:1.15;overflow-wrap:anywhere}.ntx span{font-size:16px;font-weight:700;color:#3b4778}
+  .jobs{display:grid;gap:12px}.job{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:4px 12px;width:100%;padding:12px 14px;border:4px solid #fff;border-radius:22px;font-family:inherit;text-align:left;color:#14206b;cursor:pointer;background:linear-gradient(180deg,#fff6cf,#ffd964);box-shadow:0 5px 0 #e9b32c;transition:transform .12s}.job:hover{transform:translateY(-2px)}.job:active{transform:translateY(3px)}
+  .job.a{background:linear-gradient(180deg,#d9efff,#8ccaff);box-shadow:0 5px 0 #4f9fe0}.job.m{background:linear-gradient(180deg,#ffe3c2,#ffab57);box-shadow:0 5px 0 #e58127}.job i{grid-row:1/3;font-style:normal;font-size:38px;line-height:1;text-align:center}.job i img{width:52px;height:46px;object-fit:contain;display:block}.job b{font-size:19px;line-height:1.1}.job em{font-style:normal;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+  .pbar{grid-column:2/4;display:flex;gap:3px;height:16px}.pbar u{flex:1;border-radius:5px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1.5px rgba(20,32,107,.16)}.pbar u.on{background:#2fae53;box-shadow:none}.job.lock{filter:saturate(.35);opacity:.75}
+  .jmsg{min-height:0;margin:10px 0 0;font-weight:800;color:#1d2a7a;text-align:center}.jmsg:empty{display:none}
+  .made button{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}.made .sel span{outline:5px solid #1d4fd8;outline-offset:2px}.made small{display:block;font-size:13px;font-weight:800;color:#a34a00}
+  .ask{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:rgba(20,32,107,.5)}.ask div{width:100%;max-width:400px;display:grid;gap:14px;padding:24px 20px;border-radius:28px;border:5px solid #fff;background:linear-gradient(180deg,#fffdf2,#ffe9a0);text-align:center}.ask h2{margin:0}.ask .btn{width:100%}.ask .small{justify-self:center}
+  @media (max-width:480px){.job{padding:10px;gap:4px 8px;grid-template-columns:44px 1fr auto}.job i{font-size:32px}.job i img{width:42px}.job b{font-size:17px}.pbar{gap:2px;height:14px}.ncov{width:78px;height:78px}}
   @keyframes flo{50%{transform:translateY(-8px)}}@media (prefers-reduced-motion:reduce){.me2ava,.avatar{animation:none!important}}
   .topbar{max-width:1040px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center}
   .topbar a{display:inline-flex;align-items:center;gap:10px;color:#16236b;font:900 22px 'Grandstander','Nunito',sans-serif;text-decoration:none}
@@ -134,6 +142,13 @@
   <div class="card" id="avCard" hidden style="margin-top:-6px">
     <div class="pick" id="avs" role="group" aria-label="Pick a bunny"></div>
     <p style="margin:14px 0 0"><button class="small" type="button" id="swKid" hidden>Change child</button><button class="small" type="button" id="logOut">Log out</button></p>
+  </div>
+
+  <div class="card" id="nowCard" hidden>
+    <h2 id="nowH">Working on now</h2>
+    <div class="now2"><span class="ncov" id="nowCov" aria-hidden="true"></span><div class="ntx"><b id="nowT"></b><span id="nowS"></span></div></div>
+    <div class="jobs" id="jobs"></div>
+    <p class="jmsg" id="jmsg" role="status"></p>
   </div>
 
 </div><div>
@@ -217,12 +232,25 @@
   vid.onended=function(){ goLabel(true) };
   function showBook(on){ mainPage.hidden=on; bookPage.hidden=!on; document.querySelector('.wall').hidden=on; window.scrollTo(0,0); goLabel(false);
     if(on){ try{ vid.currentTime=0 }catch(e){} var p=vid.play(); if(p&&p.catch) p.catch(function(){}) } else vid.pause() }
-  document.getElementById('pubBook').onclick=function(){ showBook(true) };
+  /* a book that is not finished yet: ask once, so nobody loses their place */
+  var WHICH='';
+  document.getElementById('pubBook').onclick=function(){
+    var un=BOOKS.filter(function(b){ return b.local && b.n<b.total })[0];
+    if(!un){ WHICH='new'; showBook(true); return }
+    var v=document.createElement('div'); v.className='ask'; v.setAttribute('role','dialog'); v.setAttribute('aria-modal','true');
+    v.innerHTML='<div><h2></h2><button class="btn" type="button" data-k="go">Keep scanning</button><button class="btn" type="button" data-k="new">Start a new book</button><button class="small" type="button">Not now</button></div>';
+    v.querySelector('h2').textContent=un.title+': '+un.n+' of '+un.total+' pages';
+    v.onclick=function(e){ var k=e.target.dataset&&e.target.dataset.k; if(k==='go'){ enter(e.target,STU,un,'book'); return } if(k==='new'){ WHICH='new'; v.remove(); showBook(true); return } if(e.target===v||e.target.tagName==='BUTTON') v.remove() };
+    document.body.appendChild(v); v.querySelector('button').focus();
+  };
   document.getElementById('backBtn').onclick=function(){ showBook(false) };
   /* both apps open already signed in: nobody types the parent's details again */
-  function enter(b,base){ if(b.dataset.busy) return; b.dataset.busy='1'; b.style.opacity=.6; T.studioUrl(base).then(function(u){ location.href=u },function(){ location.href=base }) }
-  addEventListener('pageshow',function(){ ['goStudio','pubDraw'].forEach(function(i){ var b=document.getElementById(i); delete b.dataset.busy; b.style.opacity='' }) });
-  document.getElementById('goStudio').onclick=function(){ enter(this,'../creator-studio-v9-ready/') };
+  var STU='../creator-studio-v9-ready/';
+  function enter(b,base,bk,to){ if(b.dataset.busy) return; b.dataset.busy='1'; b.style.opacity=.6;
+    var q=bk ? 'b='+(bk==='new'?'new':(bk.id||'-'))+(to?'&to='+to:'') : '';
+    T.studioUrl(base).then(function(u){ location.href=u+(q?(u.indexOf('?')<0?'?':'&')+q:'') },function(){ location.href=base+(q?'?'+q:'') }) }
+  addEventListener('pageshow',function(){ document.querySelectorAll('[data-busy]').forEach(function(b){ delete b.dataset.busy; b.style.opacity='' }); if(BOOKS.length||MADE) shelf() });
+  document.getElementById('goStudio').onclick=function(){ enter(this,STU,WHICH||null) };
   document.getElementById('pubDraw').onclick=function(e){ e.preventDefault(); enter(this,'../creator-studio-draw/') };
   document.getElementById('logOut').onclick=function(){ T.logOut('account.html') };
   var sw=document.getElementById('swKid'); sw.hidden=T.kids().length<2; sw.onclick=function(){ T.switchKid(function(){ location.reload() }) };
@@ -230,9 +258,56 @@
   function put(id,v){ document.getElementById(id).textContent=v }
   T.loadReading({}).then(function(r){ var k=Object.keys(r); put('stRead',k.length); put('stReadT',tm(k.reduce(function(n,b){ return n+(r[b].s||0) },0))) });
   T.loadStats().then(function(x){ if(x) put('stMadeT',tm(x.createSec)) });
-  T.loadCreations().then(function(L){ L=L||[]; put('stBooks',L.filter(function(c){ return c.type==='book' }).length); put('stDraw',L.filter(function(c){ return c.type==='drawing' }).length); if(!L.length) return;
-    var box2=document.getElementById('made'); document.getElementById('madeCard').hidden=false;
-    L.slice(0,9).forEach(function(c){ var a=document.createElement('a'),p=document.createElement('span'); if(c.img){ a.href=c.img; a.target='_blank'; a.rel='noopener'; p.style.backgroundImage='url("'+c.img+'")' } a.appendChild(p); a.appendChild(document.createTextNode(c.title)); box2.appendChild(a) }) });
+  /* ---------- my books: how far each one is ----------
+     The pages, voices and moves live in Creator Studio's own storage on this device (same website),
+     so the bars are counted from the real pages. Books scanned on another device show what the account knows. */
+  function localBooks(){ return new Promise(function(res){
+    var q; try{ q=indexedDB.open('tinystar-scanner',1) }catch(e){ return res([]) }
+    q.onupgradeneeded=function(){ q.result.createObjectStore('kv') }; q.onerror=function(){ res([]) };
+    q.onsuccess=function(){ var d=q.result, st; try{ st=d.transaction('kv','readonly').objectStore('kv') }catch(e){ d.close(); return res([]) }
+      var out=[], has={}, k=st.getAllKeys(), l=st.get('@books'), c=st.get('@cur');
+      c.onsuccess=function(){
+        k.result.forEach(function(x){ has[x]=1 });
+        (Array.isArray(l.result)?l.result:[]).forEach(function(b,i){ if(b.cid!==child.id) return;
+          var p=b.id?b.id+'|':'', o={ local:true, id:b.id, i:i, cur:c.result===b.id, title:b.title||'My Book' }; out.push(o);
+          st.get(p+'meta').onsuccess=function(e){ var m=e.target.result||{}, ch=['fc','ti','de'], n; o.uid=m.uid||'';
+            for(n=1;n<10;n++) ch.push('d'+n,'w'+n); for(n=1;n<=Math.min(5,m.extra|0);n++) ch.push('x'+n); ch.push('au','bc');
+            var on=function(t){ return function(x){ return !!has[p+t+x] } }, pg=ch.filter(on('page:')); o.total=ch.length; o.n=pg.length; o.rec=pg.filter(on('rec:')).length; o.mv=0;
+            pg.filter(on('mv:')).forEach(function(x){ st.get(p+'mv:'+x).onsuccess=function(e){ var v=e.target.result; if(v&&v.length) o.mv++ } });
+            if(has[p+'anim']) st.get(p+'anim').onsuccess=function(e){ if(e.target.result&&e.target.result.video) o.film=true };
+            if(has[p+'page:fc']) st.get(p+'page:fc').onsuccess=function(e){ o.img=e.target.result } } }) };
+      st.transaction.oncomplete=function(){ d.close(); res(out.filter(function(b){ return b.n>0 }).sort(function(a,b){ return (b.cur-a.cur)||(b.i-a.i) })) };
+      st.transaction.onerror=st.transaction.onabort=function(){ d.close(); res([]) } } }) }
+  var BOOKS=[], MADE=null, PICK=null, ST={submitted:'Tiny Star is checking it', approved:'Published! 🎉', rejected:'Ask a grown-up to check your email'};
+  function done3(b){ return b.n>=b.total && b.rec>=b.total && b.film }
+  function openBk(b,scroll){ PICK=b; var card=document.getElementById('nowCard'); card.hidden=false;
+    put('nowH', b.local&&!done3(b)?'Working on now':'My book'); put('nowT',b.title); put('nowS',b.status&&ST[b.status]||(b.n<b.total?'Keep scanning!':b.local?'All pages are in! 🎉':'')); put('jmsg','');
+    document.getElementById('nowCov').style.backgroundImage=b.img?'url("'+b.img+'")':'';
+    var J=document.getElementById('jobs'); J.textContent='';
+    [['book','','<img src="mypage/book.webp" alt="">','Flipping book',b.n],['audio','a','🎤','Audiobook',b.rec],['anim','m','🎬','Animated book',b.film?b.total:b.mv]].forEach(function(x){
+      var e=document.createElement('button'), n=Math.min(b.total,x[4]||0), lock=x[0]!=='book'&&(!b.local||b.n<b.total), u=''; e.type='button'; e.className='job '+x[1]+(lock?' lock':'');
+      for(var i=0;i<b.total;i++) u+='<u'+(i<n?' class="on"':'')+'></u>';
+      e.innerHTML='<i aria-hidden="true">'+x[2]+'</i><b>'+x[3]+'</b><em>'+(lock?'🔒':n>=b.total?'✅ '+n:n+' / '+b.total)+'</em><span class="pbar" aria-hidden="true">'+u+'</span>';
+      e.setAttribute('aria-label',x[3]+', '+n+' of '+b.total+' pages'+(lock?', locked':''));
+      e.onclick=function(){
+        if(!b.local) put('jmsg',x[0]==='book'?'This book is in!':'Open this page on the device where you scanned this book.');
+        else if(lock) put('jmsg','Scan all your pages first!');
+        else enter(e,STU,b,x[0]) };
+      J.appendChild(e) });
+    document.querySelectorAll('#made button').forEach(function(m){ m.classList.toggle('sel',m._b===b) });
+    if(scroll) card.scrollIntoView({behavior:'smooth',block:'center'}) }
+  function shelf(){ localBooks().then(function(L){
+    var M=MADE||[], used={}, books=L.map(function(b){ var m=M.filter(function(c){ return c.type==='book'&&c.src&&c.src===b.uid })[0]; if(m){ used[m.src]=1; b.status=m.status } return b });
+    M.forEach(function(c){ if(c.type==='book'&&!used[c.src]) books.push({ local:false, id:c.src, title:c.title, img:c.img, status:c.status, n:c.pages, total:c.pages||23, rec:0, mv:0 }) });
+    BOOKS=books;
+    var draws=M.filter(function(c){ return c.type==='drawing' }), box2=document.getElementById('made'); box2.textContent='';
+    document.getElementById('madeCard').hidden=!(books.length+draws.length);
+    books.slice(0,12).forEach(function(b){ var e=document.createElement('button'), p=document.createElement('span'); e.type='button'; e._b=b; if(b.img) p.style.backgroundImage='url("'+b.img+'")'; e.appendChild(p); e.appendChild(document.createTextNode(b.title)); if(b.n<b.total){ var s=document.createElement('small'); s.textContent=b.n+' / '+b.total; e.appendChild(s) } e.onclick=function(){ openBk(b,true) }; box2.appendChild(e) });
+    draws.slice(0,9).forEach(function(c){ var a=document.createElement('a'),p=document.createElement('span'); if(c.img){ a.href=c.img; a.target='_blank'; a.rel='noopener'; p.style.backgroundImage='url("'+c.img+'")' } a.appendChild(p); a.appendChild(document.createTextNode(c.title)); box2.appendChild(a) });
+    var keep=PICK&&books.filter(function(b){ return b.id===PICK.id&&b.local===PICK.local })[0], first=keep||books.filter(function(b){ return b.local&&!done3(b) })[0]||books[0];
+    if(first) openBk(first) }) }
+  shelf();
+  T.loadCreations().then(function(L){ MADE=L||[]; put('stBooks',MADE.filter(function(c){ return c.type==='book' }).length); put('stDraw',MADE.filter(function(c){ return c.type==='drawing' }).length); shelf() });
   }
 })();
 </script>
