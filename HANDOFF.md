@@ -6,6 +6,7 @@ Opening line for a new chat: "Read HANDOFF.md in Joy-and-Aanya-LLC/TS-Creator-Un
 Log in (`docs/new-website/account.html`) -> the child's own page (`docs/new-website/my-page.html`: books read, reading time, made, creating time, My Creator Studio, My creations) ->
 - **Publish my book (23+ pages)**: Maya's video plays with a big Skip button; Skip or the end of the video -> `docs/creator-studio-v9-ready/`, straight on scanning, one page at a time, one colour per page type. After the last page: look at the book, Publish, type the title -> saved to the account and shown in My creations.
 - **Publish my drawing (1 page)**: `docs/creator-studio-draw/` (a copy of creator-studio-v5 joined to the account). Scan -> shown in My creations.
+On the new homepage the account icon, Create and the corner avatar slide the child's panel in over the page (like Poki; the homepage never goes away): `index.html` opens `book.html#me-panel` in a frame. In this preview the panel's numbers come from the device, not the account, until the new homepage lives on the same site as the log-in.
 Nobody types the parent's details again: a one-time code from the website signs the app in (`TSAcct.studioUrl`, edge function `studio-link`).
 
 ## Which page is which

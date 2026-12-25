@@ -695,10 +695,12 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .scan.pgc h2,.scan.pgc .label,.scan.pgc .hint,.scan.pgc .camwrap .tips,.scan.pgc .busy{color:#16236b!important}
 .scan.pgc .camwrap .tips .ico{color:#16236b}
 .scan.pgc .closebtn{background:rgba(22,35,107,.12);color:#16236b}
-.pgsteps{display:flex;justify-content:center;gap:8px;width:100%}
-.pgsteps span{flex:none;box-sizing:border-box;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:3px solid rgba(22,35,107,.35);font-size:22px;opacity:.65}
-.pgsteps span.on{border-color:#16236b;opacity:1;transform:scale(1.18);box-shadow:0 4px 0 rgba(22,35,107,.25)}
-.pgsteps span.ok{opacity:1;border-color:#1f9d55}
+.pgsteps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}
+.pgsteps::before{content:"";position:absolute;left:8%;right:8%;top:22px;height:5px;border-radius:9px;background:rgba(22,35,107,.2)}
+.pgsteps div{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.pgsteps span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:3px solid #fff;font-size:22px;box-shadow:0 3px 8px rgba(22,35,107,.18)}
+.pgsteps b{font-size:12px;font-weight:800;color:#16236b;opacity:.75}
+.pgsteps .on span{border-color:#16236b;transform:scale(1.2)}.pgsteps .on b{opacity:1;font-weight:900;margin-top:4px}.pgsteps .ok span{border-color:#1f9d55}
 .pgnum{font-weight:900;font-size:16px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.75);color:#16236b;white-space:nowrap}
 
 /* scanning: one page at a time; on a computer a big page on the left, big buttons on the right (Joy, Dec 25) */
@@ -718,7 +720,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .shootw{display:grid;grid-template-columns:auto minmax(300px,440px);justify-content:center;align-items:center;gap:clamp(24px,4vw,56px);max-width:1180px}
 .dropz{width:min(62vh,560px,48vw);border-width:6px;font-size:24px}.dropz .big{font-size:130px}
 .shootr{gap:24px}.shootr .btn-gold{min-height:76px;font-size:25px;width:100%}
-.pgsteps{gap:6px}.pgsteps span{width:50px;height:50px;font-size:25px}
+.pgsteps span{width:56px;height:56px;font-size:27px}.pgsteps::before{top:26px}.pgsteps b{font-size:15px}
 .tips3 span{font-size:17px;padding:14px 8px}.tips3 i{font-size:42px}
 .phsay{display:none}.pcsay{display:inline}
 .stage canvas,.stage img.result{max-height:66vh}
@@ -921,8 +923,8 @@ function drawScanner(){
       <button class="btn btn-gold" data-act="pdfsee">${I('book')} See my book</button></div>`}
   if(SC.step=='shoot'){
     const T=pageType(k),old=S.pages[k];
-    body=`<div class="shootw"><label class="dropz" id="dropz" aria-label="${NAME[k]}: choose a picture">${old?`<img src="${old}" alt="Current scan">`:`<span class="big" aria-hidden="true">${PG[T][2]}</span><span class="phsay">Tap here</span><span class="pcsay">Drop your page here</span>`}<input id="libIn" type="file" accept="image/*" tabindex="-1"></label>
-      <div class="shootr"><div class="pgsteps" aria-hidden="true">${PG.map((x,i)=>`<span class="${i==T?'on':pageTypeDone(i)?'ok':''}" style="background:${x[1]}">${x[2]}</span>`).join('')}</div>
+    body=`<div class="shootw"><label class="dropz" id="dropz" aria-label="${NAME[k]}: choose a picture">${old?`<img src="${old}" alt="Current scan">`:`<span class="big" aria-hidden="true">${PG[T][2]}</span><span>Scan your page here</span>`}<input id="libIn" type="file" accept="image/*" tabindex="-1"></label>
+      <div class="shootr"><div class="pgsteps" aria-hidden="true">${PG.map((x,i)=>`<div class="${i==T?'on':pageTypeDone(i)?'ok':''}"><span style="background:${x[1]}">${pageTypeDone(i)&&i!=T?'✅':x[2]}</span><b>${['Cover','Title','Dedication','Story','Author','Back'][i]}</b></div>`).join('')}</div>
       <label class="btn btn-gold filebtn" for="camIn"><span class="phsay" style="display:contents">${CAMT?I('camera')+' Take a picture':I('image')+' Choose a picture'}</span><input id="camIn" type="file" accept="image/*" ${CAMT?'capture="environment"':''}></label>
       <div class="tips3"><span><i aria-hidden="true">📄</i>Flat</span><span><i aria-hidden="true">☀️</i>Bright</span><span><i aria-hidden="true">🖼️</i>Whole page</span></div>
       ${k=='bc'?'<p class="hint" style="margin:0">Leave the bottom third empty for the barcode.</p>':''}

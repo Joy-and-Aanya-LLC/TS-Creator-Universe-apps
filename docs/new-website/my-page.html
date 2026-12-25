@@ -64,11 +64,12 @@
   .stat i{display:block;font-style:normal;font-size:30px;line-height:1.2}.stat b{display:block;font:900 24px/1.1 'Grandstander','Nunito',sans-serif;color:var(--navy)}
   .tag{font-size:16px}
   .tile{aspect-ratio:auto;transition:transform .15s}.tile:hover{transform:translateY(-5px) rotate(-.6deg)}
-  .show{position:relative;text-align:center;padding:22px 18px 26px;border-radius:34px;background:radial-gradient(circle at 93% 62%,#fff 0 3px,transparent 4px),radial-gradient(circle at 5% 70%,#fff 0 3px,transparent 4px),radial-gradient(circle at 60% 6%,#fff 0 2px,transparent 3px),linear-gradient(180deg,#22389c,#13246e);border:6px solid #fff8e4;box-shadow:0 8px 0 rgba(0,0,0,.14)}
-  .show h2{margin:4px 60px 16px;font:900 clamp(24px,4vw,40px)/1.1 'Grandstander','Nunito',sans-serif;color:#ffd23f}
-  .tv{border-radius:26px;overflow:hidden;border:8px solid #ffd23f;background:#000;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+  /* video page: only the warm yellow and the video's own starry sky (Joy, Dec 25) */
+  .show{position:relative;text-align:center;padding:14px 0 26px}
+  .show h2{margin:4px 60px 16px;font:900 clamp(24px,4vw,40px)/1.1 'Grandstander','Nunito',sans-serif;color:#16236b}
+  .tv{border-radius:30px;overflow:hidden;border:8px solid #fff;background:#13246e;box-shadow:0 14px 30px rgba(160,95,0,.3)}
   .tv video{display:block;width:100%;max-height:56vh;background:#000}
-  .round{position:absolute;left:18px;top:18px;width:54px;height:54px;border-radius:50%;border:4px solid #ffd23f;background:#fff8e4;color:#16236b;font:900 26px/1 'Nunito',sans-serif;cursor:pointer}
+  .round{position:absolute;left:4px;top:6px;width:54px;height:54px;border-radius:50%;border:0;background:#fff;box-shadow:0 5px 14px rgba(160,95,0,.28);color:#ff8a1f;font:900 28px/1 'Nunito',sans-serif;cursor:pointer}
   .goBig{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(100%,320px);min-height:76px;margin-top:20px;padding:0 34px;border:4px solid #fff8e4;border-radius:999px;background:linear-gradient(#ff9a2e,#ea5a0c);color:#fff;font:900 30px 'Grandstander','Nunito',sans-serif;box-shadow:0 7px 0 #a84300;cursor:pointer;position:relative;z-index:1}
   .goBig:active{transform:translateY(4px);box-shadow:0 3px 0 #a84300}.goBig:disabled{opacity:.7;cursor:wait}
   .goBig.now{animation:pop 1s ease-in-out infinite}@keyframes pop{50%{transform:scale(1.07)}}
@@ -82,13 +83,27 @@
   .msg{min-height:0;margin:10px 0 0;font-weight:800;color:#b3261e}
   .btn:disabled{opacity:.6;cursor:wait}
   @media (max-width:480px){.stats{grid-template-columns:1fr 1fr}.avatar{width:112px;height:112px}.btn{font-size:16px;line-height:1.15;padding:4px 6px;white-space:normal}.tile{padding:12px 8px 14px}.tile img{height:104px}}
-  @media (min-width:900px){.wrap{max-width:1040px}#mainPage{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}#mainPage[hidden]{display:none}#mainPage>div{min-width:0}
-    .me{flex-direction:column;text-align:center}.avatar{width:210px;height:210px}.name{width:100%}.name input{text-align:center}.saved{margin-left:0}.stats{grid-template-columns:1fr 1fr}
-    .tile img{max-width:210px;height:180px;filter:drop-shadow(0 8px 8px rgba(120,50,0,.25))}.btn{font-size:20px}.card{padding:24px}.card h2{font-size:28px}#bookPage{max-width:820px}}
+  /* one tidy column that slides in from the left, like Poki (Joy, Dec 25) */
+  .wall,.wall[hidden]{display:none!important}
+  .stats{grid-template-columns:repeat(6,minmax(0,1fr))}.stat{grid-column:span 2;font-size:13px;line-height:1.15}.stat:nth-child(-n+2){grid-column:span 3}.stat.wide{grid-column:span 2}
+  @media (min-width:900px){
+    .topbar{display:none}
+    .wall:not([hidden]){display:grid!important}.wall{position:fixed;inset:0 0 0 auto;width:54vw;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px;box-sizing:border-box;align-content:start;overflow:hidden}
+    .wall img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px}.wall img:nth-child(3){grid-column:span 2;grid-row:span 2}
+    .wall::after{content:"";position:absolute;inset:0;background:rgba(19,36,110,.62)}
+    #mainPage{position:relative;z-index:1;width:max(640px,48vw);max-width:none;min-height:100vh;margin:0;padding:30px 36px 44px;background:inherit;box-shadow:10px 0 34px rgba(19,36,110,.45);animation:meIn .32s cubic-bezier(.2,.8,.3,1)}@keyframes meIn{from{transform:translateX(-100%)}}
+    .card{padding:26px 28px}.card h2{font-size:30px}
+    .me{gap:34px}.avatar{width:190px;height:190px}.name input{font-size:36px}
+    .stats{grid-template-columns:repeat(5,minmax(0,1fr))}.stat,.stat:nth-child(-n+2),.stat.wide{grid-column:auto}
+    .tile img{max-width:210px;height:132px;filter:drop-shadow(0 8px 8px rgba(120,50,0,.25))}.btn{font-size:20px}
+    #bookPage{position:relative;z-index:1;max-width:820px}
+  }
+  @media (prefers-reduced-motion:reduce){#mainPage{animation:none}}
 </style>
 </head>
 <body class="wait">
 <div class="topbar"><a href="my-page.html"><img src="assets/9345c40db1b815dc81231d9e70b89e78.png" alt="">Tiny Star</a></div>
+<div class="wall" aria-hidden="true"><img src="assets/fb8f68b7181d544e464992d6b2fcdbb2.webp" alt="" loading="lazy"><img src="assets/bfc3332b1c2b36e22e113298b1943ab0.webp" alt="" loading="lazy"><img src="assets/b79276ae7bbe445f865dcc3f67715c2d.webp" alt="" loading="lazy"><img src="assets/651c7612e5cd61b4f646f4b468944590.webp" alt="" loading="lazy"><img src="assets/fd8cd9ebaf407f339deb434f6e59ef54.webp" alt="" loading="lazy"><img src="assets/a7de08f77099242c8a46f13d2b129044.webp" alt="" loading="lazy"><img src="assets/7af10fa72784b18baad530a58c0bcd4c.webp" alt="" loading="lazy"><img src="assets/44f441695d230ce06ec3efda8299707c.webp" alt="" loading="lazy"><img src="assets/cdf4b1d49410640e0418b6d203e3522e.webp" alt="" loading="lazy"><img src="assets/fc8f690c7c32c3372f8881fd275e5d8a.webp" alt="" loading="lazy"><img src="assets/f466256d1e8be7f6cc5c7606c61d0a3e.webp" alt="" loading="lazy"><img src="assets/1999014a2c7875cc71b8e0ce42e6dce0.webp" alt="" loading="lazy"><img src="assets/c48e2d792663ef653e97b72f23161730.webp" alt="" loading="lazy"><img src="assets/ed918344d6d926d8912547dc1c78ee55.webp" alt="" loading="lazy"><img src="assets/1498b34e7368a32751aa92894921bba7.webp" alt="" loading="lazy"><img src="assets/5eaae0559de83ccab84241db664cc305.webp" alt="" loading="lazy"><img src="assets/37588e100569c9321d2cb95dd59ad389.webp" alt="" loading="lazy"><img src="assets/e106fafb8caba01f0d25bd7437421098.webp" alt="" loading="lazy"><img src="assets/4ea6490c614382b6108e0dd7a7ee2b96.webp" alt="" loading="lazy"><img src="assets/0cc471e847515b41ad195c3e5efdde05.webp" alt="" loading="lazy"></div>
 <div class="wrap" id="mainPage">
 <div>
   <div class="card">
@@ -155,7 +170,10 @@
 (function(){
   var T=window.TSAcct;
   /* only a signed-in family sees this page */
+  /* came for the Studio but not signed in yet: go there right after the log-in email */
+  var H=location.hash; if(/^#(book|draw)$/.test(H)&&T&&!T.signedIn()){ try{ localStorage.setItem('ts.next',JSON.stringify([H,Date.now()])) }catch(e){} }
   if(!T||!T.signedIn()){ location.replace('account.html#login'); return }
+  try{ var N=JSON.parse(localStorage.getItem('ts.next')||'null'); localStorage.removeItem('ts.next'); if(!H&&N&&Date.now()-N[1]<3600000) H=N[0] }catch(e){}
   T.ready.then(function(){ if(!T.signedIn()) location.replace('account.html#login'); else T.needChild(start) });
   function start(child){
   document.body.classList.remove('wait');
@@ -192,11 +210,12 @@
   big.onclick=toggleAv;
   dots.onclick=toggleAv;
   var mainPage=document.getElementById('mainPage'), bookPage=document.getElementById('bookPage');
-  if(location.hash==='#book') setTimeout(function(){ showBook(true) },0);
+  if(H==='#book') setTimeout(function(){ showBook(true) },0);
+  if(H==='#draw') setTimeout(function(){ document.getElementById('pubDraw').click() },0);
   var vid=document.getElementById('helpVideo');
   function goLabel(done){ document.getElementById('goTxt').textContent=done?'Scan my book!':'Skip'; document.getElementById('goIco').textContent=done?'📷':'⏭️'; document.getElementById('goStudio').classList.toggle('now',done) }
   vid.onended=function(){ goLabel(true) };
-  function showBook(on){ mainPage.hidden=on; bookPage.hidden=!on; window.scrollTo(0,0); goLabel(false);
+  function showBook(on){ mainPage.hidden=on; bookPage.hidden=!on; document.querySelector('.wall').hidden=on; window.scrollTo(0,0); goLabel(false);
     if(on){ try{ vid.currentTime=0 }catch(e){} var p=vid.play(); if(p&&p.catch) p.catch(function(){}) } else vid.pause() }
   document.getElementById('pubBook').onclick=function(){ showBook(true) };
   document.getElementById('backBtn').onclick=function(){ showBook(false) };
