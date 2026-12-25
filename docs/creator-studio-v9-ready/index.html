@@ -697,9 +697,9 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .scan.pgc .closebtn{background:rgba(22,35,107,.12);color:#16236b}
 .pgsteps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}
 .pgsteps::before{content:"";position:absolute;left:8%;right:8%;top:22px;height:5px;border-radius:9px;background:rgba(22,35,107,.2)}
-.pgsteps div{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.pgsteps button{border:0;background:none;padding:0;cursor:pointer;font-family:inherit;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .pgsteps span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:3px solid #fff;font-size:22px;box-shadow:0 3px 8px rgba(22,35,107,.18)}
-.pgsteps b{font-size:12px;font-weight:800;color:#16236b;opacity:.75}
+.pgsteps b{font-size:20px;line-height:1;font-weight:800;color:#16236b;opacity:.75}
 .pgsteps .on span{border-color:#16236b;transform:scale(1.2)}.pgsteps .on b{opacity:1;font-weight:900;margin-top:4px}.pgsteps .ok span{border-color:#1f9d55}
 .pgnum{font-weight:900;font-size:16px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.75);color:#16236b;white-space:nowrap}
 
@@ -707,7 +707,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .shootw,.shootw *{box-sizing:border-box;min-width:0}
 .shootw{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:440px;margin:0 auto;text-align:center}
 .dropz{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:min(100%,34vh);min-width:200px;aspect-ratio:1;border:5px dashed rgba(22,35,107,.45);border-radius:26px;background:rgba(255,255,255,.8);color:#16236b;font-weight:900;font-size:18px;cursor:pointer;overflow:hidden}
-.dropz .big{font-size:76px;line-height:1}.dropz img{width:100%;height:100%;object-fit:contain;background:#fff}
+.dropz .big{font-size:76px;line-height:1}.dropz .pname{font-size:28px;line-height:1.1;font-weight:900}.dropz .psay{font-size:17px;opacity:.8}.dropz img{width:100%;height:100%;object-fit:contain;background:#fff}
 .dropz.over{border-style:solid;background:#fff;transform:scale(1.02)}
 .dropz input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .shootr{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
@@ -720,7 +720,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .shootw{display:grid;grid-template-columns:auto minmax(300px,440px);justify-content:center;align-items:center;gap:clamp(24px,4vw,56px);max-width:1180px}
 .dropz{width:min(62vh,560px,48vw);border-width:6px;font-size:24px}.dropz .big{font-size:130px}
 .shootr{gap:24px}.shootr .btn-gold{min-height:76px;font-size:25px;width:100%}
-.pgsteps span{width:56px;height:56px;font-size:27px}.pgsteps::before{top:26px}.pgsteps b{font-size:15px}
+.pgsteps span{width:56px;height:56px;font-size:27px}.pgsteps::before{top:26px}.pgsteps b{font-size:24px}.dropz .pname{font-size:40px}.dropz .psay{font-size:22px}
 .tips3 span{font-size:17px;padding:14px 8px}.tips3 i{font-size:42px}
 .phsay{display:none}.pcsay{display:inline}
 .stage canvas,.stage img.result{max-height:66vh}
@@ -923,11 +923,12 @@ function drawScanner(){
       <button class="btn btn-gold" data-act="pdfsee">${I('book')} See my book</button></div>`}
   if(SC.step=='shoot'){
     const T=pageType(k),old=S.pages[k];
-    body=`<div class="shootw"><label class="dropz" id="dropz" aria-label="${NAME[k]}: choose a picture">${old?`<img src="${old}" alt="Current scan">`:`<span class="big" aria-hidden="true">${PG[T][2]}</span><span>Scan your page here</span>`}<input id="libIn" type="file" accept="image/*" tabindex="-1"></label>
-      <div class="shootr"><div class="pgsteps" aria-hidden="true">${PG.map((x,i)=>`<div class="${i==T?'on':pageTypeDone(i)?'ok':''}"><span style="background:${x[1]}">${pageTypeDone(i)&&i!=T?'✅':x[2]}</span><b>${['Cover','Title','Dedication','Story','Author','Back'][i]}</b></div>`).join('')}</div>
+    body=`<div class="shootw"><label class="dropz" id="dropz" aria-label="${NAME[k]}: choose a picture">${old?`<img src="${old}" alt="Current scan">`:`<span class="big" aria-hidden="true">${PG[T][2]}</span><span class="pname">${NAME[k]}</span><span class="psay">Scan your page here</span>`}<input id="libIn" type="file" accept="image/*" tabindex="-1"></label>
+      <div class="shootr"><div class="pgsteps" role="group" aria-label="Kinds of pages">${PG.map((x,i)=>`<button type="button" data-act="pgtype" data-t="${i}" aria-label="${x[0]}, ${i==3?'18 or more pages':'1 page'}" class="${i==T?'on':pageTypeDone(i)?'ok':''}"><span style="background:${x[1]}">${pageTypeDone(i)&&i!=T?'✅':x[2]}</span><b>${i==3?'18+':'1'}</b></button>`).join('')}</div>
       <label class="btn btn-gold filebtn" for="camIn"><span class="phsay" style="display:contents">${CAMT?I('camera')+' Take a picture':I('image')+' Choose a picture'}</span><input id="camIn" type="file" accept="image/*" ${CAMT?'capture="environment"':''}></label>
       <div class="tips3"><span><i aria-hidden="true">📄</i>Flat</span><span><i aria-hidden="true">☀️</i>Bright</span><span><i aria-hidden="true">🖼️</i>Whole page</span></div>
       ${k=='bc'?'<p class="hint" style="margin:0">Leave the bottom third empty for the barcode.</p>':''}
+      ${k=='au'&&EXTRA.length<5?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} One more story page</button>`:''}
       ${old?`<button class="btn btn-sm" style="color:#b3261e" data-act="delpage">Remove this scan</button>`:''}</div></div>`}
   if(SC.step=='busy')body=`<div class="busy"><div class="spin"></div><p>${esc(SC.msg||'Scanning...')}</p></div>`;
   if(SC.step=='crop'){body=`<canvas id="cropCv" aria-label="Drag the four yellow corners to the page corners"></canvas>`;
@@ -1494,7 +1495,7 @@ function go(s){if(s=='adventure'){location.href='../adventure/?from=v6';return}i
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
-  if(act=='scan')openScanner(a.dataset.k)
+  if(act=='scan')openScanner(a.dataset.k);if(act=='pgtype'){const L=CH.filter(x=>pageType(x)==+a.dataset.t);openScanner(L.find(x=>!S.pages[x])||L[0])}
   if(act=='closescan')closeScanner();
   if(act=='pdfimport')openPdfImport()
   if(act=='pdfsee'){closeScanner();if(count()>=CH.length)bookIn();else go('map')}
@@ -1518,7 +1519,7 @@ document.addEventListener('click',e=>{
   if(act=='publish'){acctPublish(a);return}
   if(act=='newbook'){if(S.name||count())saveBookEntry();BID='b'+Date.now().toString(36);put('@cur',BID);S={screen:'map',name:'',title:'',pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;CLEANED={};rebuild();if(ACCT.on)acctFill();render();openScanner('fc')}
   if(act=='openbook'){openBook(a.dataset.id)}
-  if(act=='addx'){if((S.extra|0)>=5){toast('A book can have up to 5 extra pages.');return}S.extra=Math.min(5,(S.extra|0)+1);rebuild();saveMeta();render(false);toast(`${NAME[EXTRA[EXTRA.length-1]]} added. Tap it to scan.`);if(S.screen=='home')openScanner(EXTRA[EXTRA.length-1])}
+  if(act=='addx'){if((S.extra|0)>=5){toast('A book can have up to 5 extra pages.');return}S.extra=Math.min(5,(S.extra|0)+1);rebuild();saveMeta();render(false);toast(`${NAME[EXTRA[EXTRA.length-1]]} added. Tap it to scan.`);if(S.screen=='home'||SC)openScanner(EXTRA[EXTRA.length-1])}
   if(act=='delx'){const k=EXTRA[EXTRA.length-1];if(S.pages[k]&&!confirmDel){confirmDel=true;toast('Tap Remove again to delete this page and its scan');setTimeout(()=>confirmDel=false,4000);return}confirmDel=false;delete S.pages[k];put('page:'+k,null);S.extra=Math.max(0,(S.extra|0)-1);rebuild();saveMeta();render(false);toast('Extra page removed')}
   if(act=='kdpclose')closeKdp();
   if(act=='kdpint')driveSave(['int'],a);
