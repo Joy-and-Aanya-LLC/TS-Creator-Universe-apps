@@ -196,7 +196,12 @@ const $=id=>document.getElementById(id);
 const touch=matchMedia('(hover: none)').matches;
 const ROUND=180;
 const READ=['new-member','shelbe','four-friends'];
-const PRIZE=['rainbow','chicken','spaghetti','girl-power','bunnies','mustard','new-member','shelbe','four-friends'];
+let PRIZE=['rainbow','chicken','spaghetti','girl-power','bunnies','mustard','new-member','shelbe','four-friends'];
+/* the next game goes on with the next books, so a child wins different ones each time */
+/* opened from the reading page: the prizes are real books of the whole site that this child has not won or read yet */
+const COVER={};
+try{if(window.parent!==window&&window.parent.tsGamePrizes){const L=window.parent.tsGamePrizes();if(L&&L.length>8){PRIZE=L.map(x=>x.h);L.forEach(x=>COVER[x.h]=x.c);}}}catch(e){}
+let PZ0=0;try{if(!Object.keys(COVER).length)PZ0=(+localStorage.getItem('tsPrizeAt')||0)%PRIZE.length}catch(e){}
 const BOOK_SVG='<img class="bkimg" src="img/book.webp" alt="">';
 const STAR='<svg viewBox="0 0 40 40"><path d="M20 3l5 10.5 11.5 1.6-8.3 8 2 11.4L20 29l-10.2 5.5 2-11.4-8.3-8L15 13.5z" fill="#f2c14e" stroke="#c9661a" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 20l4 4 8-8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SPK_ON='<svg viewBox="0 0 24 24" fill="none" stroke="#f08a24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#f08a24"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
@@ -242,7 +247,7 @@ const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=
 const IMG={bun:[],cov:{}};const NOZZ=makeNozzle();
 const ready=Promise.all([
  ...(function(){/* each round a different bunny set: caped bunnies, holiday bunnies, ornament bunnies, boy bunnies */let r=0;try{r=+(localStorage.getItem('tsGameRound')||0);localStorage.setItem('tsGameRound',String(r+1));}catch(e){}const S=[['',16],['holiday',10],['ornament',10],['boys',6]][r%4];window.__tsBunSet=S[0]||'caped';if(!S[0])return Array.from({length:16},(_,i)=>load(`img/b${String(i+1).padStart(2,'0')}.webp`).then(im=>IMG.bun[i]=im));return [load(`img/set-${S[0]}.webp`).then(st=>{for(let i=0;i<16;i++){const k=i%S[1],c=document.createElement('canvas');c.width=c.height=240;c.getContext('2d').drawImage(st,k*240,0,240,240,0,0,240,240);IMG.bun[i]=c;}})];})(),
- ...PRIZE.map(k=>load(`img/${k}.webp`).then(im=>IMG.cov[k]=im))
+ ...PRIZE.map(k=>load(COVER[k]?'../'+COVER[k]:`img/${k}.webp`).then(im=>IMG.cov[k]=im))
 ]);
 
 /* sound */
@@ -302,7 +307,7 @@ function endGame(){
  [523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,f*1.01,.18,'square',.06),i*250));setTimeout(()=>tone(1047,1050,.55,'triangle',.13),750);
  $('endHits').textContent=S.hits;
 }
-function toIntro(){S.hits=0;S.t=ROUND;S.toward=0;S.books=[];S.shown=0;show('intro');}
+function toIntro(){try{if(Object.keys(COVER).length)PZ0=(PZ0+S.books.length)%PRIZE.length;else PZ0=(+localStorage.getItem('tsPrizeAt')||0)%PRIZE.length}catch(e){}S.hits=0;S.t=ROUND;S.toward=0;S.books=[];S.shown=0;show('intro');}
 
 $('go1').onclick=e=>{e.stopPropagation();audio();tone(500,800,.15,'triangle',.1);startPlay();};
 $('sIntro').addEventListener('click',e=>{if(e.target.closest('#go1'))return;audio();startPlay();});
@@ -347,7 +352,9 @@ function hit(b){
  S.toward++;S.hits++;
  if(S.toward>=5){
   S.toward=0;
-  const key=PRIZE[S.books.length%PRIZE.length];
+  const key=PRIZE[(PZ0+S.books.length)%PRIZE.length];
+  try{localStorage.setItem('tsPrizeAt',String((PZ0+S.books.length+1)%PRIZE.length))}catch(e){}
+  if(window.parent!==window){try{window.parent.postMessage({tsGameWon:key},'*')}catch(e){}}
   S.books.push(key);
   S.rewards.push({key,ph:'pop',t:0,ox:b.x,oy:b.y});
   setTimeout(sBook,200);if(S.touch)buzz([60,40,60,40,120]);
