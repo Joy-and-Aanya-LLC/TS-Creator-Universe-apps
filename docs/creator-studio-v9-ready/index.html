@@ -2266,7 +2266,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act="animg
 
 /* links from the Adventure map's bottom bar: #info, #paper, #audio, #anim */
 /* v6: the book loads after this runs, so applyBook() takes the screen from HASH_GO once */
-var HASH_GO=null;function hashGo(){const h=HASH_GO;HASH_GO=null;return h||'lessons'}
+var HASH_GO=null;function hashGo(){const h=HASH_GO;HASH_GO=null;return h||'home'}
 (()=>{const H={'#info':'home','#paper':'map','#audio':'audio','#anim':'anim'}[location.hash];if(!H)return;HASH_GO=H;
   let n=0;const t=setInterval(()=>{n++;if(document.querySelector('.tabbar')||n>40){clearInterval(t);go(H);history.replaceState(null,'',location.pathname)}},100)})();
 
