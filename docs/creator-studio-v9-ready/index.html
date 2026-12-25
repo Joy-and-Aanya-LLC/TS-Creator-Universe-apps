@@ -2594,7 +2594,7 @@ function tsStar(big){const el=document.createElement('div');el.className='tsstar
 /* Welcome screen: every time the app opens (not when an Adventure link opens a step) */
 function welcomeOpen(){
   /* Ready copy (Joy, Dec 25): My book is ready goes straight to the scan upload page, no Ready/Help choice */
-  if(typeof go==='function'){go('home');return}
+  if(typeof go==='function'){setTimeout(()=>go('home'),300);return}
   const old=document.getElementById('tsEntry');if(old)old.remove();
   const box=document.createElement('div');box.id='tsEntry';
   box.setAttribute('style','position:fixed;inset:0;z-index:9000;background:#1d3a7a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;font-family:Nunito,system-ui,sans-serif');
