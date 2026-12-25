@@ -66,11 +66,11 @@ var tries=0;(function start(){
   function fly(a,b,ms,hit,end){var t0=0,k=0,last=0,over=false,box=two.parentNode;findHook();
     var speed=(b-a)/ms;if(come){a=START-comeLen;speed*=1.2}if(hook)b=END+hookLen;
     while(k<L.length&&(CUT[k]+CUT[k+1])/2<a)k++;
-    requestAnimationFrame(function step(t){if(!t0)t0=last=t;var dt=Math.min(60,t-last),x=a+speed*(t-t0),far=hook?Math.max(0,(x-END-hookLen*.45)/(hookLen*.55)):0,len=come?Math.min(1,(x-a)/56):1,on;last=t;if(come)box.style.zIndex=x<START-6?1:"";
+    requestAnimationFrame(function step(t){if(!t0)t0=last=t;var dt=Math.min(60,t-last),x=a+speed*(t-t0),far=hook?Math.max(0,(x-END-hookLen*.45)/(hookLen*.55)):0,len=come?Math.min(1,(x-a)/56):1,on;last=t;if(come)box.style.zIndex=1; /* in front of the painted sky, behind the bunny, the phone and the children */
       if(hook){/* near the end the star gets small and the tail is drawn into the painted stroke */
         if(x>=b)len=Math.max(0,1-(x-b)/46);on=Math.min(1,(x-a)/14)*(len>0?Math.min(1,len*3):0);if(x>END+2)box.style.zIndex=1}
       else on=Math.min(1,(x-a)/14,Math.max(0,(b-x)/16));
-      var q=place(Math.min(x,b)),z=1-.86*Math.min(1,far);
+      var q=place(Math.min(x,b)),z=1-.62*Math.min(1,far);if(window.tsCape){var bx=two.getBoundingClientRect();window.tsCape(bx.left+q[0]/100*bx.width)}
       st.style.left=q[0]+"%";st.style.top=q[1]+"%";st.style.opacity=hook&&x>b?Math.max(0,1-(x-b)/9):on;body.style.transform="rotate("+(x*5)+"deg) scale("+z+")";paint(Math.min(x,b),on,t,dt,len);
       while(k<L.length&&(CUT[k]+CUT[k+1])/2<=x){hit(L[k],k);k++}
       if(!over&&x>=Math.min(b,END+3)){over=true;end()}
@@ -80,7 +80,7 @@ var tries=0;(function start(){
   /* the opening */
   /* the first line as separate letters, laid exactly over the drawing */
   var kids=KID.map(function(k,i){var e=document.createElement("span"),g=new Image();e.className="sl-k";e.style.cssText="left:"+k[0]+"%;top:"+k[1]+"%;width:"+k[2]+"%;height:"+k[3]+"%;opacity:0";g.alt="";g.src="assets/slogan/k"+i+".webp";e.appendChild(g);
-    if(k.length>4){var w=document.createElement("i");w.className="tw";w.style.cssText="left:"+k[4]+"%;top:"+k[5]+"%;width:"+(900/k[2])+"%;"+(i>4?"animation-delay:-.9s!important":"");if(i>4)w.style.setProperty("animation-delay","-.9s","important");e.appendChild(w)}
+    if(k.length>4){var w=document.createElement("i");w.className="tw";w.style.cssText="left:"+k[4]+"%;top:"+k[5]+"%;width:"+(i>4?47:62.5)+"%;clip-path:"+(i>4?"polygon(52.2% 3.4%,64.9% 32.1%,99.3% 34.3%,74.6% 58.2%,73.1% 95.5%,47.8% 76.9%,17.2% 96.3%,29.1% 61.9%,1.1% 46.3%,37.3% 33.6%)":"polygon(48.8% 1.7%,60.4% 27.1%,99.6% 23.3%,77.1% 48.3%,82.9% 86.7%,54.6% 73.3%,27.9% 98.3%,31.2% 63.8%,0.8% 49.6%,36.2% 34.6%)")+";"+(i>4?"animation-delay:-.9s!important":"");if(i>4)w.style.setProperty("animation-delay","-.9s","important");e.appendChild(w)}
     one.appendChild(e);return e});
   var world=new Image();world.className="sl-w";world.alt="";world.src="assets/slogan/world.webp";two.appendChild(world);
   var playing=[];

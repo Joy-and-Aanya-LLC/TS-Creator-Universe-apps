@@ -1,0 +1,23 @@
+/* The two bunnies' capes flutter when the shooting star flies by (Joy, Dec 25, 2026): the pink one of the drawing bunny, the purple one on the UFO.
+   Each cape is cut out of its picture and drawn here, column by column, so it can wave. The pictures without capes are only put in place once the cape is ready;
+   without this script the old pictures simply stay. ts-slogan.js calls window.tsCape(x) with the star's place on the screen. */
+(function start(){
+if(document.readyState!=="complete"){addEventListener("load",start);return}
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var CAPES=[];
+/* box: left, top, width, height as parts of the picture; fix: the side that is tied to the bunny; far: how far the free end moves, as a part of the width */
+function cape(src,box,fix,far,put){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),g=c.getContext("2d"),w=im.naturalWidth,h=im.naturalHeight,pad=Math.round(w*.3);c.width=w+pad*2;c.height=h+pad*2;c.className="ts-cape";c.setAttribute("aria-hidden","true");
+    var o={c:c,on:0,t0:0};
+    function draw(p){g.clearRect(0,0,c.width,c.height);var e=p<=0||p>=1?0:Math.min(1,p*6)*Math.pow(1-p,1.25),t=p*o.T/1000,n=w>>1,i;
+      if(!e){g.drawImage(im,pad,pad);return}
+      for(i=0;i<n;i++){var s=(i+.5)/n;if(fix==="right")s=1-s;var d=Math.pow(s,1.25)*e*w*far,dy=d*Math.sin(t*13-s*4.6)-d*.35,dx=(fix==="right"?-1:1)*d*.35*Math.sin(t*9-s*2+1);g.drawImage(im,i*2,0,2,h,pad+i*2+dx,pad+dy,3,h)}}
+    o.T=2300;o.go=function(){if(o.on)return;o.on=1;o.t0=0;requestAnimationFrame(function f(t){if(!o.t0)o.t0=t;var p=(t-o.t0)/o.T;draw(p);if(p<1)requestAnimationFrame(f);else o.on=0})};
+    draw(0);put(c,function(pw,ph,left,top){c.style.width=pw*box[2]*c.width/w+"px";c.style.height=ph*box[3]*c.height/h+"px";c.style.left=left+pw*(box[0]-box[2]*pad/w)+"px";c.style.top=top+ph*(box[1]-box[3]*pad/h)+"px"});CAPES.push(o)};im.src=src}
+function watch(el,f){f();if(window.ResizeObserver)new ResizeObserver(f).observe(el);addEventListener("resize",f)}
+var a=document.querySelector(".ts-hphone"),ph=a&&a.querySelector(".hp-phone");
+if(ph)(function(){var bare=new Image();bare.onload=function(){cape("assets/cape-pink-ef09bbd6ec.webp",[0,0.16908,0.25556,0.12681],"right",.2,function(c,fit){a.classList.add("has-cape");ph.src=bare.src;a.insertBefore(c,ph);
+    watch(ph,function(){fit(ph.offsetWidth,ph.offsetWidth*bare.naturalHeight/bare.naturalWidth,ph.offsetLeft,ph.offsetTop)})})};bare.src="assets/try-convert-column-6901155533.webp"})();
+var tries=0;(function ship(){var u=document.querySelector(".ufo-flight");if(!u){if(tries++<60)setTimeout(ship,100);return}
+  var bare=new Image();bare.onload=function(){cape("assets/cape-purple-c0fa5b51b4.webp",[0.59722,0.66079,0.07778,0.20925],"left",.2,function(c,fit){u.style.backgroundImage='url("'+bare.src+'")';u.appendChild(c);watch(u,function(){fit(u.offsetWidth,u.offsetWidth*bare.naturalHeight/bare.naturalWidth,0,0)})})};bare.src="assets/ufo-friends-e559982fad.webp"})();
+window.tsCape=function(x){CAPES.forEach(function(o){var r=o.c.getBoundingClientRect();if(!r.width)return;var m=r.left+r.width/2;if(Math.abs(x-m)<Math.max(26,innerWidth*.03))o.go()})};
+})();

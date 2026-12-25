@@ -1361,7 +1361,7 @@ requestAnimationFrame(tick);
 .slw2 img{animation:tsWrite 1.5s steps(17,end) 1.4s both}
 @keyframes tsWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes tsSway{0%,100%{transform:rotate(-1.2deg) scale(1)}50%{transform:rotate(1.2deg) scale(1.02)}}
-.tw{position:absolute;width:7%;aspect-ratio:1;margin:-3.5% 0 0 -3.5%;background:#fffbe0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;filter:drop-shadow(0 0 6px #fff6a0);animation:tsTwinkle 2.4s ease-in-out 3s infinite;pointer-events:none}
+.tw{position:absolute;width:7%;aspect-ratio:1;margin:-3.5% 0 0 -3.5%;background:#fffbe0;clip-path:polygon(50% 0,61.8% 33.8%,97.6% 34.5%,69% 56.2%,79.4% 90.5%,50% 70%,20.6% 90.5%,31% 56.2%,2.4% 34.5%,38.2% 33.8%);opacity:0;filter:drop-shadow(0 0 6px #fff6a0);animation:tsTwinkle 2.4s ease-in-out 3s infinite;pointer-events:none}
 .slw2 .tw{width:6%;background:#fff3b0}
 @keyframes tsTwinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(20deg)}70%{opacity:0;transform:scale(.5) rotate(40deg)}}
 .h2-kidsbox.ts-float{animation:tsKidsFloat 4s ease-in-out infinite}
@@ -2094,7 +2094,7 @@ var B=[["#about-tiny-star","About Tiny Star",'<span class="ufo-coin"></span>',"5
 ["#login","Create",'<svg viewBox="0 0 64 64"><path d="M7 57l3-12L46 9c8-8 17 2 10 10L20 54Z M40 15l10 10 M11 45l9 9"/></svg>',"73%"]];
 try{var av=JSON.parse(localStorage.getItem("tsAvatar")||"{}");if(!!JSON.parse(localStorage.getItem("ts.family.session")||"null")){var n=Math.max(1,parseInt(av&&av.b,10)||1);B[4][0]="#my-page";B[4][1]=(av&&av.n)||"My page";B[4][2]='<span class="ufo-av"><img alt="" src="book-img/av/bunny-'+String(n).padStart(2,"0")+'-256.webp"></span>'}}catch(e){}
 var u=document.createElement("div");u.className="ufo";
-u.innerHTML='<div class="ufo-flight" role="img" aria-label="Young authors and the Tiny Star bunny flying around the Earth on a saucer"></div><nav class="ufo-beam" aria-label="Tiny Star"><img class="ufo-glow" src="assets/ufo-light-a70bb89f09.webp" alt="" draggable="false" decoding="async">'+B.map(function(b){return '<a class="ufo-b"'+(/^https:/.test(b[0])?' target="_blank" rel="noopener"':'')+' href="'+b[0]+'" style="--x:'+b[3]+'" aria-label="'+b[1]+'" title="'+b[1]+'">'+b[2]+'</a>'}).join("")+'</nav><div class="ufo-tip" aria-hidden="true"></div>';
+u.innerHTML='<div class="ufo-flight" role="img" aria-label="Young authors and the Tiny Star bunny flying around the Earth on a saucer"></div><nav class="ufo-beam" aria-label="Tiny Star"><img class="ufo-glow" src="assets/ufo-light-bdc65818bc.webp" alt="" draggable="false" decoding="async">'+B.map(function(b){return '<a class="ufo-b"'+(/^https:/.test(b[0])?' target="_blank" rel="noopener"':'')+' href="'+b[0]+'" style="--x:'+b[3]+'" aria-label="'+b[1]+'" title="'+b[1]+'">'+b[2]+'</a>'}).join("")+'</nav><div class="ufo-tip" aria-hidden="true"></div>';
 dock.appendChild(u);dock.classList.add("has-ufo");
 var beam=u.querySelector(".ufo-beam"),tip=u.querySelector(".ufo-tip"),dy=0,target=0,frame=0,off=0;
 var calm=matchMedia("(prefers-reduced-motion: reduce)");
@@ -2117,7 +2117,7 @@ window.tsUfo={go:go,geo:geo,iy:iy};
 /* The hand-drawn slogan (never redrawn): the second line is bigger, and a little star lights it up letter by letter. See js/ts-slogan.js */
 html body .h2-main .ts-slogan-stack{animation:none!important}html body .h2-main .slw img.sl1{animation:none!important;filter:drop-shadow(0 0 5px rgba(255,255,255,.35))}
 html body .h2-main .slw img.sl2{animation:none!important;filter:drop-shadow(0 0 7px rgba(255,190,40,.55))}/* the four little stars twinkle: on the two i's of Kids' Stories, on the i of Light, and over Up */
-html body .h2-main .slw .tw{animation:tsTwinkle var(--beat) ease-in-out infinite!important;z-index:5;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 13px #ffd84a)}html body .h2-main .slw1>.tw,html body .h2-main .slw2.dim .tw{display:none}html body .h2-main .slw2 .tw{width:8.5%;margin:-4.25% 0 0 -4.25%}html body .h2-main .slw2 .tw:last-of-type{animation-delay:-1.6s!important}
+html body .h2-main .slw .tw{animation:tsTwinkle var(--beat) ease-in-out infinite!important;z-index:5;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 13px #ffd84a)}html body .h2-main .slw1>.tw,html body .h2-main .slw2.dim .tw{display:none}/* the light has the very shape of the drawn five-pointed stars */html body .h2-main .slw2 .tw{width:6.4%;margin:-3.2% 0 0 -3.2%;clip-path:polygon(45.3% 0.8%,63.7% 27.7%,98.8% 19.1%,77.0% 49.6%,89.5% 83.2%,55.9% 69.9%,25.8% 100.4%,30.9% 65.2%,0.4% 49.6%,34.8% 35.5%)}html body .h2-main .slw .tw{animation-name:tsStar5!important}@keyframes tsStar5{0%,58%,100%{opacity:0;transform:scale(.75)}70%{opacity:.75;transform:scale(1)}79%{opacity:1;transform:scale(1.12)}88%{opacity:.7;transform:scale(1)}}html body .h2-main .slw2 .tw:last-of-type{animation-delay:-1.6s!important}
 /* Light Up the World stays still and glows; "the World" shines like the star on the bunny's chest */
 html body .h2-main .slw2:not(.dim) img.sl2{animation:tsLineGlow var(--beat) ease-in-out infinite!important}@keyframes tsLineGlow{0%,100%{filter:brightness(1.05) drop-shadow(0 0 5px rgba(255,200,50,.6))}50%{filter:brightness(1.22) drop-shadow(0 0 7px rgba(255,240,160,.95)) drop-shadow(0 0 20px rgba(255,195,40,.85))}}
 html body .h2-main .slw2 img.sl-w{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none;z-index:2;pointer-events:none;opacity:0;animation:none!important}html body .h2-main .slw2.lit img.sl-w{animation:tsWorld var(--beat) ease-in-out infinite!important}
@@ -2127,7 +2127,8 @@ html body .h2-main .slw2 img.sl-w{position:absolute!important;inset:0;width:100%
 @media (min-width:761px){html body .h2-main .ts-slogan-stack img.sl2{height:calc(12.7*var(--u))!important}html body .h2-main .slw2{margin:calc(-1.65*var(--u)) calc(-5.9*var(--u)) 0}}
 .slx .slw1{opacity:0}html.slx body .h2-main .slw img.sl2,html body .h2-main .slw2.dim img.sl2{filter:brightness(.4) saturate(.6)!important;opacity:.55}
 .sl-l{position:absolute;inset:0;background:url(assets/slogan-light-up.webp) 0 0/100% 100% no-repeat;opacity:0;pointer-events:none}
-html body .h2-main .ts-slogan-stack{position:relative;z-index:30}.hm-hero.sk-on::before{background-image:url(assets/sky-hero-calm.webp)}.sk-box{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}.sk-pic{position:absolute;left:0;top:0;width:1774px;height:887px;transform-origin:0 0}.sk-pic i{position:absolute;background:url(assets/sky-stars.webp) no-repeat}
+html body .h2-main .ts-slogan-stack{position:relative;z-index:30}@media (min-width:761px){.h2-main .ts-hphone{z-index:2}}.ts-cape{position:absolute;pointer-events:none;max-width:none!important}.ts-hphone.has-cape{position:relative;isolation:isolate}.ts-hphone.has-cape .ts-cape{z-index:-1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}.ts-hphone.has-cape:hover .ts-cape{transform:translateY(-3px)}
+.hm-hero.sk-on::before{background-image:url(assets/sky-hero-calm.webp)}.sk-box{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}.sk-pic{position:absolute;left:0;top:0;width:1774px;height:887px;transform-origin:0 0}.sk-pic i{position:absolute;background:url(assets/sky-stars.webp) no-repeat}
 .sl-sky{position:absolute;left:-75%;top:-130%;width:290%;height:330%;z-index:3;pointer-events:none}.sl-body{position:relative;z-index:1}.sl-st{position:absolute;z-index:4;width:13.5%;aspect-ratio:1;margin:-6.75% 0 0 -6.75%;pointer-events:none;opacity:0;filter:drop-shadow(0 0 8px #fff7c0) drop-shadow(0 0 22px #ffc83a)}.sl-st svg{display:block;width:100%;height:100%;overflow:visible}</style>
 <style id="ts-mepanel-css">#tsMe{position:fixed;inset:0;z-index:4000;width:100%;height:100%;border:0;background:transparent;color-scheme:light}</style>
 <script src="js/ts-panel.js"></script>
@@ -2135,5 +2136,8 @@ html body .h2-main .ts-slogan-stack{position:relative;z-index:30}.hm-hero.sk-on:
 <script src="js/ts-foot.js"></script>
 <script src="js/ts-slogan.js"></script>
 <script src="js/ts-sky.js"></script>
+<script src="js/ts-cape.js"></script>
+<script>/* a hand that slips a little while clicking a cover must still open the book: the browser would start dragging the picture instead */
+document.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.closest("a[href],button"))e.preventDefault()});</script>
 </body>
 </html>
