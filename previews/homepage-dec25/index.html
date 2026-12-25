@@ -2110,7 +2110,7 @@ window.tsUfo={go:go,geo:geo,iy:iy};
 function shut(){var f=document.getElementById("tsMe");if(f)f.remove();document.documentElement.style.overflow=""}
 function open(){if(document.getElementById("tsMe"))return;var f=document.createElement("iframe");f.id="tsMe";f.title="My page";f.src="book.html#me-panel";document.body.appendChild(f);document.documentElement.style.overflow="hidden";f.onload=function(){try{f.contentWindow.focus()}catch(e){}}}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#my-page"]');if(!a)return;e.preventDefault();e.stopPropagation();open()},true);
-addEventListener("message",function(e){if(e.data==="tsMeClose")shut();else if(e.data&&typeof e.data.tsGo==="string"){shut();location.href="book.html#"+encodeURIComponent(e.data.tsGo)}});
+addEventListener("message",function(e){if(e.data==="tsMeClose")shut();else if(e.data&&e.data.tsBun>0){document.querySelectorAll(".ufo-av img").forEach(function(i){i.src="book-img/av/bunny-"+String(e.data.tsBun).padStart(2,"0")+"-256.webp"})}else if(e.data&&typeof e.data.tsGo==="string"){shut();location.href="book.html#"+encodeURIComponent(e.data.tsGo)}});
 addEventListener("keydown",function(e){if(e.key==="Escape")shut()});
 })();</script>
 </body>

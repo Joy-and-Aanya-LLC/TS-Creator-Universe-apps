@@ -203,7 +203,7 @@
       });
   }
   function pickKid(done) {
-    show('<h2>Who is reading?</h2>' + KIDS.map(function (k) { return '<button type="button" class="kid" data-k="' + k.id + '"><img src="mypage/avatar' + (((k.avatar || 1) - 1) % 6 + 1) + '.png" alt="">' + esc(k.nickname || authorName(k)) + '</button>'; }).join('') +
+    show('<h2>Who is reading?</h2>' + KIDS.map(function (k) { return '<button type="button" class="kid" data-k="' + k.id + '"><img src="mypage/bunny-' + ('0' + (((k.avatar || 1) - 1) % 22 + 1)).slice(-2) + '.webp" alt="">' + esc(k.nickname || authorName(k)) + '</button>'; }).join('') +
       '<button type="button" class="go go2" id="tsaAdd">+ Add a young author</button>', function (b) {
         b.querySelectorAll('[data-k]').forEach(function (x) { x.onclick = function () { CHILD = KIDS.filter(function (k) { return k.id === x.dataset.k; })[0]; lsSet(CK, CHILD); onClose = null; close(); if (done) done(CHILD); }; });
         $('tsaAdd').onclick = function () { kidStep(done); };

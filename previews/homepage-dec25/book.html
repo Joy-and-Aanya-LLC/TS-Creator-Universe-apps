@@ -763,6 +763,12 @@ const BOOKI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const CLOCKI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 const REDOI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
 function closeMe() { const m = $('mep'); if (m && m.classList.contains('on')) { m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = ''; } meMenu = false; renaming = false; }
+// Pick a colour: the whole panel changes, like Poki (Joy, Dec 25). No purple.
+const KOL = {y:['#fff3b0','#ffe474','#ffd23f','#ffc62e'],p:['#ffe6f0','#ffcfe2','#ffa9cb','#ff93bd'],g:['#efffdc','#d3f3b4','#a9dd83','#93cf6a'],o:['#ffecd2','#ffd29c','#ffab57','#ff9836'],b:['#e4f4ff','#bfe3ff','#8ccaff','#6fb9fa']}, KOLN = { y: 'Yellow', p: 'Pink', g: 'Green', o: 'Orange', b: 'Sky blue' };
+var picking = false;
+function kolNow() { let k = ''; try { k = localStorage.getItem('tsPanelColour') || ''; } catch (e) {} return KOL[k] ? k : 'y'; }
+function kolPaint() { const c = KOL[kolNow()]; c.forEach((v, i) => $('mep').style.setProperty('--k' + i, v)); document.querySelectorAll('.kol').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kol === kolNow()))); }
+document.addEventListener('click', e => { const b = e.target.closest('.kol'); if (!b) return; try { localStorage.setItem('tsPanelColour', b.dataset.kol); } catch (e2) {} kolPaint(); });
 function profile() {
   if (!av.n) { location.hash = ''; return; }
   const list = Object.entries(reading).filter(([h]) => byH[h]).sort((a, b) => b[1].t - a[1].t);
@@ -776,11 +782,12 @@ function profile() {
     <div class="me2card">
       <button type="button" class="me2dots" id="medots" aria-label="Profile options" aria-expanded="${meMenu}">${DOTS}</button>
       ${meMenu ? `<div class="me2menu"><button type="button" id="meedit">${EDIT}<span>Change my name</span></button><button type="button" id="meout">${OUTI}<span>Log out</span></button><button type="button" id="medel" class="del">${BINI}<span>Delete account</span></button></div>` : ''}
-      <img class="me2ava" src="${avSrc(av.b)}" alt="Your bunny">
+      <button type="button" class="me2avb" id="meav" aria-label="Change my bunny" aria-expanded="${picking}"><img class="me2ava" src="${avSrc(av.b)}" alt=""><i>${EDIT}</i></button>
       <div class="me2who">
         ${renaming ? `<div class="avname"><b id="men">${esc(pendName)}</b><button type="button" class="shuf" id="menb" aria-label="Show another name">${SHUF}</button></div>
           <div class="merow"><button type="button" class="btn" id="mesave">Save name</button><button type="button" class="btn alt" id="mecancel">Cancel</button></div>`
         : `<h1 id="men">${esc(av.n)}</h1><p class="me2sub">Your bunny is saved on this device</p>`}
+        <div class="kols" role="group" aria-label="Pick a colour">${Object.keys(KOL).map(k => `<button type="button" class="kol" data-kol="${k}" aria-pressed="${k === kolNow()}" aria-label="${KOLN[k]}" style="background:linear-gradient(180deg,${KOL[k][1]},${KOL[k][3]})"></button>`).join('')}</div>
       </div>
     <div class="me5">
       <div><i>📚</i><b>${list.length}</b><small>books read</small></div>
@@ -790,6 +797,7 @@ function profile() {
       <div><i>⏳</i><b>0m</b><small>creating</small></div>
     </div>
     </div>
+    ${picking ? `<div class="me2card pickc"><div class="pick" role="group" aria-label="Pick a bunny">${Array.from({ length: AVN }, (_, i) => `<button type="button" data-bun="${i + 1}" aria-pressed="${i + 1 === av.b}" aria-label="Bunny ${i + 1}"><img src="${avSrc(i + 1, false)}" alt="" loading="lazy"></button>`).join('')}</div></div>` : ''}
     <p class="memsg" id="memsg" role="status">${esc(meMsg)}</p>
     <h2 class="me2h">My Creator Studio</h2>
     <div class="mecards"><a class="mec d" href="https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/new-website/my-page.html#draw" target="_blank" rel="noopener"><img src="book-img/logo-bunny.webp" alt=""><b>Publish my drawing</b><small>1 page</small></a><a class="mec k" href="https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/new-website/my-page.html#book" target="_blank" rel="noopener"><img src="game/img/book.webp" alt=""><b>Publish my book</b><small>23+ pages</small></a></div>
@@ -797,8 +805,10 @@ function profile() {
     <h2 class="me2h">${list.length ? 'Ready for another book?' : 'Ready for your first book?'}</h2>
     <div class="me2row">${items.map(o => `<button type="button" class="me2bk" data-go="${o.b.h}" aria-label="Read ${esc(o.b.t)}"><span class="me2im"><img src="${img(o.b.c)}" alt="" loading="lazy">${o.tag ? `<span class="re">${REDOI}</span><span class="tag">${CLOCKI}${o.tag}</span>` : ''}</span><b>${esc(o.b.t)}</b></button>`).join('')}</div>
   </section>`;
-  meMsg = '';
+  meMsg = ''; kolPaint();
   const m = $('mep'); if (!m.classList.contains('on')) { m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden'; setTimeout(() => { const d = $('medots'); if (d) d.focus(); }, 60); }
+  $('meav').onclick = () => { picking = !picking; meMenu = false; profile(); };
+  document.querySelectorAll('[data-bun]').forEach(b => b.onclick = () => { av.b = +b.dataset.bun; try { localStorage.setItem('tsAvatar', JSON.stringify(av)); } catch (e) {} picking = false; avIcon(); profile(); if (MEONLY) parent.postMessage({ tsBun: av.b }, '*'); });
   $('medots').onclick = () => { meMenu = !meMenu; profile(); };
   if (meMenu) {
     $('meedit').onclick = () => { meMenu = false; renaming = true; pendName = avName(); profile(); $('menb').focus(); };
@@ -941,11 +951,11 @@ addEventListener('resize',q);addEventListener('load',q);q();
 /* profile panel, Poki style: slides in from the left over the page, one tidy column, glossy warm yellow (Joy, Dec 25) */
 html.meonly,html.meonly body{background:transparent!important;overflow:hidden!important}html.meonly body>*:not(#mep){display:none!important}
 .mep .sh{background:rgba(19,36,110,.62)}
-.mep .pn2{width:min(94vw,max(620px,47.5vw));background:radial-gradient(ellipse 70% 40% at 85% -4%,rgba(255,255,255,.9),transparent 65%),radial-gradient(ellipse 60% 35% at 0 100%,rgba(255,250,205,.8),transparent 70%),linear-gradient(180deg,#fff3b0 0,#ffe474 18%,#ffd84a 45%,#ffd23f 75%,#ffc62e 100%);animation:meIn .32s cubic-bezier(.2,.8,.3,1)}@keyframes meIn{from{transform:translateX(-100%)}}
+.mep .pn2{width:min(94vw,max(620px,47.5vw));background:radial-gradient(ellipse 70% 40% at 85% -4%,rgba(255,255,255,.9),transparent 65%),radial-gradient(ellipse 60% 35% at 0 100%,rgba(255,255,255,.6),transparent 70%),linear-gradient(180deg,var(--k0,#fff3b0) 0,var(--k1,#ffe474) 20%,var(--k2,#ffd23f) 72%,var(--k3,#ffc62e) 100%);animation:meIn .32s cubic-bezier(.2,.8,.3,1)}@keyframes meIn{from{transform:translateX(-100%)}}
 .mep #mepn{padding:28px 34px 44px}
 .meback{top:44px;right:-34px;width:68px;height:68px;border:0;color:#ff8a1f}
-.me2card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 34px;padding:32px 28px 24px;background:linear-gradient(180deg,#fffef6,#fff3c4);border:3px solid #fff;box-shadow:inset 0 3px 0 #fff,0 10px 24px rgba(160,95,0,.24)}
-.me2ava{width:190px;height:190px;border:8px solid #ffc62e;box-shadow:0 0 0 5px #fff,0 12px 22px rgba(160,95,0,.28)}
+.me2card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 34px;padding:32px 28px 24px;background:linear-gradient(180deg,#fffefa,var(--k0,#fff3c4));border:3px solid #fff;box-shadow:inset 0 3px 0 #fff,0 10px 24px rgba(160,95,0,.24)}
+.me2ava{width:190px;height:190px;border:8px solid var(--k3,#ffc62e);animation:flo 3.6s ease-in-out infinite;box-shadow:0 0 0 5px #fff,0 12px 22px rgba(160,95,0,.28)}
 .me2who h1{font-size:clamp(28px,2.6vw,42px)}.me2sub{font-size:17px}
 .me5{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .me5 div{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:18px;background:#fff;text-align:center;box-shadow:inset 0 -4px 0 rgba(255,198,46,.45),0 4px 10px rgba(160,95,0,.14)}
@@ -961,6 +971,12 @@ html.meonly,html.meonly body{background:transparent!important;overflow:hidden!im
 @media (max-width:760px){.mep .pn2{width:100vw}.meback{right:12px;top:12px;width:52px;height:52px}.mep #mepn{padding:16px 14px 40px}.me2card{grid-template-columns:auto minmax(0,1fr);gap:16px;padding:22px 14px 16px;text-align:left}.me2ava{width:104px;height:104px;border-width:6px}.me2who h1{font-size:23px}.me2sub{font-size:14px}.me5{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.me5 div{grid-column:span 2}.me5 div:nth-child(-n+2){grid-column:span 3}.mecards{gap:12px}.mec{padding:12px 8px}.mec img{height:92px}.me2h{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.mep .pn2{animation:none}}
 .me2card .me5{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;margin:0!important;width:auto!important;max-width:none!important;align-items:stretch!important}
+.kols{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.kol{width:38px;height:38px;padding:0;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 8px rgba(19,36,110,.25);cursor:pointer;transition:transform .12s}.kol:hover{transform:scale(1.12)}.kol[aria-pressed=true]{box-shadow:0 0 0 4px #1d2a7a;transform:scale(1.08)}.kol:focus-visible{outline:3px solid #1d2a7a;outline-offset:6px}
+.me2avb{position:relative;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}.me2avb i{position:absolute;right:4px;bottom:4px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#1d4fd8;color:#fff;border:4px solid #fff}.me2avb i svg{width:20px;height:20px}.me2card.pickc{display:block;margin-top:16px;padding:20px}@media (max-width:760px){.me2avb i{width:34px;height:34px;border-width:3px}.me2avb i svg{width:15px;height:15px}}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px}.pick button{padding:0;border:5px solid #fff;border-radius:50%;background:#fff;cursor:pointer;overflow:hidden;aspect-ratio:1;box-shadow:0 4px 10px rgba(19,36,110,.18);transition:transform .12s}.pick button:hover{transform:scale(1.08)}.pick button[aria-pressed=true]{border-color:#1d2a7a}.pick img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.kols{gap:7px;flex-wrap:nowrap}.kol{width:30px;height:30px;border-width:3px}.pick{grid-template-columns:repeat(4,1fr);gap:9px}}
+@keyframes flo{50%{transform:translateY(-8px)}}@media (prefers-reduced-motion:reduce){.me2ava,.avatar{animation:none!important}}
+.me2dots{z-index:3}@media (max-width:760px){.me2dots{left:8px;top:8px;width:36px;height:36px}.me2avb{margin-top:14px}.me2who{padding-right:30px}.me2who h1{font-size:20px}.kols{margin-right:-30px}}
 </style>
 </body>
 </html>

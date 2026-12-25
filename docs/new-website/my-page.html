@@ -46,16 +46,21 @@
   .sw.on{border-color:var(--sun);box-shadow:0 0 0 3px var(--navy)}
   .hint{font-size:14px;color:#4a5590;margin:8px 0 0;font-weight:700}
   .sub{margin-top:16px}
-  body{background:radial-gradient(ellipse 60% 50% at 82% -5%,rgba(255,255,255,.85),transparent 65%),radial-gradient(ellipse 45% 45% at 5% 100%,rgba(255,250,205,.8),transparent 70%),linear-gradient(180deg,#fff3b0 0,#ffe474 18%,#ffd84a 45%,#ffd23f 75%,#ffc62e 100%) fixed;--ink:#16236b}
+  body{background:radial-gradient(ellipse 70% 40% at 85% -4%,rgba(255,255,255,.9),transparent 65%),radial-gradient(ellipse 60% 35% at 0 100%,rgba(255,255,255,.6),transparent 70%),linear-gradient(180deg,var(--k0,#fff3b0) 0,var(--k1,#ffe474) 20%,var(--k2,#ffd23f) 72%,var(--k3,#ffc62e) 100%) fixed;--ink:#16236b}
   /* the new homepage's bright, glossy warm yellow (Joy, Dec 25) */
-  .card{background:linear-gradient(180deg,#fffef6,#fff6d6);border:3px solid #fff;box-shadow:inset 0 3px 0 #fff,inset 0 -8px 14px -8px rgba(226,150,0,.45),0 10px 24px rgba(160,95,0,.22)}
-  .avatar{border-color:#ffc62e;box-shadow:0 0 0 5px #fff,0 12px 22px rgba(160,95,0,.28)}
+  .card{background:linear-gradient(180deg,#fffefa,var(--k0,#fff3c4));border:3px solid #fff;box-shadow:inset 0 3px 0 #fff,inset 0 -8px 14px -8px rgba(226,150,0,.45),0 10px 24px rgba(160,95,0,.22)}
+  .avatar{border-color:var(--k3,#ffc62e);animation:flo 3.6s ease-in-out infinite;box-shadow:0 0 0 5px #fff,0 12px 22px rgba(160,95,0,.28)}
   .stat{box-shadow:inset 0 -4px 0 rgba(255,198,46,.45),0 4px 10px rgba(160,95,0,.14)}
   .tile{border-width:5px!important;box-shadow:inset 0 5px 0 rgba(255,255,255,.65),inset 0 26px 26px -18px rgba(255,255,255,.9),0 9px 20px rgba(160,95,0,.24)}
   .tile.drawing{background:linear-gradient(180deg,#ffd0e4,#ffa3c8);border-color:#fff}
   .tile.book{background:linear-gradient(180deg,#ffc27d,#ff9f3d);border-color:#fff}
   .tile .btn{background:linear-gradient(180deg,#fff,#fff3c4);box-shadow:inset 0 2px 0 #fff,0 5px 0 var(--navy)}
   body.wait .wrap{visibility:hidden}
+  .kols{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.kol{width:38px;height:38px;padding:0;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 8px rgba(19,36,110,.25);cursor:pointer;transition:transform .12s}.kol:hover{transform:scale(1.12)}.kol[aria-pressed=true]{box-shadow:0 0 0 4px #1d2a7a;transform:scale(1.08)}.kol:focus-visible{outline:3px solid #1d2a7a;outline-offset:6px}
+  .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px}.pick button{padding:0;border:5px solid #fff;border-radius:50%;background:#fff;cursor:pointer;overflow:hidden;aspect-ratio:1;box-shadow:0 4px 10px rgba(19,36,110,.18);transition:transform .12s}.pick button:hover{transform:scale(1.08)}.pick button[aria-pressed=true]{border-color:#1d2a7a}.pick img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:480px){.kols{gap:7px;flex-wrap:nowrap}.kol{width:30px;height:30px;border-width:3px}.pick{grid-template-columns:repeat(4,1fr);gap:9px}}
+  .avb{position:relative;flex:none}.avb i{position:absolute;right:2px;bottom:2px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sky);color:#fff;border:4px solid #fff;font-style:normal;font-size:19px;pointer-events:none}@media (max-width:480px){.avb i{width:34px;height:34px;font-size:15px}}
+  @keyframes flo{50%{transform:translateY(-8px)}}@media (prefers-reduced-motion:reduce){.me2ava,.avatar{animation:none!important}}
   .topbar{max-width:1040px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center}
   .topbar a{display:inline-flex;align-items:center;gap:10px;color:#16236b;font:900 22px 'Grandstander','Nunito',sans-serif;text-decoration:none}
   .topbar img{width:48px;height:48px}
@@ -109,11 +114,12 @@
   <div class="card">
     <div class="me" aria-label="My profile">
       <button class="dots" id="dots" type="button" aria-label="Change my avatar" aria-expanded="false" aria-controls="avCard">⋮</button>
-      <button class="avatar" id="avatarBig" type="button" aria-label="Change my avatar" aria-expanded="false" aria-controls="avCard"><img id="avatarImg" alt=""></button>
+      <span class="avb"><button class="avatar" id="avatarBig" type="button" aria-label="Change my avatar" aria-expanded="false" aria-controls="avCard"><img id="avatarImg" alt=""></button><i aria-hidden="true">✏️</i></span>
       <div class="name">
         <label for="nameInput">My name</label>
         <input id="nameInput" maxlength="20" placeholder="Type your name">
-        <p class="saved">Your bunny is saved on this device</p>
+        <p class="saved">Tap your bunny to change it!</p>
+        <div class="kols" id="bgs" role="group" aria-label="Pick a colour" style="margin-left:10px"></div>
       </div>
     </div>
     <div class="stats">
@@ -126,12 +132,7 @@
   </div>
 
   <div class="card" id="avCard" hidden style="margin-top:-6px">
-    <h2>Change my avatar</h2>
-    <div class="avs" id="avs"></div>
-    <p class="hint">Tap a picture to make it your avatar.</p>
-    <h2 class="sub">Change my background</h2>
-    <div class="avs" id="bgs"></div>
-    <p class="hint">Tap a colour to change the background.</p>
+    <div class="pick" id="avs" role="group" aria-label="Pick a bunny"></div>
     <p style="margin:14px 0 0"><button class="small" type="button" id="swKid" hidden>Change child</button><button class="small" type="button" id="logOut">Log out</button></p>
   </div>
 
@@ -178,28 +179,27 @@
   function start(child){
   document.body.classList.remove('wait');
   var KEY='starMe.'+child.id;
-  var AV=['mypage/avatar1.png','mypage/avatar2.png','mypage/avatar3.png','mypage/avatar4.png','mypage/avatar5.png','mypage/avatar6.png'];
-  var BG=['#ffd23f','#ffa3c8','#a9dd83','#ffa64d'];
+  var AV=[]; for(var n=1;n<=22;n++) AV.push('mypage/bunny-'+('0'+n).slice(-2)+'.webp');
+  var KOL={y:['#fff3b0','#ffe474','#ffd23f','#ffc62e'],p:['#ffe6f0','#ffcfe2','#ffa9cb','#ff93bd'],g:['#efffdc','#d3f3b4','#a9dd83','#93cf6a'],o:['#ffecd2','#ffd29c','#ffab57','#ff9836'],b:['#e4f4ff','#bfe3ff','#8ccaff','#6fb9fa']}, KOLN={y:'Yellow',p:'Pink',g:'Green',o:'Orange',b:'Sky blue'}, BG=Object.keys(KOL);
   var big=document.getElementById('avatarBig'), dots=document.getElementById('dots'), bigImg=document.getElementById('avatarImg'), box=document.getElementById('avs'), bgBox=document.getElementById('bgs'), nm=document.getElementById('nameInput'), card=document.getElementById('avCard');
   var saved={}; try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){}
-  var cur=AV.indexOf(saved.av)>=0 ? saved.av : AV[0];
+  var cur=AV[((child.avatar||1)-1)%AV.length];
   var bg=BG.indexOf(saved.bg)>=0 ? saved.bg : BG[0];
   function paint(){
     bigImg.src=cur;
-    document.body.style.background= bg===BG[0] ? '' : 'radial-gradient(ellipse 60% 50% at 82% -5%,rgba(255,255,255,.8),transparent 65%),radial-gradient(ellipse 45% 45% at 5% 100%,rgba(255,255,255,.45),transparent 70%),'+bg;
-    document.body.style.backgroundAttachment='fixed';
-    box.querySelectorAll('.av').forEach(function(b,i){ b.classList.toggle('on', AV[i]===cur) });
-    bgBox.querySelectorAll('.sw').forEach(function(b,i){ b.classList.toggle('on', BG[i]===bg) });
+    KOL[bg].forEach(function(v,i){ document.body.style.setProperty('--k'+i,v) });
+    box.querySelectorAll('button').forEach(function(b,i){ b.setAttribute('aria-pressed', String(AV[i]===cur)) });
+    bgBox.querySelectorAll('.kol').forEach(function(b,i){ b.setAttribute('aria-pressed', String(BG[i]===bg)) });
   }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify({name:nm.value, av:cur, bg:bg})) }catch(e){} }
   AV.forEach(function(src,i){
-    var b=document.createElement('button'); b.type='button'; b.className='av'; b.setAttribute('aria-label','Avatar '+(i+1));
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Bunny '+(i+1));
     var im=document.createElement('img'); im.src=src; im.alt=''; b.appendChild(im);
-    b.onclick=function(){ cur=src; paint(); save() };
+    b.onclick=function(){ cur=src; paint(); save(); toggleAv(); T.setAvatar(i+1,child.nickname||'') };
     box.appendChild(b);
   });
   BG.forEach(function(c,i){
-    var b=document.createElement('button'); b.type='button'; b.className='sw'; b.style.background=c; b.setAttribute('aria-label','Background colour '+(i+1));
+    var b=document.createElement('button'); b.type='button'; b.className='kol'; b.style.background='linear-gradient(180deg,'+KOL[c][1]+','+KOL[c][3]+')'; b.setAttribute('aria-label',KOLN[c]);
     b.onclick=function(){ bg=c; paint(); save() };
     bgBox.appendChild(b);
   });
