@@ -2152,7 +2152,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&MS)closeMove()});
 /* the last 3 seconds of the 50-second sample: where to watch the whole book */
 function sampleCard(g,t,W,H){const a=Math.min(1,t/.6);g.save();g.globalAlpha=a*.92;const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#081A55');gr.addColorStop(1,'#12307F');g.fillStyle=gr;g.fillRect(0,0,W,H);g.globalAlpha=a;
   g.textAlign='center';g.fillStyle='#FFD86B';g.font='bold 64px "Baloo 2","Arial Rounded MT Bold",Arial,sans-serif';g.fillText('Watch the',W/2,H*.38);g.fillText('whole book!',W/2,H*.38+76);
-  g.fillStyle='#fff';g.font='bold 40px "Baloo 2",Arial,sans-serif';g.fillText('⭐ Tiny Star Creator Universe ⭐',W/2,H*.38+170);
+  g.fillStyle='#fff';g.font='bold 40px "Baloo 2",Arial,sans-serif';g.fillText('⭐ Tiny Star ⭐',W/2,H*.38+170);
   g.fillStyle='#DCE4FF';g.font='34px "Baloo 2",Arial,sans-serif';const tt=titleText();g.fillText(tt.length>34?tt.slice(0,32)+'…':tt,W/2,H*.38+230);g.restore()}
 /* ========== Version 4: three steps — Paper Book, Audio Book, Animation ========== */
 let AB=null; // the audiobook made on this screen: {blob,url,drive}

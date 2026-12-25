@@ -1361,7 +1361,7 @@ function endCard(g,t,AW,AH){const BN=BUNNY||{};const gr=g.createRadialGradient(A
   if(BN.sign){const h=P?330:190,bob=Math.abs(Math.sin(t*2.6))*8,x=AW/2,y=(P?AH*.29:AH*.3)-bob;drawSprite(g,BN.sign,x,y,h,.03*Math.sin(t*2.2),1,Math.min(1,t/.6));
     const w=h*BN.sign.width/BN.sign.height;g.save();g.translate(x,y);g.rotate(.03*Math.sin(t*2.2));g.globalAlpha=Math.min(1,t/.6);g.fillStyle='#5a3d2b';g.font='bold '+Math.round(h*.153)+'px "Patrick Hand","Comic Sans MS",cursive';g.textAlign='center';g.textBaseline='middle';g.fillText('Tiny Star',(.51-.5)*w,-h*(1-.83));g.restore()}
   g.textAlign='center';g.textBaseline='alphabetic';g.globalAlpha=Math.min(1,t/.8);
-  g.fillStyle='#ffc93c';g.font=(P?54:34)+'px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.fillText('Creativity to Confidence',AW/2,P?AH*.36:AH*.4);
+  g.fillStyle='#ffc93c';g.font=(P?54:34)+'px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.fillText('Kids’ Stories Light Up the World',AW/2,P?AH*.36:AH*.4);
   g.fillStyle='#fff';g.font=(P?40:26)+'px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';wrapText(g,"Bring your child's drawing and writing to life",AW/2,P?AH*.41:AH*.47,AW-80,P?46:30);
   g.fillStyle='#ffc93c';g.font=(P?46:30)+'px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.fillText('Try it free!',AW/2,P?AH*.49:AH*.56);
   {const q=P?360:170,qy=P?AH*.515:AH*.59;drawQR(g,AW/2-q/2,qy,q);
@@ -1792,7 +1792,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&MS)closeMove()});
 /* the last 3 seconds of the 50-second sample: where to watch the whole book */
 function sampleCard(g,t,W,H){const a=Math.min(1,t/.6);g.save();g.globalAlpha=a*.92;const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#081A55');gr.addColorStop(1,'#12307F');g.fillStyle=gr;g.fillRect(0,0,W,H);g.globalAlpha=a;
   g.textAlign='center';g.fillStyle='#FFD86B';g.font='bold 64px "Baloo 2","Arial Rounded MT Bold",Arial,sans-serif';g.fillText('Watch the',W/2,H*.38);g.fillText('whole book!',W/2,H*.38+76);
-  g.fillStyle='#fff';g.font='bold 40px "Baloo 2",Arial,sans-serif';g.fillText('⭐ Tiny Star Creator Universe ⭐',W/2,H*.38+170);
+  g.fillStyle='#fff';g.font='bold 40px "Baloo 2",Arial,sans-serif';g.fillText('⭐ Tiny Star ⭐',W/2,H*.38+170);
   g.fillStyle='#DCE4FF';g.font='34px "Baloo 2",Arial,sans-serif';const tt=titleText();g.fillText(tt.length>34?tt.slice(0,32)+'…':tt,W/2,H*.38+230);g.restore()}
 /* ========== Version 4: three steps — Paper Book, Audio Book, Animation ========== */
 let AB=null; // the audiobook made on this screen: {blob,url,drive}

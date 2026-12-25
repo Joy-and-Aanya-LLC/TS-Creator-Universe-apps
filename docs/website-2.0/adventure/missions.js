@@ -19,7 +19,7 @@ window.MISSIONS = [
      ],
      [
       "JOIN",
-      "Join Tiny Star Creator Universe with your parent."
+      "Join Tiny Star with your parent."
      ],
      [
       "KEEP IT",
@@ -1393,7 +1393,7 @@ window.MISSIONS = [
      ],
      [
       "SUBMIT",
-      "Submit your second book to Tiny Star Creator Universe."
+      "Submit your second book to Tiny Star."
      ]
     ],
     "parent": true
