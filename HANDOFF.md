@@ -20,6 +20,7 @@ Opening line for a new chat: "Read HANDOFF.md in Joy-and-Aanya-LLC/TS-Creator-Un
 
 ## Colour rule for backgrounds (Joy, Dec 25)
 - Website pages: warm yellow (#F3D15D). Only the rectangle behind the open flipbook is starry blue.
+- Reading page: a random page colour each time a book opens (yellow, pink, green, orange, lemon), never the same twice in a row.
 - The Creator Studio app: starry blue.
 
 ## Tested

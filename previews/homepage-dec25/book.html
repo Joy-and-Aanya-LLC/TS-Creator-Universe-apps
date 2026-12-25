@@ -513,7 +513,20 @@ function fitRows(bk) {
   RC = Math.max(1, Math.min(4, Math.floor((W - need) / 144)));
   return rows;
 }
+// Random page colour every time a book opens, never one of the last two colours (Joy: so it never feels the same). Colours come from the homepage bands plus green; no blue, no purple.
+const PAGEBG = ['#f3d15d', '#ffa3c8', '#a9dd83', '#ffa64d', '#fff27e'];
+let bgFor = null;
+function pageColour(b) {
+  if (bgFor === b) return;
+  bgFor = b;
+  let last = []; try { last = JSON.parse(localStorage.getItem('tsPageBg') || '[]'); } catch (e) {}
+  if (!Array.isArray(last)) last = [];
+  const pick = PAGEBG.filter(c => !last.includes(c)), c = pick[Math.floor(Math.random() * pick.length)] || PAGEBG[0];
+  document.body.style.setProperty('--pagebg', c);
+  try { localStorage.setItem('tsPageBg', JSON.stringify([c].concat(last).slice(0, 2))); } catch (e) {}
+}
 function book(b) {
+  pageColour(b);
   R = fitRows(b);
   const pool = vera.filter(x => x !== b).concat(BOOKS.filter(x => x.a !== VERA && x !== b));
   const left = pool.slice(0, Math.max(0, R - 1)), nBig = RC > 1 ? Math.floor(R / 3) : 0, right = pool.slice(left.length, left.length + R * RC - 3 * nBig);
@@ -833,7 +846,7 @@ if (H0 === 'join') setTimeout(() => { if (av.n) location.hash = 'me'; else acct(
 </script>
 <style id="ts-book-warmbg">
 /* Joy, Dec 25: only the flipbook frame is starry blue; the rest of the reading page is warm yellow */
-body{background:#f3d15d!important}
+body{background:var(--pagebg,#f3d15d)!important;transition:background-color .35s}
 .shelfhd,.shelfhd span{color:#13246e!important}
 .shelfhd .more{color:#13246e!important}
 .frame{padding:14px 8px 8px;cursor:pointer}
