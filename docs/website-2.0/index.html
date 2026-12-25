@@ -299,7 +299,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .h2-main .h2-words{width:100%!important;max-width:100%!important}.ts-htrio{width:100%;gap:1vw!important}.ts-htrio .ts-arrow{display:none!important}
 .ts-htrio img,.ts-htrio img.ts-flip{height:auto!important;width:19vw!important;max-width:19vw!important;flex:none!important}.ts-htrio .ts-op{padding:0!important}}
 </style>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("slx");setTimeout(function(){document.documentElement.classList.remove("slx")},7000)}</script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("slx");setTimeout(function(){document.documentElement.classList.remove("slx")},9000)}</script>
 </head>
 <body>
 <div id="dc-root"></div>
@@ -2115,11 +2115,18 @@ window.tsUfo={go:go,geo:geo,iy:iy};
 <style id="ts-joy-dec25b">/* a bigger UFO: saucer, light and icons grow together */.ufo{width:152%!important;top:-58px!important}
 /* The hand-drawn slogan (never redrawn): the second line is bigger, and a little star lights it up letter by letter. See js/ts-slogan.js */
 html body .h2-main .ts-slogan-stack{animation:none!important}html body .h2-main .slw img.sl1{animation:none!important;filter:drop-shadow(0 0 5px rgba(255,255,255,.35))}
-html body .h2-main .slw img.sl2{animation:none!important;filter:drop-shadow(0 0 7px rgba(255,190,40,.55))}html body .h2-main .slw .tw{animation:none!important;opacity:0}
+html body .h2-main .slw img.sl2{animation:none!important;filter:drop-shadow(0 0 7px rgba(255,190,40,.55))}/* the four little stars twinkle: on the two i's of Kids' Stories, on the i of Light, and over Up */
+html body .h2-main .slw .tw{animation:tsTwinkle var(--beat) ease-in-out infinite!important;z-index:5;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 13px #ffd84a)}html body .h2-main .slw1>.tw,html body .h2-main .slw2.dim .tw{display:none}html body .h2-main .slw2 .tw{width:8.5%;margin:-4.25% 0 0 -4.25%}html body .h2-main .slw2 .tw:last-of-type{animation-delay:-1.6s!important}
+/* Light Up the World stays still and glows; "the World" shines like the star on the bunny's chest */
+html body .h2-main .slw2:not(.dim) img.sl2{animation:tsLineGlow var(--beat) ease-in-out infinite!important}@keyframes tsLineGlow{0%,100%{filter:brightness(1.05) drop-shadow(0 0 5px rgba(255,200,50,.6))}50%{filter:brightness(1.22) drop-shadow(0 0 7px rgba(255,240,160,.95)) drop-shadow(0 0 20px rgba(255,195,40,.85))}}
+html body .h2-main .slw2 img.sl-w{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none;z-index:2;pointer-events:none;opacity:0;animation:none!important}html body .h2-main .slw2.lit img.sl-w{animation:tsWorld var(--beat) ease-in-out infinite!important}
+@keyframes tsWorld{0%,100%{opacity:.28;filter:drop-shadow(0 0 4px rgba(255,225,110,.8)) drop-shadow(0 0 12px rgba(255,190,40,.6))}50%{opacity:1;filter:drop-shadow(0 0 5px #fff6c0) drop-shadow(0 0 16px #ffd23f) drop-shadow(0 0 34px rgba(255,180,30,.95))}}
+/* Kids' Stories: every letter hops in its own way, like children */
+.sl-k{position:absolute;transform-origin:50% 100%;filter:drop-shadow(0 0 5px rgba(255,255,255,.4));will-change:transform}html body .h2-main .slw1 .sl-k img{display:block;width:100%!important;height:100%!important;max-width:none!important;animation:none!important}.slw1.kids img.sl1{visibility:hidden}html body .h2-main .slw1 .sl-k .tw{margin:0;translate:-50% -50%}
 @media (min-width:761px){html body .h2-main .ts-slogan-stack img.sl2{height:calc(12.7*var(--u))!important}html body .h2-main .slw2{margin:calc(-1.65*var(--u)) calc(-5.9*var(--u)) 0}}
 .slx .slw1{opacity:0}html.slx body .h2-main .slw img.sl2,html body .h2-main .slw2.dim img.sl2{filter:brightness(.4) saturate(.6)!important;opacity:.55}
 .sl-l{position:absolute;inset:0;background:url(assets/slogan-light-up.webp) 0 0/100% 100% no-repeat;opacity:0;pointer-events:none}
-.sl-st{position:absolute;z-index:4;width:9%;aspect-ratio:1;margin:-4.5% 0 0 -4.5%;pointer-events:none;opacity:0;filter:drop-shadow(0 0 5px #fff7c0) drop-shadow(0 0 14px #ffc83a)}.sl-st svg{display:block;width:100%;height:100%;overflow:visible}
+html body .h2-main .ts-slogan-stack{position:relative;z-index:30}.sl-tail{position:absolute;right:50%;top:22%;width:330%;height:56%;transform-origin:100% 50%;background:linear-gradient(90deg,rgba(255,190,50,0) 0,rgba(255,196,60,.45) 45%,rgba(255,240,170,.95) 100%);clip-path:polygon(0 50%,100% 0,100% 100%)}.sl-body{position:relative;z-index:1}.sl-st{position:absolute;z-index:4;width:13.5%;aspect-ratio:1;margin:-6.75% 0 0 -6.75%;pointer-events:none;opacity:0;filter:drop-shadow(0 0 8px #fff7c0) drop-shadow(0 0 22px #ffc83a)}.sl-st svg{display:block;width:100%;height:100%;overflow:visible}
 .sl-d{position:absolute;z-index:3;border-radius:50%;background:#fff3a8;box-shadow:0 0 7px 2px #ffc83a;pointer-events:none}</style>
 <style id="ts-mepanel-css">#tsMe{position:fixed;inset:0;z-index:4000;width:100%;height:100%;border:0;background:transparent;color-scheme:light}</style>
 <script src="js/ts-panel.js"></script>
