@@ -2,6 +2,8 @@
 
 Apps for the Tiny Star Creator Universe.
 
+> **The whole website is now version 2.0, in its own place: [thetinystarnewwebsite](https://github.com/Joy-and-Aanya-LLC/thetinystarnewwebsite). Continue the work there.**
+
 ## ⭐ Newest: Three Books (December 25, 2026)
 
 **[Open it: log in to Tiny Star](https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/new-website/account.html)**
