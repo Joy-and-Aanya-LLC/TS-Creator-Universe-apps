@@ -679,6 +679,8 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .acctcard{max-width:340px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:28px 22px;border-radius:28px;background:#fffaf0;border:4px solid #ffc93c;box-shadow:0 10px 0 rgba(0,0,0,.18);font-family:inherit;color:#1b2559}
 .acctcard b{font-size:21px;line-height:1.25}.acctcard span{font-size:16px;line-height:1.4}
 .acctok{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#ffc93c;color:#14206b;font-size:36px !important;font-weight:900}
+.nexttime{display:grid;gap:6px;justify-items:center;width:100%;max-width:520px;margin-top:8px;padding:18px 14px 20px;border:4px solid #fff;border-radius:26px;background:linear-gradient(180deg,#fff9e2,#ffe58a);box-shadow:0 6px 0 #f0bd3a;color:#1d2a7a;font-size:18px;font-weight:700;text-align:center}.nexttime b{font-size:24px}
+.nexttime div{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:8px}.nexttime button{display:grid;justify-items:center;gap:4px;padding:14px 8px;border:4px solid #fff;border-radius:22px;background:linear-gradient(180deg,#bfe3ff,#6fb9fa);color:#14206b;font-family:inherit;font-size:18px;font-weight:800;line-height:1.15;box-shadow:0 5px 0 #3f8fd8;cursor:pointer}.nexttime button+button{background:linear-gradient(180deg,#ffd29c,#ff9836);box-shadow:0 5px 0 #e07412}.nexttime button i{font-style:normal;font-size:38px;line-height:1}
 .acctspin{width:56px;height:56px;border-radius:50%;border:7px solid #ffe7a0;border-top-color:#ff8a00;animation:acctspin 1s linear infinite}
 @keyframes acctspin{to{transform:rotate(360deg)}}
 .acctbar{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:9998;max-width:calc(100% - 32px);padding:12px 20px;border-radius:999px;background:#14206b;color:#ffe08a;border:3px solid #ffc93c;font-weight:800;font-size:15px;box-shadow:0 6px 0 rgba(0,0,0,.2);text-align:center}
@@ -831,7 +833,7 @@ ${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost
 
 function map(){
   const nk=nextKey();
-  return header('Paper Book')+`<p class="steptag" style="text-align:center">Step 1 of 3 · Paper Book</p><div class="paper stack"><div><h2>${esc(titleText())}</h2><p class="sub">Tap any page to scan it. You can scan in any order and rescan anytime.</p></div>${prog()}<button class="btn btn-white btn-sm" data-act="pdfimport">${I('upload')} A PDF of the whole book</button>
+  return header('Flipping Book')+`<div class="paper stack"><div><h2>${esc(titleText())}</h2><p class="sub">Tap any page to scan it. You can scan in any order and rescan anytime.</p></div>${prog()}<button class="btn btn-white btn-sm" data-act="pdfimport">${I('upload')} A PDF of the whole book</button>
   <div class="map">
     <span class="cap">Cover</span>${ORDER.slice(0,3).map(spread).join('')}
     <span class="cap">Story</span>${ORDER.slice(3,12).map(spread).join('')}
@@ -841,8 +843,7 @@ function map(){
   <div class="paper stack" style="gap:10px;margin-top:16px">
     <p style="margin:0;font-weight:700">${count()} of ${CH.length} pages scanned</p>
     ${paperBtns()}
-  </div>
-  <button class="btn btn-white" data-go="audio" style="margin:16px auto 0;display:flex">Next: Audio Book ${I('right')}</button>`}
+  </div>`}
 function spread(p){return `<div class="spread">${p.map((k,j)=>{if(!k)return '<div></div>';const side=j?'R':'L';
   if(['cp','b1','b2'].includes(k))return `<div class="tile ${side} t-ts">${k=='cp'?'<span style="font-size:20px">&copy;</span>Copyright':'Blank'}<small>Tiny Star</small></div>`;
   const im=S.pages[k];const lab=STORY.includes(k)?`${k.slice(1)}<br>${k[0]=='w'?'write':'draw'}`:k[0]=='x'?`Extra<br><small>like The End</small>`:NAME[k];
@@ -867,12 +868,12 @@ function publishPage(){
   </div>`}
 function read(){
   const sp=bookSpreads();const i=Math.max(0,Math.min(sp.length-1,S.bp||0));const [l,r]=sp[i];const RB=readBook();const pg=x=>x?RB.indexOf(x)+1:0;
-  return header('Paper Book')+`<div class="stack" style="align-items:center">
-  <div style="text-align:center"><p class="steptag">Step 1 of 3 · Paper Book</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1><p style="color:var(--sky)">${S.name?'by '+esc(S.name)+' · ':''}${RB.length} pages</p></div>
+  return header('Flipping Book')+`<div class="stack" style="align-items:center">
+  <div style="text-align:center"><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1><p style="color:var(--sky)">${S.name?'by '+esc(S.name)+' · ':''}${RB.length} pages</p></div>
   <div class="bspread">${bpage(l,pg(l),'Lp')}${bpage(r,pg(r),'Rp')}</div>
   <div class="bnav"><button class="navarrow" data-act="flip" data-d="-1" aria-label="Previous pages">${I('left')}</button><span style="font-variant-numeric:tabular-nums;min-width:110px;text-align:center">${i==0?'Back + front cover':i==sp.length-1?'Back cover':`Pages ${pg(l)}–${pg(r)}`}</span><button class="navarrow" data-act="flip" data-d="1" aria-label="Next pages">${I('right')}</button></div>
   <button class="btn btn-gold" style="min-height:68px;min-width:270px;font-size:24px" data-act="publish">${I('upload')} Publish my book</button>
-  <button class="btn btn-white" data-go="audio">Next: Audio Book ${I('right')}</button>
+  ${moreBooks()}
   </div>`}
 
 /* ---------- scanner ---------- */
@@ -1484,7 +1485,9 @@ async function publishBook(btn){
   if(!kdpField('desc')&&window.claude){const label=btn.innerHTML;try{await aiWrite(btn,true)}catch(_){}if(document.body.contains(btn))btn.innerHTML=label}
   await driveSave(['int','cov'],btn);if(WAITING)waitEnd(false)}
 /* ---------- router ---------- */
-const NAV=[['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];
+const NAV=[['map','Flipping Book','book'],['audio','Audiobook','mic'],['anim','Animated Book','film']];
+/* three separate jobs, on different days (Joy, Dec 25): scanning is done; the other two wait for next time */
+function moreBooks(){if(count()<CH.length)return '';return `<div class="nexttime"><b>🎉 Great work today!</b><span>Next time, you can make:</span><div><button data-go="audio" type="button"><i aria-hidden="true">🎤</i>Make audiobook</button><button data-go="anim" type="button"><i aria-hidden="true">🎬</i>Make animated book</button></div></div>`}
 function books(){
   return header('Authors')+`<div class="stack"><div class="paper stack"><h2>Authors on this device</h2><p class="sub">Tap an author to open their book. Each book is saved separately.</p>
   <div class="blist">${BOOKS.length?BOOKS.map(b=>`<button class="fcard" data-act="openbook" data-id="${esc(b.id)}"><span class="av">${esc((b.name||'?')[0].toUpperCase())}</span><span class="info"><b>${esc((b.name||'New author')+(b.last?' '+b.last:''))}${b.id===BID?' <span class="opentag">open now</span>':''}</b><span class="meta">${esc(b.title||'Untitled book')}${b.city?' · '+esc(b.city):''}${b.state?', '+esc(b.state):''}</span></span>${I('right')}</button>`).join(''):'<p class="sub">No authors yet.</p>'}</div>
@@ -1649,7 +1652,7 @@ async function recStart(){
     if(!RS)return;RS.rec=null;
     if(blob.size<800){RS.err='That recording was empty. Try again a little closer to the phone.';drawRec();return}
     S.rec=S.rec||{};S.rec[k]=blob;await put('rec:'+k,blob);
-    const P=recPages();toast(recCount()>=P.length?'Every page is read! Make your animation book.':`${NAME[k]||'Page'} saved`);drawRec()};
+    const P=recPages();toast(recCount()>=P.length?'Yay! Every page is read!':`${NAME[k]||'Page'} saved`);drawRec()};
   r.start(250);RS.rec=r;RS.sec=0;clearInterval(RS.timer);RS.timer=setInterval(()=>{if(!RS||!RS.rec)return;RS.sec++;const h=layer.querySelector('.rechint');if(h)h.textContent=`Recording ${Math.floor(RS.sec/60)}:${String(RS.sec%60).padStart(2,'0')} · tap the square when you finish the page`;if(RS.sec>=180)recStop()},1000);
   drawRec()}
 function recStop(){if(RS&&RS.rec&&RS.rec.state!='inactive')RS.rec.stop()}
@@ -1675,7 +1678,7 @@ async function recFromFile(input){const f=input.files&&input.files[0];input.valu
   if(!RS)return;RS.busyFile=false;
   if(!blob){RS.err='That recording could not be read. Try again, or record a voice memo and choose it.';drawRec();return}
   S.rec=S.rec||{};S.rec[k]=blob;await put('rec:'+k,blob);
-  const P=recPages();toast(recCount()>=P.length?'Every page is read! Make your animation book.':`${NAME[k]||'Page'} saved`);drawRec()}
+  const P=recPages();toast(recCount()>=P.length?'Yay! Every page is read!':`${NAME[k]||'Page'} saved`);drawRec()}
 
 /* ---------- read-along: yellow line highlight + Tiny Star bunny ---------- */
 /* Find handwritten/typed text lines on a page. Returns [{y0,y1,x0,x1,w}] in 0..1 page units, or [] for picture pages. */
@@ -1905,7 +1908,7 @@ function showAnim(o){if(o)AN=Object.assign(AN||{},o);
       ${AN.audio?`<button class="btn btn-white" data-act="animsaveaudio">${I('download')} Save audiobook to my device</button>`:''}
       <p class="sub" id="anDrive" style="margin:0" aria-live="polite">${driveLine(AN.drive)}</p>
       <button class="btn btn-ghost btn-sm" data-act="rec">${I('mic')} Change a recording</button>
-      <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-act="animgo" data-to="home">${I('home')} Home</button><button class="btn btn-white btn-sm" style="flex:1" data-act="animgo" data-to="audio">${I('mic')} Audio Book</button></div>
+      <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-act="animgo" data-to="home">${I('home')} Home</button><button class="btn btn-white btn-sm" style="flex:1" data-act="animgo" data-to="audio">${I('mic')} Audiobook</button></div>
     </div>${AN.road?road():''}</div>`;
   if(!AN.yay){AN.yay=1;celebrate(3000,()=>{if(!AN)return;AN.road=1;showAnim();setTimeout(()=>document.getElementById('roadBox')?.scrollIntoView({behavior:'smooth',block:'start'}),60)})}}
 function closeAnim(){if(AN&&AN.stage=='making'&&!confirm('Stop making the animation book?'))return;if(AN&&AN.url)URL.revokeObjectURL(AN.url);AN=null;layer.querySelector('.animsheet')?.remove();document.body.style.overflow='';if(/^(read|audio|anim)$/.test(S.screen))render(false)}
@@ -2153,12 +2156,12 @@ function sampleCard(g,t,W,H){const a=Math.min(1,t/.6);g.save();g.globalAlpha=a*.
   g.fillStyle='#DCE4FF';g.font='34px "Baloo 2",Arial,sans-serif';const tt=titleText();g.fillText(tt.length>34?tt.slice(0,32)+'…':tt,W/2,H*.38+230);g.restore()}
 /* ========== Version 4: three steps — Paper Book, Audio Book, Animation ========== */
 let AB=null; // the audiobook made on this screen: {blob,url,drive}
-function stepHead(n,title,sub){return `<div style="text-align:center"><p class="steptag">Step ${n} of 3</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(title)}</h1><p style="color:var(--sky);margin:6px 0 0">${sub}</p></div>`}
+function stepHead(n,title,sub){return `<div style="text-align:center"><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(title)}</h1><p style="color:var(--sky);margin:6px 0 0">${sub}</p></div>`}
 function coverThumb(){const k=recPages()[0];return k&&S.pages[k]?`<div class="stepcover"><img src="${S.pages[k]}" alt="Front cover of ${esc(titleText())}"></div>`:''}
 function audio(){
   const P=recPages(),n=recCount();
-  return header('Audio Book')+`<div class="stack" style="align-items:center">
-  ${stepHead(2,'Audio Book',`Read each page of <b>${esc(titleText())}</b> out loud.`)}
+  return header('Audiobook')+`<div class="stack" style="align-items:center">
+  ${stepHead(2,'Audiobook',`Read each page of <b>${esc(titleText())}</b> out loud.`)}
   ${coverThumb()}
   <div class="paper stack" style="gap:10px;width:100%">
     <p style="margin:0;font-weight:700">${n} of ${P.length} pages read</p>
@@ -2175,14 +2178,14 @@ function audio(){
     :`<button class="btn btn-gold" data-act="abmake" ${n?'':'disabled'}>${I('play')} Make my audiobook</button>
       <p class="sub" style="margin:0">${n?'Puts all your recorded pages together, in order.':'Read at least one page first.'}</p>`}
   </div>
-  <button class="btn btn-white" data-go="anim">Next: Animation ${I('right')}</button>
+  <a class="btn btn-white" style="text-decoration:none" href="../new-website/my-page.html">${I('home')} My page</a>
   </div>`}
 function abLine(st){if(!st)return 'Publishing sends the full audiobook to Tiny Star.';if(st=='ok')return `${I('check')} Sent to Tiny Star!`;if(st=='err')return 'Could not send it. Tap Publish to try again.';if(st=='big')return 'This audiobook is too long to send. Save it to your device instead.';
   const p=String(st).split(':')[1];return `Sending your audiobook to Tiny Star${p?` (${p}%)`:''}... Please keep this page open.`}
 function anim(){
   const n=mvCount(),r=recCount();
-  return header('Animation')+`<div class="stack" style="align-items:center">
-  ${stepHead(3,'Animation',`Make the characters in <b>${esc(titleText())}</b> move.`)}
+  return header('Animated Book')+`<div class="stack" style="align-items:center">
+  ${stepHead(3,'Animated Book',`Make the characters in <b>${esc(titleText())}</b> move.`)}
   ${coverThumb()}
   <div class="paper stack" style="gap:10px;width:100%">
     <p style="margin:0;font-weight:700">1. Choose the moving characters</p>
@@ -2191,7 +2194,7 @@ function anim(){
   </div>
   <div class="paper stack" style="gap:10px;width:100%">
     <p style="margin:0;font-weight:700">2. Make the animation book</p>
-    <p class="sub" style="margin:0">${r?`Uses your voice from the Audio Book (${r} page${r==1?'':'s'} read).`:'Tip: read your book aloud in Step 2 first, so the animation book has your voice.'}</p>
+    <p class="sub" style="margin:0">${r?`Uses your voice from the Audiobook (${r} page${r==1?'':'s'} read).`:'Tip: make your audiobook first, so this book has your voice.'}</p>
     <button class="btn btn-gold" data-act="animmake" ${count()?'':'disabled'}>${I('film')} Make my animation book</button>
     ${ANIM&&ANIM.video?`<button class="btn btn-white" data-act="animwatch">${I('play')} Watch my animation book</button>
     <button class="btn btn-white" data-act="animsavebook" style="white-space:nowrap">${I('download')} Save animation book to my device</button>
@@ -3184,18 +3187,22 @@ window.acctFill=function(){const c=ACCT.child;if(!c)return;S.cid=c.id;S.name=(c.
 async function claim(){if(!ACCT.on)return;const c=ACCT.child;
   if(S.cid==c.id||(!S.cid&&(!S.name||S.name==(c.display_name||c.first_name)))){acctFill();return}
   const mine=BOOKS.filter(b=>b.cid==c.id).pop();if(mine){await openBook(mine.id);S.screen='map';return}
-  BID='b'+Date.now().toString(36);S={screen:'map',name:'',title:'',pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;CLEANED={};rebuild();acctFill()}
+  freshBook()}
 
 const LOGIN='../new-website/account.html#login';
 function card(html){const v=document.createElement('div');v.className='acctveil';v.innerHTML='<div class="acctcard">'+html+'</div>';document.body.appendChild(v);v.addEventListener('click',e=>{if(e.target===v||e.target.closest('[data-x]'))v.remove()});return v}
 window.voiceAsk=function(s){const v=card('<span class="acctok">🎤</span><b>A grown-up, please!</b><label><input type="checkbox" id="vok"><span>I am this child\'s parent or guardian. My child may record their voice in this app, and Tiny Star may keep the recordings to make this book.</span></label><button class="btn btn-gold" type="button" id="vgo">OK</button><button class="btn btn-white btn-sm" type="button" data-x>Not now</button>');
-  v.querySelector('#vgo').onclick=()=>{if(!v.querySelector('#vok').checked){toast('A grown-up needs to tick the box');v.querySelector('#vok').focus();return}S.pagree={at:new Date().toISOString(),v:'2026-12-25-voice'};saveMeta();v.remove();go(s)}};
+  v.querySelector('#vgo').onclick=()=>{if(!v.querySelector('#vok').checked){toast('A grown-up needs to tick the box');v.querySelector('#vok').focus();return}S.pagree={at:new Date().toISOString(),v:'2026-12-25-voice'};saveMeta();v.remove();go(s);if(DIRECT==s)startJob(s)}};
+/* opened from a progress bar on the child's page: straight to that book and that job */
+let DIRECT='';
+function startJob(t){DIRECT='';if(S.screen!=t)return;if(t=='audio')openRec();else if(t=='anim'&&!(ANIM&&ANIM.video))openMove(Math.max(0,recPages().findIndex(k=>!mvOf(k).length)))}
+function freshBook(){BID='b'+Date.now().toString(36);S={screen:'map',name:'',title:'',pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;CLEANED={};rebuild();acctFill()}
 window.acctPublish=async function(btn){const miss=CH.filter(k=>!S.pages[k]);if(miss.length){toast(`Scan ${miss.length} more page${miss.length>1?'s':''} first: ${NAME[miss[0]]}`);return}
   if(!ACCT.on){card('<span class="acctok">⭐</span><b>Your book is ready!</b><span>A grown-up logs in to publish it. Your pages stay on this device.</span><a class="btn btn-gold" style="text-decoration:none" href="'+LOGIN+'">Log in</a><button class="btn btn-white btn-sm" type="button" data-x>Not now</button>');return}
   if(!S.title&&!S.noTitle){const v=card('<span class="acctok">📖</span><b>What is your book called?</b><input class="ttl" id="ttl" maxlength="80" autocomplete="off" placeholder="My Book"><button class="btn btn-gold" type="button" id="tgo">Publish!</button>');const f=v.querySelector('#ttl');f.focus();
     const go2=()=>{S.title=f.value.trim().slice(0,80);S.noTitle=!S.title;keepBook();v.remove();render(false);acctPublish(app.querySelector('[data-act="publish"]')||btn)};v.querySelector('#tgo').onclick=go2;f.onkeydown=e=>{if(e.key=='Enter')go2()};return}
   btn.disabled=true;const ok=await acctSaveBook();btn.disabled=false;
-  if(ok){advDone('Paper book');celebrate(3000);card('<span class="acctok">✓</span><b>You did it!</b><span>Your book went to Tiny Star. We check every book before it goes on the website.</span><a class="btn btn-gold" style="text-decoration:none" href="../new-website/my-page.html">See my page</a><button class="btn btn-white btn-sm" type="button" data-x>Stay here</button>')}};
+  if(ok){advDone('Paper book');celebrate(3000);card('<span class="acctok">✓</span><b>You did it!</b><span>Your book went to Tiny Star. We check every book before it goes on the website.</span><span><b>Next time:</b> make your audiobook 🎤 or your animated book 🎬!</span><a class="btn btn-gold" style="text-decoration:none" href="../new-website/my-page.html">See my page</a><button class="btn btn-white btn-sm" type="button" data-x>Stay here</button>')}};
 
 addEventListener('dragover',e=>{if(!SC)return;e.preventDefault();document.getElementById('dropz')?.classList.add('over')});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)document.getElementById('dropz')?.classList.remove('over')});
@@ -3204,11 +3211,18 @@ addEventListener('drop',e=>{if(!SC)return;e.preventDefault();const f=e.dataTrans
 sync();
 (async()=>{const code=(location.search.match(/[?&]link=([0-9a-f]{36})\b/)||[])[1];
   const special=/^#(info|audio|anim)$/.test(location.hash)||LES_PREVIEW;
-  if(code)history.replaceState(null,'',location.pathname+location.hash);
+  const want=(location.search.match(/[?&]b=([A-Za-z0-9_-]{0,64})(?=&|$)/)||[])[1],job=(location.search.match(/[?&]to=(book|audio|anim)\b/)||[])[1];
+  if(code||want!=null)history.replaceState(null,'',location.pathname+location.hash);
   await BOOKED.catch(()=>{});
   if(code)await linkIn(code);
   else if(A&&A.refresh_token){try{await fresh();const c=await loadChild(A.child&&A.child.id);if(c){A.child=c;keep()}}catch(_){}sync()}
   await claim();
+  if(ACCT.on&&want!=null){
+    if(want==='new'){if(count())freshBook()}
+    else{const id=want==='-'?'':want,bk=BOOKS.find(b=>b.id===id&&b.cid==ACCT.child.id);if(bk&&BID!==id)await openBook(id)}
+    if(count()&&(job=='audio'||job=='anim')){S.screen='map';DIRECT=job;go(job);if(S.screen==job)startJob(job);return}
+    if(job=='book'&&count()>=CH.length){go('read');return}
+  }
   if(special)return;
   if(S.screen!='map')S.screen='map';render(false);
   if(!count()&&!SC)openScanner('fc')})();
