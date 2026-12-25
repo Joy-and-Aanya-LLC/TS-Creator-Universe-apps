@@ -59,7 +59,7 @@
   .topbar{max-width:1040px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center}
   .topbar a{display:inline-flex;align-items:center;gap:10px;color:#16236b;font:900 22px 'Grandstander','Nunito',sans-serif;text-decoration:none}
   .topbar img{width:48px;height:48px}
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.stat.wide{grid-column:1/-1}.stat i img{height:44px;width:auto;max-width:100%;display:block;margin:0 auto}.stat i{min-height:44px;display:flex!important;align-items:center;justify-content:center}
   .stat{background:#fff;border-radius:18px;padding:10px 6px;text-align:center;font-weight:800;font-size:14px;color:#4a5590}
   .stat i{display:block;font-style:normal;font-size:30px;line-height:1.2}.stat b{display:block;font:900 24px/1.1 'Grandstander','Nunito',sans-serif;color:var(--navy)}
   .tag{font-size:16px}
@@ -104,8 +104,9 @@
     <div class="stats">
       <div class="stat"><i aria-hidden="true">📚</i><b id="stRead">0</b>books read</div>
       <div class="stat"><i aria-hidden="true">⏰</i><b id="stReadT">0m</b>reading</div>
-      <div class="stat"><i aria-hidden="true">🖍️</i><b id="stMade">0</b>created</div>
-      <div class="stat"><i aria-hidden="true">⏳</i><b id="stMadeT">0m</b>creating</div>
+      <div class="stat"><i aria-hidden="true"><img src="mypage/book.webp" alt=""></i><b id="stBooks">0</b>books created</div>
+      <div class="stat"><i aria-hidden="true"><img src="mypage/bunny.webp" alt=""></i><b id="stDraw">0</b>drawings created</div>
+      <div class="stat wide"><i aria-hidden="true">⏳</i><b id="stMadeT">0m</b>creating</div>
     </div>
   </div>
 
@@ -210,7 +211,7 @@
   function put(id,v){ document.getElementById(id).textContent=v }
   T.loadReading({}).then(function(r){ var k=Object.keys(r); put('stRead',k.length); put('stReadT',tm(k.reduce(function(n,b){ return n+(r[b].s||0) },0))) });
   T.loadStats().then(function(x){ if(x) put('stMadeT',tm(x.createSec)) });
-  T.loadCreations().then(function(L){ L=L||[]; put('stMade',L.length); if(!L.length) return;
+  T.loadCreations().then(function(L){ L=L||[]; put('stBooks',L.filter(function(c){ return c.type==='book' }).length); put('stDraw',L.filter(function(c){ return c.type==='drawing' }).length); if(!L.length) return;
     var box2=document.getElementById('made'); document.getElementById('madeCard').hidden=false;
     L.slice(0,9).forEach(function(c){ var a=document.createElement('a'),p=document.createElement('span'); if(c.img){ a.href=c.img; a.target='_blank'; a.rel='noopener'; p.style.backgroundImage='url("'+c.img+'")' } a.appendChild(p); a.appendChild(document.createTextNode(c.title)); box2.appendChild(a) }) });
   }
