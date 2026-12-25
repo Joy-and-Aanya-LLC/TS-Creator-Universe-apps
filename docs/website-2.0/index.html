@@ -299,6 +299,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .h2-main .h2-words{width:100%!important;max-width:100%!important}.ts-htrio{width:100%;gap:1vw!important}.ts-htrio .ts-arrow{display:none!important}
 .ts-htrio img,.ts-htrio img.ts-flip{height:auto!important;width:19vw!important;max-width:19vw!important;flex:none!important}.ts-htrio .ts-op{padding:0!important}}
 </style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("slx");setTimeout(function(){document.documentElement.classList.remove("slx")},7000)}</script>
 </head>
 <body>
 <div id="dc-root"></div>
@@ -2112,12 +2113,18 @@ window.tsUfo={go:go,geo:geo,iy:iy};
 })()})();
 </script>
 <style id="ts-joy-dec25b">/* a bigger UFO: saucer, light and icons grow together */.ufo{width:152%!important;top:-58px!important}
-/* now and then a line of gold light crosses "Light Up the World" */
-.slw2::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 49%,#fff6c0 52%,transparent 60%) 130% 0/260% 100% no-repeat;-webkit-mask:url(assets/slogan-light-up.webp) center/100% 100% no-repeat;mask:url(assets/slogan-light-up.webp) center/100% 100% no-repeat;animation:tsSweep 7s ease-in-out 3.5s infinite}
-@keyframes tsSweep{0%{background-position:130% 0}22%,100%{background-position:-30% 0}}@media (prefers-reduced-motion:reduce){.slw2::after{display:none}}</style>
+/* The hand-drawn slogan (never redrawn): the second line is bigger, and a little star lights it up letter by letter. See js/ts-slogan.js */
+html body .h2-main .ts-slogan-stack{animation:none!important}html body .h2-main .slw img.sl1{animation:none!important;filter:drop-shadow(0 0 5px rgba(255,255,255,.35))}
+html body .h2-main .slw img.sl2{animation:none!important;filter:drop-shadow(0 0 7px rgba(255,190,40,.55))}html body .h2-main .slw .tw{animation:none!important;opacity:0}
+@media (min-width:761px){html body .h2-main .ts-slogan-stack img.sl2{height:calc(12.7*var(--u))!important}html body .h2-main .slw2{margin:calc(-1.65*var(--u)) calc(-5.9*var(--u)) 0}}
+.slx .slw1{opacity:0}html.slx body .h2-main .slw img.sl2,html body .h2-main .slw2.dim img.sl2{filter:brightness(.4) saturate(.6)!important;opacity:.55}
+.sl-l{position:absolute;inset:0;background:url(assets/slogan-light-up.webp) 0 0/100% 100% no-repeat;opacity:0;pointer-events:none}
+.sl-st{position:absolute;z-index:4;width:9%;aspect-ratio:1;margin:-4.5% 0 0 -4.5%;pointer-events:none;opacity:0;filter:drop-shadow(0 0 5px #fff7c0) drop-shadow(0 0 14px #ffc83a)}.sl-st svg{display:block;width:100%;height:100%;overflow:visible}
+.sl-d{position:absolute;z-index:3;border-radius:50%;background:#fff3a8;box-shadow:0 0 7px 2px #ffc83a;pointer-events:none}</style>
 <style id="ts-mepanel-css">#tsMe{position:fixed;inset:0;z-index:4000;width:100%;height:100%;border:0;background:transparent;color-scheme:light}</style>
 <script src="js/ts-panel.js"></script>
 <script src="js/ts-edges.js"></script>
 <script src="js/ts-foot.js"></script>
+<script src="js/ts-slogan.js"></script>
 </body>
 </html>
