@@ -26,15 +26,35 @@ var tries=0;(function start(){
   if(!one||!im||!im.complete||!im.naturalWidth){if(tries++<80)setTimeout(start,80);else root.classList.remove("slx");return}
   if(calm||!two.animate){root.classList.remove("slx");return}
   var L=CUT.slice(1).map(function(r,i){var e=document.createElement("i");e.className="sl-l";e.style.clipPath="inset(-6% "+(100-r)+"% -6% "+CUT[i]+"%)";two.appendChild(e);return e});
-  var st=document.createElement("span");st.className="sl-st";st.innerHTML='<i class="sl-tail"></i><div class="sl-body">'+STAR+"</div>";var tail=st.firstChild,body=st.lastChild;two.appendChild(st);
-  function dust(x,y){var d=document.createElement("i"),z=3+Math.random()*6;d.className="sl-d";d.style.cssText="left:"+x+"%;top:"+y+"%;width:"+z+"px;height:"+z+"px";two.appendChild(d);d.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translate("+(Math.random()*26-20)+"px,"+(14+Math.random()*26)+"px) scale(.3)"}],{duration:750+Math.random()*350,easing:"ease-out"}).onfinish=function(){d.remove()}}
+  var st=document.createElement("span");st.className="sl-st";st.innerHTML='<div class="sl-body">'+STAR+"</div>";var body=st.firstChild,sky=document.createElement("canvas");sky.className="sl-sky";two.appendChild(sky);two.appendChild(st);
+  /* the tail: one loose, bending stroke of a dry brush, like the gold strokes painted in the sky behind the bunny and the UFO */
+  var g=sky.getContext("2d"),glit=[],INK=["244,190,62","250,206,88","236,172,44","255,222,120","247,198,72"];
+  function way(x){var t=0,k;for(k=-3;k<=3;k++)t+=yAt(x+k*1.7);return t/7}
+  function grain(i,x){var v=Math.sin(i*91.7+Math.floor(x*2.6)*12.9898)*43758.5453;return v-Math.floor(v)}
+  function star5(x,y,R,a,n){g.beginPath();for(var k=0;k<n*2;k++){var q=a+k*Math.PI/n,d=k%2?R*(n===4?.26:.45):R;g[k?"lineTo":"moveTo"](x+Math.cos(q)*d,y+Math.sin(q)*d)}g.closePath();g.fill()}
+  function paint(x,on,t,dt){var W=two.offsetWidth,H=two.offsetHeight,D=Math.min(2,window.devicePixelRatio||1),cw=Math.round(W*2*D),ch=Math.round(H*3.3*D);if(sky.width!==cw||sky.height!==ch){sky.width=cw;sky.height=ch}
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.setTransform(D,0,0,D,W*.75*D,H*1.3*D);g.lineCap="round";
+    if(on>0){var n=64,p=[],k,i,wide=W*.03,now=t*.0011;
+      /* the middle of the stroke: it leaves the star, sweeps away in a soft bow and sways a little */
+      for(k=0;k<=n;k++){var u=k/n,q=x-u*56*(1-.12*u);p.push([q/100*W,way(q)/100*H+H*(.62*u*u*Math.sin(now+.9)+.1*u*Math.sin(u*5-now*2.2))])}
+      /* one bristle: a long thin mark, pointed at both ends, following the bow */
+      var rnd=function(a,b){var v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)},at=function(u){var f=Math.min(n-.001,Math.max(0,u*n)),c=f|0,v=f-c,a=p[c],b=p[c+1],dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1;return[a[0]+dx*v,a[1]+dy*v,-dy/m,dx/m]};
+      var hair=function(o,from,to,thick,ink,sd){if(to-from<.02)return;var c=Math.max(7,Math.round((to-from)*34)),A=[],B=[],k;for(k=0;k<=c;k++){var v=k/c,u=from+(to-from)*v,q=at(u),body=Math.sin(Math.PI*Math.pow(u*.94+.06,.55)),s=wide*o*(.22+1*body)+Math.sin(u*8+sd)*wide*.1,h=thick*.5*Math.pow(Math.sin(Math.PI*Math.min(1,v*.93+.05)),.65)*(.78+.44*rnd(sd,k));A.push([q[0]+q[2]*(s+h),q[1]+q[3]*(s+h)]);B.unshift([q[0]+q[2]*(s-h),q[1]+q[3]*(s-h)])}
+        g.fillStyle="rgba("+ink+","+.96*on+")";g.beginPath();A.concat(B).forEach(function(z,i){g[i?"lineTo":"moveTo"](z[0],z[1])});g.closePath();g.fill()};
+      hair(0,.0,.5,wide*.8,INK[2],3);hair(.25,.02,.62,wide*.42,INK[0],4);hair(-.3,.03,.56,wide*.42,INK[0],5);
+      for(i=0;i<30;i++){var o=(i-14.5)/14.5,ab=Math.abs(o),a0=.01+.1*ab+.07*rnd(i,1),b0=(.98-.42*ab)*(.62+.38*rnd(i,2)),th=wide*(.07+.13*rnd(i,3)),mid=a0+(b0-a0)*(.45+.25*rnd(i,4));
+        hair(o,a0,mid,th*1.25,INK[i%5],i);hair(o+.05,mid+.02+.05*rnd(i,5),b0,th*.8,INK[(i+2)%5],i+.5)}
+      /* a few loose hairs beside it, like the broken lines around the strokes in the sky */
+      [[1.65,.16,.3],[1.7,.34,.56],[1.62,.62,.72],[-1.6,.1,.26],[-1.66,.3,.44],[-1.58,.5,.66],[2.2,.4,.5],[2.25,.54,.7],[-2.1,.42,.54],[-2.05,.6,.7]].forEach(function(z,i){hair(z[0],z[1],z[2],wide*(.07+.05*rnd(i,9)),INK[i%5],i+40)});
+      if(Math.random()<dt/95){var c=p[4+(Math.random()*n*.7|0)];glit.push({x:c[0]+(Math.random()-.5)*wide*3,y:c[1]+(Math.random()-.5)*wide*3,vx:(Math.random()-.5)*W*.00004,vy:H*.00003*Math.random(),t:0,T:1100+Math.random()*1300,R:W*(.006+Math.random()*.008),a:Math.random()*6,s:(Math.random()-.5)*.003,c:INK[Math.random()*5|0],n:5,w:Math.random()*6})}}
+    glit=glit.filter(function(z){z.t+=dt;if(z.t>z.T)return false;z.vy+=H*.0000005*dt;z.x+=z.vx*dt;z.y+=z.vy*dt;z.a+=z.s*dt;var f=z.t/z.T,al=Math.min(1,f*8)*Math.pow(1-f,.8)*(.62+.38*Math.sin(z.t*.013+z.w));g.fillStyle="rgba("+z.c+","+al+")";star5(z.x,z.y,z.R*(1-.35*f),z.a,z.n);return true})}
   /* fly from x=a to x=b; tell each letter when the star reaches its middle */
-  function fly(a,b,ms,hit,end){var t0=0,k=0,lastD=0,ang=null;while(k<L.length&&(CUT[k]+CUT[k+1])/2<a)k++;
-    requestAnimationFrame(function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/ms),x=a+(b-a)*p,y=yAt(x);
-      st.style.left=x+"%";st.style.top=y+"%";st.style.opacity=Math.min(1,p*9,(1-p)*9);body.style.transform="rotate("+(x*5)+"deg)";var w=two.offsetWidth,g=Math.atan2((yAt(x+3)-yAt(x-3))/100*two.offsetHeight,6/100*w)*57.3;ang=ang===null?g:ang+(g-ang)*.09;tail.style.transform="rotate("+ang+"deg)";
-      if(t-lastD>32){lastD=t;dust(x-2-Math.random()*6,y-6+Math.random()*16)}
+  function fly(a,b,ms,hit,end){var t0=0,k=0,last=0,over=false;while(k<L.length&&(CUT[k]+CUT[k+1])/2<a)k++;
+    requestAnimationFrame(function step(t){if(!t0)t0=last=t;var dt=Math.min(60,t-last),p=Math.min(1,(t-t0)/ms),x=a+(b-a)*p,on=Math.min(1,p*9,(1-p)*8);last=t;
+      st.style.left=x+"%";st.style.top=way(x)+"%";st.style.opacity=on;body.style.transform="rotate("+(x*5)+"deg)";paint(x,on,t,dt);
       while(k<L.length&&(CUT[k]+CUT[k+1])/2<=x){hit(L[k],k);k++}
-      if(p<1)requestAnimationFrame(step);else{st.style.opacity=0;end()}})}
+      if(p>=1&&!over){over=true;st.style.opacity=0;end()}
+      if(p<1||glit.length)requestAnimationFrame(step)})}
   function flash(e,keep){e.animate([{opacity:0,filter:"brightness(1.1)"},{opacity:1,filter:"brightness(1.4) saturate(.8)",offset:.15},{opacity:1,filter:"brightness(1.3) saturate(.85)",offset:.45},{opacity:keep?1:0,filter:"brightness(1)"}],{duration:keep?650:1100,easing:"ease-out",fill:keep?"forwards":"none"})}
   function again(){setTimeout(function(){if(document.hidden||scrollY>innerHeight*.6){again();return}fly(-52,106,3600,function(e){flash(e,false)},again)},12000)}
   /* the opening */
