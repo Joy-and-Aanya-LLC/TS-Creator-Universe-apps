@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#16236B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Creator Studio">
 <style>#app{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}</style>
 </head><body>
-<title>Tiny Star Creator Studio v6</title>
+<title>Tiny Star Creator Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Patrick+Hand&family=Gochi+Hand&family=Nunito+Sans:wght@700&display=swap">
 <style>
@@ -675,7 +675,56 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .two{display:grid;gap:16px}
 @media (min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-</style>
+.acctveil{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 30%,#2b4fb8 0%,#14206b 70%)}
+.acctcard{max-width:340px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:28px 22px;border-radius:28px;background:#fffaf0;border:4px solid #ffc93c;box-shadow:0 10px 0 rgba(0,0,0,.18);font-family:inherit;color:#1b2559}
+.acctcard b{font-size:21px;line-height:1.25}.acctcard span{font-size:16px;line-height:1.4}
+.acctok{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#ffc93c;color:#14206b;font-size:36px !important;font-weight:900}
+.acctspin{width:56px;height:56px;border-radius:50%;border:7px solid #ffe7a0;border-top-color:#ff8a00;animation:acctspin 1s linear infinite}
+@keyframes acctspin{to{transform:rotate(360deg)}}
+.acctbar{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:9998;max-width:calc(100% - 32px);padding:12px 20px;border-radius:999px;background:#14206b;color:#ffe08a;border:3px solid #ffc93c;font-weight:800;font-size:15px;box-shadow:0 6px 0 rgba(0,0,0,.2);text-align:center}
+.acctbar.ok{background:#1f7a3a;color:#fff;border-color:#9fe0ad}.acctbar.bad{background:#fff3e6;color:#8a3b00;border-color:#ff9a4a;border-radius:20px}
+
+.acctcard label{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:15px;line-height:1.4;font-weight:700}.acctcard label input{width:26px;height:26px;flex:none}
+.acctcard .btn{width:100%;box-sizing:border-box;flex:none;margin:0}
+.acctcard input.ttl{width:100%;box-sizing:border-box;min-height:60px;padding:0 16px;border:4px solid #ffc93c;border-radius:20px;background:#fff;color:#14206b;font:900 22px inherit;font-size:22px;font-weight:800;text-align:center}
+.homechip{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffc93c;color:#14206b;margin-right:8px}.homechip svg{width:24px;height:24px}
+/* each of the six page types has its own scan colour (Joy, Dec 25) */
+.scan.pgc{background:radial-gradient(ellipse 60% 55% at 85% -5%,rgba(255,255,255,.9),transparent 65%),radial-gradient(ellipse 50% 50% at 0 100%,rgba(255,255,255,.6),transparent 70%),var(--pg);color:#16236b}
+.scan.pgc .seg{background:rgba(255,255,255,.75)}.scan.pgc .seg button{color:#16236b}
+.tabbar .in{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.scan.pgc h2,.scan.pgc .label,.scan.pgc .hint,.scan.pgc .camwrap .tips,.scan.pgc .busy{color:#16236b!important}
+.scan.pgc .camwrap .tips .ico{color:#16236b}
+.scan.pgc .closebtn{background:rgba(22,35,107,.12);color:#16236b}
+.pgsteps{display:flex;justify-content:center;gap:8px;width:100%}
+.pgsteps span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:3px solid rgba(22,35,107,.35);font-size:22px;opacity:.65}
+.pgsteps span.on{border-color:#16236b;opacity:1;transform:scale(1.18);box-shadow:0 4px 0 rgba(22,35,107,.25)}
+.pgsteps span.ok{opacity:1;border-color:#1f9d55}
+.pgnum{font-weight:900;font-size:16px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.75);color:#16236b;white-space:nowrap}
+
+/* scanning: one page at a time; on a computer a big page on the left, big buttons on the right (Joy, Dec 25) */
+.shootw{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:440px;margin:0 auto;text-align:center}
+.dropz{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:min(100%,34vh);min-width:200px;aspect-ratio:1;border:5px dashed rgba(22,35,107,.45);border-radius:26px;background:rgba(255,255,255,.8);color:#16236b;font-weight:900;font-size:18px;cursor:pointer;overflow:hidden}
+.dropz .big{font-size:76px;line-height:1}.dropz img{width:100%;height:100%;object-fit:contain;background:#fff}
+.dropz.over{border-style:solid;background:#fff;transform:scale(1.02)}
+.dropz input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.shootr{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.tips3{display:flex;justify-content:center;gap:10px;width:100%}.tips3 span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;background:rgba(255,255,255,.6);font-weight:800;font-size:14px;line-height:1.2}.tips3 i{font-style:normal;font-size:30px;line-height:1.1}
+.pcsay{display:none}
+.scan.pgc .btn{min-height:56px}
+@media (min-width:900px) and (pointer:fine){
+.scan.pgc .scan-head{width:100%;max-width:1180px;margin:0 auto 12px}
+.scan.pgc .scan-head h2{font-size:42px}.pgnum{font-size:22px;padding:8px 18px}
+.shootw{display:grid;grid-template-columns:auto minmax(340px,440px);justify-content:center;align-items:center;gap:56px;max-width:1180px}
+.dropz{width:min(62vh,560px);border-width:6px;font-size:24px}.dropz .big{font-size:130px}
+.shootr{gap:24px}.shootr .btn-gold{min-height:76px;font-size:25px;width:100%}
+.pgsteps span{width:58px;height:58px;font-size:28px}
+.tips3 span{font-size:17px;padding:14px 8px}.tips3 i{font-size:42px}
+.phsay{display:none}.pcsay{display:inline}
+.stage canvas,.stage img.result{max-height:66vh}
+.scan.pgc .scan-foot .btn{min-height:60px;font-size:19px;padding:0 28px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;justify-items:center}.map>.cap,.map>.xrow,.map>.legend{grid-column:1/-1}.map .spread{max-width:340px}
+}
+</style><script>var ACCT={on:false,email:"",child:null};</script>
 
 <canvas id="sky" aria-hidden="true"></canvas>
 <main class="app" id="app"></main>
@@ -743,7 +792,7 @@ const nextKey=()=>CH.find(k=>!S.pages[k]);
 const app=document.getElementById('app'),tab=document.getElementById('tabbar'),layer=document.getElementById('layer');
 const planet=(img,s,ring=true)=>`<div class="planet" style="--s:${s}px"><div class="pl-img" style="background-image:url('${img}')"></div>${ring?'<span class="ring"></span>':''}</div>`;
 const prog=()=>`<div class="prog" role="img" style="grid-template-columns:repeat(${CH.length},minmax(0,1fr))" aria-label="${count()} of ${CH.length} pages scanned">${CH.map((_,i)=>`<i class="${i<count()?'on':''}"></i>`).join('')}</div>`;
-const header=t=>`<header class="top"><img src="${IMG.logo}" alt="Tiny Star"><span class="logo-word">${t||'Tiny Star'}</span><span class="sp"></span>${BOOKS.filter(b=>b.name).length>1&&S.screen!='books'?`<button class="chip" data-go="books" style="border:0;cursor:pointer;margin-right:6px">Authors</button>`:''}<span class="chip">${count()} / ${CH.length}</span></header>`;
+const header=t=>`<header class="top"><a class="homechip" href="../new-website/my-page.html" aria-label="Back to my page">${I('home')}</a><img src="${IMG.logo}" alt="Tiny Star"><span class="logo-word">${t||'Tiny Star'}</span><span class="sp"></span>${BOOKS.filter(b=>b.name).length>1&&S.screen!='books'?`<button class="chip" data-go="books" style="border:0;cursor:pointer;margin-right:6px">Authors</button>`:''}<span class="chip">${count()} / ${CH.length}</span></header>`;
 const titleText=()=>S.title||'My Book';
 let tt;function toast(m){layer.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;layer.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2600)}
 
@@ -768,7 +817,7 @@ function home(){
     <label class="lesagree"><input id="pagree" type="checkbox" required> <span><b>I agree.</b> I'm this child's parent or guardian. My child may record their voice in this app, and Tiny Star may keep the pages and recordings to make this book.</span></label>
     <button class="btn btn-gold">${I('star')} Start my book</button>
 ${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost btn-sm" data-go="books">${I('left')} Back to all authors</button>`:''}</form>`
-  :`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
+  :`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div>${ACCT.on?'':'<button class="btn btn-white btn-sm" data-act="edit">Edit</button>'}</div>
   <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="books">${I('home')} All authors</button><button class="btn btn-gold btn-sm" style="flex:1" data-act="newbook">${I('plus')} New author</button></div>`}
   ${setup?'':`<div class="featured"><div class="bob">${cover?planet(cover,220):`<div class="planet" style="--s:220px"><div class="pl-empty">Scan your front cover to make your planet!</div></div>`}</div>
   <span class="plabel">${esc(titleText())}</span></div>`}
@@ -794,7 +843,7 @@ function map(){
 function spread(p){return `<div class="spread">${p.map((k,j)=>{if(!k)return '<div></div>';const side=j?'R':'L';
   if(['cp','b1','b2'].includes(k))return `<div class="tile ${side} t-ts">${k=='cp'?'<span style="font-size:20px">&copy;</span>Copyright':'Blank'}<small>Tiny Star</small></div>`;
   const im=S.pages[k];const lab=STORY.includes(k)?`${k.slice(1)}<br>${k[0]=='w'?'write':'draw'}`:k[0]=='x'?`Extra<br><small>like The End</small>`:NAME[k];
-  return `<button class="tile ${side} ${im?'t-done':k==nextKey()?'t-next':'t-blank'}" data-act="scan" data-k="${k}" aria-label="${NAME[k]}${im?', scanned. Tap to rescan':', tap to scan'}">${im?`<img src="${im}" alt=""><span class="badge">${I('check')}</span>`:I('scan')+lab}</button>`}).join('')}</div>`}
+  return `<button class="tile ${side} ${im?'t-done':k==nextKey()?'t-next':'t-blank'}" data-act="scan" data-k="${k}" ${im?'':`style="background:${PG[pageType(k)][1]}"`} aria-label="${NAME[k]}${im?', scanned. Tap to rescan':', tap to scan'}">${im?`<img src="${im}" alt=""><span class="badge">${I('check')}</span>`:I('scan')+lab}</button>`}).join('')}</div>`}
 
 // the Read view skips the copyright page and the blank page after the dedication (both stay in the printed KDP book)
 const readBook=()=>BOOK.filter(k=>k!='cp'&&k!='b1');
@@ -819,7 +868,7 @@ function read(){
   <div style="text-align:center"><p class="steptag">Step 1 of 3 · Paper Book</p><h1 class="logo-word" style="font-size:34px;line-height:1.1">${esc(titleText())}</h1><p style="color:var(--sky)">${S.name?'by '+esc(S.name)+' · ':''}${RB.length} pages</p></div>
   <div class="bspread">${bpage(l,pg(l),'Lp')}${bpage(r,pg(r),'Rp')}</div>
   <div class="bnav"><button class="navarrow" data-act="flip" data-d="-1" aria-label="Previous pages">${I('left')}</button><span style="font-variant-numeric:tabular-nums;min-width:110px;text-align:center">${i==0?'Back + front cover':i==sp.length-1?'Back cover':`Pages ${pg(l)}–${pg(r)}`}</span><button class="navarrow" data-act="flip" data-d="1" aria-label="Next pages">${I('right')}</button></div>
-  <button class="btn btn-white" data-go="publish">Publish ${I('right')}</button>
+  <button class="btn btn-gold" style="min-height:68px;min-width:270px;font-size:24px" data-act="publish">${I('upload')} Publish my book</button>
   <button class="btn btn-white" data-go="audio">Next: Audio Book ${I('right')}</button>
   </div>`}
 
@@ -849,16 +898,20 @@ async function importPdf(file){
       const page=await doc.getPage(i+1);const vp0=page.getViewport({scale:1});const sc=Math.min(3,1800/Math.max(vp0.width,vp0.height));const vp=page.getViewport({scale:sc});
       const cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);const cg=cv.getContext('2d');cg.fillStyle='#fff';cg.fillRect(0,0,cv.width,cv.height);
       await page.render({canvasContext:cg,viewport:vp}).promise;const url=squarePage(cv);S.pages[k]=url;await put('page:'+k,url);placed++}
-    SC.step='pdfdone';SC.n=n;SC.placed=placed;drawScanner();render(false)}
+    keepBook();SC.step='pdfdone';SC.n=n;SC.placed=placed;drawScanner();render(false)}
   catch(e){SC.step='pdf';SC.err=(e&&e.message=='load')?'The PDF reader did not load. Check your internet and try again.':"This PDF couldn't be read. Try saving it again from the scanner.";drawScanner()}}
 
 let SC=null;
+const CAMT=matchMedia("(pointer:coarse)").matches;
+const PG=[['Front cover','#FFE27A','📕'],['Title page','#B9DDFF','🔤'],['Dedication','#FFD0E4','💛'],['Story','#BDF0D2','🖍️'],['About the author','#FFCB94','🙋'],['Back cover','#FFFFFF','📘']];
+const pageType=k=>({fc:0,ti:1,de:2,au:4,bc:5})[k]??3;
+const pageTypeDone=t=>{const L=CH.filter(k=>pageType(k)==t);return L.length>0&&L.every(k=>S.pages[k])};
 function openScanner(k){SC={k,step:'shoot',img:null,corners:null,mode:'scan',out:null};drawScanner()}
 function closeScanner(){SC=null;layer.querySelector('.scan')?.remove();document.body.style.overflow=''}
 function drawScanner(){
   let el=layer.querySelector('.scan');if(!el){el=document.createElement('div');el.className='scan';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');layer.appendChild(el)}
   document.body.style.overflow='hidden';
-  const k=SC.k;let body='',foot='';
+  const k=SC.k;let body='',foot='';el.classList.toggle('pgc',!!k);if(k)el.style.setProperty('--pg',PG[pageType(k)][1]);
   if(SC.step=='pdf'){body=`<div class="camwrap"><ul class="tips"><li>${I('flat')}Scan all ${CH.length} pages in book order: front cover, title page, dedication, the 18 story pages${EXTRA.length?`, ${EXTRA.length==1?'the extra page':`the ${EXTRA.length} extra pages`}`:''}, author page, back cover.</li><li>${I('book')}Save them as one PDF file.</li><li>${I('check')}We put each page in the right place in your book.</li></ul>
       <label class="btn btn-gold filebtn" for="pdfIn">${I('upload')} Choose PDF file<input id="pdfIn" type="file" accept="application/pdf,.pdf"></label>
       ${count()?`<p class="hint">This replaces the pages already in your book.</p>`:''}${SC.err?`<p class="hint" style="color:#ffb3b3">${esc(SC.err)}</p>`:''}</div>`}
@@ -866,21 +919,20 @@ function drawScanner(){
       <p style="color:var(--sky)">${ok?'Your whole book is in. Take a look and rescan any page that needs it.':SC.n<CH.length?`Your PDF has ${SC.n} pages. This book has ${CH.length}, so scan the missing pages in My Book.`:`Your PDF has ${SC.n} pages. We used the first ${CH.length}. Check the order in My Book.`}</p>
       <button class="btn btn-gold" data-act="pdfsee">${I('book')} See my book</button></div>`}
   if(SC.step=='shoot'){
-    const SCAN_BAND={fc:['#FFE27A','Front cover'],ti:['#B9DDFF','Title page'],de:['#FFD0E4','Dedication'],au:['#FFCB94','About the author'],bc:['#FFFFFF','Back cover']};
-    const _sb=SCAN_BAND[k]||(STORY.includes(k)?['#BDF0D2',NAME[k]||'Story page']:['#FFF6D5','Extra page']);
-    const _bandHtml=`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 14px;border-radius:14px;background:${_sb[0]};color:#16236b;font-weight:900;box-sizing:border-box"><span>${esc(_sb[1])}</span><span>${count()} of ${CH.length}</span></div>`;
-    body=`<div class="camwrap">${_bandHtml}${S.pages[k]?`<img src="${S.pages[k]}" alt="Current scan" style="width:150px;border-radius:8px;background:#fff">`:`<div class="planet" style="--s:120px"><div class="pl-empty" style="font-size:18px">${I('scan')}</div></div>`}
-      <ul class="tips">${k=='bc'?`<li>${I('crop')}Back cover: leave the bottom third empty. Amazon prints the barcode there.</li>`:''}<li>${I('flat')}Lay the page flat on a plain table.</li><li>${I('sun')}Use bright light, no shadows.</li><li>${I('crop')}Fit the whole page in the photo.</li></ul>
-      <label class="btn btn-gold filebtn" for="camIn">${I('camera')} Open camera<input id="camIn" type="file" accept="image/*" capture="environment"></label>
-      <label class="btn btn-white btn-sm filebtn" for="libIn">${I('image')} Choose a photo instead<input id="libIn" type="file" accept="image/*"></label>
-      ${S.pages[k]?`<button class="btn btn-sm" style="color:#ffb3b3" data-act="delpage">Remove this scan</button>`:''}</div>`}
+    const T=pageType(k),old=S.pages[k];
+    body=`<div class="shootw"><label class="dropz" id="dropz" aria-label="${NAME[k]}: choose a picture">${old?`<img src="${old}" alt="Current scan">`:`<span class="big" aria-hidden="true">${PG[T][2]}</span><span class="phsay">Tap here</span><span class="pcsay">Drop your page here</span>`}<input id="libIn" type="file" accept="image/*" tabindex="-1"></label>
+      <div class="shootr"><div class="pgsteps" aria-hidden="true">${PG.map((x,i)=>`<span class="${i==T?'on':pageTypeDone(i)?'ok':''}" style="background:${x[1]}">${x[2]}</span>`).join('')}</div>
+      <label class="btn btn-gold filebtn" for="camIn"><span class="phsay" style="display:contents">${CAMT?I('camera')+' Take a picture':I('image')+' Choose a picture'}</span><input id="camIn" type="file" accept="image/*" ${CAMT?'capture="environment"':''}></label>
+      <div class="tips3"><span><i aria-hidden="true">📄</i>Flat</span><span><i aria-hidden="true">☀️</i>Bright</span><span><i aria-hidden="true">🖼️</i>Whole page</span></div>
+      ${k=='bc'?'<p class="hint" style="margin:0">Leave the bottom third empty for the barcode.</p>':''}
+      ${old?`<button class="btn btn-sm" style="color:#b3261e" data-act="delpage">Remove this scan</button>`:''}</div></div>`}
   if(SC.step=='busy')body=`<div class="busy"><div class="spin"></div><p>${esc(SC.msg||'Scanning...')}</p></div>`;
   if(SC.step=='crop'){body=`<canvas id="cropCv" aria-label="Drag the four yellow corners to the page corners"></canvas>`;
     foot=`<button class="btn btn-white btn-sm" data-act="rot">${I('rotate')} Rotate</button><button class="btn btn-white btn-sm" data-act="auto">${I('crop')} Auto find page</button><button class="btn btn-white btn-sm" data-act="whole">${I('image')} Whole photo</button><button class="btn btn-gold" data-act="docrop">${I('check')} Looks good</button>`}
   if(SC.step=='result'){body=`<img class="result" src="${SC.mode=='scan'?SC.outScan:SC.outOrig}" alt="Scanned page">`;
     foot=`<div class="seg" role="group" aria-label="Look"><button data-act="mode" data-m="scan" aria-pressed="${SC.mode=='scan'}">Clean scan</button><button data-act="mode" data-m="orig" aria-pressed="${SC.mode=='orig'}">Original</button></div>
       <div class="row" style="justify-content:center;width:100%"><button class="btn btn-white btn-sm" data-act="recrop">${I('crop')} Adjust corners</button><button class="btn btn-white btn-sm" data-act="retake">${I('camera')} Retake</button><button class="btn btn-green" data-act="savepage">${I('check')} Save page</button></div>`}
-  el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"><span class="label" style="color:var(--muted)">${k?'Scan page':'Scanned PDF'}</span><h2>${k?NAME[k]:'Upload my whole book'}</h2></div><button class="closebtn" data-act="closescan" aria-label="Close scanner">${I('x')}</button></div>
+  el.innerHTML=`<div class="scan-head"><div style="min-width:0;flex:1"><span class="label" style="color:var(--muted)">${k?'Scan page':'Scanned PDF'}</span><h2>${k?NAME[k]:'Upload my whole book'}</h2></div>${k?`<span class="pgnum">${CH.indexOf(k)+1} / ${CH.length}</span>`:''}<button class="closebtn" data-act="closescan" aria-label="Close scanner">${I('x')}</button></div>
   <div class="stage">${body}</div>${SC.step=='crop'?'<p class="hint">Drag the yellow corners onto the corners of the page.</p>':''}${foot?`<div class="scan-foot">${foot}</div>`:''}`;
   if(SC.step=='crop')setupCrop();
   if(SC.step=='shoot'){const b=el.querySelector('#camIn');b&&b.focus({preventScroll:true})}}
@@ -1432,17 +1484,17 @@ const NAV=[['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Ani
 function books(){
   return header('Authors')+`<div class="stack"><div class="paper stack"><h2>Authors on this device</h2><p class="sub">Tap an author to open their book. Each book is saved separately.</p>
   <div class="blist">${BOOKS.length?BOOKS.map(b=>`<button class="fcard" data-act="openbook" data-id="${esc(b.id)}"><span class="av">${esc((b.name||'?')[0].toUpperCase())}</span><span class="info"><b>${esc((b.name||'New author')+(b.last?' '+b.last:''))}${b.id===BID?' <span class="opentag">open now</span>':''}</b><span class="meta">${esc(b.title||'Untitled book')}${b.city?' · '+esc(b.city):''}${b.state?', '+esc(b.state):''}</span></span>${I('right')}</button>`).join(''):'<p class="sub">No authors yet.</p>'}</div>
-  <button class="btn btn-gold" data-act="newbook">${I('plus')} New author</button></div></div>`}
+  <button class="btn btn-gold" data-act="newbook">${I('plus')} ${ACCT.on?'New book':'New author'}</button></div></div>`}
 function render(scroll=true){if(S.screen=='books'&&!BOOKS.length)S.screen='home';app.innerHTML=({home,map,read,books,audio,anim,lessons,lesson,publish:publishPage})[S.screen]();tab.innerHTML=`<div class="in">${NAV.map(n=>`<button data-go="${n[0]}" ${(S.screen==='read'?'map':S.screen==='lesson'?'lessons':S.screen)==n[0]?'aria-current="page"':''}>${I(n[2])}${n[1]}</button>`).join('')}</div>`;if(scroll)scrollTo({top:0})}
-function go(s){if(s=='adventure'){location.href='../adventure/?from=v6';return}if(s=='read')setProg('read');if(S._prev&&!S.name){S.name=S._prev.nm;S.title=S._prev.tl}S._prev=null;S.screen=s;render()}
+function go(s){if(s=='adventure'){location.href='../adventure/?from=v6';return}if(s=='read')setProg('read');if(S._prev&&!S.name){S.name=S._prev.nm;S.title=S._prev.tl}S._prev=null;if((s=='audio'||s=='anim')&&!S.pagree){if(S.name){voiceAsk(s);return}S._after=s;s='home'}S.screen=s;render()}
 
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
-  if(act=='scan'){if(!S.name){toast('Type your first name first');document.getElementById('nm')?.focus();return}openScanner(a.dataset.k)}
+  if(act=='scan')openScanner(a.dataset.k)
   if(act=='closescan')closeScanner();
-  if(act=='pdfimport'){if(!S.name){toast('Type your first name first');return}openPdfImport()}
-  if(act=='pdfsee'){closeScanner();go('map')}
+  if(act=='pdfimport')openPdfImport()
+  if(act=='pdfsee'){closeScanner();if(count()>=CH.length)bookIn();else go('map')}
   if(act=='rot')rotate();
   if(act=='auto'){SC.corners=findPage(SC.src);drawScanner()}
   if(act=='whole'){const s=SC.src;SC.corners=[[0,0],[s.width,0],[s.width,s.height],[0,s.height]];drawScanner()}
@@ -1450,8 +1502,9 @@ document.addEventListener('click',e=>{
   if(act=='mode'){SC.mode=a.dataset.m;drawScanner()}
   if(act=='recrop'){SC.step='crop';drawScanner()}
   if(act=='retake'){SC.step='shoot';drawScanner()}
-  if(act=='savepage'){const k=SC.k;const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});closeScanner();render(false);
-    const n=count();toast(n>=CH.length?`All ${CH.length} pages scanned! Tap Publish to read and publish your book.`:`${NAME[k]} saved · ${n} of ${CH.length}`)}
+  if(act=='savepage'){const k=SC.k,again=!!S.pages[k];const url=SC.mode=='scan'?SC.outScan:SC.outOrig;S.pages[k]=url;if(SC.mode=='scan'){CLEANED[k]=2;put('cleaned',CLEANED)}put('page:'+k,url).then(ok=>{if(!ok&&stored){stored=false;toast('Saved for now. This browser may not keep pages after closing.')}});keepBook();closeScanner();render(false);
+    const n=count();if(n>=CH.length&&!again){bookIn();return}
+    toast(`${NAME[k]} saved · ${n} of ${CH.length}`);const nx=CH.slice(CH.indexOf(k)+1).find(x=>!S.pages[x])||nextKey();if(!again&&nx)openScanner(nx)}
   if(act=='delpage'){const k=SC.k;delete S.pages[k];put('page:'+k,null);closeScanner();render(false);toast('Scan removed')}
   if(act=='flip'){S.bp=Math.max(0,Math.min(bookSpreads().length-1,(S.bp||0)+ +a.dataset.d));render(false)}
   if(act=='pdfOLD'){const miss=CH.filter(k=>!S.pages[k]);if(miss.length){toast(`Scan ${miss.length} more page${miss.length>1?'s':''} first: ${NAME[miss[0]]}`);return}
@@ -1459,8 +1512,8 @@ document.addEventListener('click',e=>{
   if(act=='kdp')openKdp();
   if(act=='aiwrite'){aiWrite(a);return}
   if(act=='pdf'){makePdf(a);return}
-  if(act=='publish'){publishBook(a);return}
-  if(act=='newbook'){if(S.name)saveBookEntry();BID='b'+Date.now().toString(36);put('@cur',BID);S={screen:'lessons',name:'',title:'',pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;CLEANED={};rebuild();render();setTimeout(()=>document.getElementById('nm')?.focus(),50)}
+  if(act=='publish'){acctPublish(a);return}
+  if(act=='newbook'){if(S.name||count())saveBookEntry();BID='b'+Date.now().toString(36);put('@cur',BID);S={screen:'map',name:'',title:'',pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;CLEANED={};rebuild();if(ACCT.on)acctFill();render();openScanner('fc')}
   if(act=='openbook'){openBook(a.dataset.id)}
   if(act=='addx'){if((S.extra|0)>=5){toast('A book can have up to 5 extra pages.');return}S.extra=Math.min(5,(S.extra|0)+1);rebuild();saveMeta();render(false);toast(`${NAME[EXTRA[EXTRA.length-1]]} added. Tap it to scan.`);if(S.screen=='home')openScanner(EXTRA[EXTRA.length-1])}
   if(act=='delx'){const k=EXTRA[EXTRA.length-1];if(S.pages[k]&&!confirmDel){confirmDel=true;toast('Tap Remove again to delete this page and its scan');setTimeout(()=>confirmDel=false,4000);return}confirmDel=false;delete S.pages[k];put('page:'+k,null);S.extra=Math.max(0,(S.extra|0)-1);rebuild();saveMeta();render(false);toast('Extra page removed')}
@@ -1499,28 +1552,31 @@ document.addEventListener('submit',e=>{if(e.target.id!='setup')return;e.preventD
   if(pem&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pem)){toast('Please check the parent email');document.getElementById('pem')?.focus();return}if(pph&&pph.replace(/\D/g,'').length<10){toast('Please check the mobile number');document.getElementById('pph')?.focus();return}if(+ag<3||+ag>18){toast('Please check the birth year');document.getElementById('ag')?.focus();return}
   S.name=n.split(/\s+/)[0].slice(0,20);S.last=l.slice(0,30);S.age=ag;S.byear=by;S.title=t;S.city=ct.slice(0,40);S.school=sc.slice(0,60);S.state=st.slice(0,30);S.country=co.slice(0,40);S.fav=fav.slice(0,80);S.pemail=pem.slice(0,120);S.pphone=pph.slice(0,20);S.psms=psms&&!!pph;S.pagree=S.pagree||{at:new Date().toISOString(),v:'2026-12-16'};S.uid=S.uid||newBookId();
   S.kdp=S.kdp||{};const full=(n+' '+l).replace(/\s+/g,' ').trim();if(!S.kdp.author||S.kdp.author==S.kdp._autoAuthor){S.kdp.author=full;S.kdp._autoAuthor=full}S.kdp.age=ag;put('kdp',S.kdp);
-  saveMeta();saveBookEntry();put('@cur',BID);if(LES_BACK){const b=LES_BACK;LES_BACK=null;S.screen=lesAfterSign(b)}else S.screen='map';render(false)});
+  saveMeta();saveBookEntry();put('@cur',BID);if(LES_BACK){const b=LES_BACK;LES_BACK=null;S.screen=lesAfterSign(b)}else{S.screen=S._after||'map';S._after=null}render(false)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&SC)closeScanner();else if(e.key=='Escape'&&KD)closeKdp()});
 
 let confirmDel=false,CLEANED={};rebuild();if(S.screen!=='lessons')render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
 function bookData(all,id){const out={};for(const k in all){if(k[0]=='@')continue;const i=k.indexOf('|');if(id){if(i>0&&k.slice(0,i)==id)out[k.slice(i+1)]=all[k]}else if(i<0)out[k]=all[k]}return out}
 function listBooks(all){let L=all['@books'];if(!Array.isArray(L)){L=[];const m=all.meta;if(m&&m.name)L.push({id:'',name:m.name,title:m.title||''})}return L}
 function applyBook(all){S={screen:hashGo(),name:'',title:'',pages:{},bp:0,extra:0};CLEANED={};
-if(all.meta){S.pemail=all.meta.pemail||'';S.pphone=all.meta.pphone||'';S.psms=!!all.meta.psms;S.pagree=all.meta.pagree||null;S.uid=all.meta.uid||'';S.name=all.meta.name||'';S.title=all.meta.title||'';S.extra=all.meta.extra|0;S.city=all.meta.city||'';S.school=all.meta.school||'';S.zip=all.meta.zip||'';S.last=all.meta.last||'';S.age=all.meta.age||'';S.byear=all.meta.byear||'';S.state=all.meta.state||'';S.country=all.meta.country||'';S.fav=all.meta.fav||''}rebuild();if(all.kdp)S.kdp=all.kdp;S.prog=all.prog||{};S.les=all.lessons||{t:{},yay:{}};S.mv={};S.rec={};ANIM=all.anim&&all.anim.video?all.anim:null;Object.keys(all).forEach(k=>{if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];if(k.startsWith('page:')&&['x1','x2'].concat(CH).includes(k.slice(5)))S.pages[k.slice(5)]=all[k]});render(false);
+if(all.meta){S.cid=all.meta.cid||'';S.pemail=all.meta.pemail||'';S.pphone=all.meta.pphone||'';S.psms=!!all.meta.psms;S.pagree=all.meta.pagree||null;S.uid=all.meta.uid||'';S.name=all.meta.name||'';S.title=all.meta.title||'';S.extra=all.meta.extra|0;S.city=all.meta.city||'';S.school=all.meta.school||'';S.zip=all.meta.zip||'';S.last=all.meta.last||'';S.age=all.meta.age||'';S.byear=all.meta.byear||'';S.state=all.meta.state||'';S.country=all.meta.country||'';S.fav=all.meta.fav||''}rebuild();if(all.kdp)S.kdp=all.kdp;S.prog=all.prog||{};S.les=all.lessons||{t:{},yay:{}};S.mv={};S.rec={};ANIM=all.anim&&all.anim.video?all.anim:null;Object.keys(all).forEach(k=>{if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];if(k.startsWith('page:')&&['x1','x2'].concat(CH).includes(k.slice(5)))S.pages[k.slice(5)]=all[k]});render(false);
   // one-time cleanup of pages saved before the "perfect page" cleanup existed
   const done=all.cleaned||{};CLEANED=done;const todo=Object.keys(S.pages).filter(k=>done[k]!==2&&!['fc','bc'].includes(k));
   if(todo.length){toast(`Cleaning up ${todo.length} page${todo.length>1?'s':''}...`);(async()=>{for(const k of todo){try{const src=S.pages[k];const im=await loadImg(src);const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);perfectPage(c);const u=c.toDataURL('image/jpeg',.9);if(S.pages[k]===src){S.pages[k]=u;await put('page:'+k,u)}done[k]=2;await put('cleaned',done)}catch(_){}await new Promise(r=>setTimeout(r,30))}
     if(!SC&&!KD)render(false);toast('Pages cleaned up')})()}}
-loadAll().then(all=>{if(!all){stored=false;return}if(all['@drive'])DRIVE=all['@drive'];BOOKS=listBooks(all);BID=all['@cur']!=null&&(BOOKS.some(b=>b.id===all['@cur'])||all['@cur']==='')?all['@cur']:(BOOKS[0]?BOOKS[0].id:'');applyBook(bookData(all,BID));if(BOOKS.length>1&&!S.name)render(false)});
+var BOOKED=loadAll().then(all=>{if(!all){stored=false;return}if(all['@drive'])DRIVE=all['@drive'];BOOKS=listBooks(all);BID=all['@cur']!=null&&(BOOKS.some(b=>b.id===all['@cur'])||all['@cur']==='')?all['@cur']:(BOOKS[0]?BOOKS[0].id:'');applyBook(bookData(all,BID));if(BOOKS.length>1&&!S.name)render(false)});
 async function openBook(id){const all=await loadAll()||{};BID=id;await put('@cur',id);applyBook(bookData(all,id));S.screen='home';render()}
-function saveMeta(){put('meta',{name:S.name,last:S.last||'',age:S.age||'',byear:S.byear||'',title:S.title,extra:S.extra|0,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||'',fav:S.fav||'',pemail:S.pemail||'',pphone:S.pphone||'',psms:!!S.psms,pagree:S.pagree||null,uid:S.uid||''})}
+function saveMeta(){put('meta',{cid:S.cid||'',name:S.name,last:S.last||'',age:S.age||'',byear:S.byear||'',title:S.title,extra:S.extra|0,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||'',fav:S.fav||'',pemail:S.pemail||'',pphone:S.pphone||'',psms:!!S.psms,pagree:S.pagree||null,uid:S.uid||''})}
 function rnd36(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')}
 function newBookId(){try{return crypto.randomUUID()}catch(_){return 'b'+Date.now().toString(36)+rnd36(8)}}
 function bookId(){if(!S.uid){S.uid=newBookId();saveMeta()}return S.uid}
 function logExtra(part){advDone(part);return {bookId:bookId(),part:part,parentEmail:S.pemail||'',parentPhone:S.pphone||'',textOk:S.psms?'Yes':'No'}}
 /* Young Author Adventure: each published part of each book, read by ../adventure/ on this device */
 function advDone(part){try{const k='tsStudio.progress',all=JSON.parse(localStorage.getItem(k)||'{}'),id=bookId(),b=all[id]||{};b.title=titleText();b.pages=count();b[part=='Paper book'?'paper':part=='Audiobook'?'audio':'anim']=Date.now();if(part=='Animation book'&&!b.audio)b.audio=Date.now();all[id]=b;localStorage.setItem(k,JSON.stringify(all))}catch(_){}}
-function saveBookEntry(){const e={id:BID,name:S.name,last:S.last||'',title:S.title,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||''};const i=BOOKS.findIndex(b=>b.id===BID);if(i<0)BOOKS.push(e);else BOOKS[i]=e;put('@books',BOOKS)}
+/* pages are kept on this device from the first scan, before anyone types a name */
+function keepBook(){saveMeta();saveBookEntry();put('@cur',BID)}
+function bookIn(){go('read');celebrate(3200,null,true);toast('Yay! Your whole book is in!')}
+function saveBookEntry(){const e={id:BID,cid:S.cid||'',name:S.name,last:S.last||'',title:S.title,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||''};const i=BOOKS.findIndex(b=>b.id===BID);if(i<0)BOOKS.push(e);else BOOKS[i]=e;put('@books',BOOKS)}
 
 /* ========== Tiny Star Creator Studio: read aloud + animation book + audiobook ========== */
 /* The child reads each page aloud. The phone then plays the pages with gentle zooms and
@@ -2266,7 +2322,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act="animg
 
 /* links from the Adventure map's bottom bar: #info, #paper, #audio, #anim */
 /* v6: the book loads after this runs, so applyBook() takes the screen from HASH_GO once */
-var HASH_GO=null;function hashGo(){const h=HASH_GO;HASH_GO=null;return h||'home'}
+var HASH_GO=null;function hashGo(){const h=HASH_GO;HASH_GO=null;return h||'map'}
 (()=>{const H={'#info':'home','#paper':'map','#audio':'audio','#anim':'anim'}[location.hash];if(!H)return;HASH_GO=H;
   let n=0;const t=setInterval(()=>{n++;if(document.querySelector('.tabbar')||n>40){clearInterval(t);go(H);history.replaceState(null,'',location.pathname)}},100)})();
 
@@ -2593,8 +2649,8 @@ function tsStar(big){const el=document.createElement('div');el.className='tsstar
 
 /* Welcome screen: every time the app opens (not when an Adventure link opens a step) */
 function welcomeOpen(){
-  /* Ready copy (Joy, Dec 25): My book is ready goes straight to the scan upload page, no Ready/Help choice */
-  if(typeof go==='function'){setTimeout(()=>go('home'),300);return}
+/* Joy, Dec 25: open straight on scanning; no welcome box, no form first */
+  setTimeout(()=>{if(S.screen=='lessons')go('map')},0);return
   const old=document.getElementById('tsEntry');if(old)old.remove();
   const box=document.createElement('div');box.id='tsEntry';
   box.setAttribute('style','position:fixed;inset:0;z-index:9000;background:#1d3a7a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;font-family:Nunito,system-ui,sans-serif');
@@ -3047,6 +3103,112 @@ function lesEnd(n){LES_N=n;if(S.screen!=='lesson')go('lesson');else render(false
     ['💾 Save to my profile',()=>{if(!lesNeedSign(n,'save')){lesTick('save'+n);toast('Saved to your author profile!');lesStart(n+1)}}],
     [`Lesson ${n+2} ${I('right')}`,()=>lesStart(n+1)]]}],close:()=>render(false)});
   celebrate(3200,null,true)}
+
+/* Signed in from the website: the young author's Tiny Star account (Dec 23, 2026)
+   Opened from the website ("Publish your book" or the Scan to Create QR) with ?link=<one-time code>:
+   the code is swapped for a sign-in to the same family account (edge function studio-link), so the
+   grown-up does not type an email again, and the Info form only asks what the account doesn't know.
+   When the book is published it is also saved to the account: page pictures go to the family's
+   PRIVATE folder and the book appears in My creations on the website, waiting for Tiny Star.
+   Opened on its own (no code), the app works as before. Nothing here logs names or emails. */
+(function(){
+const CFG={url:'https://tcapttqgrawicidacnnn.supabase.co',key:'sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl'};
+const KEY='tsStudio.acct';
+let A=null;try{A=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}
+const keep=()=>{try{A?localStorage.setItem(KEY,JSON.stringify(A)):localStorage.removeItem(KEY)}catch(_){}};
+function sync(){ACCT.on=!!(A&&A.access_token&&A.child);ACCT.email=A&&A.email||'';ACCT.child=A&&A.child||null}
+
+async function j(r){let b={};try{b=await r.json()}catch(_){}if(!r.ok){const e=new Error(b.error||b.msg||b.message||('HTTP '+r.status));e.status=r.status;throw e}return b}
+function session(t){A=Object.assign(A||{},{access_token:t.access_token,refresh_token:t.refresh_token,expires_at:Date.now()+(+t.expires_in||3600)*1000,uid:t.user&&t.user.id||A&&A.uid,email:t.user&&t.user.email||A&&A.email});keep()}
+async function fresh(){if(!A||!A.refresh_token)throw new Error('signed out');if(A.expires_at>Date.now()+60000)return;
+  try{session(await j(await fetch(CFG.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:A.refresh_token})})))}
+  catch(e){if(e.status==400||e.status==401){A=null;keep();sync()}throw e}}
+async function api(path,opt={}){await fresh();const h=Object.assign({apikey:CFG.key,Authorization:'Bearer '+A.access_token,'Content-Type':'application/json'},opt.headers||{});
+  const r=await fetch(CFG.url+'/rest/v1/'+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined});
+  if(r.status==204||(r.status==201&&!/representation/.test(h.Prefer||'')))return null;return j(r)}
+const COLS='id,first_name,last_name,display_name,birth_year,birth_month';
+async function loadChild(id){const q=id?'children?select='+COLS+'&id=eq.'+id:'children?select='+COLS+'&order=created_at&limit=1';const rows=await api(q);return rows&&rows[0]||null}
+
+/* the hand-off: ?link=<code> */
+async function linkIn(code){
+  const veil=document.createElement('div');veil.className='acctveil';veil.innerHTML='<div class="acctcard"><div class="acctspin"></div><b>Connecting to your Tiny Star account…</b></div>';document.body.appendChild(veil);
+  try{
+    const r=await j(await fetch(CFG.url+'/functions/v1/studio-link',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({code})}));
+    A=null;session(await j(await fetch(CFG.url+'/auth/v1/verify',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({type:'magiclink',token_hash:r.token_hash})})));
+    A.child=await loadChild(r.child_id);keep();sync();
+    veil.innerHTML='<div class="acctcard"><span class="acctok">✓</span><b>You\'re connected!</b><span>Your book will be saved to your Tiny Star account.</span></div>';
+    veil.remove();
+  }catch(e){veil.innerHTML='<div class="acctcard"><b>'+(e.status==410||e.status==400?'This code has run out.':'We could not connect just now.')+'</b><span>You can still scan your book here.</span><button class="btn btn-gold" type="button">OK</button></div>';veil.querySelector('button').onclick=()=>veil.remove()}
+}
+
+/* save the published paper book to My creations */
+function jpeg(url,max){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('jpeg')),'image/jpeg',.82)};i.onerror=rej;i.src=url})}
+async function up(path,blob){await fresh();const r=await fetch(CFG.url+'/storage/v1/object/creations/'+path,{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+A.access_token,'x-upsert':'true','Content-Type':'image/jpeg'},body:blob});await j(r)}
+let SAVING=false;
+window.acctSaveBook=async function(){if(!ACCT.on||SAVING)return;if(CH.some(k=>!S.pages[k]))return;let good=false;
+  SAVING=true;const id=bookId(),keys=CH.filter(k=>S.pages[k]),dir=A.uid+'/'+id+'/',files=[];
+  const bar=document.createElement('div');bar.className='acctbar';bar.setAttribute('role','status');document.body.appendChild(bar);
+  const say=t=>bar.textContent=t;
+  try{
+    for(let n=0;n<keys.length;n++){say('Saving to My creations… '+(n+1)+' / '+keys.length);const name=String(n+1).padStart(2,'0')+'-'+keys[n]+'.jpg';await up(dir+name,await jpeg(S.pages[keys[n]],1500));files.push(name)}
+    const cov='cover.jpg';await up(dir+cov,await jpeg(S.pages.fc,600));
+    const row={title:(S.title||'My Book').slice(0,80),page_count:files.length,cover_path:dir+cov,files,status:'submitted'};
+    const old=await api('creations?select=id&source_id=eq.'+encodeURIComponent(id));
+    if(old&&old.length)await api('creations?id=eq.'+old[0].id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:row});
+    else await api('creations',{method:'POST',headers:{Prefer:'return=minimal'},body:Object.assign({family_id:A.uid,child_id:ACCT.child.id,kind:'book',source_id:id},row)});
+    good=true;say('✓ Saved to My creations');bar.classList.add('ok');setTimeout(()=>bar.remove(),3000);
+  }catch(e){say(e.message=='signed out'?'Please open the app again from the Tiny Star website to save to My creations.':'We could not save to My creations just now. Tap Publish again to try again.');bar.classList.add('bad');setTimeout(()=>bar.remove(),6000)}
+  SAVING=false;return good};
+
+/* Minutes creating in the app (scanning, reading aloud, animating, lessons) go to the account:
+   a second counts only while the app is on screen and was touched in the last 2 minutes. */
+let SEC=0,ACT=Date.now();
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{ACT=Date.now()},{passive:true}));
+setInterval(()=>{if(ACCT.on&&!document.hidden&&Date.now()-ACT<120000&&typeof S!='undefined'&&S.screen!='books')SEC++;if(SEC>=60)flushTime()},1000);
+function flushTime(keep){if(!ACCT.on||SEC<5)return;const n=SEC;SEC=0;
+  fresh().then(()=>fetch(CFG.url+'/rest/v1/rpc/add_studio_time',{method:'POST',keepalive:!!keep,headers:{apikey:CFG.key,Authorization:'Bearer '+A.access_token,'Content-Type':'application/json'},body:JSON.stringify({p_child:ACCT.child.id,p_seconds:n})})).catch(()=>{SEC+=n})}
+addEventListener('pagehide',()=>flushTime(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushTime(true)});
+
+
+/* the account already knows the child's name, birth year and the grown-up's email: never ask again (Joy, Dec 25) */
+window.acctFill=function(){const c=ACCT.child;if(!c)return;S.cid=c.id;S.name=(c.display_name||c.first_name||'').slice(0,30);S.last=c.display_name?'':(c.last_name||'').slice(0,1);
+  if(c.birth_year){S.byear=String(c.birth_year);S.age=String(new Date().getFullYear()-c.birth_year)}
+  S.pemail=ACCT.email||'';S.kdp=S.kdp||{};const full=S.name+(S.last?' '+S.last+'.':'');if(!S.kdp.author||S.kdp.author==S.kdp._autoAuthor){S.kdp.author=full;S.kdp._autoAuthor=full}if(S.age)S.kdp.age=S.age;
+  put('kdp',S.kdp);keepBook()};
+/* open this child's own book: the one on screen if nobody owns it yet, else their saved one, else a new one */
+async function claim(){if(!ACCT.on)return;const c=ACCT.child;
+  if(S.cid==c.id||(!S.cid&&(!S.name||S.name==(c.display_name||c.first_name)))){acctFill();return}
+  const mine=BOOKS.filter(b=>b.cid==c.id).pop();if(mine){await openBook(mine.id);S.screen='map';return}
+  BID='b'+Date.now().toString(36);S={screen:'map',name:'',title:'',pages:{},bp:0,extra:0,rec:{},mv:{}};ANIM=null;CLEANED={};rebuild();acctFill()}
+
+const LOGIN='../new-website/account.html#login';
+function card(html){const v=document.createElement('div');v.className='acctveil';v.innerHTML='<div class="acctcard">'+html+'</div>';document.body.appendChild(v);v.addEventListener('click',e=>{if(e.target===v||e.target.closest('[data-x]'))v.remove()});return v}
+window.voiceAsk=function(s){const v=card('<span class="acctok">🎤</span><b>A grown-up, please!</b><label><input type="checkbox" id="vok"><span>I am this child\'s parent or guardian. My child may record their voice in this app, and Tiny Star may keep the recordings to make this book.</span></label><button class="btn btn-gold" type="button" id="vgo">OK</button><button class="btn btn-white btn-sm" type="button" data-x>Not now</button>');
+  v.querySelector('#vgo').onclick=()=>{if(!v.querySelector('#vok').checked){toast('A grown-up needs to tick the box');v.querySelector('#vok').focus();return}S.pagree={at:new Date().toISOString(),v:'2026-12-25-voice'};saveMeta();v.remove();go(s)}};
+window.acctPublish=async function(btn){const miss=CH.filter(k=>!S.pages[k]);if(miss.length){toast(`Scan ${miss.length} more page${miss.length>1?'s':''} first: ${NAME[miss[0]]}`);return}
+  if(!ACCT.on){card('<span class="acctok">⭐</span><b>Your book is ready!</b><span>A grown-up logs in to publish it. Your pages stay on this device.</span><a class="btn btn-gold" style="text-decoration:none" href="'+LOGIN+'">Log in</a><button class="btn btn-white btn-sm" type="button" data-x>Not now</button>');return}
+  if(!S.title&&!S.noTitle){const v=card('<span class="acctok">📖</span><b>What is your book called?</b><input class="ttl" id="ttl" maxlength="80" autocomplete="off" placeholder="My Book"><button class="btn btn-gold" type="button" id="tgo">Publish!</button>');const f=v.querySelector('#ttl');f.focus();
+    const go2=()=>{S.title=f.value.trim().slice(0,80);S.noTitle=!S.title;keepBook();v.remove();render(false);acctPublish(app.querySelector('[data-act="publish"]')||btn)};v.querySelector('#tgo').onclick=go2;f.onkeydown=e=>{if(e.key=='Enter')go2()};return}
+  btn.disabled=true;const ok=await acctSaveBook();btn.disabled=false;
+  if(ok){advDone('Paper book');celebrate(3000);card('<span class="acctok">✓</span><b>You did it!</b><span>Your book went to Tiny Star. We check every book before it goes on the website.</span><a class="btn btn-gold" style="text-decoration:none" href="../new-website/my-page.html">See my page</a><button class="btn btn-white btn-sm" type="button" data-x>Stay here</button>')}};
+
+addEventListener('dragover',e=>{if(!SC)return;e.preventDefault();document.getElementById('dropz')?.classList.add('over')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)document.getElementById('dropz')?.classList.remove('over')});
+addEventListener('drop',e=>{if(!SC)return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];document.getElementById('dropz')?.classList.remove('over');if(f&&SC.step=='shoot'&&/^image\//.test(f.type))loadFile(f)});
+
+sync();
+(async()=>{const code=(location.search.match(/[?&]link=([0-9a-f]{36})\b/)||[])[1];
+  const special=/^#(info|audio|anim)$/.test(location.hash)||LES_PREVIEW;
+  if(code)history.replaceState(null,'',location.pathname+location.hash);
+  await BOOKED.catch(()=>{});
+  if(code)await linkIn(code);
+  else if(A&&A.refresh_token){try{await fresh();const c=await loadChild(A.child&&A.child.id);if(c){A.child=c;keep()}}catch(_){}sync()}
+  await claim();
+  if(special)return;
+  if(S.screen!='map')S.screen='map';render(false);
+  if(!count()&&!SC)openScanner('fc')})();
+})();
 
 })();
 </script>

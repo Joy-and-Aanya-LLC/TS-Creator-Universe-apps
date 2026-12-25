@@ -5,15 +5,14 @@
    - First time: a short grown-up step for each young author: first name + last-name initial OR a pen name,
      and birth year + month (Joy, Dec 23). No school, town, grade or photo.
    - Reading record and My creations come from the account; Log out and Delete account work.
-   - "Publish your book" opens Creator Studio v7 already signed in (a one-time code, 10 minutes, used once):
-     on a phone it opens straight away; on a computer it shows a QR for the grown-up's phone.
+   - After sign-in the child lands on my-page.html; "My book is ready" opens Creator Studio (creator-studio-v9-ready)
+     already signed in (a one-time code, 10 minutes, used once).
    book.html talks to this file through window.TSAcct. Nothing here logs emails or children's names.
    Loaded in <head> so it can read the sign-in link before the page's own router reads the address. */
 (function () {
   'use strict';
   var URL0 = 'https://tcapttqgrawicidacnnn.supabase.co';
   var KEY = 'sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl';
-  var V7 = 'https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v7/';
   var V5 = 'https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v5/';
   var NEW_BOOK = 'https://joy-and-aanya-llc.github.io/TS-Creator-Universe-apps/creator-studio-v9-ready/';
   var SK = 'ts.family.session', CK = 'ts.family.child';
@@ -112,8 +111,8 @@
   }
 
   /* ---------- Creator Studio hand-off ---------- */
-  function studioUrl() {
-    return api('rpc/studio_link_create', { method: 'POST', body: { p_child: CHILD ? CHILD.id : null } }).then(function (code) { return V7 + '?link=' + encodeURIComponent(code); });
+  function studioUrl(base) {
+    return api('rpc/studio_link_create', { method: 'POST', body: { p_child: CHILD ? CHILD.id : null } }).then(function (code) { return (base || NEW_BOOK) + '?link=' + encodeURIComponent(code); });
   }
   function isPhone() { return matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820; }
 
@@ -150,7 +149,7 @@
     document.body.appendChild(box); return box;
   }
   var onClose = null;
-  function show(html, after) { var b = el(); b.innerHTML = '<div class="card"><button type="button" class="x" data-x aria-label="Close">×</button><img class="bun" src="/book-img/logo-bunny.webp" alt="">' + html + '</div>'; b.hidden = false; document.documentElement.style.overflow = 'hidden'; if (after) after(b); var f = b.querySelector('input,select,.go'); if (f) setTimeout(function () { f.focus(); }, 50); }
+  function show(html, after) { var b = el(); b.innerHTML = '<div class="card"><button type="button" class="x" data-x aria-label="Close">×</button><img class="bun" src="mypage/bunny.webp" alt="">' + html + '</div>'; b.hidden = false; document.documentElement.style.overflow = 'hidden'; if (after) after(b); var f = b.querySelector('input,select,.go'); if (f) setTimeout(function () { f.focus(); }, 50); }
   function close() { if (box) box.hidden = true; document.documentElement.style.overflow = ''; var c = onClose; onClose = null; if (c) c(); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
@@ -188,7 +187,7 @@
       '<div id="tsaPen" hidden><label class="f" for="tsaP">Pen name</label><input id="tsaP" type="text" maxlength="30" autocomplete="off" placeholder="Star Writer"></div>' +
       '<div class="row"><div><label class="f" for="tsaY">Birth year</label><select id="tsaY"><option value="">Year</option>' + years + '</select></div><div><label class="f" for="tsaMo">Birth month</label><select id="tsaMo"><option value="">Month</option>' + months + '</select></div></div>' +
       '<p class="fine" style="text-align:left">The birth year and month stay private. We never ask for a school or town.</p>' +
-      '<label class="agree"><input type="checkbox" id="tsaA"><span>' + esc(CONSENT) + ' <a href="/parents-privacy-notice" target="_blank" rel="noopener">Parents\' privacy notice</a></span></label>' +
+      '<label class="agree"><input type="checkbox" id="tsaA"><span>' + esc(CONSENT) + ' <a href="parents-privacy-notice.html" target="_blank" rel="noopener">Parents\' privacy notice</a></span></label>' +
       '<button class="go" type="submit">Next</button><p class="msg" id="tsaM" role="status"></p></form>', function () {
         var sync = function () { var pen = document.querySelector('input[name="nk"]:checked').value === 'pen'; $('tsaReal').hidden = pen; $('tsaPen').hidden = !pen; document.querySelectorAll('.tsa .opt label').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); }); };
         document.querySelectorAll('input[name="nk"]').forEach(function (r) { r.onchange = sync; });
@@ -204,7 +203,7 @@
       });
   }
   function pickKid(done) {
-    show('<h2>Who is reading?</h2>' + KIDS.map(function (k) { return '<button type="button" class="kid" data-k="' + k.id + '"><img src="/book-img/av/bunny-' + ('0' + (k.avatar || 1)).slice(-2) + '-512.webp" alt="">' + esc(k.nickname || authorName(k)) + '</button>'; }).join('') +
+    show('<h2>Who is reading?</h2>' + KIDS.map(function (k) { return '<button type="button" class="kid" data-k="' + k.id + '"><img src="mypage/avatar' + (((k.avatar || 1) - 1) % 6 + 1) + '.png" alt="">' + esc(k.nickname || authorName(k)) + '</button>'; }).join('') +
       '<button type="button" class="go go2" id="tsaAdd">+ Add a young author</button>', function (b) {
         b.querySelectorAll('[data-k]').forEach(function (x) { x.onclick = function () { CHILD = KIDS.filter(function (k) { return k.id === x.dataset.k; })[0]; lsSet(CK, CHILD); onClose = null; close(); if (done) done(CHILD); }; });
         $('tsaAdd').onclick = function () { kidStep(done); };
@@ -244,15 +243,16 @@
       return api('studio_time?select=seconds&child_id=eq.' + CHILD.id).then(function (rows) { return { createSec: (rows || []).reduce(function (a, r) { return a + (r.seconds || 0); }, 0) }; }).catch(function () { return null; });
     },
     switchKid: function (done) { ready.then(function () { if (S) pickKid(done); }); },
+    studioUrl: studioUrl,
     publishBook: function () {
-      /* Joy (Dec 25): Publish your book goes to the new creator page, not the old v7 studio; children log in again */
-      window.open(NEW_BOOK, '_blank', 'noopener');
+      /* Joy (Dec 25): the child's own page, then the Studio, already signed in */
+      location.href = 'my-page.html#book';
     },
     publishDrawing: function () { window.open(V5, '_blank', 'noopener'); },
-    logOut: function () {
+    logOut: function (to) {
       var t = S && S.access_token;
       if (t) fetch(URL0 + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + t } }).catch(function () {});
-      clearLocal(); location.replace(location.pathname);
+      clearLocal(); location.replace(to || location.pathname);
     },
     deleteAccount: function () {
       show('<h2>Delete this family account?</h2><p>This deletes every young author in the family, their reading record, and all the books and drawings saved here. It can\'t be undone.</p><button class="go red" type="button" id="tsaDel">Yes, delete everything</button><button class="go go2" type="button" data-x>Keep my account</button><p class="msg" id="tsaM" role="status"></p>', function () {

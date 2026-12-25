@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My page — Tiny Star</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/9345c40db1b815dc81231d9e70b89e78.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<script src="js/ts-account.js"></script>
+<style>
+  :root{--ink:#16236b;--navy:#1d2a7a;--sky:#3b5bd6;--sun:#ffd23f;--orange:#f47a1c;--cream:#fff8e4;--paper:#f3f7ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#c9dcff;min-height:100vh;transition:background .3s}
+  .wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+  .card{background:var(--paper);border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+  .card h2{font-family:'Grandstander','Nunito',sans-serif;font-weight:900;font-size:22px;margin:0 0 10px;color:var(--navy)}
+  .me{position:relative;display:flex;align-items:center;gap:16px}
+  .avatar{flex:none;width:150px;height:150px;border-radius:50%;background:#fff;border:8px solid var(--sun);box-shadow:0 8px 0 rgba(0,0,0,.12);cursor:pointer;overflow:hidden;padding:0;display:block}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .dots{position:absolute;left:-6px;top:-6px;width:44px;height:44px;border-radius:50%;background:var(--sky);border:3px solid var(--orange);color:#fff;font-size:22px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+  .name{flex:1;min-width:0}
+  .name label{display:block;font-weight:800;font-size:14px;margin-bottom:4px;color:var(--navy)}
+  .name input{width:100%;font:900 26px 'Grandstander','Nunito',sans-serif;color:var(--navy);padding:6px 10px;border:3px solid transparent;border-radius:14px;background:transparent}
+  .name input:focus{border-color:var(--sun);background:#fff;outline:none}
+  .saved{font-size:15px;color:#4a5590;font-weight:700;margin:4px 0 0 10px}
+  .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .pill{background:#fff;border-radius:999px;padding:6px 14px;font-weight:900;color:var(--sky);font-size:16px}
+  .head{display:flex;align-items:center;gap:12px;margin:4px 2px 12px}
+  .head h2{margin:0}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .tile{border-radius:26px;padding:14px 12px 16px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;aspect-ratio:1/1;justify-content:space-between}
+  .tile.drawing{background:#bcd9fb;border:5px solid var(--sky)}
+  .tile.book{background:#fbe39a;border:5px solid var(--orange)}
+  .tile img{width:100%;max-width:150px;height:130px;object-fit:contain;display:block;margin:0 auto 10px}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:auto;white-space:nowrap;border:4px solid var(--navy);border-radius:999px;background:var(--cream);color:var(--navy);font:900 17px 'Grandstander','Nunito',sans-serif;padding:0 8px;cursor:pointer;box-shadow:0 4px 0 var(--navy)}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+  .tag{display:inline-block;margin-top:10px;background:var(--navy);color:#fff;border-radius:999px;padding:4px 14px;font-weight:900;font-size:15px}
+  .btn:focus-visible,.dots:focus-visible,.avatar:focus-visible,.av:focus-visible,.sw:focus-visible,.name input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  .avs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .av{width:66px;height:66px;border-radius:50%;border:3px solid transparent;background:#fff;cursor:pointer;padding:0;overflow:hidden}
+  .av img{width:100%;height:100%;object-fit:cover;display:block}
+  .av.on{border-color:var(--orange)}
+  .sw{width:54px;height:54px;border-radius:14px;border:4px solid transparent;cursor:pointer;padding:0}
+  .sw.on{border-color:var(--sun);box-shadow:0 0 0 3px var(--navy)}
+  .hint{font-size:14px;color:#4a5590;margin:8px 0 0;font-weight:700}
+  .sub{margin-top:16px}
+  body{background:radial-gradient(ellipse 60% 50% at 82% -5%,rgba(255,255,255,.85),transparent 65%),radial-gradient(ellipse 45% 45% at 5% 100%,rgba(255,250,205,.8),transparent 70%),linear-gradient(180deg,#fff3b0 0,#ffe474 18%,#ffd84a 45%,#ffd23f 75%,#ffc62e 100%) fixed;--ink:#16236b}
+  /* the new homepage's bright, glossy warm yellow (Joy, Dec 25) */
+  .card{background:linear-gradient(180deg,#fffef6,#fff6d6);border:3px solid #fff;box-shadow:inset 0 3px 0 #fff,inset 0 -8px 14px -8px rgba(226,150,0,.45),0 10px 24px rgba(160,95,0,.22)}
+  .avatar{border-color:#ffc62e;box-shadow:0 0 0 5px #fff,0 12px 22px rgba(160,95,0,.28)}
+  .stat{box-shadow:inset 0 -4px 0 rgba(255,198,46,.45),0 4px 10px rgba(160,95,0,.14)}
+  .tile{border-width:5px!important;box-shadow:inset 0 5px 0 rgba(255,255,255,.65),inset 0 26px 26px -18px rgba(255,255,255,.9),0 9px 20px rgba(160,95,0,.24)}
+  .tile.drawing{background:linear-gradient(180deg,#ffd0e4,#ffa3c8);border-color:#fff}
+  .tile.book{background:linear-gradient(180deg,#ffc27d,#ff9f3d);border-color:#fff}
+  .tile .btn{background:linear-gradient(180deg,#fff,#fff3c4);box-shadow:inset 0 2px 0 #fff,0 5px 0 var(--navy)}
+  body.wait .wrap{visibility:hidden}
+  .topbar{max-width:1040px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center}
+  .topbar a{display:inline-flex;align-items:center;gap:10px;color:#16236b;font:900 22px 'Grandstander','Nunito',sans-serif;text-decoration:none}
+  .topbar img{width:48px;height:48px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+  .stat{background:#fff;border-radius:18px;padding:10px 6px;text-align:center;font-weight:800;font-size:14px;color:#4a5590}
+  .stat i{display:block;font-style:normal;font-size:30px;line-height:1.2}.stat b{display:block;font:900 24px/1.1 'Grandstander','Nunito',sans-serif;color:var(--navy)}
+  .tag{font-size:16px}
+  .tile{aspect-ratio:auto;transition:transform .15s}.tile:hover{transform:translateY(-5px) rotate(-.6deg)}
+  .show{position:relative;text-align:center;padding:22px 18px 26px;border-radius:34px;background:radial-gradient(circle at 93% 62%,#fff 0 3px,transparent 4px),radial-gradient(circle at 5% 70%,#fff 0 3px,transparent 4px),radial-gradient(circle at 60% 6%,#fff 0 2px,transparent 3px),linear-gradient(180deg,#22389c,#13246e);border:6px solid #fff8e4;box-shadow:0 8px 0 rgba(0,0,0,.14)}
+  .show h2{margin:4px 60px 16px;font:900 clamp(24px,4vw,40px)/1.1 'Grandstander','Nunito',sans-serif;color:#ffd23f}
+  .tv{border-radius:26px;overflow:hidden;border:8px solid #ffd23f;background:#000;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+  .tv video{display:block;width:100%;max-height:56vh;background:#000}
+  .round{position:absolute;left:18px;top:18px;width:54px;height:54px;border-radius:50%;border:4px solid #ffd23f;background:#fff8e4;color:#16236b;font:900 26px/1 'Nunito',sans-serif;cursor:pointer}
+  .goBig{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(100%,320px);min-height:76px;margin-top:20px;padding:0 34px;border:4px solid #fff8e4;border-radius:999px;background:linear-gradient(#ff9a2e,#ea5a0c);color:#fff;font:900 30px 'Grandstander','Nunito',sans-serif;box-shadow:0 7px 0 #a84300;cursor:pointer;position:relative;z-index:1}
+  .goBig:active{transform:translateY(4px);box-shadow:0 3px 0 #a84300}.goBig:disabled{opacity:.7;cursor:wait}
+  .goBig.now{animation:pop 1s ease-in-out infinite}@keyframes pop{50%{transform:scale(1.07)}}
+  .peek{position:absolute;right:10px;bottom:-14px;width:min(24%,170px);animation:bob 2.4s ease-in-out infinite;pointer-events:none}@keyframes bob{50%{transform:translateY(-10px)}}
+  @media (max-width:640px){.peek{display:none}}
+  @media (prefers-reduced-motion:reduce){.goBig.now,.peek{animation:none}}
+  .round:focus-visible,.goBig:focus-visible{outline:4px solid #fff;outline-offset:3px}
+  .made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .made a{color:var(--navy);text-decoration:none;font-weight:900;font-size:15px}.made span{display:block;aspect-ratio:1;border-radius:18px;background:#fff center/cover;margin-bottom:6px;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+  .small{border:0;background:none;color:var(--sky);font:900 16px 'Nunito',sans-serif;cursor:pointer;padding:10px 4px;margin-right:18px;text-decoration:underline}
+  .msg{min-height:0;margin:10px 0 0;font-weight:800;color:#b3261e}
+  .btn:disabled{opacity:.6;cursor:wait}
+  @media (max-width:480px){.stats{grid-template-columns:1fr 1fr}.avatar{width:112px;height:112px}.btn{font-size:16px;line-height:1.15;padding:4px 6px;white-space:normal}.tile{padding:12px 8px 14px}.tile img{height:104px}}
+  @media (min-width:900px){.wrap{max-width:1040px}#mainPage{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}#mainPage[hidden]{display:none}#mainPage>div{min-width:0}
+    .me{flex-direction:column;text-align:center}.avatar{width:210px;height:210px}.name{width:100%}.name input{text-align:center}.saved{margin-left:0}.stats{grid-template-columns:1fr 1fr}
+    .tile img{max-width:210px;height:180px;filter:drop-shadow(0 8px 8px rgba(120,50,0,.25))}.btn{font-size:20px}.card{padding:24px}.card h2{font-size:28px}#bookPage{max-width:820px}}
+</style>
+</head>
+<body class="wait">
+<div class="topbar"><a href="my-page.html"><img src="assets/9345c40db1b815dc81231d9e70b89e78.png" alt="">Tiny Star</a></div>
+<div class="wrap" id="mainPage">
+<div>
+  <div class="card">
+    <div class="me" aria-label="My profile">
+      <button class="dots" id="dots" type="button" aria-label="Change my avatar" aria-expanded="false" aria-controls="avCard">⋮</button>
+      <button class="avatar" id="avatarBig" type="button" aria-label="Change my avatar" aria-expanded="false" aria-controls="avCard"><img id="avatarImg" alt=""></button>
+      <div class="name">
+        <label for="nameInput">My name</label>
+        <input id="nameInput" maxlength="20" placeholder="Type your name">
+        <p class="saved">Your bunny is saved on this device</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><i aria-hidden="true">📚</i><b id="stRead">0</b>books read</div>
+      <div class="stat"><i aria-hidden="true">⏰</i><b id="stReadT">0m</b>reading</div>
+      <div class="stat"><i aria-hidden="true">🖍️</i><b id="stMade">0</b>made</div>
+      <div class="stat"><i aria-hidden="true">⏳</i><b id="stMadeT">0m</b>creating</div>
+    </div>
+  </div>
+
+  <div class="card" id="avCard" hidden style="margin-top:-6px">
+    <h2>Change my avatar</h2>
+    <div class="avs" id="avs"></div>
+    <p class="hint">Tap a picture to make it your avatar.</p>
+    <h2 class="sub">Change my background</h2>
+    <div class="avs" id="bgs"></div>
+    <p class="hint">Tap a colour to change the background.</p>
+    <p style="margin:14px 0 0"><button class="small" type="button" id="swKid" hidden>Change child</button><button class="small" type="button" id="logOut">Log out</button></p>
+  </div>
+
+</div><div>
+  <div class="card">
+    <h2>My Creator Studio</h2>
+    <div class="grid">
+      <div class="tile drawing">
+        <img src="mypage/bunny.webp" alt="">
+        <a class="btn" id="pubDraw" style="text-decoration:none" href="../creator-studio-draw/">Publish my drawing</a><span class="tag">1 page</span>
+      </div>
+      <div class="tile book">
+        <img src="mypage/book.webp" alt="">
+        <button class="btn" id="pubBook" type="button">Publish my book</button><span class="tag">23+ pages</span>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="madeCard" hidden>
+    <h2>My creations</h2>
+    <div class="made" id="made"></div>
+  </div>
+</div>
+</div>
+
+<div class="wrap" id="bookPage" hidden>
+  <div class="show">
+    <button class="round" id="backBtn" type="button" aria-label="Back">←</button>
+    <h2>Get your pages ready!</h2>
+    <div class="tv"><video id="helpVideo" controls playsinline preload="metadata" src="../creator-studio-v9-ready/media/prepare-your-pages.mp4"></video></div>
+    <button class="goBig" id="goStudio" type="button"><span id="goTxt">Skip</span> <span aria-hidden="true" id="goIco">⏭️</span></button>
+    <img class="peek" src="mypage/bunny.webp" alt="">
+  </div>
+</div>
+
+<script>
+(function(){
+  var T=window.TSAcct;
+  /* only a signed-in family sees this page */
+  if(!T||!T.signedIn()){ location.replace('account.html#login'); return }
+  T.ready.then(function(){ if(!T.signedIn()) location.replace('account.html#login'); else T.needChild(start) });
+  function start(child){
+  document.body.classList.remove('wait');
+  var KEY='starMe.'+child.id;
+  var AV=['mypage/avatar1.png','mypage/avatar2.png','mypage/avatar3.png','mypage/avatar4.png','mypage/avatar5.png','mypage/avatar6.png'];
+  var BG=['#ffd23f','#ffa3c8','#a9dd83','#ffa64d'];
+  var big=document.getElementById('avatarBig'), dots=document.getElementById('dots'), bigImg=document.getElementById('avatarImg'), box=document.getElementById('avs'), bgBox=document.getElementById('bgs'), nm=document.getElementById('nameInput'), card=document.getElementById('avCard');
+  var saved={}; try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){}
+  var cur=AV.indexOf(saved.av)>=0 ? saved.av : AV[0];
+  var bg=BG.indexOf(saved.bg)>=0 ? saved.bg : BG[0];
+  function paint(){
+    bigImg.src=cur;
+    document.body.style.background= bg===BG[0] ? '' : 'radial-gradient(ellipse 60% 50% at 82% -5%,rgba(255,255,255,.8),transparent 65%),radial-gradient(ellipse 45% 45% at 5% 100%,rgba(255,255,255,.45),transparent 70%),'+bg;
+    document.body.style.backgroundAttachment='fixed';
+    box.querySelectorAll('.av').forEach(function(b,i){ b.classList.toggle('on', AV[i]===cur) });
+    bgBox.querySelectorAll('.sw').forEach(function(b,i){ b.classList.toggle('on', BG[i]===bg) });
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({name:nm.value, av:cur, bg:bg})) }catch(e){} }
+  AV.forEach(function(src,i){
+    var b=document.createElement('button'); b.type='button'; b.className='av'; b.setAttribute('aria-label','Avatar '+(i+1));
+    var im=document.createElement('img'); im.src=src; im.alt=''; b.appendChild(im);
+    b.onclick=function(){ cur=src; paint(); save() };
+    box.appendChild(b);
+  });
+  BG.forEach(function(c,i){
+    var b=document.createElement('button'); b.type='button'; b.className='sw'; b.style.background=c; b.setAttribute('aria-label','Background colour '+(i+1));
+    b.onclick=function(){ bg=c; paint(); save() };
+    bgBox.appendChild(b);
+  });
+  nm.value=saved.name||T.authorName(child);
+  nm.oninput=function(){ save() };
+  paint();
+  function toggleAv(){ var open=card.hidden; card.hidden=!open; big.setAttribute('aria-expanded', String(open)); dots.setAttribute('aria-expanded', String(open)); if(open){ card.scrollIntoView({behavior:'smooth',block:'center'}) } }
+  big.onclick=toggleAv;
+  dots.onclick=toggleAv;
+  var mainPage=document.getElementById('mainPage'), bookPage=document.getElementById('bookPage');
+  if(location.hash==='#book') setTimeout(function(){ showBook(true) },0);
+  var vid=document.getElementById('helpVideo');
+  function goLabel(done){ document.getElementById('goTxt').textContent=done?'Scan my book!':'Skip'; document.getElementById('goIco').textContent=done?'📷':'⏭️'; document.getElementById('goStudio').classList.toggle('now',done) }
+  vid.onended=function(){ goLabel(true) };
+  function showBook(on){ mainPage.hidden=on; bookPage.hidden=!on; window.scrollTo(0,0); goLabel(false);
+    if(on){ try{ vid.currentTime=0 }catch(e){} var p=vid.play(); if(p&&p.catch) p.catch(function(){}) } else vid.pause() }
+  document.getElementById('pubBook').onclick=function(){ showBook(true) };
+  document.getElementById('backBtn').onclick=function(){ showBook(false) };
+  /* both apps open already signed in: nobody types the parent's details again */
+  function enter(b,base){ if(b.dataset.busy) return; b.dataset.busy='1'; b.style.opacity=.6; T.studioUrl(base).then(function(u){ location.href=u },function(){ location.href=base }) }
+  addEventListener('pageshow',function(){ ['goStudio','pubDraw'].forEach(function(i){ var b=document.getElementById(i); delete b.dataset.busy; b.style.opacity='' }) });
+  document.getElementById('goStudio').onclick=function(){ enter(this,'../creator-studio-v9-ready/') };
+  document.getElementById('pubDraw').onclick=function(e){ e.preventDefault(); enter(this,'../creator-studio-draw/') };
+  document.getElementById('logOut').onclick=function(){ T.logOut('account.html') };
+  var sw=document.getElementById('swKid'); sw.hidden=T.kids().length<2; sw.onclick=function(){ T.switchKid(function(){ location.reload() }) };
+  function tm(sec){ var m=Math.round((sec||0)/60); return m<60 ? m+'m' : Math.floor(m/60)+'h '+(m%60)+'m' }
+  function put(id,v){ document.getElementById(id).textContent=v }
+  T.loadReading({}).then(function(r){ var k=Object.keys(r); put('stRead',k.length); put('stReadT',tm(k.reduce(function(n,b){ return n+(r[b].s||0) },0))) });
+  T.loadStats().then(function(x){ if(x) put('stMadeT',tm(x.createSec)) });
+  T.loadCreations().then(function(L){ L=L||[]; put('stMade',L.length); if(!L.length) return;
+    var box2=document.getElementById('made'); document.getElementById('madeCard').hidden=false;
+    L.slice(0,9).forEach(function(c){ var a=document.createElement('a'),p=document.createElement('span'); if(c.img){ a.href=c.img; a.target='_blank'; a.rel='noopener'; p.style.backgroundImage='url("'+c.img+'")' } a.appendChild(p); a.appendChild(document.createTextNode(c.title)); box2.appendChild(a) }) });
+  }
+})();
+</script>
+</body>
+</html>

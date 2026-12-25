@@ -82,19 +82,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 <script src="js/qrcode.js"></script>
 <script src="js/ts-account.js"></script>
-<script>window.addEventListener("load",function(){
-function show(c){
-  var h=[].slice.call(document.querySelectorAll("h2")).filter(function(x){return x.textContent.trim()==="Log In"})[0];
-  if(!h)return;
-  var box=h.parentNode;
-  var nm=(window.TSAcct&&window.TSAcct.authorName(c))||"";
-  box.innerHTML='<h2 class="serif" style="margin:0;font-weight:900;font-size:28px;color:#0f2a96">Welcome back'+(nm?', '+nm:'')+'!</h2>'+
-    '<p style="margin:12px 0 0;font-weight:800;color:#0f2a96">You are signed in on this device.</p>'+
-    '<button type="button" class="hd-ob" id="tsLogOut" style="margin-top:16px">Log out</button>';
-  document.getElementById("tsLogOut").onclick=function(){window.TSAcct.logOut();};
-}
-var t=0,iv=setInterval(function(){t++;if(window.TSAcct&&window.TSAcct.needChild){clearInterval(iv);window.TSAcct.needChild(show);}if(t>40)clearInterval(iv);},250);
+<script>/* signed in: go to the child's own page (Joy, Dec 25). First time, a grown-up adds the young author here. */
+window.addEventListener("load",function(){
+var t=0,iv=setInterval(function(){t++;if(window.TSAcct&&window.TSAcct.needChild){clearInterval(iv);window.TSAcct.needChild(function(){location.replace("my-page.html")});if(window.TSAcct.linkError())window.TSAcct.open("login")}if(t>40)clearInterval(iv);},100);
 });</script>
+<style id="ts-glow">/* the new homepage's bright, glossy warm yellow (Joy, Dec 25) */.ts-outer{background:radial-gradient(ellipse 60% 50% at 82% -5%,rgba(255,255,255,.85),transparent 65%),radial-gradient(ellipse 45% 45% at 5% 100%,rgba(255,250,205,.8),transparent 70%),linear-gradient(180deg,#fff3b0 0,#ffe474 18%,#ffd84a 45%,#ffd23f 75%,#ffc62e 100%) fixed!important}.ts-wrap.ts-yellow{background:none!important;box-shadow:none!important}.ts-card{background:linear-gradient(180deg,#fffef6,#fff6d6)!important;border:3px solid #fff!important;box-shadow:inset 0 3px 0 #fff,0 10px 24px rgba(160,95,0,.22)!important}</style>
 </head>
 <body>
 <div id="dc-app"></div>
