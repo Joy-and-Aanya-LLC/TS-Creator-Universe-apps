@@ -1,0 +1,32 @@
+/* Tiny Star site-wide fixes (added on top of the design files) */
+/* book details popup: on phones the cover image was fixed at 480px wide, which made the popup scroll sideways */
+@media (max-width:700px){
+  .ex-dlg .ex-box:not([aria-label="Chicken Flop"]) .dr-cover-col>a>img{width:100%!important;max-width:100%!important}
+  .ex-dlg .ex-box{overflow-x:hidden}
+}
+/* "Start to Create Now" button: gentle pulse and glow on every page */
+a.ts-start-cta{display:inline-block;transform-origin:50% 50%;animation:tsSiteCta 1.6s ease-in-out infinite!important}
+@keyframes tsSiteCta{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,200,60,0)) brightness(1)}50%{transform:scale(1.07);filter:drop-shadow(0 0 18px rgba(255,200,60,.95)) brightness(1.1)}}
+/* footer: one row of different caped bunnies, each hopping in place */
+footer.hd-foot .ft-rest{display:none!important}
+.ts-ftrow{position:absolute;left:0;right:0;bottom:0;height:96px;pointer-events:none;z-index:1;overflow:visible}
+.ts-ftrow img{position:absolute;bottom:6px;height:auto;transform-origin:50% 100%;animation:tsFtHop 1.4s ease-in-out infinite}
+@keyframes tsFtHop{0%,55%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.08,.92)}30%{transform:translateY(-22px) scale(.96,1.04)}}
+@media (prefers-reduced-motion:reduce){a.ts-start-cta,.ts-ftrow img{animation:none!important}}
+/* falling bunnies: tap one and it pops away (pages whose design had no tap handler) */
+.tsr-rain .tsr-b{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tsr-rain .tsr-b.ts-vanish{pointer-events:none!important}
+.tsr-rain .tsr-b.ts-vanish img{animation:tsSitePoof .45s ease-out forwards!important}
+@keyframes tsSitePoof{0%{transform:scale(1);opacity:1}40%{transform:scale(1.25);opacity:.9}100%{transform:scale(.2);opacity:0}}
+/* phones: the page-long shower of falling bunnies moved the whole page around every frame and made taps slow on iPhones; phones keep the few falling bunnies that can be tapped away */
+@media (max-width:760px){
+  .bn-drops{display:none!important}
+}
+/* book details on phones: the "Hardcover book" / "Paperback book" buttons were squeezed into a thin column */
+@media (max-width:700px){
+  .ex-dlg .ex-box:not([aria-label="Chicken Flop"]) .dr-cover-col a.dr-row.dr-row.dr-row[href],
+  .ex-dlg .ex-box:not([aria-label="Chicken Flop"]) .dr-cover-col span.dr-row.dr-row.dr-row{width:100%!important;justify-content:flex-start!important;gap:12px!important;padding:0 18px!important;white-space:nowrap!important}
+  .ex-dlg .ex-box:not([aria-label="Chicken Flop"]) .dr-cover-col .dr-row .dr-lbl{display:inline-block!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;text-align:left!important;position:static!important;writing-mode:horizontal-tb!important}
+}
+/* book details: a book with no hardcover or paperback showed two empty grey shapes beside the title; hide them */
+.ex-dlg .dr-cover-col .dr-row.dr-off{display:none!important}

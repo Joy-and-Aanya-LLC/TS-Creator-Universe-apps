@@ -1,0 +1,22 @@
+{
+  "name": "Tiny Star",
+  "short_name": "Tiny Star",
+  "description": "Kids publish their own books. Every word and every drawing is theirs.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdf3dc",
+  "theme_color": "#1d3fae",
+  "icons": [
+    {
+      "src": "pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

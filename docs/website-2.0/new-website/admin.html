@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tiny Star 后台</title>
+<link rel="icon" href="assets/9345c40db1b815dc81231d9e70b89e78.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">
+<meta name="theme-color" content="#1d3fae">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tiny Star">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1f4fd1;--navy:#0b2a8f;--orange:#ff8a1f;--orange-d:#c24a00;--cream:#fff6e3;--cream2:#fffaf0;--gold:#ffd36b;--ink:#1d2340;--muted:#5d6584;--line:#f1dfb8;--green:#1d8a4e;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream2);color:var(--ink);font:600 15px/1.5 Nunito,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.hidden{display:none!important}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:linear-gradient(90deg,#071c6a,#1f4fd1);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,20,90,.25)}
+header img{width:40px;height:40px;border-radius:50%;background:var(--cream)}
+header .brand{font-weight:900;font-size:20px;letter-spacing:.3px}
+header .brand small{display:block;font-size:12px;font-weight:700;opacity:.8}
+header .who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid transparent;background:var(--orange);color:#fff;font-weight:900;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.blue{background:var(--blue)}
+.btn.ghost{background:#fff;color:var(--navy);border-color:#cfdaf7}
+.btn.light{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.danger{background:#fff;color:var(--red);border-color:#f3c3bc}
+.btn.small{min-height:32px;padding:0 12px;font-size:13px}
+nav.tabs{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap;max-width:1280px;margin:0 auto}
+nav.tabs button{border:0;background:#fff;border:2px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;padding:10px 18px;font-weight:900;color:var(--muted);cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--cream);color:var(--navy);border-color:var(--gold)}
+main{max-width:1280px;margin:0 auto;padding:0 20px 60px}
+.panel{background:var(--cream);border:2px solid var(--gold);border-radius:0 22px 22px 22px;padding:22px}
+h2{margin:0 0 4px;font-size:22px;font-weight:900;color:var(--navy)}
+h3{margin:0 0 10px;font-size:17px;font-weight:900;color:var(--navy)}
+.sub{margin:0 0 18px;color:var(--muted)}
+.grid{display:grid;gap:16px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px}
+.stat .n{font-size:32px;font-weight:900;color:var(--navy);line-height:1.1}
+.stat .l{color:var(--muted);font-size:14px}
+.stat .d{display:inline-block;margin-top:6px;padding:1px 10px;border-radius:999px;background:#fff1c9;color:#8a5a00;font-size:13px;font-weight:800}
+.stat.o .n{color:var(--orange-d)}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.seg{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:5px 14px;border-radius:999px;font-weight:800;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:800;padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #f6ead0;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--gold))}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap}
+.pill.on{background:#dff5e8;color:var(--green)}.pill.wait{background:#e5ecff;color:var(--navy)}.pill.off{background:#eee;color:#666}.pill.end{background:#fde8e5;color:var(--red)}
+.empty{padding:18px;text-align:center;color:var(--muted);background:#fff;border:2px dashed var(--line);border-radius:16px}
+.more{margin-top:8px}
+label.f{display:block;font-weight:800;color:var(--navy);margin:12px 0 4px}
+label.f small{color:var(--muted);font-weight:700}
+input[type=text],input[type=email],input[type=url],input[type=date],select,textarea{width:100%;padding:10px 12px;border:2px solid #e8d6aa;border-radius:12px;background:#fff}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.choice{display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:700}
+.pages-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 10px;max-height:200px;overflow:auto;background:#fff;border:2px solid #e8d6aa;border-radius:12px;padding:8px 12px}
+.preview-box{background:#e9efff;border-radius:16px;padding:14px;min-height:80px}
+.banner-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.banner-item .pv{margin-top:10px;pointer-events:none;max-width:560px}
+.pv .tsb-card,#bnPreview .tsb-card{position:relative;right:auto;bottom:auto;animation:none;margin:0}
+.pv .tsb-top,#bnPreview .tsb-top{border-radius:12px}
+.msg{margin-top:10px;font-weight:800}
+.msg.ok{color:var(--green)}.msg.err{color:var(--red)}
+.notice{background:#fff1c9;border:2px solid var(--gold);border-radius:14px;padding:10px 14px;margin:14px 0;font-weight:700;color:#6b4700}
+.login{max-width:420px;margin:60px auto;text-align:center}
+.login .card{padding:28px}
+.login img{width:84px;height:84px}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.frame-wrap{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.frame-wrap iframe{display:block;width:100%;height:72vh;border:0;margin:0 auto;background:#fff}
+.frame-wrap.phone iframe{width:390px;max-width:100%;border-left:2px solid var(--line);border-right:2px solid var(--line)}
+.side{position:sticky;top:78px}
+.thumb{max-width:100%;max-height:140px;border-radius:10px;border:2px solid var(--line);background:#fff}
+.kind{display:inline-block;min-width:44px;text-align:center;font-size:12px;font-weight:900;border-radius:999px;padding:1px 8px;background:#e5ecff;color:var(--navy)}
+.kind.image{background:#fff1c9;color:#8a5a00}.kind.hide{background:#eee;color:#555}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:700 11px Nunito,system-ui,sans-serif;fill:var(--muted)}
+.demo{background:var(--orange);color:#fff;text-align:center;font-weight:900;padding:6px}
+@media (max-width:900px){.editor{grid-template-columns:1fr}.side{position:static}header{flex-wrap:wrap}header .who{width:100%;margin-left:0}.panel{padding:14px;border-radius:0 16px 16px 16px}.frame-wrap iframe{height:60vh}}
+</style>
+</head>
+<body>
+<div id="demoBar" class="demo hidden">示例模式：这里全是测试数据，改动不会保存，也不会影响网站</div>
+<header>
+  <img src="assets/9345c40db1b815dc81231d9e70b89e78.png" alt="">
+  <div class="brand">Tiny Star 后台<small>Creator Universe 网站管理</small></div>
+  <div class="who hidden" id="who"><span id="whoEmail"></span><a class="btn light small" href="index.html" target="_blank" rel="noopener">打开网站</a><button class="btn light small" id="signOut" type="button">退出</button></div>
+</header>
+
+<section id="loginView" class="login hidden">
+  <div class="card">
+    <img src="assets/9345c40db1b815dc81231d9e70b89e78.png" alt="">
+    <h2>登录后台</h2>
+    <p class="sub">输入你的邮箱，我们会发一个登录链接给你。点开链接就能进来，不用密码。</p>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" required placeholder="你的邮箱" autocomplete="email">
+      <button class="btn blue" style="width:100%;margin-top:12px" type="submit">发送登录链接</button>
+    </form>
+    <div id="loginMsg" class="msg"></div>
+  </div>
+</section>
+
+<section id="appView" class="hidden">
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">概览</button>
+    <button role="tab" data-tab="traffic" aria-selected="false">浏览数据</button>
+    <button role="tab" data-tab="members" aria-selected="false">会员动态</button>
+    <button role="tab" data-tab="banners" aria-selected="false">季节广告</button>
+    <button role="tab" data-tab="pages" aria-selected="false">页面编辑</button>
+  </nav>
+  <main>
+    <!-- overview -->
+    <div class="panel" data-panel="overview">
+      <h2>今天的网站</h2>
+      <p class="sub" id="ovDate"></p>
+      <div class="grid cards" id="ovStats"></div>
+      <div class="grid two" style="margin-top:16px">
+        <div class="card"><h3>最近 14 天浏览量</h3><div class="chart" id="ovChart"></div></div>
+        <div class="card"><h3>正在显示的广告</h3><div id="ovBanners"></div></div>
+      </div>
+    </div>
+
+    <!-- traffic -->
+    <div class="panel hidden" data-panel="traffic">
+      <div class="row"><div><h2>浏览数据</h2><p class="sub">不用 cookie，不记录访客的姓名、邮箱或 IP。你自己登录后台的这台设备不计入。</p></div><span class="spacer"></span>
+        <div class="seg" id="trRange"><button data-d="7" aria-pressed="false">7 天</button><button data-d="30" aria-pressed="true">30 天</button><button data-d="90" aria-pressed="false">90 天</button></div></div>
+      <div class="grid cards" id="trStats"></div>
+      <div class="card" style="margin-top:16px"><h3>每天的浏览量</h3><div class="chart" id="trChart"></div></div>
+      <div class="grid two" style="margin-top:16px">
+        <div class="card"><h3>最常看的页面</h3><div id="trPages"></div></div>
+        <div class="card"><h3>访客从哪里来</h3><div id="trRefs"></div><h3 style="margin-top:18px">用什么设备</h3><div id="trDevices"></div></div>
+      </div>
+    </div>
+
+    <!-- members -->
+    <div class="panel hidden" data-panel="members">
+      <h2>会员动态</h2>
+      <p class="sub">家长账号、小作者、新闻订阅和书的审核情况。</p>
+      <div id="memNotice"></div>
+      <div class="grid cards" id="memStats"></div>
+      <div class="card" style="margin-top:16px"><h3>最近 60 天新注册</h3><div class="row" style="gap:18px;font-size:13px;color:var(--muted)"><span><b style="color:var(--blue)">■</b> 家庭</span><span><b style="color:var(--orange)">■</b> 新闻订阅</span></div><div class="chart" id="memChart"></div></div>
+      <div class="grid two" style="margin-top:16px">
+        <div class="card"><h3>最新的家庭</h3><div id="memFamilies"></div></div>
+        <div class="card"><h3>小作者</h3><div id="memChildren"></div></div>
+        <div class="card"><h3>书的提交和审核</h3><div id="memBooks"></div></div>
+        <div class="card"><h3>新闻订阅</h3><div id="memNews"></div></div>
+      </div>
+    </div>
+
+    <!-- banners -->
+    <div class="panel hidden" data-panel="banners">
+      <div class="row"><div><h2>季节广告</h2><p class="sub">做好后打开就会出现在网站上；设了结束日期的，到期自动下架。</p></div><span class="spacer"></span><button class="btn" id="bnNew" type="button">＋ 新建广告</button></div>
+      <div id="bnEditor" class="card hidden" style="margin-bottom:16px">
+        <h3 id="bnEditorTitle">新建广告</h3>
+        <form id="bnForm" class="grid two" style="gap:6px 22px">
+          <div>
+            <label class="f" for="bnTitle">名称 <small>只在后台看到，例如“春季招生”</small></label>
+            <input type="text" id="bnTitle" maxlength="80" required>
+            <label class="f" for="bnMessage">广告文字 <small>网站上显示的一句话（最多 300 字）</small></label>
+            <textarea id="bnMessage" maxlength="300"></textarea>
+            <label class="f" for="bnLabel">按钮文字 <small>可不填</small></label>
+            <input type="text" id="bnLabel" maxlength="40" placeholder="Register now">
+            <label class="f" for="bnLinkPage">按钮链接到</label>
+            <select id="bnLinkPage"></select>
+            <input type="url" id="bnLinkUrl" class="hidden" style="margin-top:6px" placeholder="https://">
+            <label class="f">图片 <small>可不填；会自动缩小</small></label>
+            <div class="row"><input type="file" id="bnFile" accept="image/*"><button class="btn ghost small hidden" id="bnImgRemove" type="button">去掉图片</button></div>
+            <img id="bnImgPv" class="thumb hidden" alt="" style="margin-top:8px">
+          </div>
+          <div>
+            <label class="f">颜色</label>
+            <label class="choice"><input type="radio" name="bnStyle" value="orange" checked> 橙色</label>
+            <label class="choice"><input type="radio" name="bnStyle" value="blue"> 星光蓝</label>
+            <label class="f">位置</label>
+            <label class="choice"><input type="radio" name="bnPlace" value="top" checked> 页面顶部横条</label>
+            <label class="choice"><input type="radio" name="bnPlace" value="card"> 右下角小卡片</label>
+            <label class="f">显示在哪些页面</label>
+            <label class="choice"><input type="checkbox" id="bnAll" checked> 所有页面</label>
+            <div class="pages-pick hidden" id="bnPages"></div>
+            <div class="row" style="gap:14px">
+              <div style="flex:1;min-width:140px"><label class="f" for="bnStart">开始日期 <small>可不填</small></label><input type="date" id="bnStart"></div>
+              <div style="flex:1;min-width:140px"><label class="f" for="bnEnd">结束日期 <small>可不填</small></label><input type="date" id="bnEnd"></div>
+            </div>
+            <label class="choice" style="margin-top:14px"><input type="checkbox" id="bnActive"> 保存后就打开（在日期内会出现在网站上）</label>
+            <label class="f">预览</label>
+            <div class="preview-box" id="bnPreview"></div>
+          </div>
+          <div class="row" style="grid-column:1/-1;margin-top:12px"><button class="btn" type="submit" id="bnSave">保存</button><button class="btn ghost" type="button" id="bnCancel">取消</button><span id="bnMsg" class="msg"></span></div>
+        </form>
+      </div>
+      <div id="bnList" class="grid"></div>
+    </div>
+
+    <!-- page editor -->
+    <div class="panel hidden" data-panel="pages">
+      <h2>页面编辑</h2>
+      <p class="sub">选一个页面，然后点网页上的文字或图片来修改。保存后访客马上看到。大的版面改动请告诉 Claude。</p>
+      <div class="row" style="margin-bottom:12px">
+        <select id="pgSelect" style="max-width:340px"></select>
+        <div class="seg" id="pgSize"><button data-s="pc" aria-pressed="true">电脑</button><button data-s="phone" aria-pressed="false">手机</button></div>
+        <button class="btn ghost small" id="pgReload" type="button">刷新预览</button>
+      </div>
+      <div class="editor">
+        <div class="frame-wrap" id="pgWrap"><iframe id="pgFrame" title="页面预览"></iframe></div>
+        <div class="side">
+          <div class="card" id="pgHelp"><h3>怎么改</h3><p style="margin:0">在左边的网页上点一下你想改的文字或图片，这里就会出现修改框。<br><br>虚线框表示你已经隐藏的部分，访客看不到。</p></div>
+          <div class="card hidden" id="pgPick">
+            <div id="pgText" class="hidden">
+              <h3>改文字</h3>
+              <div style="font-size:13px;color:var(--muted)">原来的文字</div>
+              <div id="pgTextOrig" style="background:#fff8ea;border-radius:10px;padding:8px;margin:4px 0 8px;font-size:14px"></div>
+              <textarea id="pgTextNew" maxlength="2000"></textarea>
+              <label class="choice"><input type="checkbox" id="pgTextAll"> 所有页面上的这句话都改</label>
+              <div class="row" style="margin-top:8px"><button class="btn small" id="pgTextSave" type="button">保存文字</button></div>
+            </div>
+            <div id="pgImage" class="hidden" style="margin-top:14px">
+              <h3>换图片</h3>
+              <img id="pgImageCur" class="thumb" alt="">
+              <input type="file" id="pgImageFile" accept="image/*" style="margin-top:8px">
+              <div class="row" style="margin-top:8px"><button class="btn small" id="pgImageSave" type="button" disabled>换成这张图</button></div>
+            </div>
+            <div style="margin-top:14px">
+              <h3>隐藏</h3>
+              <div style="font-size:13px;color:var(--muted)">选中的部分：<span id="pgHideLabel"></span></div>
+              <div class="row" style="margin-top:8px"><button class="btn ghost small" id="pgWiden" type="button">选大一点</button><button class="btn blue small" id="pgHide" type="button">隐藏这一块</button></div>
+            </div>
+            <div id="pgMsg" class="msg"></div>
+          </div>
+          <div class="card" style="margin-top:12px"><h3>这个页面的修改</h3><div id="pgList"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<script src="ts-live.js" data-lib></script>
+<script type="module">
+const SB_URL = 'https://tcapttqgrawicidacnnn.supabase.co';
+const SB_KEY = 'sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl';   // publishable key: safe in a web page
+const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+const TZ = 'America/New_York';
+
+const PAGES = [
+  ['index.html', '首页 / 看书 Explore'], ['programs.html', '课程 Programs'], ['school-program.html', '学校课程 School Program'],
+  ['home-program.html', '在家课程 Home Program'], ['online-program.html', '网课 Online Program'], ['creator-studio.html', 'Creator Studio'],
+  ['plans.html', '方案 Plans'], ['about.html', '关于 About'], ['meet-young-creators.html', '小作者 Meet Young Creators'],
+  ['author-vera.html', '作者页 Vera M.'], ['author-kiaan.html', '作者页 Kiaan K.'], ['account.html', '家长登录 Parent Account'],
+  ['school-program-register.html', '报名：学校课程'], ['home-program-register.html', '报名：在家课程'], ['online-program-register.html', '报名：网课'],
+  ['creator-studio-register.html', '报名：Creator Studio'], ['plans-register.html', '报名：方案 Start to Create'],
+  ['parent-permissions.html', '家长许可 Parent Permissions'], ['publishing-agreement.html', '出版协议 Publishing Agreement'],
+  ['privacy-policy.html', '隐私政策 Privacy Policy'], ['parents-privacy-notice.html', '家长隐私说明']
+];
+const pageName = p => (PAGES.find(x => x[0] === p) || [p, p])[1];
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Number(n || 0).toLocaleString('zh-CN');
+const todayNY = () => new Date().toLocaleDateString('en-CA', { timeZone: TZ });
+const addDays = (iso, d) => { const t = new Date(iso + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10); };
+const dayLabel = iso => { const [, m, d] = iso.split('-'); return `${+m}/${+d}`; };
+const dateZh = ts => ts ? new Date(ts).toLocaleDateString('zh-CN', { timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric' }) : '';
+function safeSrc(u) {
+  // Only pictures from https, this site or a file just chosen in the admin.
+  if (!u) return '';
+  try { const x = new URL(String(u), location.href); return ['https:', 'blob:'].includes(x.protocol) ? x.href : ''; } catch (e) { return ''; }
+}
+function flash(el, text, ok = true) { if (DEMO && ok && !text.startsWith('示例')) text = '示例模式（没有真的保存）：' + text; el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); if (ok) setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 4000); }
+
+/* ---------------- data: Supabase, or sample data in demo mode ---------------- */
+let sb = null;
+TSLive.addCss();
+let db = DEMO ? demoDb() : null;
+async function liveDb() {
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
+  const must = ({ data, error }) => { if (error) throw error; return data; };
+  return {
+    banners: async () => must(await sb.from('site_banners').select('*').order('created_at', { ascending: false })),
+    saveBanner: async b => b.id ? must(await sb.from('site_banners').update(b).eq('id', b.id).select()) : must(await sb.from('site_banners').insert(b).select()),
+    deleteBanner: async id => must(await sb.from('site_banners').delete().eq('id', id)),
+    edits: async page => must(await sb.from('site_overrides').select('*').in('page', [page, '*']).order('created_at', { ascending: false })),
+    saveEdit: async e => must(await sb.from('site_overrides').upsert(e, { onConflict: 'page,kind,match' }).select()),
+    updateEdit: async (id, patch) => must(await sb.from('site_overrides').update(patch).eq('id', id)),
+    deleteEdit: async id => must(await sb.from('site_overrides').delete().eq('id', id)),
+    views: async since => must(await sb.from('page_view_daily').select('day,path,referrer,device,views,visitors').gte('day', since).limit(20000)),
+    members: async () => must(await sb.rpc('admin_members')),
+    upload: async (blob, folder) => {
+      const ext = blob.type === 'image/webp' ? 'webp' : blob.type === 'image/png' ? 'png' : 'jpg';
+      const path = `${folder}/${crypto.randomUUID()}.${ext}`;
+      must(await sb.storage.from('site-media').upload(path, blob, { contentType: blob.type, cacheControl: '31536000' }));
+      return sb.storage.from('site-media').getPublicUrl(path).data.publicUrl;
+    }
+  };
+}
+
+function demoDb() {
+  const t = todayNY();
+  let banners = [
+    { id: 'd1', title: '冬季招生', message: 'Winter Young Author Lab starts in January. Seats are limited!', link_url: 'programs.html', link_label: 'See programs', image_url: null, style: 'orange', placement: 'top', pages: ['*'], starts_on: addDays(t, -3), ends_on: addDays(t, 20), active: true, created_at: new Date().toISOString() },
+    { id: 'd2', title: '寒假在家课程', message: 'Make a book at home this winter break.', link_url: 'home-program.html', link_label: 'Join', image_url: null, style: 'blue', placement: 'card', pages: ['index.html'], starts_on: addDays(t, 5), ends_on: addDays(t, 30), active: true, created_at: new Date(Date.now() - 864e5).toISOString() }
+  ];
+  let edits = [{ id: 'e1', page: 'index.html', kind: 'text', match: 'Explore Books', value: 'Explore Our Books', label: null, active: true, created_at: new Date().toISOString() }];
+  const views = [];
+  const refs = ['', '', '', 'google.com', 'facebook.com', 'instagram.com', 'wayland.k12.ma.us'];
+  for (let i = 0; i < 90; i++) {
+    const day = addDays(t, -i);
+    [['index.html', 40], ['programs.html', 16], ['school-program.html', 10], ['creator-studio.html', 9], ['about.html', 6], ['plans.html', 5], ['home-program.html', 4]].forEach(([p, base], k) => {
+      ['phone', 'computer', 'tablet'].forEach((dev, j) => {
+        const v = Math.max(0, Math.round(base * [0.55, 0.38, 0.07][j] * (0.6 + ((i * 7 + k * 3 + j) % 9) / 10) * (i % 7 === 0 ? 1.4 : 1)));
+        if (v) views.push({ day, path: p, referrer: refs[(i + k + j) % refs.length], device: dev, views: v, visitors: Math.ceil(v * 0.6) });
+      });
+    });
+  }
+  const daily = [];
+  for (let i = 59; i >= 0; i--) daily.push({ day: addDays(t, -i), families: i % 5 === 0 ? 2 : i % 3 === 0 ? 1 : 0, children: i % 5 === 0 ? 3 : i % 3 === 0 ? 1 : 0, newsletter: (i * 3) % 4 });
+  const fam = ['Lee', 'Patel', 'Garcia', 'Chen', 'Smith', 'Kim'].map((n, i) => ({ parent_name: 'Sample Parent ' + n, email: `parent${i + 1}@example.com`, created_at: new Date(Date.now() - i * 2.6e8).toISOString(), sms: i % 2 === 0, children: 1 + (i % 2) }));
+  const kids = ['Ava', 'Leo', 'Mia', 'Noah', 'Zoe', 'Eli', 'Ivy'].map((n, i) => ({ first_name: n, last_initial: 'S', display_name: n + ' S.', age: 6 + (i % 5), passport_public: i % 3 !== 0, created_at: new Date(Date.now() - i * 2.2e8).toISOString(), family_email: `parent${(i % 6) + 1}@example.com`, publish_ok: i % 4 !== 3, books: i % 3 }));
+  const members = {
+    totals: { families: 6, families_7d: 2, children: 7, children_7d: 3, newsletter: 41, newsletter_7d: 5, sms_on: 3, passports_public: 4, books_submitted: 2, books_approved: 5 },
+    daily, families: fam, children: kids,
+    newsletter: Array.from({ length: 8 }, (_, i) => ({ email: `reader${i + 1}@example.com`, created_at: new Date(Date.now() - i * 1.5e8).toISOString() })),
+    books: [['The Moon Bakery', 'submitted', 'Ava'], ['Dragon School', 'approved', 'Leo'], ['My Cat Pickle', 'approved', 'Mia'], ['Rainbow Rescue', 'submitted', 'Zoe'], ['Space Pancakes', 'draft', 'Eli']]
+      .map(([title, status, n], i) => ({ title, status, first_name: n, last_initial: 'S', created_at: new Date(Date.now() - i * 3e8).toISOString() }))
+  };
+  const wait = v => new Promise(r => setTimeout(() => r(JSON.parse(JSON.stringify(v))), 120));
+  return {
+    banners: () => wait(banners),
+    saveBanner: async b => { if (b.id) banners = banners.map(x => x.id === b.id ? { ...x, ...b } : x); else banners.unshift({ ...b, id: 'd' + Date.now(), created_at: new Date().toISOString() }); return wait([b]); },
+    deleteBanner: async id => { banners = banners.filter(x => x.id !== id); return wait(null); },
+    edits: page => wait(edits.filter(e => e.page === page || e.page === '*')),
+    saveEdit: async e => { edits = edits.filter(x => !(x.page === e.page && x.kind === e.kind && x.match === e.match)); edits.unshift({ ...e, id: 'e' + Date.now(), created_at: new Date().toISOString() }); return wait([e]); },
+    updateEdit: async (id, p) => { edits = edits.map(x => x.id === id ? { ...x, ...p } : x); return wait(null); },
+    deleteEdit: async id => { edits = edits.filter(x => x.id !== id); return wait(null); },
+    views: since => wait(views.filter(v => v.day >= since)),
+    members: () => wait(members),
+    upload: async blob => URL.createObjectURL(blob)
+  };
+}
+
+/* ---------------- charts ---------------- */
+function barChart(el, series, opts = {}) {
+  const W = 720, H = opts.h || 200, P = { l: 34, r: 24, t: 12, b: 26 };
+  const n = series.length, keys = opts.keys || ['value'], colors = opts.colors || ['#1f4fd1'];
+  const max = Math.max(1, ...series.map(s => keys.reduce((a, k) => Math.max(a, s[k] || 0), 0)));
+  const step = (W - P.l - P.r) / n, bw = Math.max(2, step * 0.72 / keys.length);
+  const nice = Math.ceil(max / 4) * 4 || 4;
+  let g = '';
+  for (let i = 0; i <= 4; i++) {
+    const y = P.t + (H - P.t - P.b) * (1 - i / 4);
+    g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}" stroke="#f1dfb8" stroke-width="1"/><text x="${P.l - 6}" y="${y + 4}" text-anchor="end">${fmt(Math.round(nice * i / 4))}</text>`;
+  }
+  const every = Math.ceil(n / 10);
+  series.forEach((s, i) => {
+    keys.forEach((k, j) => {
+      const v = s[k] || 0, h = (H - P.t - P.b) * v / nice;
+      const x = P.l + i * step + (step - bw * keys.length) / 2 + j * bw;
+      g += `<rect x="${x}" y="${H - P.b - h}" width="${bw}" height="${h}" rx="${Math.min(4, bw / 2)}" fill="${colors[j]}"><title>${esc(s.label)}: ${fmt(v)}</title></rect>`;
+    });
+    if (i % every === 0 || i === n - 1) g += `<text x="${P.l + i * step + step / 2}" y="${H - 8}" text-anchor="middle">${esc(s.label)}</text>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">${g}</svg>`;
+}
+function rankTable(el, rows, nameHead, valueHead) {
+  if (!rows.length) { el.innerHTML = '<div class="empty">还没有数据</div>'; return; }
+  const max = Math.max(...rows.map(r => r[1]));
+  const total = rows.reduce((a, r) => a + r[1], 0);
+  el.innerHTML = `<table><tr><th>${nameHead}</th><th class="num">${valueHead}</th><th style="width:30%"></th></tr>` +
+    rows.map(([n, v]) => `<tr><td>${esc(n)}</td><td class="num">${fmt(v)} <span style="color:var(--muted);font-size:12px">${Math.round(v / total * 100)}%</span></td><td><div class="bar" style="width:${Math.max(3, v / max * 100)}%"></div></td></tr>`).join('') + '</table>';
+}
+function statCards(el, list) {
+  el.innerHTML = list.map(s => `<div class="card stat ${s.o ? 'o' : ''}"><div class="n">${s.n}</div><div class="l">${esc(s.l)}</div>${s.d ? `<span class="d">${esc(s.d)}</span>` : ''}</div>`).join('');
+}
+
+/* ---------------- tabs ---------------- */
+const loaded = {};
+function showTab(name) {
+  $$('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  $$('[data-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== name));
+  if (!loaded[name]) { loaded[name] = true; ({ overview: loadOverview, traffic: loadTraffic, members: loadMembers, banners: loadBanners, pages: loadPages })[name](); }
+  history.replaceState(null, '', '#' + name);
+}
+$$('nav.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+/* ---------------- overview ---------------- */
+function bannerStatus(b) {
+  const t = todayNY();
+  if (!b.active) return ['off', '已关闭'];
+  if (b.ends_on && b.ends_on < t) return ['end', '已结束'];
+  if (b.starts_on && b.starts_on > t) return ['wait', `${dayLabel(b.starts_on)} 开始`];
+  return ['on', '正在显示'];
+}
+async function loadOverview() {
+  const t = todayNY();
+  $('#ovDate').textContent = new Date().toLocaleDateString('zh-CN', { timeZone: TZ, year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }) + '（波士顿时间）';
+  try {
+    const [views, banners] = await Promise.all([db.views(addDays(t, -13)), db.banners()]);
+    let mem = null; try { mem = await db.members(); } catch (e) { }
+    const sum = (rows, k) => rows.reduce((a, r) => a + r[k], 0);
+    const today = views.filter(v => v.day === t), week = views.filter(v => v.day >= addDays(t, -6));
+    statCards($('#ovStats'), [
+      { n: fmt(sum(today, 'views')), l: '今天浏览量', d: `${fmt(sum(today, 'visitors'))} 位访客` },
+      { n: fmt(sum(week, 'views')), l: '最近 7 天浏览量', d: `${fmt(sum(week, 'visitors'))} 位访客` },
+      { n: mem ? fmt(mem.totals.families) : '–', l: '家长账号', d: mem ? `7 天新增 ${mem.totals.families_7d}` : '', o: 1 },
+      { n: mem ? fmt(mem.totals.children) : '–', l: '小作者', d: mem ? `7 天新增 ${mem.totals.children_7d}` : '', o: 1 },
+      { n: mem ? fmt(mem.totals.newsletter) : '–', l: '新闻订阅', d: mem ? `7 天新增 ${mem.totals.newsletter_7d}` : '' },
+      { n: mem ? fmt(mem.totals.books_submitted) : '–', l: '等审核的书' }
+    ]);
+    const days = []; for (let i = 13; i >= 0; i--) { const d = addDays(t, -i); days.push({ label: dayLabel(d), value: sum(views.filter(v => v.day === d), 'views') }); }
+    barChart($('#ovChart'), days, { label: '最近 14 天浏览量' });
+    const live = banners.filter(b => bannerStatus(b)[0] === 'on' || bannerStatus(b)[0] === 'wait');
+    $('#ovBanners').innerHTML = live.length ? '<table>' + live.map(b => { const [c, s] = bannerStatus(b); return `<tr><td>${esc(b.title)}</td><td><span class="pill ${c}">${s}</span></td><td style="color:var(--muted)">${b.ends_on ? dayLabel(b.ends_on) + ' 结束' : '不设结束'}</td></tr>`; }).join('') + '</table>'
+      : '<div class="empty">现在没有广告在显示。<br><button class="btn small" style="margin-top:8px" type="button" id="ovNewBanner">新建广告</button></div>';
+    $('#ovNewBanner')?.addEventListener('click', () => { showTab('banners'); openBanner(); });
+  } catch (e) { $('#ovStats').innerHTML = `<div class="empty">读取数据出错：${esc(e.message)}</div>`; }
+}
+
+/* ---------------- traffic ---------------- */
+let trDays = 30;
+$$('#trRange button').forEach(b => b.addEventListener('click', () => { trDays = +b.dataset.d; $$('#trRange button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); loadTraffic(); }));
+async function loadTraffic() {
+  const t = todayNY(), since = addDays(t, -(trDays - 1));
+  try {
+    const rows = await db.views(since);
+    const sum = (rs, k) => rs.reduce((a, r) => a + r[k], 0);
+    const series = []; for (let i = trDays - 1; i >= 0; i--) { const d = addDays(t, -i); series.push({ label: dayLabel(d), value: sum(rows.filter(r => r.day === d), 'views') }); }
+    const total = sum(rows, 'views'), visitors = sum(rows, 'visitors');
+    const best = series.reduce((a, s) => s.value > a.value ? s : a, { value: -1 });
+    const phone = sum(rows.filter(r => r.device === 'phone'), 'views');
+    statCards($('#trStats'), [
+      { n: fmt(total), l: `${trDays} 天浏览量` },
+      { n: fmt(visitors), l: `${trDays} 天访客（每天每台设备算一次）` },
+      { n: fmt(Math.round(total / trDays)), l: '平均每天浏览量' },
+      { n: best.value > 0 ? best.label : '–', l: '浏览最多的一天', d: best.value > 0 ? `${fmt(best.value)} 次` : '' },
+      { n: total ? Math.round(phone / total * 100) + '%' : '–', l: '用手机看的', o: 1 }
+    ]);
+    barChart($('#trChart'), series, { label: '每天的浏览量' });
+    const group = (key, name) => { const m = {}; rows.forEach(r => { const k = name(r[key]); m[k] = (m[k] || 0) + r.views; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+    rankTable($('#trPages'), group('path', pageName).slice(0, 12), '页面', '浏览');
+    rankTable($('#trRefs'), group('referrer', r => r ? r : '直接打开 / 书签 / 二维码').slice(0, 10), '来源', '浏览');
+    rankTable($('#trDevices'), group('device', d => ({ phone: '手机', tablet: '平板', computer: '电脑' })[d] || d), '设备', '浏览');
+  } catch (e) { $('#trStats').innerHTML = `<div class="empty">读取数据出错：${esc(e.message)}</div>`; }
+}
+
+/* ---------------- members ---------------- */
+function limited(el, head, rows, render, empty) {
+  if (!rows.length) { el.innerHTML = `<div class="empty">${empty}</div>`; return; }
+  let n = 8;
+  const draw = () => {
+    el.innerHTML = `<table><tr>${head}</tr>${rows.slice(0, n).map(render).join('')}</table>` + (rows.length > n ? `<button class="btn ghost small more" type="button">再显示 ${Math.min(20, rows.length - n)} 个（共 ${rows.length}）</button>` : '');
+    el.querySelector('.more')?.addEventListener('click', () => { n += 20; draw(); });
+  };
+  draw();
+}
+const yes = v => v === true ? '<span class="pill on">同意</span>' : v === false ? '<span class="pill end">不同意</span>' : '<span class="pill off">未答</span>';
+async function loadMembers() {
+  try {
+    const m = await db.members(), T = m.totals;
+    $('#memNotice').innerHTML = T.families === 0 ? '<div class="notice">还没有家长注册。网站上的家长登录和注册接好以后，这里就会出现新家庭。</div>' : '';
+    statCards($('#memStats'), [
+      { n: fmt(T.families), l: '家长账号', d: `7 天新增 ${T.families_7d}` }, { n: fmt(T.children), l: '小作者', d: `7 天新增 ${T.children_7d}`, o: 1 },
+      { n: fmt(T.newsletter), l: '新闻订阅', d: `7 天新增 ${T.newsletter_7d}` }, { n: fmt(T.passports_public), l: '公开的作者页' },
+      { n: fmt(T.books_submitted), l: '等审核的书', o: 1 }, { n: fmt(T.books_approved), l: '已通过的书' }, { n: fmt(T.sms_on), l: '同意收短信的家庭' }
+    ]);
+    barChart($('#memChart'), m.daily.map(d => ({ label: dayLabel(d.day), families: d.families, newsletter: d.newsletter })), { keys: ['families', 'newsletter'], colors: ['#1f4fd1', '#ff8a1f'], h: 180, label: '最近 60 天新注册' });
+    limited($('#memFamilies'), '<th>家长</th><th>邮箱</th><th class="num">小作者</th><th>注册</th>', m.families,
+      f => `<tr><td>${esc(f.parent_name || '—')}</td><td>${esc(f.email)}</td><td class="num">${f.children}</td><td>${dateZh(f.created_at)}</td></tr>`, '还没有家庭注册');
+    limited($('#memChildren'), '<th>名字</th><th class="num">年龄</th><th>发表同意</th><th class="num">书</th><th>加入</th>', m.children,
+      c => `<tr><td>${esc(c.display_name || (c.first_name + (c.last_initial ? ' ' + c.last_initial + '.' : '')))}${c.passport_public ? ' <span class="pill wait">作者页公开</span>' : ''}</td><td class="num">${c.age ?? ''}</td><td>${yes(c.publish_ok)}</td><td class="num">${c.books}</td><td>${dateZh(c.created_at)}</td></tr>`, '还没有小作者');
+    const st = { draft: ['off', '草稿'], submitted: ['wait', '等审核'], approved: ['on', '已通过'], rejected: ['end', '退回'] };
+    limited($('#memBooks'), '<th>书名</th><th>作者</th><th>状态</th><th>日期</th>', m.books,
+      b => `<tr><td>${esc(b.title)}</td><td>${esc(b.first_name)} ${esc(b.last_initial)}.</td><td><span class="pill ${st[b.status]?.[0] || 'off'}">${st[b.status]?.[1] || esc(b.status)}</span></td><td>${dateZh(b.created_at)}</td></tr>`, '还没有书提交到会员系统');
+    limited($('#memNews'), '<th>邮箱</th><th>订阅日期</th>', m.newsletter, n => `<tr><td>${esc(n.email)}</td><td>${dateZh(n.created_at)}</td></tr>`, '还没有人订阅');
+  } catch (e) { $('#memStats').innerHTML = `<div class="empty">读取会员数据出错：${esc(e.message)}</div>`; }
+}
+
+/* ---------------- banners ---------------- */
+let bnEditing = null, bnImage = null;
+const linkOptions = () => '<option value="">（不放按钮）</option>' + PAGES.map(([p, n]) => `<option value="${p}">${esc(n)}</option>`).join('') + '<option value="__url">其他网址…</option>';
+$('#bnLinkPage').innerHTML = linkOptions();
+$('#bnPages').innerHTML = PAGES.map(([p, n]) => `<label class="choice"><input type="checkbox" value="${p}"> ${esc(n)}</label>`).join('');
+$('#bnAll').addEventListener('change', () => { $('#bnPages').classList.toggle('hidden', $('#bnAll').checked); });
+$('#bnLinkPage').addEventListener('change', () => { $('#bnLinkUrl').classList.toggle('hidden', $('#bnLinkPage').value !== '__url'); bnPreview(); });
+['#bnMessage', '#bnLabel', '#bnLinkUrl'].forEach(s => $(s).addEventListener('input', bnPreview));
+$$('input[name=bnStyle],input[name=bnPlace]').forEach(r => r.addEventListener('change', bnPreview));
+$('#bnNew').addEventListener('click', () => openBanner());
+$('#bnCancel').addEventListener('click', () => { $('#bnEditor').classList.add('hidden'); });
+$('#bnImgRemove').addEventListener('click', () => { bnImage = null; $('#bnFile').value = ''; bnShowImg(); });
+$('#bnFile').addEventListener('change', async () => {
+  const f = $('#bnFile').files[0]; if (!f) return;
+  try { const blob = await shrink(f, 1400); bnImage = { blob, url: URL.createObjectURL(blob) }; bnShowImg(); }
+  catch (e) { flash($('#bnMsg'), '这张图片打不开，请换一张', false); }
+});
+function bnShowImg() {
+  const u = bnImage && (bnImage.url || bnImage.saved);
+  $('#bnImgPv').classList.toggle('hidden', !u); $('#bnImgRemove').classList.toggle('hidden', !u);
+  if (u) $('#bnImgPv').src = safeSrc(u);
+  bnPreview();
+}
+function bnRead() {
+  const lp = $('#bnLinkPage').value;
+  return {
+    title: $('#bnTitle').value.trim(), message: $('#bnMessage').value.trim(),
+    link_label: $('#bnLabel').value.trim() || null,
+    link_url: lp === '__url' ? ($('#bnLinkUrl').value.trim() || null) : (lp || null),
+    style: $('input[name=bnStyle]:checked').value, placement: $('input[name=bnPlace]:checked').value,
+    pages: $('#bnAll').checked ? ['*'] : $$('#bnPages input:checked').map(i => i.value),
+    starts_on: $('#bnStart').value || null, ends_on: $('#bnEnd').value || null, active: $('#bnActive').checked
+  };
+}
+function bnPreview() {
+  const b = bnRead();
+  b.image_url = bnImage ? (bnImage.url || bnImage.saved) : null;
+  const box = $('#bnPreview'); box.innerHTML = '';
+  if (!b.message && !b.link_label) { box.innerHTML = '<div style="color:var(--muted);font-size:14px">写上广告文字就能看到预览</div>'; return; }
+  box.appendChild(TSLive.bannerEl(b, { preview: true }));
+}
+function openBanner(b) {
+  bnEditing = b || null;
+  $('#bnEditorTitle').textContent = b ? '修改广告' : '新建广告';
+  $('#bnTitle').value = b?.title || ''; $('#bnMessage').value = b?.message || ''; $('#bnLabel').value = b?.link_label || '';
+  const isPage = b?.link_url && PAGES.some(p => p[0] === b.link_url);
+  $('#bnLinkPage').value = !b?.link_url ? '' : isPage ? b.link_url : '__url';
+  $('#bnLinkUrl').value = b?.link_url && !isPage ? b.link_url : ''; $('#bnLinkUrl').classList.toggle('hidden', !(b?.link_url && !isPage));
+  $(`input[name=bnStyle][value=${b?.style || 'orange'}]`).checked = true;
+  $(`input[name=bnPlace][value=${b?.placement || 'top'}]`).checked = true;
+  const all = !b || (b.pages || ['*']).includes('*');
+  $('#bnAll').checked = all; $('#bnPages').classList.toggle('hidden', all);
+  $$('#bnPages input').forEach(i => { i.checked = !all && b.pages.includes(i.value); });
+  $('#bnStart').value = b?.starts_on || ''; $('#bnEnd').value = b?.ends_on || ''; $('#bnActive').checked = b ? b.active : true;
+  bnImage = b?.image_url ? { saved: b.image_url } : null; $('#bnFile').value = ''; $('#bnMsg').textContent = '';
+  bnShowImg();
+  $('#bnEditor').classList.remove('hidden'); $('#bnEditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('#bnForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = bnRead(), msg = $('#bnMsg');
+  if (!b.message) return flash(msg, '请写上广告文字', false);
+  if (b.link_label && !b.link_url) return flash(msg, '有按钮文字，就要选按钮链接到哪里', false);
+  if (b.link_url && !/^https:\/\/\S+$/.test(b.link_url) && !/^[a-z0-9-]+\.html(#[A-Za-z0-9_-]+)?$/.test(b.link_url)) return flash(msg, '网址要以 https:// 开头', false);
+  if (!b.pages.length) return flash(msg, '请至少选一个页面', false);
+  if (b.starts_on && b.ends_on && b.ends_on < b.starts_on) return flash(msg, '结束日期不能早于开始日期', false);
+  $('#bnSave').disabled = true;
+  try {
+    b.image_url = bnImage ? (bnImage.blob ? await db.upload(bnImage.blob, 'banners') : bnImage.saved) : null;
+    if (bnEditing) b.id = bnEditing.id;
+    await db.saveBanner(b);
+    $('#bnEditor').classList.add('hidden');
+    await loadBanners(); loaded.overview = false;
+  } catch (err) { flash(msg, '没保存成功：' + err.message, false); }
+  finally { $('#bnSave').disabled = false; }
+});
+async function loadBanners() {
+  const list = $('#bnList');
+  try {
+    const bs = await db.banners();
+    if (!bs.length) { list.innerHTML = '<div class="empty">还没有广告。点“新建广告”做第一个，比如春季招生或夏令营。</div>'; return; }
+    list.innerHTML = '';
+    bs.forEach(b => {
+      const [c, s] = bannerStatus(b);
+      const where = (b.pages || ['*']).includes('*') ? '所有页面' : b.pages.map(pageName).join('、');
+      const card = document.createElement('div'); card.className = 'card banner-item';
+      card.innerHTML = `<div><div class="row"><h3 style="margin:0">${esc(b.title)}</h3><span class="pill ${c}">${s}</span></div>
+        <div style="color:var(--muted);font-size:14px;margin-top:4px">${b.placement === 'card' ? '右下角小卡片' : '顶部横条'} · ${b.style === 'blue' ? '星光蓝' : '橙色'} · ${esc(where)} · ${b.starts_on ? dayLabel(b.starts_on) : '现在'} 到 ${b.ends_on ? dayLabel(b.ends_on) : '不设结束'}</div>
+        <div class="pv"></div></div>
+        <div class="row" style="flex-direction:column;align-items:stretch"><button class="btn small blue" data-a="edit" type="button">修改</button><button class="btn small ghost" data-a="toggle" type="button">${b.active ? '关闭' : '打开'}</button><button class="btn small danger" data-a="del" type="button">删除</button></div>`;
+      card.querySelector('.pv').appendChild(TSLive.bannerEl(b, { preview: true }));
+      card.querySelector('[data-a=edit]').addEventListener('click', () => openBanner(b));
+      card.querySelector('[data-a=toggle]').addEventListener('click', async () => { await db.saveBanner({ id: b.id, active: !b.active }); loaded.overview = false; loadBanners(); });
+      card.querySelector('[data-a=del]').addEventListener('click', async () => { if (confirm(`删除广告“${b.title}”？删除后不能恢复。`)) { await db.deleteBanner(b.id); loaded.overview = false; loadBanners(); } });
+      list.appendChild(card);
+    });
+  } catch (e) { list.innerHTML = `<div class="empty">读取广告出错：${esc(e.message)}</div>`; }
+}
+
+/* ---------------- picture shrinking ---------------- */
+async function shrink(file, maxW) {
+  if (file.size > 25e6) throw new Error('too big');
+  if (file.type === 'image/gif') return file;
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, maxW / bmp.width);
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  const webp = await new Promise(r => c.toBlob(r, 'image/webp', 0.86));
+  if (webp && webp.type === 'image/webp') return webp;
+  return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.86));
+}
+
+/* ---------------- page editor ---------------- */
+let pgPage = 'index.html', pgPicked = null, pgNewImg = null;
+$('#pgSelect').innerHTML = PAGES.map(([p, n]) => `<option value="${p}">${esc(n)}</option>`).join('');
+$('#pgSelect').addEventListener('change', () => { const hit = PAGES.find(([p]) => p === $('#pgSelect').value); pgPage = hit ? hit[0] : 'index.html'; pgLoad(); });
+$$('#pgSize button').forEach(b => b.addEventListener('click', () => { $$('#pgSize button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#pgWrap').classList.toggle('phone', b.dataset.s === 'phone'); }));
+$('#pgReload').addEventListener('click', () => pgLoad());
+function pgLoad() {
+  pgPicked = null; $('#pgPick').classList.add('hidden'); $('#pgHelp').classList.remove('hidden');
+  $('#pgFrame').src = pgPage + '?ts_edit=1&t=' + Date.now();
+  pgList();
+}
+async function loadPages() { pgLoad(); }
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || e.source !== $('#pgFrame').contentWindow || !e.data?.tsEdit || e.data.type !== 'pick') return;
+  pgPicked = e.data; pgNewImg = null;
+  $('#pgHelp').classList.add('hidden'); $('#pgPick').classList.remove('hidden'); $('#pgMsg').textContent = '';
+  $('#pgText').classList.toggle('hidden', !pgPicked.text);
+  if (pgPicked.text) { $('#pgTextOrig').textContent = pgPicked.text.match; $('#pgTextNew').value = pgPicked.text.current; $('#pgTextAll').checked = false; }
+  $('#pgImage').classList.toggle('hidden', !pgPicked.image);
+  if (pgPicked.image) { $('#pgImageCur').src = safeSrc(pgPicked.image.current); $('#pgImageFile').value = ''; $('#pgImageSave').disabled = true; }
+  $('#pgHideLabel').textContent = pgPicked.hideLabel;
+  $('#pgHide').textContent = pgPicked.hidden ? '重新显示' : '隐藏这一块';
+});
+$('#pgWiden').addEventListener('click', () => $('#pgFrame').contentWindow.postMessage({ tsAdmin: true, type: 'widen' }, location.origin));
+$('#pgTextSave').addEventListener('click', async () => {
+  const v = $('#pgTextNew').value.trim(), m = pgPicked.text.match;
+  if (!v) return flash($('#pgMsg'), '文字不能是空的；想去掉整块请用“隐藏这一块”', false);
+  if (m.length > 500) return flash($('#pgMsg'), '这段文字太长，这里改不了；请告诉 Claude 帮你改', false);
+  try {
+    if (v === m) {   // back to the original: remove the edit
+      const ex = (await db.edits(pgPage)).filter(x => x.kind === 'text' && x.match === m);
+      for (const x of ex) await db.deleteEdit(x.id);
+    } else await db.saveEdit({ page: $('#pgTextAll').checked ? '*' : pgPage, kind: 'text', match: m, value: v, label: null, active: true });
+    flash($('#pgMsg'), '已保存，网站上已经改好'); pgAfterSave();
+  } catch (e) { flash($('#pgMsg'), '没保存成功：' + e.message, false); }
+});
+$('#pgImageFile').addEventListener('change', async () => {
+  const f = $('#pgImageFile').files[0]; if (!f) return;
+  try { pgNewImg = await shrink(f, 1800); $('#pgImageCur').src = safeSrc(URL.createObjectURL(pgNewImg)); $('#pgImageSave').disabled = false; }
+  catch (e) { flash($('#pgMsg'), '这张图片打不开，请换一张', false); }
+});
+$('#pgImageSave').addEventListener('click', async () => {
+  if (!pgNewImg) return;
+  $('#pgImageSave').disabled = true;
+  try {
+    const url = await db.upload(pgNewImg, 'pages');
+    if (DEMO && url.startsWith('blob:')) { flash($('#pgMsg'), '示例模式：图片不会真的换掉'); return; }
+    await db.saveEdit({ page: pgPage, kind: 'image', match: pgPicked.image.match, value: url, label: null, active: true });
+    flash($('#pgMsg'), '图片已换好'); pgAfterSave();
+  } catch (e) { flash($('#pgMsg'), '没保存成功：' + e.message, false); $('#pgImageSave').disabled = false; }
+});
+$('#pgHide').addEventListener('click', async () => {
+  try {
+    if (pgPicked.hidden) {
+      const ex = (await db.edits(pgPage)).filter(x => x.kind === 'hide' && x.match === pgPicked.hideSig);
+      for (const x of ex) await db.deleteEdit(x.id);
+      flash($('#pgMsg'), '这一块又显示了');
+    } else {
+      await db.saveEdit({ page: pgPage, kind: 'hide', match: pgPicked.hideSig, value: '', label: pgPicked.hideLabel, active: true });
+      flash($('#pgMsg'), '已隐藏，访客看不到这一块了');
+    }
+    pgAfterSave();
+  } catch (e) { flash($('#pgMsg'), '没保存成功：' + e.message, false); }
+});
+function pgAfterSave() { pgList(); setTimeout(() => { $('#pgFrame').src = pgPage + '?ts_edit=1&t=' + Date.now(); }, DEMO ? 0 : 300); }
+async function pgList() {
+  const el = $('#pgList');
+  try {
+    const es = await db.edits(pgPage);
+    if (!es.length) { el.innerHTML = '<div class="empty">这个页面还没有修改</div>'; return; }
+    el.innerHTML = '';
+    es.forEach(x => {
+      const d = document.createElement('div'); d.style.cssText = 'padding:8px 0;border-bottom:1px solid #f6ead0';
+      const what = x.kind === 'text' ? `“${esc(x.match.slice(0, 50))}” → “${esc(x.value.slice(0, 50))}”`
+        : x.kind === 'image' ? `换了一张图片 <img src="${esc(x.value)}" alt="" style="height:28px;vertical-align:middle;border-radius:6px">`
+        : `隐藏：${esc((x.label || '').slice(0, 50))}`;
+      d.innerHTML = `<span class="kind ${x.kind}">${({ text: '文字', image: '图片', hide: '隐藏' })[x.kind]}</span> ${x.page === '*' ? '<span class="pill wait">所有页面</span> ' : ''}${x.active ? '' : '<span class="pill off">已暂停</span> '}<div style="font-size:14px;margin:4px 0">${what}</div>
+        <div class="row"><button class="btn ghost small" data-a="t" type="button">${x.active ? '暂停' : '恢复'}</button><button class="btn danger small" data-a="d" type="button">撤销</button></div>`;
+      d.querySelector('[data-a=t]').addEventListener('click', async () => { await db.updateEdit(x.id, { active: !x.active }); pgAfterSave(); });
+      d.querySelector('[data-a=d]').addEventListener('click', async () => { if (confirm('撤销这个修改，恢复原来的样子？')) { await db.deleteEdit(x.id); pgAfterSave(); } });
+      el.appendChild(d);
+    });
+  } catch (e) { el.innerHTML = `<div class="empty">读取修改出错：${esc(e.message)}</div>`; }
+}
+
+/* ---------------- sign in ---------------- */
+function startApp(email) {
+  $('#loginView').classList.add('hidden'); $('#appView').classList.remove('hidden');
+  $('#who').classList.remove('hidden'); $('#whoEmail').textContent = email;
+  if (!DEMO) try { localStorage.setItem('ts-admin-device', '1'); } catch (e) { }   // sample mode does not stop this device being counted
+  const want = location.hash.slice(1);
+  showTab(['overview', 'traffic', 'members', 'banners', 'pages'].includes(want) ? want : 'overview');
+}
+async function boot() {
+  if (DEMO) { $('#demoBar').classList.remove('hidden'); startApp('示例：joy@thetinystar.com'); $('#signOut').classList.add('hidden'); return; }
+  try { db = await liveDb(); } catch (e) { $('#loginView').classList.remove('hidden'); flash($('#loginMsg'), '连不上数据库，请稍后再试', false); return; }
+  const check = async session => {
+    if (!session) { $('#appView').classList.add('hidden'); $('#who').classList.add('hidden'); $('#loginView').classList.remove('hidden'); return; }
+    const { data: ok, error } = await sb.rpc('is_admin');
+    if (error || !ok) {
+      await sb.auth.signOut();
+      $('#loginView').classList.remove('hidden');
+      flash($('#loginMsg'), '这个邮箱没有后台权限。请用 Tiny Star 管理员邮箱登录。', false);
+      return;
+    }
+    startApp(session.user.email);
+  };
+  const { data } = await sb.auth.getSession();
+  await check(data.session);
+  sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_IN' && $('#appView').classList.contains('hidden')) check(session); if (ev === 'SIGNED_OUT') check(null); });
+}
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#loginEmail').value.trim().toLowerCase();
+  const btn = e.submitter; btn.disabled = true;
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+  btn.disabled = false;
+  if (error) flash($('#loginMsg'), '没发出去：' + error.message, false);
+  else flash($('#loginMsg'), '登录链接已经发到你的邮箱。在这台设备上点开邮件里的链接就能进来。');
+});
+$('#signOut').addEventListener('click', async () => { await sb?.auth.signOut(); location.hash = ''; });
+boot();
+</script>
+</body>
+</html>
