@@ -32,11 +32,25 @@ var tries=0;(function start(){
   function way(x){var t=0,k;for(k=-3;k<=3;k++)t+=yAt(x+k*1.7);return t/7}
   function grain(i,x){var v=Math.sin(i*91.7+Math.floor(x*2.6)*12.9898)*43758.5453;return v-Math.floor(v)}
   function star5(x,y,R,a,n){g.beginPath();for(var k=0;k<n*2;k++){var q=a+k*Math.PI/n,d=k%2?R*(n===4?.26:.45):R;g[k?"lineTo":"moveTo"](x+Math.cos(q)*d,y+Math.sin(q)*d)}g.closePath();g.fill()}
-  function paint(x,on,t,dt){var W=two.offsetWidth,H=two.offsetHeight,D=Math.min(2,window.devicePixelRatio||1),cw=Math.round(W*2*D),ch=Math.round(H*3.3*D);if(sky.width!==cw||sky.height!==ch){sky.width=cw;sky.height=ch}
-    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.setTransform(D,0,0,D,W*.75*D,H*1.3*D);g.lineCap="round";
-    if(on>0){var n=64,p=[],k,i,wide=W*.03,now=t*.0011;
+  /* the end of the way: the gold brush stroke painted in the sky behind the UFO. The star flies along it and melts into it.
+     The points are places in the sky picture (1774 x 887, drawn like background-size:cover, center top). */
+  var STROKE=[[1455,157],[1521,136],[1599,137],[1662,160],[1711,196],[1730,234],[1713,272],[1675,304],[1628,332]],END=101,hook=null,hookLen=0;
+  /* the beginning: the gold stroke painted behind the bunny, from its lower tip up and over. The star comes out of it. */
+  var FROM=[[104,352],[66,326],[45,290],[56,256],[92,226],[150,196],[220,175],[300,162],[372,158]],START=3,come=null,comeLen=0,padL=0,padR=0;
+  function curve(c,k,to){var o=[],i,t,L=0;for(i=1;i<to;i++){var a=c[i-1],b=c[i],d=c[i+1],e=c[i+2]||[2*d[0]-b[0],2*d[1]-b[1]];for(t=0;t<1;t+=.05){var f=function(n){return .5*(2*b[n]+(d[n]-a[n])*t+(2*a[n]-5*b[n]+4*d[n]-e[n])*t*t+(3*b[n]-a[n]-3*d[n]+e[n])*t*t*t)};o.push([f(0),f(1)])}}
+    o.push(c[to]);o[0][2]=0;for(i=1;i<o.length;i++){L+=Math.hypot(o[i][0]-o[i-1][0],(o[i][1]-o[i-1][1])*k);o[i][2]=L}return o}
+  function along(o,d){var i=1;while(i<o.length-1&&o[i][2]<d)i++;var a=o[i-1],b=o[i],f=Math.max(0,Math.min(1,(d-a[2])/((b[2]-a[2])||1)));return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+  function findHook(){hook=come=null;padL=two.offsetWidth*.75;padR=two.offsetWidth*1.15;var hero=document.querySelector(".h2-hero");if(!hero||innerWidth<761)return;var h=hero.getBoundingClientRect(),r=two.getBoundingClientRect(),z=Math.max(h.width/1774,h.height/887),
+      k=r.height/r.width,spot=function(q){return[(h.left+h.width/2+(q[0]-887)*z-r.left)/r.width*100,(h.top+q[1]*z-r.top)/r.height*100]},c=STROKE.map(spot);
+    padL=Math.max(padL,r.left-h.left+20);padR=Math.max(padR,h.right-r.right);
+    if(c[c.length-1][0]>END+20){hook=curve([[95,way(95)],[END,way(END)]].concat(c),k,c.length+1);hookLen=hook[hook.length-1][2]}
+    c=FROM.map(spot);if(c[c.length-1][0]<START-4){c.unshift(c[0]);c.push([START,way(START)],[START+6,way(START+6)]);come=curve(c,k,c.length-2);comeLen=come[come.length-1][2]}}
+  function place(v){if(v>END&&hook)return along(hook,v-END);if(v<START&&come)return along(come,comeLen-START+v);return[v,way(v)]}
+  function paint(x,on,t,dt,len){var W=two.offsetWidth,H=two.offsetHeight,D=Math.min(1.5,window.devicePixelRatio||1),cw=Math.round((W+padL+padR)*D),ch=Math.round(H*3.3*D);if(sky.width!==cw||sky.height!==ch){sky.width=cw;sky.height=ch;sky.style.left=-padL+"px";sky.style.width=W+padL+padR+"px"}
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.setTransform(D,0,0,D,padL*D,H*1.3*D);g.lineCap="round";
+    if(on>0){var n=64,p=[],k,i,wide=W*.03*(.45+.55*len),now=t*.0011,bow=Math.min(come?Math.max(0,Math.min(1,(x-START-4)/34)):1,hook?Math.max(0,1-Math.max(0,x-END+22)/40):1);
       /* the middle of the stroke: it leaves the star, sweeps away in a soft bow and sways a little */
-      for(k=0;k<=n;k++){var u=k/n,q=x-u*56*(1-.12*u);p.push([q/100*W,way(q)/100*H+H*(.62*u*u*Math.sin(now+.9)+.1*u*Math.sin(u*5-now*2.2))])}
+      for(k=0;k<=n;k++){var u=k/n,q=x-u*56*(1-.12*u)*len;var z=place(q);p.push([z[0]/100*W,z[1]/100*H+H*bow*(.62*u*u*Math.sin(now+.9)+.1*u*Math.sin(u*5-now*2.2))])}
       /* one bristle: a long thin mark, pointed at both ends, following the bow */
       var rnd=function(a,b){var v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)},at=function(u){var f=Math.min(n-.001,Math.max(0,u*n)),c=f|0,v=f-c,a=p[c],b=p[c+1],dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1;return[a[0]+dx*v,a[1]+dy*v,-dy/m,dx/m]};
       var hair=function(o,from,to,thick,ink,sd){if(to-from<.02)return;var c=Math.max(7,Math.round((to-from)*34)),A=[],B=[],k;for(k=0;k<=c;k++){var v=k/c,u=from+(to-from)*v,q=at(u),body=Math.sin(Math.PI*Math.pow(u*.94+.06,.55)),s=wide*o*(.22+1*body)+Math.sin(u*8+sd)*wide*.1,h=thick*.5*Math.pow(Math.sin(Math.PI*Math.min(1,v*.93+.05)),.65)*(.78+.44*rnd(sd,k));A.push([q[0]+q[2]*(s+h),q[1]+q[3]*(s+h)]);B.unshift([q[0]+q[2]*(s-h),q[1]+q[3]*(s-h)])}
@@ -49,12 +63,18 @@ var tries=0;(function start(){
       if(Math.random()<dt/95){var c=p[4+(Math.random()*n*.7|0)];glit.push({x:c[0]+(Math.random()-.5)*wide*3,y:c[1]+(Math.random()-.5)*wide*3,vx:(Math.random()-.5)*W*.00004,vy:H*.00003*Math.random(),t:0,T:1100+Math.random()*1300,R:W*(.006+Math.random()*.008),a:Math.random()*6,s:(Math.random()-.5)*.003,c:INK[Math.random()*5|0],n:5,w:Math.random()*6})}}
     glit=glit.filter(function(z){z.t+=dt;if(z.t>z.T)return false;z.vy+=H*.0000005*dt;z.x+=z.vx*dt;z.y+=z.vy*dt;z.a+=z.s*dt;var f=z.t/z.T,al=Math.min(1,f*8)*Math.pow(1-f,.8)*(.62+.38*Math.sin(z.t*.013+z.w));g.fillStyle="rgba("+z.c+","+al+")";star5(z.x,z.y,z.R*(1-.35*f),z.a,z.n);return true})}
   /* fly from x=a to x=b; tell each letter when the star reaches its middle */
-  function fly(a,b,ms,hit,end){var t0=0,k=0,last=0,over=false;while(k<L.length&&(CUT[k]+CUT[k+1])/2<a)k++;
-    requestAnimationFrame(function step(t){if(!t0)t0=last=t;var dt=Math.min(60,t-last),p=Math.min(1,(t-t0)/ms),x=a+(b-a)*p,on=Math.min(1,p*9,(1-p)*8);last=t;
-      st.style.left=x+"%";st.style.top=way(x)+"%";st.style.opacity=on;body.style.transform="rotate("+(x*5)+"deg)";paint(x,on,t,dt);
+  function fly(a,b,ms,hit,end){var t0=0,k=0,last=0,over=false,box=two.parentNode;findHook();
+    var speed=(b-a)/ms;if(come){a=START-comeLen;speed*=1.2}if(hook)b=END+hookLen;
+    while(k<L.length&&(CUT[k]+CUT[k+1])/2<a)k++;
+    requestAnimationFrame(function step(t){if(!t0)t0=last=t;var dt=Math.min(60,t-last),x=a+speed*(t-t0),far=hook?Math.max(0,(x-END-hookLen*.45)/(hookLen*.55)):0,len=come?Math.min(1,(x-a)/56):1,on;last=t;if(come)box.style.zIndex=x<START-6?1:"";
+      if(hook){/* near the end the star gets small and the tail is drawn into the painted stroke */
+        if(x>=b)len=Math.max(0,1-(x-b)/46);on=Math.min(1,(x-a)/14)*(len>0?Math.min(1,len*3):0);if(x>END+2)box.style.zIndex=1}
+      else on=Math.min(1,(x-a)/14,Math.max(0,(b-x)/16));
+      var q=place(Math.min(x,b)),z=1-.86*Math.min(1,far);
+      st.style.left=q[0]+"%";st.style.top=q[1]+"%";st.style.opacity=hook&&x>b?Math.max(0,1-(x-b)/9):on;body.style.transform="rotate("+(x*5)+"deg) scale("+z+")";paint(Math.min(x,b),on,t,dt,len);
       while(k<L.length&&(CUT[k]+CUT[k+1])/2<=x){hit(L[k],k);k++}
-      if(p>=1&&!over){over=true;st.style.opacity=0;end()}
-      if(p<1||glit.length)requestAnimationFrame(step)})}
+      if(!over&&x>=Math.min(b,END+3)){over=true;end()}
+      if(on>0||x<b||glit.length)requestAnimationFrame(step);else{st.style.opacity=0;box.style.zIndex=""}})}
   function flash(e,keep){e.animate([{opacity:0,filter:"brightness(1.1)"},{opacity:1,filter:"brightness(1.4) saturate(.8)",offset:.15},{opacity:1,filter:"brightness(1.3) saturate(.85)",offset:.45},{opacity:keep?1:0,filter:"brightness(1)"}],{duration:keep?650:1100,easing:"ease-out",fill:keep?"forwards":"none"})}
   function again(){setTimeout(function(){if(document.hidden||scrollY>innerHeight*.6){again();return}fly(-52,106,3600,function(e){flash(e,false)},again)},12000)}
   /* the opening */
