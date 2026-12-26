@@ -353,7 +353,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="h2-main">
       
       <div class="h2-headline h2-title2 ts-slogan ts-slogan-stack" role="img" aria-label="Kids’ Stories Light Up the World"><span class="slw slw1"><img class="sl1" decoding="async" src="assets/slogan-kids-stories.webp" alt="" width="1200" height="337"><i class="tw" style="left:17%;top:36%"></i><i class="tw" style="left:83%;top:24%;animation-delay:3.5s"></i></span><span class="slw slw2"><img class="sl2" decoding="async" src="assets/slogan-light-up.webp" alt="" width="1200" height="356"><i class="tw" style="left:12%;top:50%;animation-delay:4.2s"></i><i class="tw" style="left:37%;top:9%;animation-delay:5s"></i></span></div>
-      <a class="ts-hphone" href="new-website/my-page.html" aria-label="Bring your kid’s creation to life with Tiny Star Creator Studio"><img class="hp-phone" decoding="async" width="1200" height="920" src="assets/maya-bunny-pencil.webp" alt="A bunny drawing a picture"></a>
+      <a class="ts-hphone" href="new-website/my-page.html" aria-label="Bring your kid’s creation to life with Tiny Star Creator Studio"><img class="hp-phone" decoding="async" width="1200" height="920" src="assets/maya-bunny-pencil.webp?v=2" alt="A bunny drawing a picture"></a>
       <!-- Maya's idea (Dec 26, 2026): the bunny draws a picture, Tiny Star turns it into four kinds of books, and children all over the world read them -->
       <div class="ts-maya"><img decoding="async" width="1280" height="272" src="assets/maya-books.webp" alt="The drawing becomes a print book, a flipbook, an audiobook and an animated book"><i class="ts-hand" role="img" aria-label="Handmade by Me"></i><svg viewBox="0 0 500 400" aria-hidden="true"><path d="M2 330C70 336 128 320 158 280C182 246 206 200 262 172"/><path class="s" d="M158 254l7.500 15.500 17 2.200-12.500 11.800 3.200 16.900-15.200-8.300-15.200 8.300 3.200-16.900-12.500-11.800 17-2.200z"/></svg></div>
       
@@ -2133,9 +2133,9 @@ html body .h2-main .ts-slogan-stack{position:relative;z-index:30}@media (min-wid
 .hm-hero.sk-on::before{background-image:url(assets/sky-hero-calm-2.webp)}.sk-box{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}.sk-pic{position:absolute;left:0;top:0;width:1774px;height:887px;transform-origin:0 0}.sk-pic i{position:absolute;background:url(assets/sky-stars.webp) no-repeat}
 .sl-sky{position:absolute;left:-75%;top:-130%;width:290%;height:330%;z-index:3;pointer-events:none}.sl-body{position:relative;z-index:1}.sl-st{position:absolute;z-index:4;width:13.5%;aspect-ratio:1;margin:-6.75% 0 0 -6.75%;pointer-events:none;opacity:0;filter:drop-shadow(0 0 8px #fff7c0) drop-shadow(0 0 22px #ffc83a)}.sl-st svg{display:block;width:100%;height:100%;overflow:visible}</style>
 <style id="ts-mepanel-css">#tsMe{position:fixed;inset:0;z-index:4000;width:100%;height:100%;border:0;background:transparent;color-scheme:light}</style>
-<script src="js/ts-panel.js?v=1226k"></script>
-<script src="js/ts-edges.js?v=1226k"></script>
-<script src="js/ts-foot.js?v=1226k"></script>
+<script src="js/ts-panel.js?v=1226l"></script>
+<script src="js/ts-edges.js?v=1226l"></script>
+<script src="js/ts-foot.js?v=1226l"></script>
 <style id="ts-phone">
 /* the homepage on a phone (Joy, Dec 25, 2026): the same picture as on a computer, laid out for a tall narrow screen */
 @media (max-width:760px){
@@ -2170,9 +2170,9 @@ html body .tsh .tsh-sec .tsh-wrap{margin-right:calc(-1*var(--edge,28px))}html bo
 html body .tsh>div#tshMW.tsh-mwrap{padding-top:0!important}
 }
 </style>
-<script src="js/ts-slogan.js?v=1226k"></script>
-<script src="js/ts-sky.js?v=1226k"></script>
-<script src="js/ts-cape.js?v=1226k"></script><script src="js/ts-hair.js?v=1226k"></script><script src="js/ts-wand.js?v=1226k"></script>
+<script src="js/ts-slogan.js?v=1226l"></script>
+<script src="js/ts-sky.js?v=1226l"></script>
+<script src="js/ts-cape.js?v=1226l"></script><script src="js/ts-hair.js?v=1226l"></script><script src="js/ts-wand.js?v=1226l"></script>
 <script>/* a hand that slips a little while clicking a cover must still open the book: the browser would start dragging the picture instead */
 document.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.closest("a[href],button"))e.preventDefault()});</script>
 
@@ -2205,6 +2205,8 @@ html body .h2-main .ts-slogan-stack img.sl2{height:calc(11.8*var(--u))!important
 html body .h2-main .slw2{margin:calc(-.7*var(--u)) calc(-5.9*var(--u)) 0}
 html body .h2-main .h2-words{align-self:start!important}
 html body .h2-main>.ts-hphone:not(.ts-hm){position:absolute!important;grid-area:auto!important;left:var(--mx)!important;top:calc(var(--my) + 150*var(--m))!important;width:calc(600*var(--m))!important;height:auto!important;margin:0!important}
+html body .h2-main>.ts-hphone.has-cape:not(.ts-hm){background:url(assets/maya-bunny-back.webp) 0 0/100% auto no-repeat;filter:drop-shadow(0 4px 8px rgba(0,0,0,.32))}
+html body .h2-main>.ts-hphone.has-cape:not(.ts-hm)>*{filter:none!important}
 html body .h2-main>.ts-hphone:not(.ts-hm) .hp-phone{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important}
 .ts-htrio .ts-arrow{visibility:hidden}
 /* Maya's picture: --m is one pixel of her drawing; the bunny, the gold line, the four books and the Earth share one scale and one line */

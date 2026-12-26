@@ -21,7 +21,7 @@ var a=[].filter.call(document.querySelectorAll(".ts-hphone"),function(x){return 
 var big=ph&&!a.classList.contains("ts-hm"); /* computers: Maya's new picture (Dec 26, 2026); phones: the first one */
 var PB=big?[10.1/600,171/460,206.7/600,188.7/460]:[0,0.472,0.221,0.358];
 if(ph)(function(){var bare=new Image();bare.onload=function(){cape(big?"assets/maya-cape-pencil.webp":"assets/cape-pink-ef09bbd6ec.webp",PB,"right",.2,function(c,fit){a.classList.add("has-cape");ph.src=bare.src;a.insertBefore(c,ph);
-    watch(ph,function(){fit(ph.offsetWidth,ph.offsetWidth*bare.naturalHeight/bare.naturalWidth,ph.offsetLeft,ph.offsetTop)})})};bare.src=big?"assets/maya-bunny-pencil.webp":"assets/hero-bunny-m.webp"})();
+    watch(ph,function(){fit(ph.offsetWidth,ph.offsetWidth*bare.naturalHeight/bare.naturalWidth,ph.offsetLeft,ph.offsetTop)})})};bare.src=big?"assets/maya-bunny-pencil.webp?v=2":"assets/hero-bunny-m.webp"})();
 var tries=0;(function ship(){var u=document.querySelector(".ufo-flight");if(!u){if(tries++<60)setTimeout(ship,100);return}
   var bare=new Image();bare.onload=function(){cape("assets/maya-cape-earth-pink.webp",[274/550,260/530,84/550,84/530],"left",.2,function(c,fit){u.style.backgroundImage='url("'+bare.src+'")';u.appendChild(c);watch(u,function(){fit(u.offsetWidth,u.offsetWidth*bare.naturalHeight/bare.naturalWidth,0,0)})})};bare.src="assets/maya-earth-2.webp"})();
 window.tsCape=function(x){if(still)return;CAPES.forEach(function(o){var r=o.c.getBoundingClientRect();if(!r.width)return;var m=r.left+r.width/2;if(Math.abs(x-m)<Math.max(26,innerWidth*.03))o.go()})};
