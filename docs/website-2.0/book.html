@@ -748,40 +748,58 @@ let reading = {}; try { reading = JSON.parse(localStorage.getItem(RL) || '{}') |
 const saveReading = () => { try { localStorage.setItem(RL, JSON.stringify(reading)); } catch (e) {} if (window.TSAcct && TSAcct.signedIn()) TSAcct.saveReading(reading); };
 // signed in: the reading record in the account and on this device become one
 if (window.TSAcct) TSAcct.ready.then(c => { if (c) TSAcct.loadReading(reading).then(r => { reading = Object.assign(r, reading); TSAcct.saveReading(reading); }); });
-// ---- Reading reward (Joy, Dec 25): read 3 different books, then a 3-minute game.
-// Three stars and a game picture sit under the book: one star lights up for each book read to the end (about a minute or more).
-// With three stars the Play! button appears; the child opens the game, it never opens by itself. Extra books count for the next game.
-const GK = 'tsGameCount', GNEED = 3, GMIN = 60;
-function gmGet() { let g = null; try { g = JSON.parse(localStorage.getItem(GK) || 'null'); } catch (e) {} if (!g || typeof g !== 'object') g = {}; return { n: Math.max(0, Math.min(6, g.n | 0)), done: Array.isArray(g.done) ? g.done : [] }; }
+// ---- Reading reward (Joy, Dec 25): read 3 different books AND read for 7 minutes, then a 3-minute game.
+// Under the book: three books, a 7-minute countdown, a gamepad. The countdown runs only while a book is open and in use.
+// When both are done a game is earned, books and time start again from the beginning, and the child chooses Play game or
+// Continue reading. A skipped game is kept: the gamepad stays orange until it is played.
+const GK = 'tsGameCount', GNEED = 3, GMIN = 60, GTIME = 420;
+function gmGet() {
+  let g = null; try { g = JSON.parse(localStorage.getItem(GK) || 'null'); } catch (e) {} if (!g || typeof g !== 'object') g = {};
+  const old = g.t === undefined, n = Math.max(0, g.n | 0), won = old && n >= GNEED; // a game earned under the first rule stays earned
+  return { n: Math.min(GNEED, won ? n - GNEED : n), t: Math.max(0, Math.min(GTIME, g.t | 0)), w: Math.max(0, Math.min(3, won ? 1 : g.w | 0)), done: Array.isArray(g.done) ? g.done : [] };
+}
 function gmPut(g) { try { localStorage.setItem(GK, JSON.stringify(g)); } catch (e) {} }
+const GPAD = '<svg viewBox="0 0 48 34" aria-hidden="true"><path class="gp" d="M14 3h20c7.500 0 11 6 12.300 14.500 1.200 8-.6 13.500-5.300 13.500-4.200 0-6-6.500-10-6.500H17c-4 0-5.800 6.500-10 6.500-4.700 0-6.500-5.500-5.300-13.500C3 9 6.500 3 14 3z"/><path class="gc" d="M14.500 8.500v9M10 13h9"/><circle class="gb" cx="31" cy="16" r="2.500"/><circle class="gb" cx="36" cy="10.500" r="2.500"/></svg>';
+const gmClock = t => { const k = GTIME - t; return Math.floor(k / 60) + ':' + String(k % 60).padStart(2, '0'); };
+const gmNext = g => { if (g.n < GNEED) return gmLeft(GNEED - g.n); const m = Math.ceil((GTIME - g.t) / 60); return m <= 1 ? '1 more minute!' : m + ' more minutes!'; };
 const GSTAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z"/></svg>';
 const gmLeft = k => k === 1 ? '1 more book!' : k + ' more books!';
 function gmTrack() {
   const el = $('gmt'); if (!el) return;
-  const n = Math.min(GNEED, gmGet().n), ready = n >= GNEED;
+  const g = gmGet(), n = g.n, ready = g.w > 0;
   el.className = 'gmt' + (ready ? ' ready' : '');
-  el.innerHTML = '<span class="gms" role="img" aria-label="' + n + ' of 3 books read">' + [0, 1, 2].map(i => '<i class="' + (i < n ? 'on' : '') + '">' + GSTAR + '</i>').join('') + '</span><button type="button" id="gmb" aria-label="' + (ready ? 'Play the game' : 'Game: read ' + gmLeft(GNEED - n)) + '"><img src="game/img/b07.webp" alt=""><b>' + (ready ? 'Play!' : 'Game') + '</b></button>';
-  $('gmb').onclick = () => { if (gmGet().n >= GNEED) gmPlay(); else gmSay(gmLeft(GNEED - gmGet().n) + '', '05'); };
+  el.innerHTML = '<span class="gms" role="img" aria-label="' + n + ' of 3 books read">' + [0, 1, 2].map(i => '<i class="' + (i < n ? 'on' : '') + '">' + GSTAR + '</i>').join('') + '</span><span class="gmc" role="timer" aria-live="off" aria-label="Reading time left">' + gmClock(g.t) + '</span><button type="button" id="gmb" aria-label="' + (ready ? 'Play the game' : 'Game: ' + gmNext(g)) + '">' + GPAD + '</button>';
+  $('gmb').onclick = () => { const x = gmGet(); if (x.w > 0) gmPlay(); else gmSay(gmNext(x), '05'); };
 }
-function gmPlay() { const g = gmGet(); if (g.n < GNEED) return; g.n -= GNEED; gmPut(g); gmHush(); gmTrack(); openGame(); }
+function gmTick() { // one second of reading
+  if (document.getElementById('tsGame') || document.querySelector('.gmsay.big')) return;
+  const g = gmGet(); if (g.t >= GTIME) return; g.t++; gmPut(g);
+  const c = document.querySelector('#gmt .gmc'); if (c) c.textContent = gmClock(g.t);
+  if (g.t >= GTIME) gmEarn();
+}
+function gmEarn() {
+  const g = gmGet(); if (g.n < GNEED || g.t < GTIME) return false;
+  g.w = Math.min(3, g.w + 1); g.n = 0; g.t = 0; gmPut(g); gmTrack(); gmDing(true); gmSay('Game time!', '03', true); return true;
+}
+function gmPlay() { const g = gmGet(); if (g.w < 1) return; g.w--; gmPut(g); gmHush(); gmTrack(); openGame(); }
 let gmT = null;
 function gmHush() { clearTimeout(gmT); const o = document.querySelector('.gmsay'); if (o) o.remove(); }
 function gmSay(txt, bun, play) {
   gmHush(); const c = document.querySelector('.cen'); if (!c) return;
   const o = document.createElement('div'); o.className = 'gmsay' + (play ? ' big' : ''); o.setAttribute('role', 'status');
-  o.innerHTML = '<div class="gmb2"><b></b>' + (play ? '<button type="button" class="gmgo">Play!</button><button type="button" class="gmno">Keep reading</button>' : '') + '</div><img src="book-img/bun/bunny-' + bun + '.webp" alt="">';
+  o.innerHTML = '<div class="gmb2"><b></b>' + (play ? '<button type="button" class="gmgo">Play game</button><button type="button" class="gmno">Continue reading</button>' : '') + '</div><img src="book-img/bun/bunny-' + bun + '.webp" alt="">';
   o.querySelector('b').textContent = txt; const fr = $('frame'); c.appendChild(o); o.style.bottom = Math.max(0, c.clientHeight - (fr ? fr.offsetTop + fr.offsetHeight : c.clientHeight) + (play ? 40 : 6)) + 'px';
   if (play) { o.querySelector('.gmgo').onclick = gmPlay; o.querySelector('.gmno').onclick = gmHush; } else gmT = setTimeout(gmHush, 4200);
 }
 let gmHi = false;
-function gmHello() { if (gmHi) return; gmHi = true; const g = gmGet(); if (g.n >= GNEED) return; setTimeout(() => { if (!document.querySelector('.gmsay') && !MEONLY) gmSay(g.n || g.done.length ? gmLeft(GNEED - g.n) : 'Read 3 books, play a game!', '15'); }, 2200); }
+function gmHello() { if (gmHi) return; gmHi = true; const g = gmGet(); if (g.w > 0) return; setTimeout(() => { if (!document.querySelector('.gmsay') && !MEONLY) gmSay(g.n || g.done.length ? gmNext(gmGet()) : '3 books + 7 minutes = game!', '15'); }, 2200); }
 function gmDing(last) {
   if (muted) return; try { const A = window.AudioContext || window.webkitAudioContext, x = gmDing.x || (gmDing.x = new A()); x.resume && x.resume();
     (last ? [784, 988, 1175, 1568] : [988, 1319]).forEach((f, i) => { const o = x.createOscillator(), v = x.createGain(), t = x.currentTime + i * .11; o.type = 'triangle'; o.frequency.value = f; v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(.22, t + .02); v.gain.exponentialRampToValueAtTime(.0001, t + .5); o.connect(v); v.connect(x.destination); o.start(t); o.stop(t + .55); }); } catch (e) {}
 }
 function gmFly(i, then) {
   const f = $('frame'), slot = document.querySelectorAll('#gmt .gms i')[i]; if (still || !f || !slot) return then();
-  const a = f.getBoundingClientRect(), z = slot.getBoundingClientRect(), s = document.createElement('div'); s.className = 'gmfly'; s.innerHTML = GSTAR;
+  const a = f.getBoundingClientRect(), z = slot.getBoundingClientRect(), s = document.createElement('div'); s.className = 'gmfly';
   const y0 = Math.min(a.top + a.height * .45, innerHeight * .6), zy = Math.max(-60, Math.min(innerHeight + 60, z.top)); s.style.left = (a.left + a.width / 2 - 45) + 'px'; s.style.top = (y0 - 45) + 'px'; document.body.appendChild(s);
   const k = z.width / 90, dx = z.left + z.width / 2 - (a.left + a.width / 2), dy = zy + z.height / 2 - y0;
   const an = s.animate([{ transform: 'scale(0) rotate(-90deg)' }, { transform: 'scale(1.5) rotate(10deg)', offset: .3 }, { transform: 'scale(1.25) rotate(0)', offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ') rotate(360deg)' }], { duration: 1500, easing: 'ease-in-out' });
@@ -793,11 +811,11 @@ function bookDone(b) {
   const w = wonGet().find(x => x.h === b.h), need = Math.min(GMIN, b.n * 5), sec = ((reading[b.h] || {}).s || 0) - (w ? w.s || 0 : 0);
   if (sec < need) { if (gmSlow !== b.h) { gmSlow = b.h; gmSay('Read a little more!', '05'); } return; }
   g.done.push(b.h); if (g.done.length > 60) g.done = g.done.slice(-60);
-  g.n = Math.min(6, g.n + 1); gmPut(g);
+  const extra = g.n >= GNEED; g.n = Math.min(GNEED, g.n + 1); gmPut(g);
   if (w) wonPut(wonGet().filter(x => x.h !== b.h)); // read: its golden frame has done its job
-  const n = g.n, extra = n > GNEED;
+  const n = g.n;
   if (extra) return;
-  gmFly(n - 1, () => { gmTrack(); const i = document.querySelectorAll('#gmt .gms i')[n - 1]; if (i) i.classList.add('pop'); gmDing(n === GNEED); if (n === GNEED) gmSay('Game time!', '03', true); else gmSay(gmLeft(GNEED - n), n === 1 ? '12' : '15'); });
+  gmFly(n - 1, () => { gmTrack(); const i = document.querySelectorAll('#gmt .gms i')[n - 1]; if (i) i.classList.add('pop'); if (!gmEarn()) { gmDing(false); gmSay(gmNext(gmGet()), n === 1 ? '12' : '15'); } });
 }
 function openGame() {
   if (document.getElementById('tsGame')) return;
@@ -825,7 +843,7 @@ function closeGame() {
   const got = gmNew; gmNew = 0;
   if (got && cur) { book(cur); document.querySelectorAll('.tile.won').forEach((t, i) => { t.classList.add('drop'); t.style.animationDelay = i * .18 + 's'; }); scrollTo({ top: 0 }); }
   else gmTrack();
-  const n = gmGet().n; gmSay(n >= GNEED ? 'Game time!' : got ? (got === 1 ? 'Read your new book!' : 'Read your new books!') : gmLeft(GNEED - n), '12', n >= GNEED);
+  const g = gmGet(); gmSay(g.w > 0 ? 'Game time!' : got ? (got === 1 ? 'Read your new book!' : 'Read your new books!') : gmNext(g), '12', g.w > 0);
 }
 addEventListener('message', e => { if (e.data === 'tsGameDone') closeGame(); else if (e.data && e.data.tsGameWon && document.getElementById('tsGame')) gmWon(String(e.data.tsGameWon)); });
 function noteRead(b, p) { if (!b) return; const r = reading[b.h] || { p: 0, t: 0, s: 0 }; r.p = p; r.t = Date.now(); reading[b.h] = r; saveReading(); }
@@ -835,7 +853,7 @@ const fmt = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
 setInterval(() => {
   if (!cur || document.hidden || Date.now() - (window.__tsAct || 0) > 120000) return;
   if (sessBook !== cur.h) { sessBook = cur.h; sessSec = 0; }
-  sessSec++;
+  sessSec++; gmTick();
   const r = reading[cur.h] || (reading[cur.h] = { p: 0, t: Date.now(), s: 0 }); r.s = (r.s || 0) + 1; r.t = Date.now();
   if (sessSec % 10 === 0) saveReading();
   if (gmSlow === cur.h && (cur.s || cur.P) && pg >= cur.n - 2) bookDone(cur); // still on the last page when the minute is up
@@ -1071,6 +1089,6 @@ html.meonly,html.meonly body{background:transparent!important;overflow:hidden!im
 </style>
 <script src="js/ts-foot.js"></script>
 <style id="ts-frame-m">@media (max-width:760px){#frame{padding-bottom:14px!important}}</style>
-<style id="ts-books-rate-m">#gmt .gms{gap:8px}@media (max-width:760px){#gmt .gms{gap:10px}}#gmt .gms i{position:relative;display:block;width:29px;height:26px;border-radius:5px;background:#fff}#gmt .gms i svg{display:none}#gmt .gms i::after{content:"";position:absolute;inset:0;background:#dda322;-webkit-mask:url(assets/book-icon-maya.png) center/100% 100% no-repeat;mask:url(assets/book-icon-maya.png) center/100% 100% no-repeat}#gmt .gms i.on{background:#ffc21f}#gmt .gms i.on::after{background:#b8660a}#gmt button img{filter:none!important}</style>
+<style id="ts-books-rate-m">#gmt .gms{gap:8px}@media (max-width:760px){#gmt .gms{gap:10px}}#gmt .gms i{position:relative;display:block;width:29px;height:26px;border-radius:5px;background:#fff}#gmt .gms i svg{display:none}#gmt .gms i::after{content:"";position:absolute;inset:0;background:#dda322;-webkit-mask:url(assets/book-icon-maya.png) center/100% 100% no-repeat;mask:url(assets/book-icon-maya.png) center/100% 100% no-repeat}#gmt .gms i.on{background:#ffc21f}#gmt .gms i.on::after{background:#b8660a}#gmt button img{filter:none!important}.gmc{min-width:54px;text-align:center;font:900 21px/1 Grandstander,Nunito,sans-serif;font-variant-numeric:tabular-nums;color:#13246e}.bar .gmt button{padding:0 8px;min-width:58px;min-height:46px;justify-content:center}.gmt button svg{width:42px;height:30px;display:block}.gmt .gp{fill:#2f6bff;stroke:#13246e;stroke-width:1.6}.gmt .gc{stroke:#fff;stroke-width:3.2;stroke-linecap:round;fill:none}.gmt .gb{fill:#ffc21f}.bar .gmt.ready button{padding:0 14px!important}.gmt.ready .gp{fill:#fff;stroke:#a83c00}.gmt.ready .gc{stroke:#ff6a10}.gmt.ready .gb{fill:#ff9a2e}.gmfly{background:#ffb81c;-webkit-mask:url(assets/book-icon-maya.png) center/contain no-repeat;mask:url(assets/book-icon-maya.png) center/contain no-repeat}.gmsay.big .gmno{display:block;width:100%;min-height:54px;padding:0 24px;border:3px solid #1d4fd8;border-radius:999px;background:#fff;color:#1d4fd8;font:900 22px Grandstander,Nunito,sans-serif;text-decoration:none}@media (max-width:760px){.gmc{font-size:26px;min-width:68px}.gmsay.big .gmno{font-size:19px;min-height:50px}}@media (min-width:761px) and (max-width:1120px){.gmc{font-size:18px;min-width:44px}.bar .gmt button{min-width:46px;padding:0 4px}.gmt button svg{width:34px;height:25px}}</style>
 </body>
 </html>
