@@ -173,7 +173,7 @@
               show('<h2>Check your email!</h2><p>We sent a link to <b>' + esc(em) + '</b>. Open it on this device to finish.</p><p class="fine">It can take a minute. Look in Spam too.</p><button class="go go2" type="button" data-x>OK</button>');
             }, function (er) {
               b.disabled = false;
-              m.textContent = er.status === 429 ? 'We sent a lot of emails just now. Please wait a minute and try again.' : (/signups not allowed|otp_disabled|user not found/i.test(er.message + ' ' + (er.code || '')) ? 'We could not find an account for that email. Tap Sign up below.' : 'Something went wrong. Please try again.');
+              m.textContent = /database error|invite only/i.test(er.message) ? 'Tiny Star is in testing and open by invitation for now. Please write to joy@thetinystar.com.' : er.status === 429 ? 'We sent a lot of emails just now. Please wait a minute and try again.' : (/signups not allowed|otp_disabled|user not found/i.test(er.message + ' ' + (er.code || '')) ? 'We could not find an account for that email. Tap Sign up below.' : 'Something went wrong. Please try again.');
             });
         };
       });
