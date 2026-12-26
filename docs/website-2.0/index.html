@@ -2108,7 +2108,7 @@ function dark(){clearTimeout(off);off=0;go(0)}
 document.documentElement.addEventListener("pointerleave",dark);addEventListener("blur",dark);addEventListener("scroll",function(){if(target)dark()},{passive:true});
 u.addEventListener("mouseover",function(e){var a=e.target.closest&&e.target.closest(".ufo-b");if(a){tip.textContent=a.getAttribute("aria-label");tip.classList.add("on")}});
 u.addEventListener("mouseout",function(e){var a=e.target.closest&&e.target.closest(".ufo-b");if(a&&!(e.relatedTarget&&a.contains(e.relatedTarget)))tip.classList.remove("on")});
-function iy(){var t=document.querySelector(".ts-htrio img:last-child")||document.querySelector(".ts-htrio");if(!t||innerWidth<761)return;var bt=beam.getBoundingClientRect().top+(beam.getBoundingClientRect().height-u.offsetWidth*.31-dy)*0,ib=u.querySelector(".ufo-b:nth-of-type(2)");var h=ib?ib.offsetHeight:40;u.style.setProperty("--iy",(t.getBoundingClientRect().bottom-beam.getBoundingClientRect().top-h/2)+"px")}
+function iy(){var t=document.querySelector(".ts-htrio");if(!t||innerWidth<761)return;var bt=beam.getBoundingClientRect().top+(beam.getBoundingClientRect().height-u.offsetWidth*.31-dy)*0,ib=u.querySelector(".ufo-b:nth-of-type(2)");var h=ib?ib.offsetHeight:40;var q=t.getBoundingClientRect();u.style.setProperty("--iy",(q.top+q.height/2-beam.getBoundingClientRect().top)+"px")}
 addEventListener("resize",iy);addEventListener("load",iy);setTimeout(iy,300);setTimeout(iy,1500);
 window.tsUfo={go:go,geo:geo,iy:iy};
 })()})();
@@ -2170,7 +2170,7 @@ html body .tsh>div#tshMW.tsh-mwrap{padding-top:0!important}
 </style>
 <script src="js/ts-slogan.js"></script>
 <script src="js/ts-sky.js"></script>
-<script src="js/ts-cape.js"></script>
+<script src="js/ts-cape.js"></script><script src="js/ts-hair.js"></script><script src="js/ts-wand.js"></script>
 <script>/* a hand that slips a little while clicking a cover must still open the book: the browser would start dragging the picture instead */
 document.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.closest("a[href],button"))e.preventDefault()});</script>
 
@@ -2192,12 +2192,12 @@ document.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.
 .ts-htrio>img.ts-paper{grid-area:p}.ts-htrio>img.ts-flip{grid-area:f}.ts-htrio>img.ts-audio{grid-area:a}.ts-htrio>img.ts-tablet{grid-area:t}
 }
 
-/* computers (Joy, Dec 25, 2026): no phone, no arrows. Bunny and drawing on the left, title in the middle, four pictures below it, UFO on the right.
+/* computers (Joy, Dec 25, 2026): no phone, no arrows. Bunny and drawing on the left, title in the middle, four pictures below it, UFO on the right. The place under the bunny stays empty on purpose (Aanya).
    Fixed heights, so no browser can stretch the banner; low enough that a strip of the books shows on the first screen */
 @media (min-width:761px){
 html body .h2-hero.hm-hero{height:auto!important;min-height:0!important}
 html body .h2-main{height:calc(30.4*var(--u))!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important;align-content:start!important;row-gap:0!important;grid-template-rows:calc(20.6*var(--u)) calc(9.4*var(--u))!important}
-html body .h2-main .ts-slogan-stack{align-self:start!important;height:calc(20.6*var(--u))!important;justify-content:flex-start!important;margin-left:calc(-4*var(--u))!important}
+html body .h2-main .ts-slogan-stack{align-self:start!important;height:calc(20.6*var(--u))!important;justify-content:flex-start!important;margin-left:calc(-1.6*var(--u))!important}
 html body .h2-main .ts-slogan-stack img.sl1{height:calc(8.6*var(--u))!important}
 html body .h2-main .ts-slogan-stack img.sl2{height:calc(11.8*var(--u))!important}
 html body .h2-main .slw2{margin:calc(-.7*var(--u)) calc(-5.9*var(--u)) 0}
@@ -2205,7 +2205,15 @@ html body .h2-main .h2-words{align-self:start!important}
 html body .h2-main>.ts-hphone:not(.ts-hm){position:absolute!important;grid-area:auto!important;left:calc(6*var(--u))!important;top:calc(12*var(--u))!important;width:calc(16.4*var(--u))!important;height:auto!important;margin:0!important}
 html body .h2-main>.ts-hphone:not(.ts-hm) .hp-phone{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important}
 .ts-htrio .ts-arrow{visibility:hidden}
+/* a slightly smaller saucer; the light keeps its size and place */
+html body .h2-main .ufo-flight{scale:.86;transform-origin:57.2% 93%}
+/* the four icons stay level with the four book pictures, also while the light grows down to the ground */
+html body .h2-main .ufo .ufo-b:not(:first-of-type){top:var(--iy,80%)!important}
+/* big screens: everything grows together */
+html body .h2-hero.hm-hero{--u:min(.97vw,25px);padding-bottom:calc(8px + max(0px,(100vw - 1480px)*.13))!important}
 }
+html body .ufo-flight.has-hair{background-image:none!important}
+.ts-hphone.has-hair .hp-phone{opacity:0}.ts-hphone .ts-hair{filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}@media (hover:hover){.ts-hphone:hover .ts-hair{transform:translateY(-3px)}}
 </style>
 <style id="ts-ufo-m">
 @media (max-width:760px){

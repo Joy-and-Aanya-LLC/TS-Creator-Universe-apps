@@ -7,11 +7,15 @@ var CAPES=[];
 /* box: left, top, width, height as parts of the picture; fix: the side that is tied to the bunny; far: how far the free end moves, as a part of the width */
 function cape(src,box,fix,far,put){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),g=c.getContext("2d"),w=im.naturalWidth,h=im.naturalHeight,pad=Math.round(w*.3);c.width=w+pad*2;c.height=h+pad*2;c.className="ts-cape";c.setAttribute("aria-hidden","true");
     var o={c:c,on:0,t0:0};
-    function draw(p){g.clearRect(0,0,c.width,c.height);var e=p<=0||p>=1?0:Math.min(1,p*6)*Math.pow(1-p,1.25),t=p*o.T/1000,n=w>>1,i;
+    /* e: how strong, t: seconds */
+    function draw(e,t){g.clearRect(0,0,c.width,c.height);var n=w>>1,i;
       if(!e){g.drawImage(im,pad,pad);return}
       for(i=0;i<n;i++){var s=(i+.5)/n;if(fix==="right")s=1-s;var d=Math.pow(s,1.25)*e*w*far,dy=d*Math.sin(t*13-s*4.6)-d*.35,dx=(fix==="right"?-1:1)*d*.35*Math.sin(t*9-s*2+1);g.drawImage(im,i*2,0,2,h,pad+i*2+dx,pad+dy,3,h)}}
-    o.T=2300;o.go=function(){if(o.on)return;o.on=1;o.t0=0;requestAnimationFrame(function f(t){if(!o.t0)o.t0=t;var p=(t-o.t0)/o.T;draw(p);if(p<1)requestAnimationFrame(f);else o.on=0})};
-    draw(0);put(c,function(pw,ph,left,top){c.style.width=pw*box[2]*c.width/w+"px";c.style.height=ph*box[3]*c.height/h+"px";c.style.left=left+pw*(box[0]-box[2]*pad/w)+"px";c.style.top=top+ph*(box[1]-box[3]*pad/h)+"px"});CAPES.push(o)};im.src=src}
+    /* a soft flutter all the time (Joy, Dec 25, 2026); the strong one comes on top of it when the star flies by */
+    var T=2300,clock=0,last=0,seen=true;o.go=function(){if(!o.on){o.on=1;o.t0=0}};
+    function tick(now){if(!seen)return;requestAnimationFrame(tick);if(now-last<30)return;var dt=Math.min(.1,(now-last)/1000);last=now;var e=0;if(o.on){if(!o.t0)o.t0=now;var p=(now-o.t0)/T;if(p>=1)o.on=0;else e=Math.min(1,p*6)*Math.pow(1-p,1.25)}clock+=dt*(.42+.58*e);draw(.55+.45*e,clock)}
+    if(!still){requestAnimationFrame(tick);if(window.IntersectionObserver)new IntersectionObserver(function(v){var s=v[v.length-1].isIntersecting;if(s&&!seen){seen=true;requestAnimationFrame(tick)}else seen=s}).observe(c)}
+    draw(0,0);put(c,function(pw,ph,left,top){c.style.width=pw*box[2]*c.width/w+"px";c.style.height=ph*box[3]*c.height/h+"px";c.style.left=left+pw*(box[0]-box[2]*pad/w)+"px";c.style.top=top+ph*(box[1]-box[3]*pad/h)+"px"});CAPES.push(o)};im.src=src}
 function watch(el,f){f();if(window.ResizeObserver)new ResizeObserver(f).observe(el);addEventListener("resize",f)}
 var a=[].filter.call(document.querySelectorAll(".ts-hphone"),function(x){return x.offsetParent!==null})[0]||document.querySelector(".ts-hphone"),ph=a&&a.querySelector(".hp-phone");
 var PB=[0,0.472,0.221,0.358];

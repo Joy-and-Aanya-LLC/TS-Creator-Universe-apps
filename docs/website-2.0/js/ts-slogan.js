@@ -77,10 +77,10 @@ var tries=0;(function start(){
       if(!over&&x>=Math.min(b,END+3)){over=true;end()}
       if(on>0||x<b||glit.length)requestAnimationFrame(step);else{st.style.opacity=0;box.style.zIndex=""}})}
   function flash(e,keep){e.animate([{opacity:0,filter:"brightness(1.1)"},{opacity:1,filter:"brightness(1.4) saturate(.8)",offset:.15},{opacity:1,filter:"brightness(1.3) saturate(.85)",offset:.45},{opacity:keep?1:0,filter:"brightness(1)"}],{duration:keep?650:1100,easing:"ease-out",fill:keep?"forwards":"none"})}
-  function again(){setTimeout(function(){if(document.hidden||scrollY>innerHeight*.6){again();return}fly(-52,106,3600,function(e){flash(e,false)},again)},12000)}
+  function again(){setTimeout(function(){if(document.hidden||scrollY>innerHeight*.6||performance.now()-(window.tsWandAt||-1e6)<4000){again();return} /* while the star follows the wand (ts-wand.js) it does not fly alone */fly(-52,106,3600,function(e){flash(e,false)},again)},12000)}
   /* the opening */
   /* the first line as separate letters, laid exactly over the drawing */
-  var kids=KID.map(function(k,i){var e=document.createElement("span"),g=new Image();e.className="sl-k";e.style.cssText="left:"+k[0]+"%;top:"+k[1]+"%;width:"+k[2]+"%;height:"+k[3]+"%;opacity:0";g.alt="";g.src="assets/slogan/k"+i+".webp";e.appendChild(g);
+  var kids=KID.map(function(k,i){var e=document.createElement("span"),g=new Image();e.className="sl-k";/* on computers "Kids'" and "Stories" stand a little further apart (Joy, Dec 25, 2026) */e.style.cssText="left:"+(k[0]+(innerWidth>760?(i<5?-1.9:1.9):0))+"%;top:"+k[1]+"%;width:"+k[2]+"%;height:"+k[3]+"%;opacity:0";g.alt="";g.src="assets/slogan/k"+i+".webp";e.appendChild(g);
     if(k.length>4){var w=document.createElement("i");w.className="tw";w.style.cssText="left:"+k[4]+"%;top:"+k[5]+"%;width:"+(i>4?47:62.5)+"%;clip-path:"+(i>4?"polygon(52.2% 3.4%,64.9% 32.1%,99.3% 34.3%,74.6% 58.2%,73.1% 95.5%,47.8% 76.9%,17.2% 96.3%,29.1% 61.9%,1.1% 46.3%,37.3% 33.6%)":"polygon(48.8% 1.7%,60.4% 27.1%,99.6% 23.3%,77.1% 48.3%,82.9% 86.7%,54.6% 73.3%,27.9% 98.3%,31.2% 63.8%,0.8% 49.6%,36.2% 34.6%)")+";"+(i>4?"animation-delay:-.9s!important":"");if(i>4)w.style.setProperty("animation-delay","-.9s","important");e.appendChild(w)}
     one.appendChild(e);return e});
   var world=new Image();world.className="sl-w";world.alt="";world.src="assets/slogan/world.webp";two.appendChild(world);
