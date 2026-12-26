@@ -16,5 +16,5 @@ var calm=new Image(),sheet=new Image(),n=0;function go(){if(++n<2)return;
   function fit(){var w=box.clientWidth,h=box.clientHeight,z=Math.max(w/1774,h/887);pic.style.transform="translateX("+(w-1774*z)/2+"px) scale("+z+")"}
   fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(box);else addEventListener("resize",fit);
   if(window.IntersectionObserver)new IntersectionObserver(function(v){all.forEach(function(a){v[0].isIntersecting?a.play():a.pause()})}).observe(hero)}
-calm.onload=sheet.onload=go;calm.src="assets/sky-hero-calm.webp";sheet.src="assets/sky-stars.webp";
+calm.onload=sheet.onload=go;calm.src="assets/sky-hero-calm-2.webp";sheet.src="assets/sky-stars.webp";
 })();
