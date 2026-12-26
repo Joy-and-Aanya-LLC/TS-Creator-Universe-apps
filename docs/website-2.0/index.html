@@ -2099,21 +2099,15 @@ try{var av=JSON.parse(localStorage.getItem("tsAvatar")||"{}");if(!!JSON.parse(lo
 var u=document.createElement("div");u.className="ufo";
 u.innerHTML='<div class="ufo-flight" role="img" aria-label="Children from all over the world and the Tiny Star bunny around the Earth"></div><nav class="ufo-beam" aria-label="Tiny Star"><img class="ufo-glow" src="assets/ufo-light-6040aa367c.webp" alt="" draggable="false" decoding="async">'+B.map(function(b){return '<a class="ufo-b"'+(/^https:/.test(b[0])?' target="_blank" rel="noopener"':'')+' href="'+b[0]+'" style="--x:'+b[3]+'" aria-label="'+b[1]+'" title="'+b[1]+'">'+b[2]+'</a>'}).join("")+'</nav><div class="ufo-tip" aria-hidden="true"></div>';
 dock.appendChild(u);dock.classList.add("has-ufo");
-var beam=u.querySelector(".ufo-beam"),tip=u.querySelector(".ufo-tip"),dy=0,target=0,frame=0,off=0;
-var calm=matchMedia("(prefers-reduced-motion: reduce)");
-function tick(){dy+=(target-dy)*(calm.matches?1:.4);if(Math.abs(dy-target)<.25)dy=target;u.style.setProperty("--dy",dy+"px");frame=dy===target?0:requestAnimationFrame(tick)}
-function go(v){target=v;if(!frame)frame=requestAnimationFrame(tick)}
-function geo(){var r=beam.getBoundingClientRect(),h=hero.getBoundingClientRect(),base=r.height-dy;return{l:r.left,w:r.width,top:r.top,rest:r.top+.8*base,lim:Math.max(0,(h.bottom-6-r.top)/1.163-base)}}
-/* Joy: the light grows while the mouse is inside it, and shrinks as soon as the mouse leaves it */
-function lit(x,y){var r=beam.getBoundingClientRect(),m=r.left+r.width/2,rest=r.height-dy,cone=function(h){var f=(y-r.top)/h;return f>=-.02&&f<=1.06&&Math.abs(x-m)<r.width*(.13+.37*f)+5};return cone(r.height)||cone(rest)}
-document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||innerWidth<761)return;if(lit(e.clientX,e.clientY)){clearTimeout(off);off=0;go(geo().lim)}else if(target&&!off)off=setTimeout(function(){off=0;go(0)},90)},{passive:true,capture:true});
-function dark(){clearTimeout(off);off=0;go(0)}
-document.documentElement.addEventListener("pointerleave",dark);addEventListener("blur",dark);addEventListener("scroll",function(){if(target)dark()},{passive:true});
+var beam=u.querySelector(".ufo-beam"),tip=u.querySelector(".ufo-tip"),dy=0;
+/* Joy (Dec 26, 2026): the light has one fixed length and always ends on the yellow ground; only its shine changes. It does not grow under the mouse */
+function land(){if(innerWidth<761||!window.tsHill){if(dy)u.style.setProperty("--dy",(dy=0)+"px");return}var r=beam.getBoundingClientRect(),g=window.tsHill(r.left+r.width/2,r.width);if(!g)return;var v=Math.max(0,Math.min(g+36-r.top,(hero.getBoundingClientRect().bottom-6-r.top)/1.17)-(r.height-dy));if(Math.abs(v-dy)>.4)u.style.setProperty("--dy",(dy=v)+"px")}
 u.addEventListener("mouseover",function(e){var a=e.target.closest&&e.target.closest(".ufo-b");if(a){tip.textContent=a.getAttribute("aria-label");tip.classList.add("on")}});
 u.addEventListener("mouseout",function(e){var a=e.target.closest&&e.target.closest(".ufo-b");if(a&&!(e.relatedTarget&&a.contains(e.relatedTarget)))tip.classList.remove("on")});
-function iy(){var t=document.querySelector(".ts-maya img");if(!t||innerWidth<761)return;var bt=beam.getBoundingClientRect().top+(beam.getBoundingClientRect().height-u.offsetWidth*.31-dy)*0,ib=u.querySelector(".ufo-b:nth-of-type(2)");var h=ib?ib.offsetHeight:40;var q=t.getBoundingClientRect();u.style.setProperty("--iy",(q.top+q.height*.382-beam.getBoundingClientRect().top)+"px")}
-addEventListener("resize",iy);addEventListener("load",iy);setTimeout(iy,300);setTimeout(iy,1500);
-window.tsUfo={go:go,geo:geo,iy:iy};
+function iy(){var t=document.querySelector(".ts-maya img");if(!t||innerWidth<761)return;var bt=beam.getBoundingClientRect().top+(beam.getBoundingClientRect().height-u.offsetWidth*.31-dy)*0,ib=u.querySelector(".ufo-b:nth-of-type(2)");var h=ib?ib.offsetHeight:40;var q=t.getBoundingClientRect();u.style.setProperty("--iy",(q.top+q.height*.533-beam.getBoundingClientRect().top)+"px")}
+/* the brightest ray runs through the pencil: X is where that ray is, from the top of the light to the ground */
+var X=[.604,.622,.635,.648,.66,.672,.681,.69,.696,.719];function ray(){if(innerWidth<761)return;var h=beam.getBoundingClientRect().height,f=(parseFloat(u.style.getPropertyValue("--iy"))/h-.05)*10;if(!(h&&f>=0))return;var i=Math.min(8,f|0),x=X[i]+(X[i+1]-X[i])*Math.min(1,f-i);u.style.setProperty("--st",((x-.5)*1.08/1.5*100).toFixed(2)+"%")}
+function all(){land();iy();ray()}addEventListener("resize",function(){all();setTimeout(all,300)});addEventListener("load",all);var c=0,w=setInterval(function(){all();if(++c>20)clearInterval(w)},150);if(window.ResizeObserver)new ResizeObserver(all).observe(hero);
 })()})();
 </script>
 <style id="ts-joy-dec25b">/* a bigger UFO: saucer, light and icons grow together */.ufo{width:152%!important;top:-58px!important}
@@ -2134,9 +2128,9 @@ html body .h2-main .ts-slogan-stack{position:relative;z-index:30}@media (min-wid
 .hm-hero.sk-on::before{background-image:url(assets/sky-hero-calm-2.webp)}.sk-box{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}.sk-pic{position:absolute;left:0;top:0;width:1774px;height:887px;transform-origin:0 0}.sk-pic i{position:absolute;background:url(assets/sky-stars.webp) no-repeat}
 .sl-sky{position:absolute;left:-75%;top:-130%;width:290%;height:330%;z-index:3;pointer-events:none}.sl-body{position:relative;z-index:1}.sl-st{position:absolute;z-index:4;width:13.5%;aspect-ratio:1;margin:-6.75% 0 0 -6.75%;pointer-events:none;opacity:0;filter:drop-shadow(0 0 8px #fff7c0) drop-shadow(0 0 22px #ffc83a)}.sl-st svg{display:block;width:100%;height:100%;overflow:visible}</style>
 <style id="ts-mepanel-css">#tsMe{position:fixed;inset:0;z-index:4000;width:100%;height:100%;border:0;background:transparent;color-scheme:light}</style>
-<script src="js/ts-panel.js?v=1226c"></script>
-<script src="js/ts-edges.js?v=1226c"></script>
-<script src="js/ts-foot.js?v=1226c"></script>
+<script src="js/ts-panel.js?v=1226f"></script>
+<script src="js/ts-edges.js?v=1226f"></script>
+<script src="js/ts-foot.js?v=1226f"></script>
 <style id="ts-phone">
 /* the homepage on a phone (Joy, Dec 25, 2026): the same picture as on a computer, laid out for a tall narrow screen */
 @media (max-width:760px){
@@ -2171,9 +2165,9 @@ html body .tsh .tsh-sec .tsh-wrap{margin-right:calc(-1*var(--edge,28px))}html bo
 html body .tsh>div#tshMW.tsh-mwrap{padding-top:0!important}
 }
 </style>
-<script src="js/ts-slogan.js?v=1226c"></script>
-<script src="js/ts-sky.js?v=1226c"></script>
-<script src="js/ts-cape.js?v=1226c"></script><script src="js/ts-hair.js?v=1226c"></script><script src="js/ts-wand.js?v=1226c"></script>
+<script src="js/ts-slogan.js?v=1226f"></script>
+<script src="js/ts-sky.js?v=1226f"></script>
+<script src="js/ts-cape.js?v=1226f"></script><script src="js/ts-hair.js?v=1226f"></script><script src="js/ts-wand.js?v=1226f"></script>
 <script>/* a hand that slips a little while clicking a cover must still open the book: the browser would start dragging the picture instead */
 document.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.closest("a[href],button"))e.preventDefault()});</script>
 
@@ -2209,7 +2203,7 @@ html body .h2-main>.ts-hphone:not(.ts-hm){position:absolute!important;grid-area:
 html body .h2-main>.ts-hphone:not(.ts-hm) .hp-phone{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important}
 .ts-htrio .ts-arrow{visibility:hidden}
 /* Maya's picture: --m is one pixel of her drawing; the bunny, the gold line, the four books and the Earth share one scale and one line */
-html body .h2-main{--m:calc(.0453*var(--u));--mx:calc(1.2*var(--u));--my:calc(3*var(--u))}
+html body .h2-main{--m:calc(.0453*var(--u));--mx:calc(1.9*var(--u));--my:calc(3*var(--u))}
 html body .ts-hphone.has-cape .ts-cape{z-index:1}
 .ts-htrio{visibility:hidden!important}
 .ts-maya{position:absolute;z-index:2;left:calc(var(--mx) + 360*var(--m));top:calc(var(--my) + 390*var(--m));width:calc(1280*var(--m));pointer-events:none}
@@ -2217,10 +2211,14 @@ html body .ts-hphone.has-cape .ts-cape{z-index:1}
 .ts-maya svg{position:absolute;left:calc(1203*var(--m));top:calc(-180*var(--m));width:calc(500*var(--m));height:calc(400*var(--m));overflow:visible;fill:none;stroke:#ffe682;stroke-width:4.500;stroke-linecap:round;filter:drop-shadow(0 0 3px #ffd23f) drop-shadow(0 0 7px rgba(255,190,40,.8))}
 .ts-maya svg .s{fill:#fff6b8;stroke:#ffc83a;stroke-width:3;stroke-linejoin:round}
 /* the Earth instead of the saucer; the light falls from under it */
-html body .h2-main .ufo{top:calc(-2.45*var(--u))!important}
+html body .h2-main .ufo{top:calc(-1.15*var(--u))!important}
+html body .h2-main .ufo-glow{width:108%!important;left:-4%!important}
+html body .h2-main .ufo .ufo-b:nth-of-type(2){left:calc(50% - 1.5*var(--st,11.4%))!important}html body .h2-main .ufo .ufo-b:nth-of-type(3){left:calc(50% - .5*var(--st,11.4%))!important}html body .h2-main .ufo .ufo-b:nth-of-type(4){left:calc(50% + .5*var(--st,11.4%))!important}html body .h2-main .ufo .ufo-b:nth-of-type(5){left:calc(50% + 1.5*var(--st,11.4%))!important}
+html body .h2-main .ufo-b:first-of-type{width:16.8%;top:10.2cqw}
+html body .h2-main .ufo-tip{top:calc(41.25% + var(--iy,80%) + 1.7*var(--u))}
 html body .h2-main .ufo-flight{z-index:2;scale:1;width:54%;height:auto;aspect-ratio:550/530;left:24.100%;top:-8.100%}
 html body .h2-main .ufo-flight::before,html body .h2-main .ufo-flight::after{left:46%;top:55.800%}
-/* the four icons stay level with the four book pictures, also while the light grows down to the ground */
+/* the four icons always stand on the gold line of the four books */
 html body .h2-main .ufo .ufo-b:not(:first-of-type){top:var(--iy,80%)!important}
 /* big screens: everything grows together */
 html body .h2-hero.hm-hero{--u:min(.97vw,25px);padding-bottom:calc(8px + max(0px,(100vw - 1480px)*.13))!important}
