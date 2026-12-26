@@ -39,7 +39,7 @@ function edge(box,o){
   all.push({box:box,o:o,f:f,amp:amp})}
 function place(){var W=document.documentElement.clientWidth,small=W<761;all.forEach(function(e){
   var h=small?Math.round(e.o.H*.74):e.o.H,s=Math.max(W/VW,h/e.o.H);e.box.style.setProperty("--h",h+"px");var bx=e.box.querySelector(".bx");bx.textContent="";
-  (small?e.o.bun.filter(function(b){return !b.wide}):e.o.bun).forEach(function(b,i){var w=Math.round((small?.72:1)*(b.w||74)),x=b.x*W,vx=(x-W/2)/s+VW/2,y=e.f(vx,e.o.k)*e.amp*s,g=new Image();
+  (small?e.o.bun.filter(function(b){return !b.wide}):e.o.bun).forEach(function(b,i){var w=Math.round((small?.72:1)*(b.w||74)),x=(small&&e.o.bun.length===5&&e.o.bun[4].n==="13"&&{"01":.04,"04":.16,"05":.3}[b.n]!=null?{"01":.04,"04":.16,"05":.3}[b.n]:b.x)*W,vx=(x-W/2)/s+VW/2,y=e.f(vx,e.o.k)*e.amp*s,g=new Image();
     g.alt="";g.src="book-img/bun/bunny-"+b.n+".webp";g.className=b.hop?"ts-hop":b.peek?"ts-peek":"ts-sit";g.style.cssText="width:"+w+"px;left:"+Math.round(x-w/2)+"px;bottom:"+Math.round(y-w*(small&&b.peek?-.1:(b.up||(b.peek?.5:.16))))+"px;animation-delay:-"+(i*1.3+e.o.k%3).toFixed(1)+"s";bx.appendChild(g)})})}
 var STAR='<svg class="ts-fall" viewBox="0 0 24 24" style="left:X%;animation-delay:-Ds;width:Wpx;height:Wpx"><path d="M12 1.5l3.1 6.8 7.4.8-5.5 5 1.5 7.3L12 17.7l-6.5 3.7L7 14.1l-5.5-5 7.4-.8z" fill="#ffe27a" stroke="#f0a92c" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 function go(){
