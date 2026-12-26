@@ -4,7 +4,7 @@
 (function start(){
 var u=document.querySelector(".ufo-flight");if(!u){if((start.n=(start.n||0)+1)<200)setTimeout(start,100);return}
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-wave(u,"assets/maya-earth.webp","assets/maya-hair.png",1,null);
+wave(u,"assets/maya-earth-2.webp","assets/maya-hair.png",1,null);
 /* box: the element that shows the picture; img: its <img>, or null when the picture is the background of the box */
 function wave(box,picSrc,mapSrc,amp,img){
 var pic=new Image(),map=new Image(),n=0,tx=[];pic.onload=map.onload=function(){if(++n===2)go()};pic.src=picSrc;map.src=mapSrc;
