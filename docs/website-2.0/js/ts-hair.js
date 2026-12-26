@@ -1,10 +1,10 @@
-/* The children's hair on the UFO waves softly all the time (Joy, Dec 25, 2026). The drawing bunny's ears stay still: moving ears looked strange.
-   assets/ufo-hair.png: red = how far a spot may move (0 on faces and clothes, most at the tips), green = its own rhythm.
+/* The hair of the children around the Earth waves softly all the time (Joy, Dec 25, 2026). The drawing bunny's ears stay still: moving ears looked strange.
+   assets/maya-hair.png: red = how far a spot may move (0 on faces and clothes, most at the tips), green = its own rhythm.
    Without WebGL, or with "reduce motion" on, the still picture stays. Pauses when it is out of sight. The capes are in ts-cape.js. */
 (function start(){
 var u=document.querySelector(".ufo-flight");if(!u){if((start.n=(start.n||0)+1)<200)setTimeout(start,100);return}
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-wave(u,"assets/ufo-friends-e559982fad.webp","assets/ufo-hair.png",1,null);
+wave(u,"assets/maya-earth.webp","assets/maya-hair.png",1,null);
 /* box: the element that shows the picture; img: its <img>, or null when the picture is the background of the box */
 function wave(box,picSrc,mapSrc,amp,img){
 var pic=new Image(),map=new Image(),n=0,tx=[];pic.onload=map.onload=function(){if(++n===2)go()};pic.src=picSrc;map.src=mapSrc;
@@ -13,7 +13,7 @@ function go(){
   c.className="ts-hair";c.setAttribute("aria-hidden","true");c.style.cssText="position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;pointer-events:none;"+(img?"":"z-index:-1");
   function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o}
   var p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,"attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}"));
-  g.attachShader(p,sh(g.FRAGMENT_SHADER,"precision highp float;varying vec2 v;uniform sampler2D P,M;uniform float t,A;void main(){vec4 m=texture2D(M,v);float f=m.g*20.;float x=sin(t*1.9+f-v.y*17.)*.75+sin(t*3.1+f*1.7-v.y*30.)*.3+.15;float y=sin(t*2.3+f*1.3-v.x*24.)*.55;gl_FragColor=texture2D(P,v-A*m.r*vec2(x*.0095,y*.0125));}"));
+  g.attachShader(p,sh(g.FRAGMENT_SHADER,"precision highp float;varying vec2 v;uniform sampler2D P,M;uniform float t,A;void main(){vec4 m=texture2D(M,v);float f=m.g*20.;float x=sin(t*1.9+f-v.y*17.)*.75+sin(t*3.1+f*1.7-v.y*30.)*.3+.15;float y=sin(t*2.3+f*1.3-v.x*24.)*.55;gl_FragColor=texture2D(P,v-A*m.r*vec2(x*.0165,y*.0115));}"));
   g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return;g.useProgram(p);
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);var a=g.getAttribLocation(p,"a");g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
   function tex(i,src,pre){g.activeTexture(g.TEXTURE0+i);var x=tx[i]||(tx[i]=g.createTexture());g.bindTexture(g.TEXTURE_2D,x);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,pre);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,src);[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER].forEach(function(k){g.texParameteri(g.TEXTURE_2D,k,g.LINEAR)});[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(function(k){g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE)})}
