@@ -14,8 +14,8 @@ function cape(src,box,fix,far,put){var im=new Image();im.onload=function(){var c
     draw(0);put(c,function(pw,ph,left,top){c.style.width=pw*box[2]*c.width/w+"px";c.style.height=ph*box[3]*c.height/h+"px";c.style.left=left+pw*(box[0]-box[2]*pad/w)+"px";c.style.top=top+ph*(box[1]-box[3]*pad/h)+"px"});CAPES.push(o)};im.src=src}
 function watch(el,f){f();if(window.ResizeObserver)new ResizeObserver(f).observe(el);addEventListener("resize",f)}
 var a=document.querySelector(".ts-hphone"),ph=a&&a.querySelector(".hp-phone");
-if(ph)(function(){var bare=new Image();bare.onload=function(){cape("assets/cape-pink-ef09bbd6ec.webp",[0,0.16908,0.25556,0.12681],"right",.2,function(c,fit){a.classList.add("has-cape");ph.src=bare.src;a.insertBefore(c,ph);
-    watch(ph,function(){fit(ph.offsetWidth,ph.offsetWidth*bare.naturalHeight/bare.naturalWidth,ph.offsetLeft,ph.offsetTop)})})};bare.src="assets/try-convert-column-6901155533.webp"})();
+if(ph)(function(){var bare=new Image();bare.onload=function(){cape("assets/cape-pink-ef09bbd6ec.webp",[0,0.24038,0.10734,0.05326],"right",.2,function(c,fit){a.classList.add("has-cape");ph.src=bare.src;a.insertBefore(c,ph);
+    watch(ph,function(){fit(ph.offsetWidth,ph.offsetWidth*bare.naturalHeight/bare.naturalWidth,ph.offsetLeft,ph.offsetTop)})})};bare.src="assets/try-convert-column-6901155533-v3.webp"})();
 var tries=0;(function ship(){var u=document.querySelector(".ufo-flight");if(!u){if(tries++<60)setTimeout(ship,100);return}
   var bare=new Image();bare.onload=function(){cape("assets/cape-purple-c0fa5b51b4.webp",[0.59722,0.66079,0.07778,0.20925],"left",.2,function(c,fit){u.style.backgroundImage='url("'+bare.src+'")';u.appendChild(c);watch(u,function(){fit(u.offsetWidth,u.offsetWidth*bare.naturalHeight/bare.naturalWidth,0,0)})})};bare.src="assets/ufo-friends-e559982fad.webp"})();
 window.tsCape=function(x){if(still)return;CAPES.forEach(function(o){var r=o.c.getBoundingClientRect();if(!r.width)return;var m=r.left+r.width/2;if(Math.abs(x-m)<Math.max(26,innerWidth*.03))o.go()})};
