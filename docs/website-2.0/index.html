@@ -2192,16 +2192,19 @@ document.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.
 .ts-htrio>img.ts-paper{grid-area:p}.ts-htrio>img.ts-flip{grid-area:f}.ts-htrio>img.ts-audio{grid-area:a}.ts-htrio>img.ts-tablet{grid-area:t}
 }
 
-/* computers: no phone and no arrows; the drawing bunny stands beside the four books (Joy, Dec 25, 2026) */
+/* computers (Joy, Dec 25, 2026): no phone, no arrows. Bunny and drawing on the left, title in the middle, four pictures below it, UFO on the right.
+   Fixed heights, so no browser can stretch the banner; low enough that a strip of the books shows on the first screen */
 @media (min-width:761px){
-html body .h2-main>.ts-hphone:not(.ts-hm){grid-area:2/1/3/2!important;align-self:center!important;justify-self:start!important;width:calc(17.6*var(--u))!important;margin:calc(-3*var(--u)) 0!important;left:calc(1.4*var(--u))!important}
-html body .h2-main>.ts-hphone:not(.ts-hm) .hp-phone{width:100%!important;height:auto!important;max-width:none!important}
-.ts-htrio .ts-arrow{visibility:hidden}
-/* bigger title with more air between its two lines; the row of five pictures moves down */
-html body .h2-main .ts-slogan-stack{margin-left:calc(-5*var(--u))!important}
-html body .h2-main .ts-slogan-stack img.sl1{height:calc(10.6*var(--u))!important}
-html body .h2-main .ts-slogan-stack img.sl2{height:calc(14.6*var(--u))!important}
+html body .h2-hero.hm-hero{height:auto!important;min-height:0!important}
+html body .h2-main{height:calc(30.4*var(--u))!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important;align-content:start!important;row-gap:0!important;grid-template-rows:calc(20.6*var(--u)) calc(9.4*var(--u))!important}
+html body .h2-main .ts-slogan-stack{align-self:start!important;height:calc(20.6*var(--u))!important;justify-content:flex-start!important;margin-left:calc(-4*var(--u))!important}
+html body .h2-main .ts-slogan-stack img.sl1{height:calc(8.6*var(--u))!important}
+html body .h2-main .ts-slogan-stack img.sl2{height:calc(11.8*var(--u))!important}
 html body .h2-main .slw2{margin:calc(-.7*var(--u)) calc(-5.9*var(--u)) 0}
+html body .h2-main .h2-words{align-self:start!important}
+html body .h2-main>.ts-hphone:not(.ts-hm){position:absolute!important;grid-area:auto!important;left:calc(6*var(--u))!important;top:calc(12*var(--u))!important;width:calc(16.4*var(--u))!important;height:auto!important;margin:0!important}
+html body .h2-main>.ts-hphone:not(.ts-hm) .hp-phone{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important}
+.ts-htrio .ts-arrow{visibility:hidden}
 }
 </style>
 <style id="ts-ufo-m">
