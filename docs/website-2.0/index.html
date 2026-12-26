@@ -1961,7 +1961,7 @@ sec.parentNode.insertBefore(box,sec.nextSibling);sec.classList.add("tsh-off");
 var mo=box.querySelector("#tshMosaic");
 function lay(){var W=mo.clientWidth,g=parseFloat(getComputedStyle(box).getPropertyValue("--g"))||14,n=W>=900?7:W>=560?6:3;var c=(W-(n-1)*g)/n;
 box.style.setProperty("--n",n);box.style.setProperty("--c",c+"px");mo.style.setProperty("--n",n);
-var rows=n===7?9:n===3?8:4,P=n===7?[[3,3],[6,2],[1,1]]:n>=6?[[1,1],[n/2,1],[n-1,1]]:[[1,1],[n-1,3]],cnt=rows*n-4*P.length;var mw=document.getElementById("tshMW");mw.classList.toggle("all",false);
+var rows=n===7?9:n===3?16:4,P=n===7?[[3,3],[6,2],[1,1]]:n>=6?[[1,1],[n/2,1],[n-1,1]]:[[1,1],[n-1,3]],cnt=rows*n-4*P.length;var mw=document.getElementById("tshMW");mw.classList.toggle("all",false);
 var html=bigs.slice(0,P.length).map(function(i,k){return tile(by[i],1,1).replace('class="tsh-t big"','class="tsh-t big" style="grid-column:'+P[k][0]+' / span 2;grid-row:'+P[k][1]+' / span 2"')}).join("")+rest.slice(0,cnt).map(function(i){return tile(by[i],0,1)}).join("");
 if(mo._n!==n){mo.innerHTML=html;mo._n=n}arrows()}
 function arrows(){box.querySelectorAll(".tsh-wrap").forEach(function(w){var r=w.querySelector(".tsh-row"),l=w.querySelector(".l"),rr=w.querySelector(".r");l.hidden=r.scrollLeft<4;rr.hidden=r.scrollLeft+r.clientWidth>=r.scrollWidth-4})}
@@ -2176,7 +2176,7 @@ document.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.
 
 
 <style id="ts-phone-scan-big">/* phones only (Dec 25): the scan picture bigger; nothing else changed */
-@media (max-width:760px){html body .h2-main .ts-hphone{justify-self:start!important;margin-left:2vw!important;margin-top:6px!important;position:relative!important;z-index:5!important}html body .h2-main .ts-hphone .hp-phone{width:54vw!important;max-width:none!important}}
+@media (max-width:760px){html body .h2-main .ts-hphone{justify-self:start!important;margin-left:2vw!important;margin-top:6px!important;position:relative!important;z-index:5!important}html body .h2-main .ts-hphone .hp-phone{width:38vw!important;max-width:none!important}}
 </style>
 <style id="ts-allsee">.tsh-allsee{display:none}@media (max-width:760px){.tsh-allsee{display:inline}}</style></body>
 </html>
