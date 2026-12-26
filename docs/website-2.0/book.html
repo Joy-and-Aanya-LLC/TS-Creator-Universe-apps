@@ -168,7 +168,7 @@ h2.sec{margin:26px 0 10px;font-size:26px;color:var(--navy)}
 .mesb.mecr{width:auto;height:auto;min-height:48px;padding:8px 14px;border-radius:999px;gap:6px;background:linear-gradient(#ff9a2e,#ea5a0c);border:3px solid var(--gold);font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 4px 0 #b84200}.mesb.mecr:hover{background:linear-gradient(#ffab4a,#f06a1c)}.meside{align-items:center}
 .avrow img,.meava,.welc img{padding:0;object-fit:cover;background:none}#acct img{padding:0;object-fit:cover;background:none}
 .act.tmr{cursor:default;color:var(--navy)}.act.tmr small{font-variant-numeric:tabular-nums}
-</style>
+.musicb{display:none!important}</style>
 <style id="ts-wand">/* magic-wand mouse pointer (computers only; phones have no pointer) */html{cursor:url(assets/wand-cursor.png) 11 10,auto}body *{cursor:inherit!important}a,button,[role=button],label,summary,select,.fb-pg,.hm-t,[onclick]{cursor:url(assets/wand-cursor-hover.png) 11 10,pointer!important}input,textarea,[contenteditable=true]{cursor:text!important}input[type=checkbox],input[type=radio],input[type=range],input[type=submit],input[type=button]{cursor:url(assets/wand-cursor-hover.png) 11 10,pointer!important}</style>
 <style>#tsGame{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(10,18,70,.82);padding:10px}#tsGame iframe{width:min(1180px,100%);height:min(820px,100%);border:0;border-radius:24px;background:#f6ecd2;box-shadow:0 18px 50px rgba(0,0,0,.45)}</style>
 <style id="ts-acct-poki">
@@ -928,7 +928,7 @@ const MUSIC = { animal: 'onion-capers', mystery: 'ancient-mystery-waltz', magic:
 const trackFor = b => MUSIC[((typeof TSC !== 'undefined' && TSC[b.h]) || [])[0]] || MUSIC.other;
 let tn = MUSIC.other;
 const mus = new Audio(); mus.loop = true; mus.preload = 'none'; mus.volume = 0.4;
-function startMusic() {
+function startMusic() { return; /* background music removed (Joy, Dec 25) */
   if (muted) return;
   const src = 'music/' + tn + '.mp3';
   if (!mus.getAttribute('src') || mus.getAttribute('src') !== src) mus.setAttribute('src', src);
