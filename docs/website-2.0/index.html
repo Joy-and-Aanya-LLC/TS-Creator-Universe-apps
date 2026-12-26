@@ -1959,9 +1959,9 @@ D.N.filter(function(n){return n[0]!=="animal"}).map(function(n,k){return [n,inCa
 var box=document.createElement("div");box.className="tsh";box.id="tsHome";box.innerHTML=h;
 sec.parentNode.insertBefore(box,sec.nextSibling);sec.classList.add("tsh-off");
 var mo=box.querySelector("#tshMosaic");
-function lay(){var W=mo.clientWidth,g=parseFloat(getComputedStyle(box).getPropertyValue("--g"))||14,n=W>=900?7:W>=560?6:4;var c=(W-(n-1)*g)/n;
+function lay(){var W=mo.clientWidth,g=parseFloat(getComputedStyle(box).getPropertyValue("--g"))||14,n=W>=900?7:W>=560?6:3;var c=(W-(n-1)*g)/n;
 box.style.setProperty("--n",n);box.style.setProperty("--c",c+"px");mo.style.setProperty("--n",n);
-var rows=n===7?9:4,P=n===7?[[3,3],[6,2],[1,1]]:n>=6?[[1,1],[n/2,1],[n-1,1]]:[[1,1],[n-1,3]],cnt=rows*n-4*P.length;var mw=document.getElementById("tshMW");mw.classList.toggle("all",false);
+var rows=n===7?9:n===3?5:4,P=n===7?[[3,3],[6,2],[1,1]]:n>=6?[[1,1],[n/2,1],[n-1,1]]:[[1,1],[n-1,3]],cnt=rows*n-4*P.length;var mw=document.getElementById("tshMW");mw.classList.toggle("all",false);
 var html=bigs.slice(0,P.length).map(function(i,k){return tile(by[i],1,1).replace('class="tsh-t big"','class="tsh-t big" style="grid-column:'+P[k][0]+' / span 2;grid-row:'+P[k][1]+' / span 2"')}).join("")+rest.slice(0,cnt).map(function(i){return tile(by[i],0,1)}).join("");
 if(mo._n!==n){mo.innerHTML=html;mo._n=n}arrows()}
 function arrows(){box.querySelectorAll(".tsh-wrap").forEach(function(w){var r=w.querySelector(".tsh-row"),l=w.querySelector(".l"),rr=w.querySelector(".r");l.hidden=r.scrollLeft<4;rr.hidden=r.scrollLeft+r.clientWidth>=r.scrollWidth-4})}
@@ -2076,7 +2076,7 @@ html{scroll-behavior:smooth}#about-tiny-star{scroll-margin-top:96px}
 .hd-foot .ts-ftrow{bottom:14px!important}
 /* Show More gets its own strip under four whole rows of covers; Popular Books starts below it */
 .tsh-mwrap:not(.open):not(.all){max-height:none!important;padding-bottom:150px!important}
-.tsh-mwrap:not(.open):not(.all) .tsh-mosaic{max-height:calc(var(--c) * 4 + var(--g) * 3 + 2px);overflow:hidden}
+.tsh-mwrap:not(.open):not(.all) .tsh-mosaic{max-height:calc(var(--c) * 4 + var(--g) * 3 + 2px);overflow:hidden}@media (max-width:559px){.tsh-mwrap:not(.open):not(.all) .tsh-mosaic{max-height:calc(var(--c) * 5 + var(--g) * 4 + 2px)}}
 .tsh-more{bottom:32px!important}
 .tsh>#popular-books.tsh-sec,.tsh-mwrap.open+#popular-books.tsh-sec,.tsh-mwrap.all+#popular-books.tsh-sec{margin-top:0!important;padding-top:24px!important;-webkit-mask:none!important;mask:none!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 26px 26px -18px rgba(255,250,215,.9),inset 0 -18px 22px -16px rgba(110,45,0,.28)!important}
 .tsh>#popular-books.tsh-sec::before{display:block!important;top:0!important}
