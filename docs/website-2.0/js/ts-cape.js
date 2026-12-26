@@ -1,9 +1,8 @@
 /* The two bunnies' capes flutter when the shooting star flies by (Joy, Dec 25, 2026): the pink one of the drawing bunny, the purple one on the UFO.
-   Each cape is cut out of its picture and drawn here, column by column, so it can wave. The pictures without capes are only put in place once the cape is ready;
-   without this script the old pictures simply stay. ts-slogan.js calls window.tsCape(x) with the star's place on the screen. */
+   Each cape is cut out of its picture and drawn here, column by column, so it can wave. The page already uses the pictures without capes. ts-slogan.js calls window.tsCape(x) with the star's place on the screen. */
 (function start(){
-if(document.readyState!=="complete"){addEventListener("load",start);return}
-if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(!document.querySelector(".ts-hphone .hp-phone")){if((start.n=(start.n||0)+1)<200)setTimeout(start,50);return}
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var CAPES=[];
 /* box: left, top, width, height as parts of the picture; fix: the side that is tied to the bunny; far: how far the free end moves, as a part of the width */
 function cape(src,box,fix,far,put){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),g=c.getContext("2d"),w=im.naturalWidth,h=im.naturalHeight,pad=Math.round(w*.3);c.width=w+pad*2;c.height=h+pad*2;c.className="ts-cape";c.setAttribute("aria-hidden","true");
@@ -19,5 +18,5 @@ if(ph)(function(){var bare=new Image();bare.onload=function(){cape("assets/cape-
     watch(ph,function(){fit(ph.offsetWidth,ph.offsetWidth*bare.naturalHeight/bare.naturalWidth,ph.offsetLeft,ph.offsetTop)})})};bare.src="assets/try-convert-column-6901155533.webp"})();
 var tries=0;(function ship(){var u=document.querySelector(".ufo-flight");if(!u){if(tries++<60)setTimeout(ship,100);return}
   var bare=new Image();bare.onload=function(){cape("assets/cape-purple-c0fa5b51b4.webp",[0.59722,0.66079,0.07778,0.20925],"left",.2,function(c,fit){u.style.backgroundImage='url("'+bare.src+'")';u.appendChild(c);watch(u,function(){fit(u.offsetWidth,u.offsetWidth*bare.naturalHeight/bare.naturalWidth,0,0)})})};bare.src="assets/ufo-friends-e559982fad.webp"})();
-window.tsCape=function(x){CAPES.forEach(function(o){var r=o.c.getBoundingClientRect();if(!r.width)return;var m=r.left+r.width/2;if(Math.abs(x-m)<Math.max(26,innerWidth*.03))o.go()})};
+window.tsCape=function(x){if(still)return;CAPES.forEach(function(o){var r=o.c.getBoundingClientRect();if(!r.width)return;var m=r.left+r.width/2;if(Math.abs(x-m)<Math.max(26,innerWidth*.03))o.go()})};
 })();

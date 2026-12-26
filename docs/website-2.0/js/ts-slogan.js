@@ -63,13 +63,14 @@ var tries=0;(function start(){
       if(Math.random()<dt/95){var c=p[4+(Math.random()*n*.7|0)];glit.push({x:c[0]+(Math.random()-.5)*wide*3,y:c[1]+(Math.random()-.5)*wide*3,vx:(Math.random()-.5)*W*.00004,vy:H*.00003*Math.random(),t:0,T:1100+Math.random()*1300,R:W*(.006+Math.random()*.008),a:Math.random()*6,s:(Math.random()-.5)*.003,c:INK[Math.random()*5|0],n:5,w:Math.random()*6})}}
     glit=glit.filter(function(z){z.t+=dt;if(z.t>z.T)return false;z.vy+=H*.0000005*dt;z.x+=z.vx*dt;z.y+=z.vy*dt;z.a+=z.s*dt;var f=z.t/z.T,al=Math.min(1,f*8)*Math.pow(1-f,.8)*(.62+.38*Math.sin(z.t*.013+z.w));g.fillStyle="rgba("+z.c+","+al+")";star5(z.x,z.y,z.R*(1-.35*f),z.a,z.n);return true})}
   /* fly from x=a to x=b; tell each letter when the star reaches its middle */
-  function fly(a,b,ms,hit,end){var t0=0,k=0,last=0,over=false,box=two.parentNode;findHook();
-    var speed=(b-a)/ms;if(come){a=START-comeLen;speed*=1.2}if(hook)b=END+hookLen;
+  function fly(a,b,ms,hit,end,first){var t0=0,k=0,last=0,over=false,box=two.parentNode;findHook();
+    var speed=(b-a)/ms;if(first)come=null; /* the very first time it is already there, right beside "Light" */
+    if(come){a=START-comeLen;speed*=1.2}if(hook)b=END+hookLen;
     while(k<L.length&&(CUT[k]+CUT[k+1])/2<a)k++;
-    requestAnimationFrame(function step(t){if(!t0)t0=last=t;var dt=Math.min(60,t-last),x=a+speed*(t-t0),far=hook?Math.max(0,(x-END-hookLen*.45)/(hookLen*.55)):0,len=come?Math.min(1,(x-a)/56):1,on;last=t;if(come)box.style.zIndex=1; /* in front of the painted sky, behind the bunny, the phone and the children */
+    requestAnimationFrame(function step(t){if(!t0)t0=last=t;var dt=Math.min(60,t-last),x=a+speed*(t-t0),far=hook?Math.max(0,(x-END-hookLen*.45)/(hookLen*.55)):0,len=come?Math.min(1,(x-a)/56):first?Math.min(1,.3+(x-a)/40):1,on;last=t;if(come||first)box.style.zIndex=1; /* in front of the painted sky, behind the bunny, the phone and the children */
       if(hook){/* near the end the star gets small and the tail is drawn into the painted stroke */
-        if(x>=b)len=Math.max(0,1-(x-b)/46);on=Math.min(1,(x-a)/14)*(len>0?Math.min(1,len*3):0);if(x>END+2)box.style.zIndex=1}
-      else on=Math.min(1,(x-a)/14,Math.max(0,(b-x)/16));
+        if(x>=b)len=Math.max(0,1-(x-b)/46);on=(first?1:Math.min(1,(x-a)/14))*(len>0?Math.min(1,len*3):0);if(x>END+2)box.style.zIndex=1}
+      else on=Math.min(1,first?1:(x-a)/14,Math.max(0,(b-x)/16));
       var q=place(Math.min(x,b)),z=1-.62*Math.min(1,far);if(window.tsCape){var bx=two.getBoundingClientRect();window.tsCape(bx.left+q[0]/100*bx.width)}
       st.style.left=q[0]+"%";st.style.top=q[1]+"%";st.style.opacity=hook&&x>b?Math.max(0,1-(x-b)/9):on;body.style.transform="rotate("+(x*5)+"deg) scale("+z+")";paint(Math.min(x,b),on,t,dt,len);
       while(k<L.length&&(CUT[k]+CUT[k+1])/2<=x){hit(L[k],k);k++}
@@ -90,8 +91,8 @@ var tries=0;(function start(){
   /* rest while the title is scrolled out of view */
   if(window.IntersectionObserver)new IntersectionObserver(function(v){playing.forEach(function(a){v[0].isIntersecting?a.play():a.pause()})}).observe(one);
   function open(){one.classList.add("kids");root.classList.remove("slx");play();
-  setTimeout(function(){fly(-52,106,4200,function(e){flash(e,true)},function(){setTimeout(function(){two.classList.remove("dim");two.classList.add("lit");L.forEach(function(e){e.getAnimations().forEach(function(a){a.cancel()})});again()},700)})},1500)}
+  setTimeout(function(){fly(-5,106,2900,function(e){flash(e,true)},function(){setTimeout(function(){two.classList.remove("dim");two.classList.add("lit");L.forEach(function(e){e.getAnimations().forEach(function(a){a.cancel()})});again()},700)},true)},120)}
   /* wait until the page is there and somebody is looking, so nobody misses the star */
-  two.classList.add("dim");var w0=Date.now();(function ready(){if(document.hidden||document.getElementById("tsMe")||(document.readyState!=="complete"&&Date.now()-w0<3000)){setTimeout(ready,150);return}setTimeout(open,350)})();
+  two.classList.add("dim");var w0=Date.now();(function ready(){if(document.hidden||document.getElementById("tsMe")||(!Array.prototype.every.call(one.parentNode.querySelectorAll("img"),function(i){return i.complete})&&Date.now()-w0<2500)){setTimeout(ready,60);return}open()})();
 })();
 })();
