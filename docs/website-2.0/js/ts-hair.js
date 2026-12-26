@@ -1,12 +1,10 @@
-/* The children's hair on the UFO and the ears of the drawing bunny wave softly all the time (Joy, Dec 25, 2026).
-   assets/ufo-hair.png and assets/bunny-ears.png: red = how far a spot may move (0 on faces and clothes, most at the tips), green = its own rhythm.
+/* The children's hair on the UFO waves softly all the time (Joy, Dec 25, 2026). The drawing bunny's ears stay still: moving ears looked strange.
+   assets/ufo-hair.png: red = how far a spot may move (0 on faces and clothes, most at the tips), green = its own rhythm.
    Without WebGL, or with "reduce motion" on, the still picture stays. Pauses when it is out of sight. The capes are in ts-cape.js. */
 (function start(){
-var u=document.querySelector(".ufo-flight"),b=[].filter.call(document.querySelectorAll(".ts-hphone"),function(x){return x.offsetParent!==null})[0];
-if(!u||!b){if((start.n=(start.n||0)+1)<200)setTimeout(start,100);if(!u||start.n<200)return}
+var u=document.querySelector(".ufo-flight");if(!u){if((start.n=(start.n||0)+1)<200)setTimeout(start,100);return}
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 wave(u,"assets/ufo-friends-e559982fad.webp","assets/ufo-hair.png",1,null);
-if(b)wave(b,"assets/hero-bunny-m.webp","assets/bunny-ears.png",3,b.querySelector(".hp-phone"));
 /* box: the element that shows the picture; img: its <img>, or null when the picture is the background of the box */
 function wave(box,picSrc,mapSrc,amp,img){
 var pic=new Image(),map=new Image(),n=0,tx=[];pic.onload=map.onload=function(){if(++n===2)go()};pic.src=picSrc;map.src=mapSrc;

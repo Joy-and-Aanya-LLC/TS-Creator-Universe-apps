@@ -49,7 +49,7 @@ function go(){
   var d=document.createElement("div");d.className="ts-dawn";d.setAttribute("aria-hidden","true");hero.appendChild(d);
   edge(d,{H:128,shape:"hills",k:1.1,color:"#ffd84a",hex:"#ffd84a",pre:'<span class="ts-glow"></span>'+[6,23,37,52,66,79,93].map(function(x,i){return STAR.replace("X",x).replace("D",(i*2.3%7).toFixed(1)).replace(/W/g,12+i%3*4)}).join(""),
     back:[{k:3.9,lift:.2,amp:1,color:"#e98a2b"},{k:5.4,lift:.1,amp:1,color:"#ffb23a"}],
-    bun:[{n:"05",x:.27,w:76},{n:"01",x:.44,w:76,peek:1,up:.2},{n:"04",x:.6,w:76},{n:"13",x:.12,w:76,peek:1,up:.2,wide:1}]});
+    bun:[{n:"05",x:.27,w:76},{n:"04",x:.44,w:76},{n:"01",x:.6,w:76,peek:1,up:.2},{n:"13",x:.12,w:76,peek:1,up:.2,wide:1}]});
   var SH=["hills","clouds","grass","waves","peaks","clouds","hills"],B=["03","08","12","15","11","09","02","14","10","16","07","05"];
   secs.forEach(function(s,i){
     var id=s.id,m=getComputedStyle(s).getPropertyValue("--band").trim()||"#ffd23f",c=id==="popular-books"?"#ffa83a":m;

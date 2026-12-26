@@ -3,7 +3,7 @@
    Phones and tablets: a tap throws a few small stars; scrolling stays free. Nothing here can be clicked. */
 (function(){
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var c=document.createElement("canvas"),g=c.getContext("2d"),D=Math.min(1.5,window.devicePixelRatio||1),W=0,H=0,INK=["244,190,62","250,206,88","236,172,44","255,222,120","247,198,72"];
+var c=document.createElement("canvas"),g=c.getContext("2d"),D=Math.min(1.5,window.devicePixelRatio||1),W=0,H=0,INK=["240,140,0","255,206,60","255,255,255","246,160,20","255,190,40"];
 c.setAttribute("aria-hidden","true");c.className="ts-wand";c.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:120";
 var on=false,running=false,last=0,still=0,mx=0,my=0,x=0,y=0,vx=0,vy=0,al=0,born=false,path=[],bits=[],turn=0;
 function size(){W=innerWidth;H=innerHeight;c.width=Math.round(W*D);c.height=Math.round(H*D)}
@@ -20,7 +20,7 @@ function step(t){var dt=Math.min(40,t-last),f=dt/16.7;last=t;g.setTransform(D,0,
       for(var h=0;h<9;h++){var o=(h-4)/4;g.beginPath();for(var i=0;i<path.length;i++){var p=path[i],n=path[Math.min(path.length-1,i+1)],m=path[Math.max(0,i-1)],dx=m[0]-n[0],dy=m[1]-n[1],L=Math.hypot(dx,dy)||1,u=i/path.length,w=o*8*Math.sin(Math.PI*Math.min(1,u*.9+.12));g[i?"lineTo":"moveTo"](p[0]-dy/L*w,p[1]+dx/L*w)}
         var e=path[path.length-1],gr=g.createLinearGradient(x,y,e[0],e[1]),k=INK[h%5];gr.addColorStop(0,"rgba("+k+","+.95*al*len+")");gr.addColorStop(1,"rgba("+k+",0)");g.strokeStyle=gr;g.lineWidth=h%2?1.3:2.6;g.lineCap=g.lineJoin="round";g.stroke()}
       if(Math.random()<.16*f*len)bit(x+(Math.random()-.5)*14,y+(Math.random()-.5)*14,.06)}
-    if(al>.02){g.save();g.globalAlpha=al;g.shadowColor="rgba(255,214,80,.9)";g.shadowBlur=12*D;star(x,y,12.5,turn);g.fillStyle="#fff2a0";g.fill();g.shadowBlur=0;g.lineWidth=1.5;g.lineJoin="round";g.strokeStyle="#ffb01e";g.stroke();g.restore()}}
+    if(al>.02){g.save();g.globalAlpha=al;/* a white edge and an orange line, so it is as clear on the yellow ground and on the books as in the sky */g.lineJoin="round";g.shadowColor="rgba(120,60,0,.45)";g.shadowBlur=7*D;star(x,y,16,turn);g.lineWidth=6;g.strokeStyle="#fff";g.stroke();g.shadowBlur=0;g.lineWidth=2.6;g.strokeStyle="#f08a00";g.stroke();g.fillStyle="#ffe04a";g.fill();g.restore()}}
   bits=bits.filter(function(b){b.t+=dt;if(b.t>b.T)return false;b.vy+=.00018*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=.004*dt;var q=b.t/b.T;star(b.x,b.y,b.R*(1-.4*q),b.a);g.fillStyle="rgba("+b.c+","+(1-q)+")";g.fill();return true});
   if(al<.02&&born&&t-still>1400){born=false;path=[];al=0}
   if(born||bits.length)requestAnimationFrame(step);else{running=false;g.clearRect(0,0,W,H)}}
