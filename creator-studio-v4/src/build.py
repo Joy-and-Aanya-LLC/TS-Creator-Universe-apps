@@ -257,7 +257,9 @@ open('Tiny Star Creator Studio - app.html','w',encoding='utf-8').write(s)
 shim=open('shim.html',encoding='utf-8').read()
 i=s.index('<body>\n')+len('<body>\n')
 out=sys.argv[1] if len(sys.argv)>1 else 'index.html'
-open(out,'w',encoding='utf-8').write(s[:i]+shim+s[i:])
+s=s[:i]+shim+s[i:]
+exec(open('patch_dec27.py',encoding='utf-8').read())
+open(out,'w',encoding='utf-8').write(s)
 import os,shutil
 shutil.copyfile('cover.mp4',os.path.join(os.path.dirname(os.path.abspath(out)),'cover.mp4'))
 print('ok',len(s))

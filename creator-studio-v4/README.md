@@ -15,6 +15,8 @@ The app is in three steps (tabs at the bottom):
 - The sign-up form asks for **My favorite color** from a list (no typing).
 - While a book is being published, a big **WAIT! Don't leave yet!** screen covers the app (the phone screen stays on and the browser warns before closing). When everything is sent it changes to **DONE! Now you can leave.** If something did not send, it shows **Oops! Not finished yet** with a **Try again** button.
 
+**Simpler app (Dec 27, 2026):** the Adventure tab is hidden, and the sign-up form no longer asks for town, state, school or country (`src/patch_dec27.py`, last step of the build). The Adventure page itself is kept in `docs/adventure/`. The version before this change is on the branch `backup/creator-studio-v4-before-dec27`.
+
 **Back button (Dec 17, 2026):** every screen has a round **Back** button at the top left. It goes back to the screen you were on before (for example Animation → Audio Book → Paper Book). On the first screen it shows the cover again. Full-screen panels (scanner, Make characters move) keep their ✕ close button.
 
 **Book map in 5 coloured parts (Dec 17, 2026):** the Paper Book map is split into 1 · Front pages (front cover, title, copyright, dedication) in light blue, 2 · Story pages in light orange, 3 · Extra pages in yellow, 4 · Author page in green and 5 · Back cover in aqua. The legend no longer shows "To scan".
