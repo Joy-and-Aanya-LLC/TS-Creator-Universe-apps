@@ -259,6 +259,7 @@ i=s.index('<body>\n')+len('<body>\n')
 out=sys.argv[1] if len(sys.argv)>1 else 'index.html'
 s=s[:i]+shim+s[i:]
 exec(open('patch_dec27.py',encoding='utf-8').read())
+exec(open('patch_dec28.py',encoding='utf-8').read())
 open(out,'w',encoding='utf-8').write(s)
 import os,shutil
 shutil.copyfile('cover.mp4',os.path.join(os.path.dirname(os.path.abspath(out)),'cover.mp4'))

@@ -261,6 +261,13 @@ p{margin:0}
 .roadsub{display:inline-block;margin:6px 0 8px;background:#6b3fd4;color:#fff;border-radius:999px;padding:4px 18px;font:800 20px "Baloo 2",sans-serif}.roadsub b{color:#ffd84a}
 .roadbox svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.yay img{display:none}.yaytxt{animation:none}}
+.grownstep{margin:0;align-self:flex-start;background:#2f6fe0;color:#fff;font:800 14px "Baloo 2",sans-serif;border-radius:999px;padding:4px 12px}
+.agreebox{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;background:#fff6d6;border:2px solid #ffc93c;border-radius:12px;padding:10px;color:#1b2559}
+.agreebox input{color-scheme:light;accent-color:#2f6fe0;width:24px;height:24px;flex:none;margin-top:1px}
+.askveil{position:fixed;inset:0;z-index:140;background:rgba(11,20,70,.88);display:flex;align-items:center;justify-content:center;padding:20px}
+.askcard{width:min(100%,360px);display:flex;flex-direction:column;gap:14px;text-align:center;padding:26px 20px;border-radius:26px;background:#fffaf0;border:4px solid #ffc93c;color:#1b2559}
+.askcard label{font:800 24px/1.2 "Baloo 2",sans-serif}
+.askcard input{width:100%;box-sizing:border-box;min-height:56px;padding:0 14px;border:3px solid #ffc93c;border-radius:18px;background:#fff;color:#14206b;font:700 20px "Baloo 2",sans-serif;text-align:center}
 .kdpbody{display:flex;flex-direction:column;gap:14px;max-width:760px;width:100%;margin:8px auto 0}
 .kdpbody .paper p{margin:0}.kdpbody .kh{font-family:var(--f-hand);font-size:24px;margin:0}
 .fl{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px;color:var(--ink)}
@@ -356,15 +363,15 @@ function home(){
   const setup=!S.name;
   return header()+`<div class="two"><div class="stack">
   ${setup&&BOOKS.filter(b=>b.id!==BID&&b.name).length?`<button class="btn btn-gold" data-go="books">${I('left')} Back to all authors (${BOOKS.filter(b=>b.id!==BID&&b.name).length})</button>`:''}
-  ${setup?`<form class="paper stack" id="setup"><h2>Welcome, young author!</h2><p class="sub">Let's put your story into Tiny Star Creator Universe.</p>
-    <div class="row" style="gap:10px;align-items:flex-end"><div class="field" style="flex:1;min-width:130px"><label for="nm">First name</label><input id="nm" maxlength="20" autocomplete="off" placeholder="Mira" required></div>
-    <div class="field" style="flex:1;min-width:130px"><label for="ln">Last name</label><input id="ln" maxlength="30" autocomplete="off" placeholder="Chen" required></div></div>
-    <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:nowrap"><div class="field" style="flex:0 0 86px;width:86px;min-width:0"><label for="ag">Age</label><input id="ag" maxlength="2" inputmode="numeric" autocomplete="off" placeholder="8" required></div><div class="field" style="flex:1;min-width:0"><label for="fav">My favorite color</label><select id="fav" required><option value="">Choose a color</option><option value="Red">🔴 Red</option><option value="Orange">🟠 Orange</option><option value="Yellow">🟡 Yellow</option><option value="Green">🟢 Green</option><option value="Blue">🔵 Blue</option><option value="Purple">🟣 Purple</option><option value="Pink">💗 Pink</option><option value="Brown">🟤 Brown</option><option value="Black">⚫ Black</option><option value="White">⚪ White</option><option value="Gold">⭐ Gold</option><option value="Rainbow">🌈 Rainbow</option></select></div></div>
-    <div class="field"><label for="tl">Book title</label><input id="tl" maxlength="80" autocomplete="off" placeholder="A Little Girl in A Big Rock Scramble"></div>
-    <div class="paper-note" style="border-top:2px dashed rgba(255,201,60,.5);padding-top:10px;display:flex;flex-direction:column;gap:10px"><p class="sub" style="margin:0">For a grown-up: where Tiny Star sends news about this book.</p><div class="field"><label for="pem">Parent email</label><input id="pem" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="parent@example.com" required></div><div class="field"><label for="pph">Parent mobile <span class="sub">(for text messages)</span></label><input id="pph" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(617) 555-0123"></div><label style="display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:14px;line-height:1.35"><input id="psms" type="checkbox" style="width:22px;height:22px;flex:none;margin-top:1px"> Text me about this book (for example, if a page needs fixing). Message and data rates may apply. Reply STOP to stop.</label></div>
+  ${setup?`<form class="paper stack" id="setup"><p class="grownstep">👨‍👩‍👧 Grown-up step</p><h2>Sign up with a grown-up</h2><p class="sub">A parent or guardian fills this in with the young author.</p>
+    <div class="field"><label for="nm">First name</label><input id="nm" maxlength="20" autocomplete="off" placeholder="Mira" required></div>
+    <div class="field"><label for="by">Birth year</label><input id="by" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="2018" required></div>
+    ${S.editing?'<div class="field"><label for="tl">Book title</label><input id="tl" maxlength="80" autocomplete="off" placeholder="My Book"></div>':''}
+    <div class="field"><label for="pph">Parent mobile</label><input id="pph" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(617) 555-0123" required></div>
+    <label class="agreebox"><input id="pagree" type="checkbox" required> <span><b>I agree.</b> I'm this child's parent or guardian. My child may record their voice in this app, and Tiny Star may keep the pages and recordings to make this book.</span></label>
     <button class="btn btn-gold">${I('star')} Start my book</button>
 ${BOOKS.filter(b=>b.id!==BID).length?`<button type="button" class="btn btn-ghost btn-sm" data-go="books">${I('left')} Back to all authors</button>`:''}</form>`
-  :`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
+  :`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age&&!S.byear?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
   <div class="row" style="gap:8px"><button class="btn btn-white btn-sm" style="flex:1" data-go="books">${I('home')} All authors</button><button class="btn btn-gold btn-sm" style="flex:1" data-act="newbook">${I('plus')} New author</button></div>`}
   ${setup?'':`<div class="featured"><div class="bob">${cover?planet(cover,220):`<div class="planet" style="--s:220px"><div class="pl-empty">Scan your front cover to make your planet!</div></div>`}</div>
   <span class="plabel">${esc(titleText())}</span></div>`}
@@ -843,7 +850,7 @@ function infoSheetHtml(names){const k=S.kdp||{},A=kdpField('author')||S.name;con
 <h1>${escH(titleText())}</h1><p>Publishing information for Amazon KDP · prepared by Tiny Star on ${today}</p>
 <h2>Book details</h2><table style="border-collapse:collapse;width:100%">
 ${row('Book title',v(titleText()))}${row('Author (as printed on the book)',v(A))}
-${row('Author age',v(k.age||S.age))}${row('Favorite color',v(S.fav))}
+${row('Author age',v(k.age||S.age))}${S.fav?row('Favorite color',v(S.fav)):''}
 ${row('Publisher / imprint','Tiny Star, an imprint of Joy and Aanya LLC')}
 ${row('ISBN',v(k.isbn))}${row('Language','English')}${row('Reading age','3-10')}</table>
 <h2>Book description (for the Amazon page)</h2><p>${k.desc?escH(k.desc).replace(/\n/g,'<br>'):'<span style="color:#999">(The Tiny Star publishing team will write 3–4 sentences here from the book\'s pages.)</span>'}</p>
@@ -928,7 +935,7 @@ async function gsTry(fn,...a){let last;for(let i=0;i<3;i++){try{return await gsR
 function blobB64(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(b)})}
 function infoSheetData(){const k=S.kdp||{},A=kdpField('author')||S.name||'';const today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});const f=x=>x?String(x):'(fill in)';
   return {title:titleText(),intro:'Publishing information for Amazon KDP · prepared by Tiny Star on '+today,
-   sections:[{h:'Book details',rows:[['Book title',f(titleText())],['Author (as printed on the book)',f(A)],['Author age',f(k.age||S.age)],['Favorite color',f(S.fav)],['Publisher / imprint','Tiny Star, an imprint of Joy and Aanya LLC'],['ISBN',f(k.isbn)],['Language','English'],['Reading age',k.readingAge||'3-10']]},
+   sections:[{h:'Book details',rows:[['Book title',f(titleText())],['Author (as printed on the book)',f(A)],['Author age',f(k.age||S.age)],...(S.fav?[['Favorite color',f(S.fav)]]:[]),['Publisher / imprint','Tiny Star, an imprint of Joy and Aanya LLC'],['ISBN',f(k.isbn)],['Language','English'],['Reading age',k.readingAge||'3-10']]},
     {h:'Book description (for the Amazon page)',text:k.desc||"(The Tiny Star publishing team will write 3–4 sentences here from the book's pages.)"},
     {h:'Keywords',text:kdpKeywords().join(', ')},
     {h:'KDP print settings',rows:[['Ink and paper','Premium Color, white paper'],['Trim size','8.5 x 8.5 in (21.59 x 21.59 cm)'],['Bleed','Bleed (PDF only)'],['Cover finish','Glossy'],['Interior page count',KDP.pages+' pages'],['Interior PDF size',kdpPageW().toFixed(3)+' x '+kdpH().toFixed(2)+' in, 300 DPI'],['Cover PDF size',kdpCoverW().toFixed(3)+' x '+kdpH().toFixed(2)+' in (spine '+kdpSpine().toFixed(3)+' in, no spine text)'],['Suggested category',"Children's Books / Juvenile Fiction (confirm on KDP)"],['AI-generated content',"No, the words and pictures are the author's own (confirm before publishing)"]]},
@@ -943,7 +950,7 @@ async function gsSave(kinds,btn){
   const done=[],failed=[];let folder=null,sheet=null;
   try{
     set('Getting your book ready...');
-    folder=await gsTry('tsStart',{author:A,town:S.city||'',school:S.school||''});
+    folder=await gsTry('tsStart',{author:folderAuthor(A),town:S.city||'',school:S.school||''});
     set('Preparing your book...'+KEEP);
     try{sheet=await gsTry('tsSaveSheet',folder.id,`${A} - ${titleText()} - Publishing Information`,infoSheetData())}catch(e){failed.push({k:'sheet',code:'error',msg:(e&&e.message||'').slice(0,160)})}
     const base=fileBase();const names={int:base+' - KDP interior.pdf',cov:base+' - KDP cover.pdf',book:base+' - book.pdf',prev:base+' - preview (small).pdf'};
@@ -1020,6 +1027,16 @@ async function publishBook(btn){
   put('kdp',S.kdp);if(isGS())waitOpen();
   if(!kdpField('desc')&&window.claude){const label=btn.innerHTML;try{await aiWrite(btn,true)}catch(_){}if(document.body.contains(btn))btn.innerHTML=label}
   await driveSave(['int','cov'],btn);if(WAITING)waitEnd(false)}
+/* ---------- the book title, asked the first time a book is made or sent ---------- */
+const TITLE_ACTS=['publish','pdf','kdpdrive','abmake','absend','animmake'];
+function askTitle(then){const el=document.createElement('div');el.className='askveil';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Book title');
+  el.innerHTML='<form class="askcard"><label for="askTtl">What is your book called?</label><input id="askTtl" maxlength="80" autocomplete="off" placeholder="My Book"><button class="btn btn-gold">OK</button><button type="button" class="btn btn-ghost btn-sm" id="askBack">Not now</button></form>';
+  document.body.appendChild(el);const f=el.querySelector('input');f.focus();
+  el.querySelector('#askBack').onclick=()=>el.remove();
+  el.querySelector('form').onsubmit=e=>{e.preventDefault();const t=f.value.trim().slice(0,80);if(!t){f.focus();return}S.title=t;saveMeta();saveBookEntry();el.remove();render(false);then()}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||a.disabled||S.title||!S.name||!TITLE_ACTS.includes(a.dataset.act))return;
+  const act=a.dataset.act;if(['publish','pdf'].includes(act)&&CH.some(k=>!S.pages[k]))return;
+  e.stopImmediatePropagation();askTitle(()=>{const b=document.querySelector(`[data-act="${act}"]`);if(b)b.click()})},true);
 /* ---------- router ---------- */
 const NAV=[['home','Info','home'],['map','Paper Book','book'],['audio','Audio Book','mic'],['anim','Animation','film']];/* Adventure tab hidden Dec 27, 2026 (../adventure/ is kept) */
 function books(){
@@ -1027,7 +1044,7 @@ function books(){
   <div class="blist">${BOOKS.length?BOOKS.map(b=>`<button class="fcard" data-act="openbook" data-id="${esc(b.id)}"><span class="av">${esc((b.name||'?')[0].toUpperCase())}</span><span class="info"><b>${esc((b.name||'New author')+(b.last?' '+b.last:''))}${b.id===BID?' <span class="opentag">open now</span>':''}</b><span class="meta">${esc(b.title||'Untitled book')}${b.city?' · '+esc(b.city):''}${b.state?', '+esc(b.state):''}</span></span>${I('right')}</button>`).join(''):'<p class="sub">No authors yet.</p>'}</div>
   <button class="btn btn-gold" data-act="newbook">${I('plus')} New author</button></div></div>`}
 function render(scroll=true){if(S.screen=='books'&&!BOOKS.length)S.screen='home';app.innerHTML=({home,map,read,books,audio,anim})[S.screen]();tab.innerHTML=`<div class="in">${NAV.map(n=>`<button data-go="${n[0]}" ${(S.screen==='read'?'map':S.screen)==n[0]?'aria-current="page"':''}>${I(n[2])}${n[1]}</button>`).join('')}</div>`;if(scroll)scrollTo({top:0})}
-function go(s){if(s=='adventure'){location.href='../adventure/';return}if(s=='read')setProg('read');if(S._prev&&!S.name){S.name=S._prev.nm;S.title=S._prev.tl}S._prev=null;S.screen=s;render()}
+function go(s){if(s=='adventure'){location.href='../adventure/';return}if(s=='read')setProg('read');if(S._prev&&!S.name){S.name=S._prev.nm;S.title=S._prev.tl}S._prev=null;S.editing=false;S.screen=s;render()}
 
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
@@ -1064,32 +1081,19 @@ document.addEventListener('click',e=>{
   if(act=='kdpfolder'){if(setDriveFolder(document.getElementById('kFolder').value)){KD.drive=null;drawKdp();toast('Folder set')}}
   if(act=='kdpfolderreset'){DRIVE=null;put('@drive',null);drawKdp()}
   if(act=='kdplogo'){S.kdp.logo=a.dataset.p;put('kdp',S.kdp);document.querySelectorAll('[data-act="kdplogo"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==S.kdp.logo));kdpPreviews()}
-  if(act=='edit'){S.editing=true;const keep={nm:S.name,tl:S.title};const v={nm:S.name,ln:S.last,ag:S.age,tl:S.title,ct:S.city,stt:S.state,cty:S.country||'USA',fav:S.fav,pem:S.pemail,pph:S.pphone};S.name='';render(false);for(const id in v){const f=document.getElementById(id);if(f)f.value=v[id]||''}{const c=document.getElementById('psms');if(c)c.checked=!!S.psms}setTownSchool(S.city,S.school);document.getElementById('nm')?.focus();S._prev=keep}
+  if(act=='edit'){S.editing=true;const keep={nm:S.name,tl:S.title};const v={nm:S.name,by:S.byear||(S.age?String(new Date().getFullYear()-S.age):''),tl:S.title,pph:S.pphone};S.name='';render(false);for(const id in v){const f=document.getElementById(id);if(f)f.value=v[id]||''}{const c=document.getElementById('pagree');if(c)c.checked=!!S.pagree}document.getElementById('nm')?.focus();S._prev=keep}
 });
 document.addEventListener('change',e=>{if(!SC)return;if(e.target.id=='camIn'||e.target.id=='libIn')loadFile(e.target.files&&e.target.files[0]);if(e.target.id=='pdfIn'){SC.err='';importPdf(e.target.files&&e.target.files[0])}});
-/* ---------- Town and school dropdowns ---------- */
-const SCHOOLS={Weston:['Woodland CCW',"Regis College Children's Center"],Wellesley:['Bates','Hardy','Schofield','Fiske','Sprague','Hunnewell'],Wayland:['Loker','Happy Hollow','Claypit Hill'],Belmont:['Beech Street Center']};
-const TOWNS=Object.keys(SCHOOLS);
-function syncOther(){const t=document.getElementById('ct'),s=document.getElementById('sch');if(!t||!s)return;document.getElementById('ctOtherWrap').hidden=t.value!='__other';document.getElementById('schOtherWrap').hidden=s.value!='__other'}
-function fillSchools(town,keep){const s=document.getElementById('sch');if(!s)return;const list=SCHOOLS[town]||[];
-  s.disabled=!town;
-  s.innerHTML=!town?'<option value="">Choose a town first</option>':(list.length?'<option value="">Choose a school</option>':'')+list.map(x=>`<option>${esc(x)}</option>`).join('')+'<option value="__other">Other</option>';
-  if(town&&!list.length)s.value='__other';
-  if(keep){if(list.includes(keep))s.value=keep;else{s.value='__other';document.getElementById('schOther').value=keep}}
-  syncOther()}
-function setTownSchool(town,school){const t=document.getElementById('ct');if(!t)return;
-  if(!town){t.value='';fillSchools('');return}
-  if(SCHOOLS[town]){t.value=town;fillSchools(town,school)}else{t.value='__other';document.getElementById('ctOther').value=town;fillSchools('__other',school)}}
-document.addEventListener('change',e=>{const id=e.target.id;
-  if(id=='ct'){const v=e.target.value;fillSchools(v);const st=document.getElementById('stt');if(SCHOOLS[v]&&st)st.value='MA';
-    (v=='__other'?document.getElementById('ctOther'):document.getElementById('sch'))?.focus()}
-  if(id=='sch'){syncOther();if(e.target.value=='__other')document.getElementById('schOther')?.focus()}});
 document.addEventListener('submit',e=>{if(e.target.id!='setup')return;e.preventDefault();const g=id=>((document.getElementById(id)||{}).value||'').trim();
-  const pem=g('pem').toLowerCase(),pph=g('pph'),psms=!!(document.getElementById('psms')||{}).checked,fav=g('fav'),n=g('nm'),l=g('ln'),ag=g('ag').replace(/\D/g,''),t=g('tl'),ctSel=g('ct'),ct=ctSel=='__other'?g('ctOther'):ctSel,schSel=g('sch'),sc=schSel=='__other'?g('schOther'):schSel,st=g('stt'),co='';
-  const miss=[[n,'first name','nm'],[l,'last name','ln'],[ag,'age','ag'],[fav,'favorite color','fav'],[pem,'parent email','pem']].find(x=>!x[0]);
-  if(miss){toast((['ct','sch','fav'].includes(miss[2])?'Please choose the ':'Please type the ')+miss[1]);document.getElementById(miss[2])?.focus();return}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pem)){toast('Please check the parent email');document.getElementById('pem')?.focus();return}if(pph&&pph.replace(/\D/g,'').length<10){toast('Please check the mobile number');document.getElementById('pph')?.focus();return}if(+ag<3||+ag>18){toast('Please check the age');document.getElementById('ag')?.focus();return}
-  S.name=n.split(/\s+/)[0].slice(0,20);S.last=l.slice(0,30);S.age=ag;S.title=t;S.city=ct.slice(0,40);S.school=sc.slice(0,60);S.state=st.slice(0,30);S.country=co.slice(0,40);S.fav=fav.slice(0,80);S.pemail=pem.slice(0,120);S.pphone=pph.slice(0,20);S.psms=psms&&!!pph;S.uid=S.uid||newBookId();
+  const year=new Date().getFullYear(),n=g('nm'),by=g('by').replace(/\D/g,''),pph=g('pph');
+  const bad=(id,m)=>{toast(m);document.getElementById(id)?.focus()};
+  if(!n)return bad('nm','Please type the first name');
+  if(by.length!=4||year-by<3||year-by>18)return bad('by','Please check the birth year');
+  if(pph.replace(/\D/g,'').length<10)return bad('pph','Please check the mobile number');
+  if(!(document.getElementById('pagree')||{}).checked)return bad('pagree','A grown-up needs to tick "I agree"');
+  const l=S.last||'',ag=String(year-by);
+  S.name=n.split(/\s+/)[0].slice(0,20);S.byear=by;S.age=ag;S.pphone=pph.slice(0,20);S.pagree=S.pagree||{at:new Date().toISOString(),v:'2026-12-28'};S.uid=S.uid||newBookId();
+  if(document.getElementById('tl'))S.title=g('tl').slice(0,80);S.editing=false;S._prev=null;
   S.kdp=S.kdp||{};const full=(n+' '+l).replace(/\s+/g,' ').trim();if(!S.kdp.author||S.kdp.author==S.kdp._autoAuthor){S.kdp.author=full;S.kdp._autoAuthor=full}S.kdp.age=ag;put('kdp',S.kdp);
   saveMeta();saveBookEntry();put('@cur',BID);S.screen='map';render(false)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&SC)closeScanner();else if(e.key=='Escape'&&KD)closeKdp()});
@@ -1098,16 +1102,17 @@ let confirmDel=false,CLEANED={};rebuild();render();
 function bookData(all,id){const out={};for(const k in all){if(k[0]=='@')continue;const i=k.indexOf('|');if(id){if(i>0&&k.slice(0,i)==id)out[k.slice(i+1)]=all[k]}else if(i<0)out[k]=all[k]}return out}
 function listBooks(all){let L=all['@books'];if(!Array.isArray(L)){L=[];const m=all.meta;if(m&&m.name)L.push({id:'',name:m.name,title:m.title||''})}return L}
 function applyBook(all){S={screen:'home',name:'',title:'',pages:{},bp:0,extra:0};CLEANED={};
-if(all.meta){S.pemail=all.meta.pemail||'';S.pphone=all.meta.pphone||'';S.psms=!!all.meta.psms;S.uid=all.meta.uid||'';S.name=all.meta.name||'';S.title=all.meta.title||'';S.extra=all.meta.extra|0;S.city=all.meta.city||'';S.school=all.meta.school||'';S.zip=all.meta.zip||'';S.last=all.meta.last||'';S.age=all.meta.age||'';S.state=all.meta.state||'';S.country=all.meta.country||'';S.fav=all.meta.fav||''}rebuild();if(all.kdp)S.kdp=all.kdp;S.prog=all.prog||{};S.mv={};S.rec={};ANIM=all.anim&&all.anim.video?all.anim:null;Object.keys(all).forEach(k=>{if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];if(k.startsWith('page:')&&['x1','x2'].concat(CH).includes(k.slice(5)))S.pages[k.slice(5)]=all[k]});render(false);
+if(all.meta){S.byear=all.meta.byear||'';S.pagree=all.meta.pagree||null;S.pemail=all.meta.pemail||'';S.pphone=all.meta.pphone||'';S.psms=!!all.meta.psms;S.uid=all.meta.uid||'';S.name=all.meta.name||'';S.title=all.meta.title||'';S.extra=all.meta.extra|0;S.city=all.meta.city||'';S.school=all.meta.school||'';S.zip=all.meta.zip||'';S.last=all.meta.last||'';S.age=all.meta.age||'';S.state=all.meta.state||'';S.country=all.meta.country||'';S.fav=all.meta.fav||''}rebuild();if(all.kdp)S.kdp=all.kdp;S.prog=all.prog||{};S.mv={};S.rec={};ANIM=all.anim&&all.anim.video?all.anim:null;Object.keys(all).forEach(k=>{if(k.startsWith('rec:'))S.rec[k.slice(4)]=all[k];if(k.startsWith('mv:'))S.mv[k.slice(3)]=all[k];if(k.startsWith('page:')&&['x1','x2'].concat(CH).includes(k.slice(5)))S.pages[k.slice(5)]=all[k]});render(false);
   // one-time cleanup of pages saved before the "perfect page" cleanup existed
   const done=all.cleaned||{};CLEANED=done;const todo=Object.keys(S.pages).filter(k=>done[k]!==2&&!['fc','bc'].includes(k));
   if(todo.length){toast(`Cleaning up ${todo.length} page${todo.length>1?'s':''}...`);(async()=>{for(const k of todo){try{const src=S.pages[k];const im=await loadImg(src);const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);perfectPage(c);const u=c.toDataURL('image/jpeg',.9);if(S.pages[k]===src){S.pages[k]=u;await put('page:'+k,u)}done[k]=2;await put('cleaned',done)}catch(_){}await new Promise(r=>setTimeout(r,30))}
     if(!SC&&!KD)render(false);toast('Pages cleaned up')})()}}
 loadAll().then(all=>{if(!all){stored=false;return}if(all['@drive'])DRIVE=all['@drive'];BOOKS=listBooks(all);BID=all['@cur']!=null&&(BOOKS.some(b=>b.id===all['@cur'])||all['@cur']==='')?all['@cur']:(BOOKS[0]?BOOKS[0].id:'');applyBook(bookData(all,BID));if(BOOKS.length>1&&!S.name)render(false)});
 async function openBook(id){const all=await loadAll()||{};BID=id;await put('@cur',id);applyBook(bookData(all,id));S.screen='home';render()}
-function saveMeta(){put('meta',{name:S.name,last:S.last||'',age:S.age||'',title:S.title,extra:S.extra|0,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||'',fav:S.fav||'',pemail:S.pemail||'',pphone:S.pphone||'',psms:!!S.psms,uid:S.uid||''})}
+function saveMeta(){put('meta',{byear:S.byear||'',pagree:S.pagree||null,name:S.name,last:S.last||'',age:S.age||'',title:S.title,extra:S.extra|0,city:S.city||'',school:S.school||'',state:S.state||'',country:S.country||'',zip:S.zip||'',fav:S.fav||'',pemail:S.pemail||'',pphone:S.pphone||'',psms:!!S.psms,uid:S.uid||''})}
 function newBookId(){try{return crypto.randomUUID()}catch(_){return 'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
 function bookId(){if(!S.uid){S.uid=newBookId();saveMeta()}return S.uid}
+function folderAuthor(A){return S.last?A:A+' '+bookId().replace(/[^a-z0-9]/gi,'').slice(-6)}
 function logExtra(part){advDone(part);return {bookId:bookId(),part:part,parentEmail:S.pemail||'',parentPhone:S.pphone||'',textOk:S.psms?'Yes':'No'}}
 /* Young Author Adventure: each published part of each book, read by ../adventure/ on this device */
 function advDone(part){try{const k='tsStudio.progress',all=JSON.parse(localStorage.getItem(k)||'{}'),id=bookId(),b=all[id]||{};b.title=titleText();b.pages=count();b[part=='Paper book'?'paper':part=='Audiobook'?'audio':'anim']=Date.now();if(part=='Animation book'&&!b.audio)b.audio=Date.now();all[id]=b;localStorage.setItem(k,JSON.stringify(all))}catch(_){}}
@@ -1400,7 +1405,7 @@ function animName(kind,b){return `${fileBase()} - ${kind}.${extOf(b.type)}`}
 async function sendAnim(video,audio,sample){
   const set=st=>{if(AN&&AN.video===video){AN.drive=st;const el=layer.querySelector('#anDrive');if(el)el.innerHTML=driveLine(st)}};
   try{const A=(kdpField('author')||((S.name||'')+' '+(S.last||'')).trim()||'Young author').replace(/[\\/]/g,'-').trim();
-    const folder=await gsTry('tsStart',{author:A,town:S.city||'',school:S.school||''});
+    const folder=await gsTry('tsStart',{author:folderAuthor(A),town:S.city||'',school:S.school||''});
     const saved=[];
     for(const [b,kind] of [[audio,'audiobook'],[video,'animation book'],[sample,'animation sample (50s)']]){if(!b)continue;
       if(b.size>40*1024*1024)continue;
@@ -1752,7 +1757,7 @@ async function sendAudiobook(){if(!AB||!AB.blob)return;const set=st=>{AB.drive=s
   set('sending');
   try{const A=(kdpField('author')||((S.name||'')+' '+(S.last||'')).trim()||'Young author').replace(/[\\/]/g,'-').trim();
     const b=AB.blob;if(b.size>40*1024*1024){set('big');return}
-    const folder=await gsTry('tsStart',{author:A,town:S.city||'',school:S.school||''});
+    const folder=await gsTry('tsStart',{author:folderAuthor(A),town:S.city||'',school:S.school||''});
     const b64=await blobB64(b),PIECE=4*1024*1024,name=`${fileBase()} - audiobook.wav`;
     if(b64.length<=PIECE)await gsTry('tsSaveFile',folder.id,name,b.type,b64);
     else{const n=Math.ceil(b64.length/PIECE),id=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'-w';
