@@ -694,7 +694,7 @@ function route() {
   if (h === 'me') { if (!cur) { const b0 = byH['the-new-member']; cur = b0; pg = 0; turn = null; showMore = false; showRep = false; book(b0); } setTune('profile'); profile(); document.title = 'My profile · Tiny Star'; return; }
   else if (false) { cur = null; $('below').innerHTML = ''; if (typeof setTune === 'function') setTune('lullaby'); author(); document.title = 'Vera M. · Tiny Star'; }
   else if (h.startsWith('cat-') && CATS.some(c => c[0] === h.slice(4))) { cat = h.slice(4); const b = BOOKS.find(x => x.g.includes(cat)) || byH['the-new-member']; if (b !== cur) { cur = b; turn = null; pg = 0; showMore = false; showRep = false; } book(b); document.title = b.t + ' · Tiny Star'; setTimeout(() => $('shelf').scrollIntoView({ block: 'start' }), 60); return; }
-  else { const b = byH[h] || byH['the-new-member']; if (b !== cur) { cur = b; pg = reading[b.h] && reading[b.h].p <= b.n - 1 ? reading[b.h].p : 0; turn = null; showMore = false; showRep = false; } book(b); if (typeof setTune === 'function') setTune(trackFor(b)); document.title = b.t + ' · Tiny Star'; }
+  else { const b = byH[h] || byH['the-new-member']; if (b !== cur) { const shared = !cur && /[?&]cover\b/.test(location.search); cur = b; pg = !shared && reading[b.h] && reading[b.h].p <= b.n - 1 ? reading[b.h].p : 0; /* a shared link always opens at the cover */ turn = null; showMore = false; showRep = false; } book(b); if (typeof setTune === 'function') setTune(trackFor(b)); document.title = b.t + ' · Tiny Star'; }
   scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
 }
 document.addEventListener('click', e => {
