@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
 <script src="js/ts-account.js?v=1226n"></script>
+<script src="../js/ts-comments-share.js?v=1229"></script>
 <style>
   :root{--ink:#16236b;--navy:#1d2a7a;--sky:#3b5bd6;--sun:#ffd23f;--orange:#f47a1c;--cream:#fff8e4;--paper:#f3f7ff}
   *{box-sizing:border-box}
@@ -182,6 +183,10 @@
       </div>
     </div>
   </div>
+  <div class="card" id="kindCard" hidden>
+    <h2>💛 Readers say</h2>
+    <div id="kind"></div>
+  </div>
   <div class="card" id="madeCard" hidden>
     <h2>My creations</h2>
     <div class="made" id="made"></div>
@@ -332,6 +337,12 @@
     var keep=PICK&&books.filter(function(b){ return b.id===PICK.id&&b.local===PICK.local })[0], first=keep||books.filter(function(b){ return b.local&&!done3(b) })[0]||books[0];
     if(first) openBk(first) }) }
   shelf();
+  /* what readers said about this author's books on the website (js/ts-comments-share.js); books are found by the author name */
+  fetch('../js/ts-authors.json').then(function(r){ return r.json() }).then(function(A){
+    var me=T.authorName(child).trim().toLowerCase(), B=A.filter(function(x){ return me && (x[2].toLowerCase()===me||(x[3]||'').toLowerCase()===me) });
+    if(!B.length) return;
+    return TSX.counts(B.map(function(x){ return x[0] })).then(function(o){
+      B.forEach(function(x){ var h=TSX.rowsHtml(o[x[0]]||{}); if(!h) return; var t=document.createElement('p'); t.style.cssText='margin:6px 0 8px;font-weight:900;font-size:18px;color:#1d2a7a'; t.textContent=x[1]; var u=document.createElement('ul'); u.className='cmtl'; u.innerHTML=h; document.getElementById('kind').append(t,u); document.getElementById('kindCard').hidden=false }) }) }).catch(function(){});
   T.loadCreations().then(function(L){ MADE=L||[]; put('stBooks',MADE.filter(function(c){ return c.type==='book' }).length); put('stDraw',MADE.filter(function(c){ return c.type==='drawing' }).length); shelf() });
   }
 })();
