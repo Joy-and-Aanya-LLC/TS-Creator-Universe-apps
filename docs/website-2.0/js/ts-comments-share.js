@@ -2,7 +2,7 @@
    - 10 preset comments instead of Like / Dislike. No free text. One per reader per book; tap it again to take it back.
      Kept in Supabase (table book_comments, only through book_comment_set / book_comment_counts), so everybody sees the same counts.
      The reader is a random number made on this device; nothing links it to a child or a family.
-   - Share: a window with SMS, Instagram, Facebook, X, WhatsApp and the link. The phone number stays on this device and is never saved.
+   - Share: a window with SMS, Instagram, Facebook, X, WhatsApp and the link. The phone number is never saved: a phone opens its messages, a computer shows a code to scan with the phone.
      Shared links go to s/<key>.html (made by tools/books/make_share_pages.py), so the child's own cover shows in the message. */
 (function () {
   'use strict';
@@ -52,6 +52,10 @@
     return old(t);
     function old(t) { var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; ($('shr') || document.body).appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok ? Promise.resolve() : Promise.reject(new Error('copy')); }
   }
+  /* a computer has no text messages: it shows a code, and the phone that scans it gets the message ready to send */
+  var PHONE = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 1100;
+  var qrs = null;
+  function qrLoad() { return qrs || (qrs = new Promise(function (ok, no) { if (window.qrcode) return ok(); var t = document.createElement('script'); t.src = 'new-website/js/qrcode.js'; t.onload = ok; t.onerror = function () { qrs = null; no(); }; document.head.appendChild(t); })); }
   function share(bk, cover) {
     var back = $('shareb'), url = new URL('s/' + bk.k + '.html', location.href.split('#')[0]).href, text = bk.t + ' by ' + bk.a + (bk.co ? ' and ' + bk.co : '') + ' · Tiny Star', e = encodeURIComponent;
     var item = function (id, name, bg, href) { var c = '<i style="background:' + bg + '"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">' + ICON[id] + '</svg></i>' + name; return href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + c + '</a>' : '<button type="button" data-s="' + id + '">' + c + '</button>'; };
@@ -59,7 +63,7 @@
     d.innerHTML = '<div class="w" role="dialog" aria-modal="true" aria-labelledby="shrt"><button type="button" class="x" aria-label="Close">×</button><h2 id="shrt">Share this book</h2>' +
       '<div class="b"><img src="' + esc(cover) + '" alt=""><span><b>' + esc(bk.t) + '</b>by ' + esc(bk.a) + (bk.co ? ' and ' + esc(bk.co) : '') + '</span></div>' +
       '<div class="r">' + item('sms', 'SMS', '#1f9d55') + item('ig', 'Instagram', 'linear-gradient(45deg,#f9b233,#ee2a7b 55%,#8a3ab9)') + item('fb', 'Facebook', '#1877f2', 'https://www.facebook.com/sharer/sharer.php?u=' + e(url)) + item('x', 'X', '#000', 'https://twitter.com/intent/tweet?text=' + e(text) + '&url=' + e(url)) + item('wa', 'WhatsApp', '#25d366', 'https://wa.me/?text=' + e(text + ' ' + url)) + '</div>' +
-      '<form class="s" hidden novalidate><label for="shrn">Phone number</label><div><input id="shrn" type="tel" inputmode="tel" autocomplete="off" placeholder="781 555 0123"><button>Send</button></div></form>' +
+      '<form class="s" hidden novalidate><label for="shrn">Phone number</label><div><input id="shrn" type="tel" inputmode="tel" autocomplete="off" placeholder="781 555 0123"><button>' + (PHONE ? 'Open messages' : 'Next') + '</button></div><div class="q" hidden></div></form>' +
       '<div class="l"><span><small>Book link</small><u>' + esc(url) + '</u></span><button type="button" data-s="copy">Copy</button></div><p class="m" role="status"></p></div>';
     document.body.appendChild(d); var say = function (t) { d.querySelector('.m').textContent = t; }, f = d.querySelector('form');
     function bye() { d.remove(); document.removeEventListener('keydown', key); if (back) back.focus({ preventScroll: true }); }
@@ -76,7 +80,13 @@
     };
     f.onsubmit = function (ev) { ev.preventDefault(); var raw = $('shrn').value.trim(), n = raw.replace(/\D/g, '');
       if (n.length < 10 || n.length > 15) { say('Please type the whole phone number, with area code.'); $('shrn').focus(); return; }
-      say('Your messages app opens. Press send there.'); location.href = 'sms:' + (raw[0] === '+' ? '+' : '') + n + '?&body=' + e(text + ' ' + url); };
+      n = (raw[0] === '+' ? '+' : '') + n;
+      if (PHONE) { say('Now press send in your messages.'); location.href = 'sms:' + n + '?&body=' + e(text + ' ' + url); return; }
+      qrLoad().then(function () {
+        var q = window.qrcode(0, 'L'); q.addData('SMSTO:' + n + ':' + (bk.t + ' by ' + bk.a + ' - Tiny Star ').replace(/[^\x20-\x7e]/g, function (c) { return { '\u2019': "'", '\u2018': "'" }[c] || c.normalize('NFD').replace(/[^\x20-\x7e]/g, ''); }) + url); q.make();
+        var b = f.querySelector('.q'); b.innerHTML = '<img alt="Code to scan with your phone" src="' + q.createDataURL(4, 16) + '"><p><b>Scan with your phone\u2019s camera.</b>The message is ready. Press send on your phone.</p>'; b.hidden = false; say(''); b.scrollIntoView({ block: 'nearest' });
+      }, function () { say('Copy the link below and send it from your phone.'); }); };
+    $('shrn').oninput = function () { f.querySelector('.q').hidden = true; };
     d.querySelector('.x').focus();
   }
 
@@ -95,7 +105,7 @@
     '#shr .b,#shr .l{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:#fff0c2}#shr .b img{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#fff}#shr .b span{min-width:0;font-weight:700;font-size:16px}#shr .b b{display:block;font-size:20px;font-weight:900;line-height:1.2}' +
     '#shr .r{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:20px 0}#shr .r>*{display:grid;justify-items:center;gap:8px;min-width:0;padding:0;border:0;background:none;color:#14206b;font:800 14px/1.2 Nunito,system-ui,sans-serif;text-decoration:none;cursor:pointer}#shr .r i{display:grid;place-items:center;width:68px;height:68px;border-radius:50%}#shr .r svg{width:36px;height:36px}#shr .r>*:hover i{transform:scale(1.07)}' +
     '#shr .s{margin:0 0 16px}#shr .s[hidden]{display:none}#shr .s label{display:block;margin-bottom:6px;font-weight:800}#shr .s div{display:flex;gap:10px}#shr input{flex:1;min-width:0;min-height:48px;padding:0 14px;box-sizing:border-box;border:3px solid #ffc93c;border-radius:14px;background:#fff;color:#14206b;font:800 18px Nunito,system-ui,sans-serif}' +
-    '#shr .s button,#shr .l button{flex:none;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#1d4fd8;color:#fff;font:900 16px Nunito,system-ui,sans-serif;cursor:pointer}#shr .l span{flex:1;min-width:0}#shr .l small{display:block;font-size:14px;font-weight:700}#shr .l u{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1d4fd8;font-weight:800;text-decoration:none;user-select:all}#shr .m{margin:12px 0 0;font-weight:800}#shr .m:empty{display:none}' +
+    '#shr .s .q{align-items:center;gap:16px;margin-top:12px;padding:12px;border-radius:18px;background:#fff;border:3px solid #ffc93c}#shr .s .q[hidden]{display:none}#shr .q img{max-width:100%;flex:none}#shr .q p{margin:0;font-size:17px;font-weight:700}#shr .q b{display:block;margin-bottom:6px;font-size:20px;font-weight:900}#shr .s button,#shr .l button{flex:none;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#1d4fd8;color:#fff;font:900 16px Nunito,system-ui,sans-serif;cursor:pointer}#shr .l span{flex:1;min-width:0}#shr .l small{display:block;font-size:14px;font-weight:700}#shr .l u{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1d4fd8;font-weight:800;text-decoration:none;user-select:all}#shr .m{margin:12px 0 0;font-weight:800}#shr .m:empty{display:none}' +
     '@media (max-width:480px){#shr .w{padding:18px 14px}#shr .r i{width:54px;height:54px}#shr .r svg{width:28px;height:28px}#shr .r>*{font-size:12px}}';
   document.head.appendChild(st);
 
