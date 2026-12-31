@@ -150,7 +150,7 @@
     document.body.appendChild(box); return box;
   }
   var onClose = null;
-  function show(html, after) { var b = el(); b.innerHTML = '<div class="card"><button type="button" class="x" data-x aria-label="Close">×</button><img class="bun" src="mypage/bunny.webp" alt="">' + html + '</div>'; b.hidden = false; document.documentElement.style.overflow = 'hidden'; if (after) after(b); var f = b.querySelector('input,select,.go'); if (f) setTimeout(function () { f.focus(); }, 50); }
+  function show(html, after) { var b = el(); b.innerHTML = '<div class="card"><button type="button" class="x" data-x aria-label="Close">×</button><img class="bun" src="mypage/bunny.webp" alt="">' + html + '</div>'; b.hidden = false; document.documentElement.style.overflow = 'hidden'; if (after) after(b); var f = b.querySelector('input,select,.go:not(.red)'); if (f) setTimeout(function () { f.focus(); }, 50); }
   function close() { if (box) box.hidden = true; document.documentElement.style.overflow = ''; var c = onClose; onClose = null; if (c) c(); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
@@ -328,7 +328,7 @@
       clearLocal(); location.replace(to || location.pathname);
     },
     deleteAccount: function () {
-      show('<h2>Delete this family account?</h2><p>This deletes every young author in the family, their reading record, and all the books and drawings saved here. It can\'t be undone.</p><button class="go red" type="button" id="tsaDel">Yes, delete everything</button><button class="go go2" type="button" data-x>Keep my account</button><p class="msg" id="tsaM" role="status"></p>', function () {
+      show('<h2>Delete this family account?</h2><p>This deletes every young author in the family, their reading record, and all the books, drawings and videos saved here. It can\'t be undone.</p><button class="go red" type="button" id="tsaDel" style="border-image-source:url(../assets/crayon-pill-cream.webp)!important">Yes, delete everything</button><button class="go go2" type="button" data-x>Keep my account</button><p class="msg" id="tsaM" role="status"></p>', function () {
         $('tsaDel').onclick = function () {
           var b = this, m = $('tsaM'); b.disabled = true;
           fresh().then(function () { return fetch(URL0 + '/functions/v1/delete-account', { method: 'POST', headers: hdr(), body: JSON.stringify({ confirm: 'DELETE' }) }).then(j); })
@@ -339,5 +339,5 @@
     }
   };
   function verify(type, hash) { return fetch(URL0 + '/auth/v1/verify', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ type: type, token_hash: hash }) }).then(j).then(function (t) { if (!t.access_token) throw new Error('no session'); S = null; keep(t); }); }
-  function clearLocal() { S = null; CHILD = null; KIDS = []; lsSet(SK, null); lsSet(CK, null); ['tsAvatar', 'tsCreations', 'tsReading', 'tsSavedBooks'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
+  function clearLocal() { S = null; CHILD = null; KIDS = []; lsSet(SK, null); lsSet(CK, null); ['tsAvatar', 'tsCreations', 'tsReading', 'tsSavedBooks', 'tsArt.acct'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
 })();
