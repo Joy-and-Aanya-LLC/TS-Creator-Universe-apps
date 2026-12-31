@@ -521,6 +521,17 @@ const dayText=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long
 const dayPill=()=>{const d=SC.day||isoDay(new Date());return `<label class="day"><span>${dayText(d)}</span><b>Change</b><input id="madeOn" type="date" value="${d}" min="2005-01-01" max="${isoDay(new Date())}" aria-label="The day it was made"></label>`};
 function keepPage(low){const redo=!!SC.saved;window.ART_LOW=!!low;window.ART_DAY=SC.day||null;window.ART_REDO=redo;const k=SC.k,url=SC.outScan;S.pages[k]=url;if(redo)S.uid=SC.saved;else S.uid=newBookId();SC.saved=S.uid;SC.art=url;SC.ok=null;SC.step='art';drawScanner();render(false);artSave()}
 async function fixEdges(){const me=SC,x=me.item;if(x){me.step='busy';me.msg='Opening photo...';drawScanner();try{me.src=await toCanvas(x.f);me.corners=(x.corners||findPage(me.src)).map(p=>p.slice())}catch(_){me.step='item'}}if(SC!==me)return;if(me.step!='item')me.step='crop';drawScanner()}
+/* Edit in the Art Gallery (Joy, Dec 31, 2026): a drawing that is already saved comes back to the four dots. Nothing changes until Save; it keeps its place, its day and its name */
+const galleryUrl=()=>'../new-website/parents.html#kid-'+encodeURIComponent(ACCT.child&&ACCT.child.id||'');
+/* a blue rim round the drawing, so that the four dots can be seen and held at the very corners */
+const allOf=s=>{const p=SC.edit.pad;return[[p,p],[s.width-p,p],[s.width-p,s.height-p],[p,s.height-p]]};
+function rim(c){const p=SC.edit.pad=Math.round(Math.max(c.width,c.height)*.035),o=document.createElement('canvas');o.width=c.width+2*p;o.height=c.height+2*p;const g=o.getContext('2d');g.fillStyle='#1c55d6';g.fillRect(0,0,o.width,o.height);g.drawImage(c,p,p);return o}
+async function openEdit(id){openScanner(ONE_KEY());const me=SC;me.edit={id};me.step='busy';me.msg='Opening the drawing...';drawScanner();
+  try{const x=await acctOpenArt(id);me.edit=x;const im=await toCanvas(x.blob);if(SC!==me)return;me.src=rim(im);me.corners=allOf(me.src);me.step='crop'}catch(_){if(SC!==me)return;me.step='editbad'}drawScanner()}
+/* already white paper needs no second cleaning, it would only make the pencil harder */
+function isClean(cv){const c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');g.drawImage(cv,0,0,200,200);const d=g.getImageData(0,0,200,200).data;let n=0;for(let i=0;i<d.length;i+=4){const a=Math.max(d[i],d[i+1],d[i+2]),b=Math.min(d[i],d[i+1],d[i+2]);if(a>110&&b<244&&a-b<.45*a)n++}return n/40000<.12}
+async function saveEdit(){const me=SC,x=me.edit;me.step='busy';me.msg='Saving...';drawScanner();S.pages[me.k]=me.outScan;S.uid=x.source;window.ART_LOW=x.low||me.chk.size<1800&&me.chk.size<x.size;window.ART_DAY=null;window.ART_REDO=true;window.ART_EDIT=x.id;
+  const ok=await acctSaveDrawing();window.ART_EDIT=null;S.uid='';delete S.pages[me.k];if(ok){location.href=galleryUrl();return}if(SC===me){me.step='editsee';me.err=true;drawScanner()}}
 /* one picture of many, saved again with new edges */
 async function refix(){const me=SC,x=me.item;x.corners=me.corners.map(p=>p.slice());x.low=me.chk.bad.length>0;x.why=me.chk.bad[0];S.pages[me.k]=me.outScan;window.ART_REDO=!!x.uid&&x.st=='ok';S.uid=x.uid=x.uid||newBookId();window.ART_LOW=x.low;window.ART_DAY=x.day;x.big=await small(me.outScan,900);x.st=await acctSaveDrawing()?'ok':'err';if(me.src){me.src.width=1;me.src=null}me.step='item';if(SC===me)drawScanner()}
 function drawScanner(){
@@ -560,13 +571,15 @@ function drawScanner(){
   if(SC.step=='art'){const L='min-width:240px;min-height:52px;font-size:18px';
     body=`<div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%"><img src="${SC.art}" alt="The page you scanned" style="max-width:min(92%,460px);max-height:48vh;border-radius:10px;border:6px solid #fff;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.45)"><p role="status" style="margin:0;font-size:20px;font-weight:800;color:#fff;text-align:center">${SC.ok==null?'Saving…':SC.ok?`✓ Saved to ${kidName()}’s page${ARTN>1?`<br><span style="font-size:16px;color:#ffe27a">${ARTN} pages today</span>`:''}`:'We could not save it just now.'}</p>
     ${SC.ok?`<div class="fx">${dayPill()}<button type="button" class="chkk" data-act="fix">Fix the edges</button></div>`:''}${SC.ok==null?'':SC.ok?`${`<button class="btn btn-gold" data-act="nextart" style="${L}">${I('camera')} Scan the next one</button><label class="btn btn-gold filebtn" for="albIn2" style="${L}">${I('image')} Choose from Your Photos<input id="albIn2" type="file" accept="image/*" multiple></label>`}<a class="btn btn-white" href="../new-website/parents.html#kid-${esc(ACCT.child&&ACCT.child.id||'')}" style="${L};text-decoration:none">See ${kidName()}’s page</a>`:`<button class="btn btn-gold" data-act="artretry" style="${L}">Try again</button>`}</div>`}
+  if(SC.step=='editsee')body=`<div class="chk"><img src="${SC.outScan}" alt="The drawing after the edit" style="max-height:52vh">${SC.err?'<div class="chkc" role="alert"><h2>We could not save it</h2><p>Please try again.</p></div>':''}<button class="btn btn-gold" data-act="editsave" style="min-width:240px;min-height:54px;font-size:20px">Save</button><button class="btn btn-white" data-act="editback" style="min-width:240px;min-height:52px;font-size:18px">Back</button></div>`;
+  if(SC.step=='editbad')body=`<div class="chk"><div class="chkc" role="alert"><h2>We could not open it</h2><p>Please try again.</p></div><button class="btn btn-gold" data-act="closescan" style="min-width:240px;min-height:52px;font-size:18px">Back to the Gallery</button></div>`;
   if(SC.step=='batch')body=batchView();
   if(SC.step=='item')body=batchOne();
   if(SC.step=='check'){const L='min-width:250px;min-height:54px;font-size:18px';
     body=`<div class="chk"><img src="${SC.outScan}" alt="The page"><div class="chkc" role="status">${SC.chk.bad.map(b=>`<h2>${WHY[b][0]}</h2><p>${WHY[b][1]}</p>`).join('')}</div>
     <label class="btn btn-gold filebtn" for="libIn" style="${L}">${I('image')} Choose another photo<input id="libIn" type="file" accept="image/*"></label><button class="btn btn-white" data-act="retake2" style="${L}">${I('camera')} Take it again</button><input id="camIn" type="file" accept="image/*" capture="environment" style="display:none">
     <div class="fx"><button class="chkk" data-act="keeplow">Keep it for the Gallery only</button><button type="button" class="chkk" data-act="fix">Fix the edges</button></div><p class="chks">It will not go into the printed art book.</p></div>`}
-  if(SC.step=='crop'){body=`<div class="cropw"><p class="hlp">Move the four dots to the corners.</p><div style="width:100%;display:flex;justify-content:center"><div style="position:relative;display:block;width:fit-content;max-width:100%"><canvas id="cropCv" aria-label="Drag the four yellow corners to the page corners" style="display:block;width:auto;max-width:100%;max-height:58vh;height:auto"></canvas></div></div><button type="button" class="chkk" data-act="whole">Use the whole photo</button></div>`;
+  if(SC.step=='crop'){body=`<div class="cropw"><p class="hlp">Move the four dots to the corners.</p><div style="width:100%;display:flex;justify-content:center"><div style="position:relative;display:block;width:fit-content;max-width:100%"><canvas id="cropCv" aria-label="Drag the four yellow corners to the page corners" style="display:block;width:auto;max-width:100%;max-height:58vh;height:auto"></canvas></div></div>${SC.edit?'':'<button type="button" class="chkk" data-act="whole">Use the whole photo</button>'}</div>`;
     foot=`<button class="btn btn-white icobtn" data-act="rot" aria-label="Rotate">${I('rotate')}</button><button class="btn btn-white icobtn" data-act="retake" aria-label="Not this page, choose another">${I('x')}</button><button class="btn btn-green icobtn" data-act="confirmcrop" aria-label="Done: crop and save this page">${I('check')}</button><div aria-hidden="true" style="position:relative;width:90px;flex:none;align-self:flex-end;transform:scaleX(-1)"><img src="${window.BUNNY_WAND||''}" alt="" style="display:block;width:100%;height:auto;animation:tsStandA 1.6s steps(1,end) infinite"><img src="${window.BUNNY_JUMP||''}" alt="" style="position:absolute;left:0;top:0;width:100%;height:auto;animation:tsJumpA 1.6s steps(1,end) infinite"></div>`}
   if(SC.step=='result'){body=`<img class="result" src="${SC.mode=='scan'?SC.outScan:SC.outOrig}" alt="Scanned page">`;
     foot=`<div class="seg" role="group" aria-label="Look"><button data-act="mode" data-m="scan" aria-pressed="${SC.mode=='scan'}">Clean scan</button><button data-act="mode" data-m="orig" aria-pressed="${SC.mode=='orig'}">Original</button></div>
@@ -749,8 +762,8 @@ function warp(){ /* parents' art: the drawing keeps its own shape, it is not mad
     sx=Math.max(0,Math.min(SW-1.001,sx));sy=Math.max(0,Math.min(SH-1.001,sy));const x0=sx|0,y0=sy|0,fx=sx-x0,fy=sy-y0;const i00=(y0*SW+x0)*4,i10=i00+4,i01=i00+SW*4,i11=i01+4;const oi=(y*W+x)*4;
     for(let ch=0;ch<3;ch++){o[oi+ch]=(sd[i00+ch]*(1-fx)+sd[i10+ch]*fx)*(1-fy)+(sd[i01+ch]*(1-fx)+sd[i11+ch]*fx)*fy}o[oi+3]=255}}
   og.putImageData(od,0,0);SC.outOrig=oc.toDataURL('image/jpeg',.88);{const rc=document.createElement('canvas');rc.width=W;rc.height=Q;rc.getContext('2d').drawImage(oc,0,0);SC.rawCv=rc;SC.chk=photoCheck();SC.rawCv=null}
-  perfectPage(oc,c[0][0]<2&&c[0][1]<2&&c[2][0]>src.width-2&&c[2][1]>src.height-2);SC.outScan=oc.toDataURL('image/jpeg',.9)}
-function rotate(){const s=SC.src;const c=document.createElement('canvas');c.width=s.height;c.height=s.width;const g=c.getContext('2d');g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(s,0,0);SC.src=c;SC.corners=findPage(c);drawScanner()}
+  if(!(SC.edit&&isClean(oc)))perfectPage(oc,c[0][0]<2&&c[0][1]<2&&c[2][0]>src.width-2&&c[2][1]>src.height-2);SC.outScan=oc.toDataURL('image/jpeg',.9)}
+function rotate(){const s=SC.src;const c=document.createElement('canvas');c.width=s.height;c.height=s.width;const g=c.getContext('2d');g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(s,0,0);SC.src=c;SC.corners=SC.edit?allOf(c):findPage(c);drawScanner()}
 
 /* ---------- PDF ---------- */
 let DL=null;
@@ -1224,14 +1237,16 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if(act=='scan'){openScanner(a.dataset.k);const ci=document.getElementById('camIn');if(ci)ci.click()}
-  if(act=='closescan'){BAT=null;document.body.classList.remove('bat');closeScanner()}
+  if(act=='closescan'&&SC&&SC.edit)location.href=galleryUrl();else if(act=='closescan'){BAT=null;document.body.classList.remove('bat');closeScanner()}
   if(act=='pdfimport'){openPdfImport()}
   if(act=='pdfsee'){closeScanner();go('map')}
   if(act=='rot')rotate();
   if(act=='resetcorners'){SC.corners=findPage(SC.src);drawScanner()}
-  if(act=='confirmcrop'){SC.step='busy';SC.msg='Saving...';drawScanner();setTimeout(()=>{try{warp();if(SC.item){refix()}else if(SC.chk.bad.length&&!SC.saved){SC.step='check';drawScanner()}else keepPage(SC.chk.bad.length>0)}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
+  if(act=='confirmcrop'){SC.step='busy';SC.msg=SC.edit?'Cleaning...':'Saving...';drawScanner();setTimeout(()=>{try{warp();if(SC.edit){SC.step='editsee';drawScanner()}else if(SC.item){refix()}else if(SC.chk.bad.length&&!SC.saved){SC.step='check';drawScanner()}else keepPage(SC.chk.bad.length>0)}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
   if(act=='keeplow')keepPage(true);
   if(act=='fix')fixEdges();
+  if(act=='editsave')saveEdit();
+  if(act=='editback'){SC.err=false;SC.step='crop';drawScanner()}
   if(act=='batsee'){const x=BAT.it[+a.dataset.i];if(x.uid)S.uid=x.uid;SC.item=x;SC.day=x.day;SC.step='item';drawScanner()}
   if(act=='batback'){SC.item=null;SC.step='batch';drawScanner()}
   if(act=='batretry'){const x=SC.item;SC.step='busy';SC.msg='Saving...';drawScanner();const me=SC;(async()=>{try{me.src=await toCanvas(x.f);me.corners=x.corners=x.corners||findPage(me.src);warp();await refix()}catch(_){me.step='item';drawScanner();toast('We could not save it. Please try again.')}})()}
@@ -1243,7 +1258,7 @@ document.addEventListener('click',e=>{
   if(act=='mode'){SC.mode=a.dataset.m;drawScanner()}
   if(act=='recrop'){SC.step='crop';drawScanner()}
   if(act=='retake2'){const ci=document.getElementById('camIn');if(ci)ci.click()}
-  if(act=='retake'){SC.step=SC.item?'item':SC.saved?'art':'shoot';drawScanner()}
+  if(act=='retake'&&SC.edit)location.href=galleryUrl();else if(act=='retake'){SC.step=SC.item?'item':SC.saved?'art':'shoot';drawScanner()}
   if(act=='mvzoom'&&MS){MS.zoom=MS.zoom?0:1;MS.zo=null;drawMove();return}
   if(act=='pickmove'){if(SC.drawing)return;SC.move=a.dataset.m;SC.char=SC.char||'yellow';SC.act=SC.char=='purple'?'wave':'hop';SC.stage=2;drawScanner()}
   if(act=='selfdraw'){SC.drawing=!SC.drawing;if(SC.drawing)SC.loop=null;else if(!SC.loop){SC.noAuto=0}drawScanner()}
@@ -2170,6 +2185,9 @@ addEventListener('pagehide',()=>flushTime(true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushTime(true)});
 
 
+window.acctOpenArt=async id=>{const x=((await api('creations?select=id,source_id,cover_path,files&kind=eq.drawing&child_id=eq.'+ACCT.child.id+'&id=eq.'+encodeURIComponent(id)))||[])[0];if(!x||!x.source_id||!x.files||x.files.length!=1)throw new Error('none');
+  const b=await fetch(CFG.url+'/storage/v1/object/authenticated/creations/'+x.cover_path.replace(/[^\/]+$/,'')+x.files[0],{cache:'no-store',headers:{apikey:CFG.key,Authorization:'Bearer '+A.access_token}});if(!b.ok)throw new Error('file');const blob=await b.blob();
+  const im=await createImageBitmap(blob),size=Math.max(im.width,im.height);return{id:x.id,source:x.source_id,low:x.files[0]=='01-gallery.jpg',size,blob}};
 window.acctNewest=async()=>{const L=((await api('creations?select=id,cover_path&kind=eq.drawing&child_id=eq.'+ACCT.child.id+'&order=created_at.desc&limit=6'))||[]).filter(x=>x.cover_path);if(!L.length)return[];
   const q=await fetch(CFG.url+'/storage/v1/object/sign/creations',{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+A.access_token,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600,paths:L.map(x=>x.cover_path)})});if(!q.ok)throw new Error('sign');
   const m={};(await q.json()).forEach(x=>{if(x.signedURL)m[x.path]=CFG.url+'/storage/v1'+x.signedURL});return L.map(x=>({img:m[x.cover_path]})).filter(x=>x.img)};
@@ -2180,8 +2198,8 @@ const DONE={};let NOW=null;
 window.acctSaveDrawing=function(){if(!ACCT.on)return Promise.resolve(false);if(NOW)return NOW;NOW=(async()=>{const url=S.pages[ONE_KEY()],id=bookId();if(!url)return false;if(DONE[id]&&!window.ART_REDO)return true;
   const bar=document.createElement('div');bar.className='acctbar';bar.setAttribute('role','status');bar.textContent='Saving…';document.body.appendChild(bar);
   try{const dir=A.uid+'/'+id+'/';const pic=window.ART_LOW?'01-gallery.jpg':'01-drawing.jpg';await up(dir+pic,await jpeg(url,2400));await up(dir+'cover.jpg',await jpeg(url,600));
-    const row={title:'My Art',page_count:1,cover_path:dir+'cover.jpg',files:[pic],status:'private'};if(window.ART_DAY)row.made_on=window.ART_DAY;
-    const old=await api('creations?select=id&source_id=eq.'+encodeURIComponent(id));
+    const row={title:'My Art',page_count:1,cover_path:dir+'cover.jpg',files:[pic],status:'private'};if(window.ART_DAY)row.made_on=window.ART_DAY;if(window.ART_EDIT){delete row.title;delete row.status;delete row.page_count}
+    const old=window.ART_EDIT?[{id:window.ART_EDIT}]:await api('creations?select=id&source_id=eq.'+encodeURIComponent(id));
     if(old&&old.length)await api('creations?id=eq.'+old[0].id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:row});
     else await api('creations',{method:'POST',headers:{Prefer:'return=minimal'},body:Object.assign({family_id:A.uid,child_id:ACCT.child.id,kind:'drawing',source_id:id},row)});
     if(window.ART_REDO){const gone=dir+(window.ART_LOW?'01-drawing.jpg':'01-gallery.jpg');fetch(CFG.url+'/storage/v1/object/creations',{method:'DELETE',headers:{apikey:CFG.key,Authorization:'Bearer '+A.access_token,'Content-Type':'application/json'},body:JSON.stringify({prefixes:[gone]})}).catch(()=>{})}
@@ -2192,7 +2210,7 @@ sync();
   if(code){history.replaceState(null,'',location.pathname+location.hash);await linkIn(code)}
   else if(A&&A.refresh_token){try{await fresh();const c=await loadChild(A.child&&A.child.id);if(c){A.child=c;keep()}}catch(_){}sync()}
   if(!ACCT.on){location.replace('../new-website/parents.html');return}
-  render(false)})();
+  render(false);const ed=(location.hash.match(/^#edit=([0-9a-f-]{8,40})$/)||[])[1];if(ed)openEdit(ed)})();
 })();
 })();
 </script>
