@@ -27,7 +27,12 @@ html body .dropz{border:5px dashed #ff8a1f;background:rgba(255,253,243,.93);font
 .pgsteps span img{display:block;width:84%;height:84%;object-fit:contain;margin:auto}
 .tips3 i svg{display:block;width:40px;height:40px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.sc1{animation:none}}</style>
-</head><body>
+<style>/* Choose from Photos, the four rules, the photo check */
+.phb{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%!important;max-width:none!important;min-height:70px;margin:14px 0 0!important;font-size:23px;cursor:pointer}.phb input{position:absolute;inset:0;width:100%;opacity:0;font-size:60px;cursor:pointer}.phb svg{width:28px;height:28px}
+.sc1{position:relative;aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding-top:30px!important;padding-bottom:30px!important}.sc1>img{height:auto!important;max-height:min(24vh,190px)!important;width:auto!important}.sc1 .cam{position:absolute;right:26px;top:26px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fffdf3;color:#13246e}.sc1 .cam svg{width:30px;height:30px}
+.rules{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;box-sizing:border-box;margin:16px 0 0;padding:12px 8px 10px;border-radius:22px;background:#fffdf3;color:#13246e}.rules li{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center}.rules svg{width:38px;height:38px;fill:none;stroke:#13246e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.rules b{font:400 15px/1.15 TSText,sans-serif}
+.chk{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}.chk img{max-width:min(80%,340px);max-height:30vh;border-radius:8px;border:5px solid #fff;background:#fff}.chkc{box-sizing:border-box;width:min(100% - 32px,400px);text-wrap:balance;padding:14px 18px;border-radius:22px;background:#fffdf3;color:#13246e;text-align:center}.chkc h2{margin:4px 0;font:400 25px/1.15 TSTitle,sans-serif;color:#b84300}.chkc p{margin:0 0 6px;font-size:18px;line-height:1.35}.chkk{min-height:44px;margin-top:4px;padding:0 10px;border:0;background:none;color:#ffe27a;font:400 18px TSTitle,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.chks{margin:-8px 0 0;color:#dfe7ff;font-size:16px}
+/* pressing a picture or a word must not open the phone's Copy menu (Joy, Dec 31, 2026) */body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style></head><body>
 <script>
 /* Tiny Star Creator Studio (web version): runs on its own page so the microphone works.
    Saving to Google Drive still goes through the Apps Script web app (doPost). */
@@ -375,7 +380,7 @@ function home(){
   const cover=S.pages.fc||S.pages.ti;const nk=nextKey();const done=count()>=CH.length;
   const setup=true; // one-page app: always open on the big Scan square
   return header()+`<div class="two"><div class="stack">
-  ${setup?`<div class="stack" style="align-items:center"><div style="position:relative;width:min(100%,460px);margin-top:96px"><div aria-hidden="true" class="sc1b"><img src="${window.BUNNY_WAND||''}" alt="" style="animation:tsHopA .9s steps(1,end) infinite"><img src="${window.BUNNY_JUMP||''}" alt="" style="animation:tsHopB .9s steps(1,end) infinite"></div><button class="sc1" data-act="scan" data-k="${nk}" aria-label="Scan one page of your kid's drawing"><img src="../assets/drawing-girl.webp" alt=""><span>Scan a drawing<br>or writing</span></button><div style="display:flex;gap:10px;justify-content:center;margin-top:10px">${PIC_GOOD}${PIC_SHADOW}</div></div></div>`:`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
+  ${setup?`<div class="stack" style="align-items:center"><div style="position:relative;width:min(100%,460px);margin-top:96px"><div aria-hidden="true" class="sc1b"><img src="${window.BUNNY_WAND||''}" alt="" style="animation:tsHopA .9s steps(1,end) infinite"><img src="${window.BUNNY_JUMP||''}" alt="" style="animation:tsHopB .9s steps(1,end) infinite"></div><button class="sc1" data-act="scan" data-k="${nk}" aria-label="Scan one page of your kid's drawing"><img src="../assets/drawing-girl.webp" alt=""><span>Scan a drawing<br>or writing</span><i class="cam" aria-hidden="true">${I('camera')}</i></button><label class="btn phb" for="albIn">${I('image')}<span>Choose from Your Photos</span><input id="albIn" type="file" accept="image/*" multiple aria-label="Choose from Your Photos"></label>${RULES}</div></div>`:`<div class="paper hello"><span class="av">${esc(S.name[0].toUpperCase())}</span><div style="flex:1;min-width:0"><h2>Hi, ${esc(S.name)}!</h2><p class="sub">Young Author${S.age?' · Age '+esc(S.age):''}${S.school?' · '+esc(S.school):''}${S.city?' · '+esc(S.city)+(S.state?', '+esc(S.state):''):''} · ${count()} of ${CH.length} pages scanned</p></div><button class="btn btn-white btn-sm" data-act="edit">Edit</button></div>
 `}
   ${setup?'':`<div class="featured"><div class="bob">${cover?planet(cover,220):`<div class="planet" style="--s:220px"><div class="pl-empty">Scan your front cover to make your planet!</div></div>`}</div>
   <span class="plabel">${esc(titleText())}</span></div>`}
@@ -467,6 +472,26 @@ const PIC_BASE='<svg viewBox="0 0 120 120" width="120" height="120" xmlns="http:
     const PIC_GOOD=PIC_BASE+'<rect x="25" y="44" width="70" height="70" rx="4" fill="#ffffff" stroke="#16236b" stroke-width="3"/><rect x="32" y="51" width="56" height="56" fill="none" stroke="#f6c15a" stroke-width="4" stroke-dasharray="6 4"/><text text-anchor="middle" font-size="12" font-weight="700" fill="#16236b"><tspan x="60" y="62">Keep</tspan><tspan x="60" y="76">your</tspan><tspan x="60" y="90">phone</tspan><tspan x="60" y="104">flat</tspan></text><circle cx="106" cy="106" r="10" fill="#2bb673"/><path d="M101 106 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
     const PIC_SHADOW=PIC_BASE+'<rect x="25" y="44" width="70" height="70" rx="4" fill="#ffffff" stroke="#16236b" stroke-width="3"/><path d="M25 44 L95 44 L95 62 Q60 80 25 64 Z" fill="#8a8fa3" opacity=".6"/><rect x="31" y="84" width="58" height="18" rx="9" fill="#ffffff" opacity=".95"/><text x="60" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#16236b">shadow</text><circle cx="106" cy="106" r="10" fill="#e5484d"/><path d="M101 101 l10 10 M111 101 l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
   const PIC_EDGE=PIC_BASE+'<rect x="-14" y="40" width="100" height="60" rx="4" fill="#ffffff" stroke="#16236b" stroke-width="3"/><rect x="-14" y="47" width="30" height="46" fill="#e5484d" opacity=".25"/><circle cx="100" cy="104" r="12" fill="#e5484d"/><path d="M94 98 l12 12 M106 98 l-12 12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>';
+/* a good photo, in four pictures (Joy, Dec 31, 2026) */
+const rule=(p,t)=>`<li><svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg><b>${t}</b></li>`;
+const RULES=`<ul class="rules" aria-label="A good photo">${rule('<rect x="13" y="12" width="22" height="24" rx="2"/><path d="M5 12V6h6M37 6h6v6M43 36v6h-6M11 42H5v-6"/>','Whole page')}${rule('<rect x="15" y="4" width="18" height="11" rx="2.500"/><path d="M24 18v7M20.500 22l3.500 3.500 3.500-3.500"/><path d="M12 31h24l6 12H6z"/>','From above')}${rule('<circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.500 10.500l4.300 4.300M33.200 33.200l4.300 4.300M37.500 10.500l-4.300 4.300M14.800 33.200l-4.300 4.300"/>','Bright, no shadow')}${rule('<path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="5.500"/>','Not blurry')}</ul>`;
+/* Is the photo good enough? Measured on the page itself, after the corners are set.
+   size: real photo dots on the page's long side (the printed drawing is about 7.75 in: 1800 is about 230 per inch; under 1800 it is for the Gallery only)
+   sharp: how steep the edges of the lines are, page made 1000 dots long. 120 pages of real children's books: sharp ones 0.36 and up, blurry ones under 0.2
+   light: the brightness of the paper */
+function photoCheck(){const c=SC.corners,L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);const size=Math.round(Math.max(L(c[0],c[1]),L(c[3],c[2]),L(c[0],c[3]),L(c[1],c[2])));
+  const o=SC.rawCv,k=Math.min(1,1000/Math.max(o.width,o.height)),W=Math.max(12,Math.round(o.width*k)),H=Math.max(12,Math.round(o.height*k)),t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(o,0,0,W,H);
+  const d=g.getImageData(0,0,W,H).data,n=W*H,l=new Float32Array(n);for(let i=0;i<n;i++)l[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+  const e=new Float32Array(n);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;e[i]=Math.max(Math.abs(l[i+1]-l[i-1]),Math.abs(l[i+W]-l[i-W]))/2}
+  const q=[];for(let y=6;y<H-6;y+=3)for(let x=6;x<W-6;x+=3){let a=255,b=0,m=0;for(let v=-5;v<=5;v++)for(let u=-5;u<=5;u++){const j=(y+v)*W+x+u,z=l[j];if(z<a)a=z;if(z>b)b=z;if(e[j]>m)m=e[j]}if(b-a>60)q.push(m/(b-a))}
+  q.sort((a,b)=>a-b);const sharp=q.length>40?q[q.length>>1]:null;const s=Array.from(l).filter((_,i)=>i%31==0).sort((a,b)=>a-b),light=s[Math.floor(s.length*.92)];
+  const bad=[];if(size<1800)bad.push('size');if(sharp!=null&&sharp<.22)bad.push('blur');if(light<95)bad.push('dark');return{size,sharp,light,bad}}
+const WHY={size:['The photo is too small','Use the first, original photo. A screenshot, or a photo sent in a chat, loses its detail.'],blur:['The photo is blurry','Hold the phone still, and tap the drawing to focus.'],dark:['The photo is too dark','Take it near a window, in daylight.']};
+/* photos chosen from the album: one after the other */
+let ALB=[],ALN=0;
+function album(files){ALB=Array.from(files||[]).filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)).slice(0,24);ALN=ALB.length;if(ALN)albNext()}
+function albNext(){const f=ALB.shift();if(!f)return;delete S.pages[ONE_KEY()];openScanner(ONE_KEY());SC.alb=ALN-ALB.length;loadFile(f)}
+function keepPage(low){window.ART_LOW=!!low;const k=SC.k,url=SC.outScan;S.pages[k]=url;S.uid=newBookId();SC.art=url;SC.ok=null;SC.step='art';drawScanner();render(false);artSave()}
 function drawScanner(){
   let el=layer.querySelector('.scan');if(!el){el=document.createElement('div');el.className='scan';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');layer.appendChild(el)}
   document.body.style.overflow='hidden';
@@ -503,7 +528,11 @@ function drawScanner(){
   if(SC.step=='busy')body=`<div class="busy"><div class="spin"></div><p>${esc(SC.msg||'Scanning...')}</p></div>`;
   if(SC.step=='art'){const L='min-width:240px;min-height:52px;font-size:18px';
     body=`<div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%"><img src="${SC.art}" alt="The page you scanned" style="max-width:min(92%,460px);max-height:48vh;border-radius:10px;border:6px solid #fff;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.45)"><p role="status" style="margin:0;font-size:20px;font-weight:800;color:#fff;text-align:center">${SC.ok==null?'Saving…':SC.ok?`✓ Saved to ${kidName()}’s page${ARTN>1?`<br><span style="font-size:16px;color:#ffe27a">${ARTN} pages today</span>`:''}`:'We could not save it just now.'}</p>
-    ${SC.ok==null?'':SC.ok?`<button class="btn btn-gold" data-act="nextart" style="${L}">Scan the next one</button><a class="btn btn-white" href="../new-website/parents.html#kid-${esc(ACCT.child&&ACCT.child.id||'')}" style="${L};text-decoration:none">See ${kidName()}’s page</a>`:`<button class="btn btn-gold" data-act="artretry" style="${L}">Try again</button>`}</div>`}
+    ${SC.ok==null?'':SC.ok?`${ALB.length?`<button class="btn btn-gold" data-act="albnext" style="${L}">Next photo (${ALN-ALB.length+1} of ${ALN})</button>`:`<button class="btn btn-gold" data-act="nextart" style="${L}">Scan the next one</button><label class="btn btn-gold filebtn" for="albIn2" style="${L}">${I('image')} Choose from Your Photos<input id="albIn2" type="file" accept="image/*" multiple></label>`}<a class="btn btn-white" href="../new-website/parents.html#kid-${esc(ACCT.child&&ACCT.child.id||'')}" style="${L};text-decoration:none">See ${kidName()}’s page</a>`:`<button class="btn btn-gold" data-act="artretry" style="${L}">Try again</button>`}</div>`}
+  if(SC.step=='check'){const L='min-width:250px;min-height:54px;font-size:18px';
+    body=`<div class="chk"><img src="${SC.outScan}" alt="The page"><div class="chkc" role="status">${SC.chk.bad.map(b=>`<h2>${WHY[b][0]}</h2><p>${WHY[b][1]}</p>`).join('')}</div>
+    <label class="btn btn-gold filebtn" for="libIn" style="${L}">${I('image')} Choose another photo<input id="libIn" type="file" accept="image/*"></label><button class="btn btn-white" data-act="retake2" style="${L}">${I('camera')} Take it again</button><input id="camIn" type="file" accept="image/*" capture="environment" style="display:none">
+    <button class="chkk" data-act="keeplow">Keep it for the Gallery only</button><p class="chks">It will not go into the printed art book.</p></div>`}
   if(SC.step=='crop'){body=`<div style="width:100%;display:flex;justify-content:center"><div style="position:relative;display:block;width:fit-content;max-width:100%"><canvas id="cropCv" aria-label="Drag the four yellow corners to the page corners" style="display:block;width:auto;max-width:100%;max-height:58vh;height:auto"></canvas><div style="position:absolute;inset:5.9%;border:4px dashed #f6c15a;border-radius:6px;pointer-events:none"></div></div></div></div>`;
     foot=`<button class="btn btn-white icobtn" data-act="rot" aria-label="Rotate">${I('rotate')}</button><button class="btn btn-white icobtn" data-act="retake" aria-label="Not this page, choose another">${I('x')}</button><button class="btn btn-green icobtn" data-act="confirmcrop" aria-label="Done: crop and save this page">${I('check')}</button><div aria-hidden="true" style="position:relative;width:90px;flex:none;align-self:flex-end;transform:scaleX(-1)"><img src="${window.BUNNY_WAND||''}" alt="" style="display:block;width:100%;height:auto;animation:tsStandA 1.6s steps(1,end) infinite"><img src="${window.BUNNY_JUMP||''}" alt="" style="position:absolute;left:0;top:0;width:100%;height:auto;animation:tsJumpA 1.6s steps(1,end) infinite"></div>`}
   if(SC.step=='result'){body=`<img class="result" src="${SC.mode=='scan'?SC.outScan:SC.outOrig}" alt="Scanned page">`;
@@ -668,7 +697,7 @@ function warp(){ /* parents' art: the drawing keeps its own shape, it is not mad
   for(let y=0;y<Q;y++){for(let x=0;x<W;x++){const w=H[6]*x+H[7]*y+1;let sx=(H[0]*x+H[1]*y+H[2])/w,sy=(H[3]*x+H[4]*y+H[5])/w;
     sx=Math.max(0,Math.min(SW-1.001,sx));sy=Math.max(0,Math.min(SH-1.001,sy));const x0=sx|0,y0=sy|0,fx=sx-x0,fy=sy-y0;const i00=(y0*SW+x0)*4,i10=i00+4,i01=i00+SW*4,i11=i01+4;const oi=(y*W+x)*4;
     for(let ch=0;ch<3;ch++){o[oi+ch]=(sd[i00+ch]*(1-fx)+sd[i10+ch]*fx)*(1-fy)+(sd[i01+ch]*(1-fx)+sd[i11+ch]*fx)*fy}o[oi+3]=255}}
-  og.putImageData(od,0,0);SC.outOrig=oc.toDataURL('image/jpeg',.88);
+  og.putImageData(od,0,0);SC.outOrig=oc.toDataURL('image/jpeg',.88);{const rc=document.createElement('canvas');rc.width=W;rc.height=Q;rc.getContext('2d').drawImage(oc,0,0);SC.rawCv=rc;SC.chk=photoCheck();SC.rawCv=null}
   perfectPage(oc);SC.outScan=oc.toDataURL('image/jpeg',.9)}
 function rotate(){const s=SC.src;const c=document.createElement('canvas');c.width=s.height;c.height=s.width;const g=c.getContext('2d');g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(s,0,0);SC.src=c;SC.corners=findPage(c);drawScanner()}
 
@@ -1101,12 +1130,14 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if(act=='scan'){openScanner(a.dataset.k);const ci=document.getElementById('camIn');if(ci)ci.click()}
-  if(act=='closescan')closeScanner();
+  if(act=='closescan'){ALB=[];closeScanner()}
   if(act=='pdfimport'){openPdfImport()}
   if(act=='pdfsee'){closeScanner();go('map')}
   if(act=='rot')rotate();
   if(act=='resetcorners'){SC.corners=findPage(SC.src);drawScanner()}
-  if(act=='confirmcrop'){SC.step='busy';SC.msg='Saving...';drawScanner();setTimeout(()=>{try{warp();const k=SC.k,url=SC.outScan;S.pages[k]=url;S.uid=newBookId();SC.art=url;SC.ok=null;SC.step='art';drawScanner();render(false);artSave()}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
+  if(act=='confirmcrop'){SC.step='busy';SC.msg='Saving...';drawScanner();setTimeout(()=>{try{warp();if(SC.chk.bad.length){SC.step='check';drawScanner()}else keepPage(false)}catch(err){SC.step='crop';toast("Couldn't flatten that page. Try again.");drawScanner()}},30)}
+  if(act=='keeplow')keepPage(true);
+  if(act=='albnext')albNext();
   if(act=='artretry'){SC.ok=null;drawScanner();artSave()}
   if(act=='nextart'){delete S.pages[SC.k];openScanner(ONE_KEY());const ci=document.getElementById('camIn');if(ci)ci.click();render(false)}
   if(act=='auto'){SC.corners=findPage(SC.src);drawScanner()}
@@ -1114,6 +1145,7 @@ document.addEventListener('click',e=>{
   if(act=='docrop'){SC.step='busy';SC.msg='Flattening your page...';drawScanner();setTimeout(()=>{try{warp();SC.step='result'}catch(err){SC.step='crop';toast("Couldn't flatten that page. Adjust the corners and try again.")}drawScanner()},30)}
   if(act=='mode'){SC.mode=a.dataset.m;drawScanner()}
   if(act=='recrop'){SC.step='crop';drawScanner()}
+  if(act=='retake2'){const ci=document.getElementById('camIn');if(ci)ci.click()}
   if(act=='retake'){SC.step='shoot';drawScanner()}
   if(act=='mvzoom'&&MS){MS.zoom=MS.zoom?0:1;MS.zo=null;drawMove();return}
   if(act=='pickmove'){if(SC.drawing)return;SC.move=a.dataset.m;SC.char=SC.char||'yellow';SC.act=SC.char=='purple'?'wave':'hop';SC.stage=2;drawScanner()}
@@ -1150,6 +1182,7 @@ document.addEventListener('click',e=>{
   if(act=='kdplogo'){S.kdp.logo=a.dataset.p;put('kdp',S.kdp);document.querySelectorAll('[data-act="kdplogo"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==S.kdp.logo));kdpPreviews()}
   if(act=='edit'){S.editing=true;const keep={nm:S.name,tl:S.title};const v={nm:S.name,ln:S.last,ag:S.age,tl:S.title,ct:S.city,stt:S.state,cty:S.country||'USA',fav:S.fav,pem:S.pemail,pph:S.pphone};S.name='';render(false);for(const id in v){const f=document.getElementById(id);if(f)f.value=v[id]||''}{const c=document.getElementById('psms');if(c)c.checked=!!S.psms}setTownSchool(S.city,S.school);document.getElementById('nm')?.focus();S._prev=keep}
 });
+document.addEventListener('change',e=>{if(e.target.id=='albIn'||e.target.id=='albIn2'){const F=Array.from(e.target.files||[]);e.target.value='';album(F)}});
 document.addEventListener('change',e=>{if(!SC)return;if(e.target.id=='camIn'||e.target.id=='libIn')loadFile(e.target.files&&e.target.files[0]);if(e.target.id=='pdfIn'){SC.err='';importPdf(e.target.files&&e.target.files[0])}});
 /* ---------- Town and school dropdowns ---------- */
 const SCHOOLS={Weston:['Woodland CCW',"Regis College Children's Center"],Wellesley:['Bates','Hardy','Schofield','Fiske','Sprague','Hunnewell'],Wayland:['Loker','Happy Hollow','Claypit Hill'],Belmont:['Beech Street Center']};
@@ -2043,8 +2076,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)flushTime(t
 const DONE={};let NOW=null;
 window.acctSaveDrawing=function(){if(!ACCT.on)return Promise.resolve(false);if(NOW)return NOW;NOW=(async()=>{const url=S.pages[ONE_KEY()],id=bookId();if(!url)return false;if(DONE[id])return true;
   const bar=document.createElement('div');bar.className='acctbar';bar.setAttribute('role','status');bar.textContent='Saving…';document.body.appendChild(bar);
-  try{const dir=A.uid+'/'+id+'/';await up(dir+'01-drawing.jpg',await jpeg(url,2400));await up(dir+'cover.jpg',await jpeg(url,600));
-    const row={title:'My Art',page_count:1,cover_path:dir+'cover.jpg',files:['01-drawing.jpg'],status:'private'};
+  try{const dir=A.uid+'/'+id+'/';const pic=window.ART_LOW?'01-gallery.jpg':'01-drawing.jpg';await up(dir+pic,await jpeg(url,2400));await up(dir+'cover.jpg',await jpeg(url,600));
+    const row={title:'My Art',page_count:1,cover_path:dir+'cover.jpg',files:[pic],status:'private'};
     const old=await api('creations?select=id&source_id=eq.'+encodeURIComponent(id));
     if(old&&old.length)await api('creations?id=eq.'+old[0].id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:row});
     else await api('creations',{method:'POST',headers:{Prefer:'return=minimal'},body:Object.assign({family_id:A.uid,child_id:ACCT.child.id,kind:'drawing',source_id:id},row)});
