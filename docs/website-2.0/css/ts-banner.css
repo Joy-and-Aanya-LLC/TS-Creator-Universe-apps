@@ -1,0 +1,142 @@
+/* The new banner (Joy, Dec 30, 2026): clean sky; bunny, title and buttons, four books, one gold line.
+   --u is 1/100 of the banner on computers, 1/100 of the screen on phones. */
+.nb-top{position:fixed;left:0;right:0;top:0;z-index:100;height:56px;display:flex;align-items:center;gap:10px;padding:0 18px;box-sizing:border-box;pointer-events:none;transition:background .2s,box-shadow .2s}
+.nb-top.on{background:#13246e;box-shadow:0 3px 12px rgba(10,20,70,.35)}
+.nb-top>*{pointer-events:auto}.nb-top>span{flex:1;pointer-events:none}
+.nb-logo{display:block;border-radius:50%}.nb-logo img{display:block;width:48px;height:48px}
+.nb-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#ffe27a}.nb-ic[hidden]{display:none}
+.nb-ic svg{width:27px;height:27px}.nb-ic img{width:40px;height:40px;border-radius:50%}
+.nb-top a:focus-visible,.nb-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html body .h2-main.nb{--u:min(1vw,25px);position:relative!important;display:block!important;width:calc(100*var(--u))!important;max-width:none!important;height:calc(27*var(--u))!important;min-height:0!important;margin:0 auto!important;padding:0!important}
+html body .h2-hero.hm-hero{padding-top:6px!important}
+html body .h2-main.nb .ts-dock{display:none!important}
+html body .h2-main.nb .sl-st,html body .h2-main.nb .sl-sky{display:none!important}
+.nb-line{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:#ffe682;stroke-width:.27;stroke-linecap:round;z-index:1;filter:drop-shadow(0 0 3px #ffd23f) drop-shadow(0 0 7px rgba(255,190,40,.8))}
+.nb-line.nb-ph{display:none}
+html body .h2-main.nb .ts-slogan-stack{position:absolute!important;left:calc(29*var(--u))!important;top:calc(2.9*var(--u))!important;width:calc(43*var(--u))!important;height:auto!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;z-index:3}
+html body .h2-main.nb .ts-slogan-stack img.sl1{height:calc(7.2*var(--u))!important;width:auto!important}
+html body .h2-main.nb .ts-slogan-stack img.sl2{height:calc(10.4*var(--u))!important;width:auto!important}
+html body .h2-main.nb .slw2{margin:calc(-.8*var(--u)) 0 0!important}
+html body .h2-main.nb>.nb-bunny.ts-hphone{display:block!important;position:absolute!important;z-index:2!important;left:calc(2.6*var(--u))!important;top:calc(-.6*var(--u))!important;width:calc(19.4*var(--u))!important;height:auto!important;margin:0!important;background:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.32))}
+html body .h2-main.nb>.nb-bunny.has-cape{background:url(../assets/maya-bunny-back.webp) 0 0/150% auto no-repeat}
+html body .h2-main.nb>.nb-bunny .hp-phone{display:block;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;filter:none!important}
+.nb-hand{position:absolute;z-index:3;left:calc(1.6*var(--u));top:calc(20.8*var(--u));width:calc(24*var(--u));text-align:center}
+.nb-hand img{display:block;margin:0 auto;width:calc(16.500*var(--u))}
+.nb-hand p{margin:calc(.35*var(--u)) 0 0;font:400 calc(1.72*var(--u))/1.12 TSButton,TSTitle,cursive;color:#ffe27a;text-wrap:balance;-webkit-text-stroke:.35px #ffe27a}
+.nb-btns{position:absolute;z-index:4;left:calc(30.500*var(--u));top:calc(20.8*var(--u));width:calc(40*var(--u));display:grid;grid-template-columns:1fr 1fr;gap:calc(1.6*var(--u))}
+.nb-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;height:calc(5.2*var(--u));border-radius:999px;border:3px solid #fff;text-decoration:none;color:#13246e;font-family:TSTitle,TSText,sans-serif;line-height:1.1;box-shadow:0 5px 0 rgba(6,14,60,.55);transition:transform .16s ease}
+.nb-btn b{font-weight:900;font-size:calc(1.38*var(--u));text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.nb-btn span{font-weight:700;font-size:calc(1.2*var(--u));margin-top:.2em}
+.nb-kid{background:#ffa22e}.nb-par{background:#7cc8ff}
+.nb-btn:hover{transform:translateY(-3px)}
+.nb-books{position:absolute;z-index:2;left:calc(75*var(--u));top:calc(3.2*var(--u));width:calc(23*var(--u));display:grid;grid-template-columns:1fr 1fr;gap:calc(.4*var(--u)) calc(1*var(--u));justify-items:center;pointer-events:none}
+.nb-books img{height:calc(11.4*var(--u));width:auto;display:block}
+/* categories: the first thing on the yellow ground */
+html body .tsh>#all-categories.tsh-sec[id]::after{display:none!important}
+html body .tsh>#all-categories.tsh-sec[id]{overflow:visible!important;background:#ffd84a!important;padding-top:10px!important;padding-bottom:6px!important}
+@media (max-width:760px){
+.nb-top{height:50px;padding:0 10px}.nb-logo img{width:42px;height:42px}
+html body .h2-main.nb{--u:1vw;height:calc(166*var(--u))!important}
+.nb-line.nb-pc{display:none}.nb-line.nb-ph{display:block;stroke-width:.8}
+html body .h2-main.nb .ts-slogan-stack{left:0!important;top:calc(16*var(--u))!important;width:100%!important}
+html body .h2-main.nb .ts-slogan-stack img.sl1{width:calc(80*var(--u))!important;height:auto!important}
+html body .h2-main.nb .ts-slogan-stack img.sl2{width:calc(90*var(--u))!important;height:auto!important}
+html body .h2-main.nb .slw2{margin-top:calc(-2*var(--u))!important}
+.nb-btns{left:calc(9*var(--u));top:calc(65*var(--u));width:calc(82*var(--u));grid-template-columns:1fr;gap:calc(3*var(--u))}
+.nb-btn{height:calc(15*var(--u))}.nb-btn b{font-size:calc(4.7*var(--u))}.nb-btn span{font-size:calc(4*var(--u))}
+html body .h2-main.nb>.nb-bunny.ts-hphone{left:calc(1*var(--u))!important;top:calc(97*var(--u))!important;width:calc(47*var(--u))!important}
+.nb-hand{left:calc(1*var(--u));top:calc(149*var(--u));width:calc(98*var(--u))}.nb-hand img{width:calc(38*var(--u));margin-left:calc(5*var(--u))}
+.nb-hand p{font-size:calc(4.6*var(--u));margin-top:calc(1*var(--u))}
+.nb-books{left:calc(51*var(--u));top:calc(104.5*var(--u));width:calc(46*var(--u));gap:calc(1*var(--u)) 0}.nb-books img{height:calc(21*var(--u))}
+}
+@media (prefers-reduced-motion:reduce){.nb-btn,.nb-top{transition:none}}
+
+/* Maya's banner, computers only (Joy, Dec 30, 2026): one picture, 2600 x 800 plus 170 rows for the dips of the yellow, as wide as the window. */
+.mb{display:none}
+@media (min-width:761px){
+html body .h2-main.nb{display:none!important}
+html body .h2-hero.hm-hero{padding-top:0!important}
+.mb{--h:30.77vw;position:relative;z-index:3;display:block;height:calc(var(--h) + max(0px,6px - var(--h)*.08 + max(60px,4.2vw)));margin-bottom:-98px;overflow:hidden;background:#8f97f2 url(../assets/maya-banner.webp?v=27) 0 0/100% auto no-repeat}
+.mb-pic{position:relative;height:var(--h);width:100%}
+.mb-alt{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.mb-btn{position:absolute;left:80%;width:17.9%;height:27.12%;border-radius:4vw;text-decoration:none;text-align:center;background:0 0/100% 100% no-repeat}
+.mb-par{background-image:url(../assets/button-parents.webp?v=2)}.mb-kid{background-image:url(../assets/button-kids.webp?v=2)}
+.mb-par{top:22.5%}.mb-kid{top:54.25%}
+.mb-btn span{position:absolute;left:50%;width:max-content;transform:translateX(-50%);transform-origin:50% 45%;top:55.7%;font:400 max(11px,1.55vw)/1.1 TSButton,cursive;color:#0f2f96;white-space:nowrap}
+.mb-btn:hover{filter:drop-shadow(0 5px 7px rgba(6,14,60,.4)) brightness(1.06)}.mb-btn:focus-visible{outline:4px solid #fff;outline-offset:2px}
+}
+/* one plain bright yellow under the sky, lower and higher up, so the first categories show on the first screen (Joy, Dec 30) */
+@media (min-width:761px){
+html body .ts-dawn{--h:64px!important}
+html body .ts-dawn>.ts-glow,html body .ts-dawn>svg:not(:last-child){display:none!important}
+html body .tsh>#all-categories.tsh-sec[id]{padding-top:0!important}
+html body .tsh>#all-categories .tsh-hd{margin-top:-8px!important}
+}
+/* the logo hangs in the sky like a moon and goes away with the banner */
+@media (min-width:761px){
+.nb-logo{--m:clamp(52px,6.9vw,150px);position:absolute;left:1.7vw;top:1vw;transition:left .2s,top .2s}
+.nb-logo img{width:var(--m);height:var(--m);border-radius:50%;box-shadow:0 0 18px 5px rgba(255,226,122,.5),0 0 54px 16px rgba(255,214,92,.28);transition:width .2s,height .2s}
+.nb-top,.nb-top.on{position:absolute;background:none;box-shadow:none}
+/* no bar while scrolling: the little white square from the book pages comes instead (Joy, Dec 30). No flame; the logo goes up to For Parents and For Kids. */
+.nb-box{position:fixed;left:14px;top:12px;z-index:100;width:128px;height:128px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(15,42,150,.28);display:grid;grid-template-rows:1fr 42px;overflow:hidden;visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .2s,transform .2s,visibility .2s}
+.nb-top.on+.nb-box{visibility:visible;opacity:1;transform:none}
+.nb-brand{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 6px 0}.nb-brand img{width:44px;height:44px}.nb-brand img.bun{width:60px;height:auto}
+.nb-four{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #e8eefc}
+.nb-four a,.nb-four a:hover{display:flex;align-items:center;justify-content:center;color:#1d4fd8;text-decoration:none}.nb-four a+a{border-left:2px solid #e8eefc}.nb-four a:hover{background:#eef3ff}
+.nb-four svg{width:21px;height:21px}.nb-four img{width:28px;height:28px;border-radius:50%}
+.nb-box a:focus-visible{outline:3px solid #1d4fd8;outline-offset:-3px}
+}
+@media (prefers-reduced-motion:reduce){.nb-logo,.nb-logo img,.nb-box{transition:none}}
+
+/* the book's name on a cover stays white when the mouse is on it (it turned dark blue and could not be read) */
+html body .tsh a.tsh-t,html body .tsh a.tsh-t:hover,html body .tsh a.tsh-t:focus-visible{color:#fff}
+
+/* Maya's picture for phones (Joy, Dec 30): 1024 x 1464 plus 40 rows for the dips of the yellow, as wide as the phone */
+@media (max-width:760px){
+html body .h2-main.nb{display:none!important}
+html body .h2-hero.hm-hero{padding-top:0!important}
+.mb{position:relative;z-index:3;display:block;height:calc(142.97vw + 10px);margin-bottom:-78px;overflow:hidden;background:#0b48c9 url(../assets/maya-phone.webp?v=5) 0 0/100% auto no-repeat}
+.mb-pic{position:relative;height:142.97vw;width:100%}
+.mb-alt{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.mb-btn{position:absolute;top:76.5%;height:14.89%;border-radius:9vw;text-decoration:none;text-align:center;background:0 0/100% 100% no-repeat}
+.mb-par{background-image:url(../assets/button-parents-phone.webp?v=2)}.mb-kid{background-image:url(../assets/button-kids-phone.webp?v=2)}
+.mb-par{left:6.445%;width:43.36%}.mb-kid{left:49.61%;width:43.85%}
+.mb-btn span{position:absolute;left:50%;width:max-content;transform:translateX(-50%);transform-origin:50% 45%;top:49%;font:400 4.75vw/1.1 TSButton,cursive;color:#0f2f96;white-space:nowrap}
+.mb-btn:focus-visible{outline:4px solid #fff;outline-offset:2px}
+/* one plain yellow edge */
+html body .ts-dawn{--h:52px!important}
+html body .ts-dawn>.ts-glow,html body .ts-dawn>svg:not(:last-child){display:none!important}
+html body .tsh>#all-categories.tsh-sec[id]{padding-top:0!important}
+/* the logo stands before "Kids'"; no bar while scrolling, the little square instead */
+.nb-top,.nb-top.on{position:absolute;background:none;box-shadow:none;height:auto;padding:0}
+.nb-logo{position:absolute;left:3.6vw;top:4.6vw}.nb-logo img{width:18.5vw;height:18.5vw;border-radius:50%;box-shadow:0 0 12px 3px rgba(255,226,122,.5),0 0 34px 10px rgba(255,214,92,.28)}
+.nb-top>.nb-ic{position:absolute;right:2vw;top:1.6vw}.nb-top>.nb-me{right:15vw}
+.nb-box{position:fixed;left:8px;top:8px;z-index:100;width:114px;height:96px;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(15,42,150,.28);display:grid;grid-template-rows:1fr 42px;overflow:hidden;visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .2s,transform .2s,visibility .2s}
+.nb-top.on+.nb-box{visibility:visible;opacity:1;transform:none}
+.nb-brand{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 4px 0}.nb-brand img{width:36px;height:36px}.nb-brand img.bun{width:48px;height:auto}
+.nb-four{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #e8eefc}.nb-four a{display:flex;align-items:center;justify-content:center;color:#1d4fd8}.nb-four a+a{border-left:2px solid #e8eefc}
+.nb-four svg{width:20px;height:20px}.nb-four img{width:28px;height:28px;border-radius:50%}
+}
+
+/* the parents' picture lies over the kids' picture and fades in and out; the buttons stay in their place */
+.mb-two{position:absolute;inset:0;-webkit-mask:linear-gradient(100deg,#000 38%,transparent 62%) 100% 0/320% 100% no-repeat;mask:linear-gradient(100deg,#000 38%,transparent 62%) 100% 0/320% 100% no-repeat;transition:-webkit-mask-position 2.2s ease-in-out,mask-position 2.2s ease-in-out;background:#ffee86 0 0/100% auto no-repeat}
+.mb.two .mb-two{-webkit-mask-position:0 0;mask-position:0 0}
+/* the button that belongs to the picture hops: For Kids on the blue one, For Parents on the yellow one (Joy) */
+.mb-btn{filter:drop-shadow(0 5px 7px rgba(6,14,60,.4))}
+.mb:not(.two) .mb-kid,.mb.two .mb-par{animation:mbHop 1.7s ease-in-out 1s infinite}
+.mb .mb-btn:hover,.mb .mb-btn:focus-visible{animation-play-state:paused}
+@keyframes mbHop{0%,52%,100%{transform:none}6%{transform:scale(1.04,.93)}18%{transform:translateY(-13%) scale(.98,1.04)}29%{transform:scale(1.05,.93)}39%{transform:translateY(-6%)}47%{transform:scale(1.02,.98)}}
+@media (prefers-reduced-motion:reduce){.mb .mb-btn{animation:none!important}}
+.nb-top .nb-ic{transition:color 2s ease-in-out}.nb-top.sun:not(.on) .nb-ic{color:#13246e}
+.mb-dots{position:absolute;left:80%;width:18%;top:83%;display:flex;justify-content:center;gap:2px}
+.mb-dots button{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.mb-dots button::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #13246e;background:rgba(255,255,255,.75);box-sizing:content-box}
+.mb-dots button[aria-pressed=true]::before{background:#ff8a1f}
+.mb-dots button:last-child[aria-pressed=true]::before{background:#ffdc1f}   /* the dot of the parents' picture is yellow like For Parents, the kids' one orange like For Kids (Joy) */
+.mb-dots button:focus-visible{outline:3px solid #fff;border-radius:50%}
+@media (min-width:761px){.mb.ready .mb-two{background-image:url(../assets/maya-parents.webp?v=9)}}
+@media (max-width:760px){.mb.ready .mb-two{background-image:url(../assets/maya-parents-phone.webp?v=9)}.mb-dots{left:30%;width:40%;top:91.2%}}
+/* phone, also with larger letters: the arrow of All Categories stands at the right end, and the cards do not touch the books below (Joy, Dec 31) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:760px){html body .tsh>#all-categories.tsh-sec .tsh-hd{padding-right:100px}
+html body .tsh>div#tshMW.tsh-mwrap{padding-top:calc(16px + var(--g,15px))!important}}

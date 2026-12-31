@@ -77,7 +77,7 @@ var tries=0;(function start(){
       if(!over&&x>=Math.min(b,END+3)){over=true;end()}
       if(on>0||x<b||glit.length)requestAnimationFrame(step);else{st.style.opacity=0;box.style.zIndex=""}})}
   function flash(e,keep){e.animate([{opacity:0,filter:"brightness(1.1)"},{opacity:1,filter:"brightness(1.4) saturate(.8)",offset:.15},{opacity:1,filter:"brightness(1.3) saturate(.85)",offset:.45},{opacity:keep?1:0,filter:"brightness(1)"}],{duration:keep?650:1100,easing:"ease-out",fill:keep?"forwards":"none"})}
-  function again(){setTimeout(function(){if(document.hidden||scrollY>innerHeight*.6||performance.now()-(window.tsWandAt||-1e6)<4000){again();return} /* while the star follows the wand (ts-wand.js) it does not fly alone */fly(-52,106,3600,function(e){flash(e,false)},again)},12000)}
+  function again(){return; /* Joy, Dec 30, 2026: no more flying star; the title is lit once and stays lit */ setTimeout(function(){if(document.hidden||scrollY>innerHeight*.6||performance.now()-(window.tsWandAt||-1e6)<4000){again();return} /* while the star follows the wand (ts-wand.js) it does not fly alone */fly(-52,106,3600,function(e){flash(e,false)},again)},12000)}
   /* the opening */
   /* the first line as separate letters, laid exactly over the drawing */
   var kids=KID.map(function(k,i){var e=document.createElement("span"),g=new Image();e.className="sl-k";/* on computers "Kids'" and "Stories" stand a little further apart (Joy, Dec 25, 2026) */e.style.cssText="left:"+(k[0]+(innerWidth>760?(i<5?-1.9:1.9):0))+"%;top:"+k[1]+"%;width:"+k[2]+"%;height:"+k[3]+"%;opacity:0";g.alt="";g.src="assets/slogan/k"+i+".webp";e.appendChild(g);

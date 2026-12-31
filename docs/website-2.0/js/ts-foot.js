@@ -7,7 +7,7 @@ css.textContent=
 "footer.hd-foot::before,footer.hd-foot::after{content:none!important;display:none!important}"+
 ".hd-page{background:linear-gradient(180deg,#ffd84a,#ffc62e)!important}#hmGrid{margin-bottom:0!important}"+
 ".hd-foot .ft-rest,.hd-foot .ts-ftrow{display:none!important}"+
-".tsf{padding-bottom:14px!important}.tsf-copy{margin:16px 0 0;font:700 14px/1.4 Nunito,system-ui,sans-serif;color:#cdd6ff}.tsf-brand .tsf-mc{margin:14px 0 0!important;padding:0!important;text-align:left;font:700 13px/1.5 Nunito,system-ui,sans-serif}"+
+".tsf{padding-bottom:14px!important}.tsf-copy{margin:16px 0 0;font:700 14px/1.4 TSText,system-ui,sans-serif;color:#cdd6ff}.tsf-brand .tsf-mc{margin:14px 0 0!important;padding:0!important;text-align:left;font:700 13px/1.5 TSText,system-ui,sans-serif}"+
 ".ts-buns{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:4px;padding:26px clamp(10px,2vw,30px) 8px;pointer-events:none}.ts-buns img{display:block;flex:0 1 auto;width:clamp(46px,5.4vw,82px);height:auto;transform-origin:50% 100%;animation:tsBunHop 1.5s ease-in-out infinite}"+
 "@keyframes tsBunHop{0%,55%,100%{transform:none}10%{transform:scale(1.07,.93)}30%{transform:translateY(-18px) scale(.97,1.03)}}"+
 "@media (min-width:761px){.tsf-cols{padding-top:10px}}@media (prefers-reduced-motion:reduce){.ts-buns img{animation:none}}";

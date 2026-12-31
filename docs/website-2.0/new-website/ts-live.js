@@ -37,7 +37,7 @@
   /* ---------------- banners ---------------- */
   var CSS = [
     '.tsb-top{position:relative;z-index:50;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;',
-    'padding:10px 48px 10px 16px;font:800 16px/1.35 Nunito,system-ui,sans-serif;text-align:center;box-shadow:0 3px 12px rgba(0,20,90,.18)}',
+    'padding:10px 48px 10px 16px;font:800 16px/1.35 TSText,system-ui,sans-serif;text-align:center;box-shadow:0 3px 12px rgba(0,20,90,.18)}',
     '.tsb-top.orange{background:linear-gradient(90deg,#ff8a1f,#ffb03a);color:#fff;text-shadow:0 1px 1px rgba(140,40,0,.45)}',
     '.tsb-top.blue{background:linear-gradient(90deg,#0b2a8f,#1f4fd1);color:#fff}',
     '.tsb-top img{height:40px;width:auto;border-radius:10px;background:#fff6e3}',
@@ -45,7 +45,7 @@
     '.tsb-top.blue a.tsb-go{color:#0b2a8f}',
     '.tsb-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font:900 18px/1 system-ui;cursor:pointer}',
     '.tsb-card{position:fixed;right:18px;bottom:18px;z-index:55;width:min(320px,calc(100vw - 36px));border-radius:24px;overflow:hidden;',
-    'background:#fff6e3;border:4px solid #ff8a1f;box-shadow:0 10px 30px rgba(0,20,90,.3);font:700 15px/1.4 Nunito,system-ui,sans-serif;color:#3a2a10;animation:tsbIn .5s ease-out}',
+    'background:#fff6e3;border:4px solid #ff8a1f;box-shadow:0 10px 30px rgba(0,20,90,.3);font:700 15px/1.4 TSText,system-ui,sans-serif;color:#3a2a10;animation:tsbIn .5s ease-out}',
     '.tsb-card.blue{border-color:#1f4fd1}',
     '.tsb-card img{display:block;width:100%;max-height:220px;object-fit:cover;background:#ffe9c4}',
     '.tsb-card .tsb-body{padding:14px 16px 16px;text-align:center}',

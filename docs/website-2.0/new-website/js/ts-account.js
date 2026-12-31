@@ -106,7 +106,7 @@
     return api('creations?select=id,source_id,kind,title,page_count,cover_path,status,updated_at&child_id=eq.' + CHILD.id + '&order=updated_at.desc&limit=60').then(function (rows) {
       rows = rows || [];
       return signed(rows.map(function (r) { return r.cover_path; }).filter(Boolean)).then(function (m) {
-        return rows.map(function (r) { return { type: r.kind, src: r.source_id, title: r.title || (r.kind === 'book' ? 'My book' : 'My drawing'), img: m[r.cover_path] || '', url: m[r.cover_path] || '#', status: r.status, pages: r.page_count }; });
+        return rows.map(function (r) { return { id: r.id, type: r.kind, src: r.source_id, title: r.title || (r.kind === 'book' ? 'My book' : 'My drawing'), img: m[r.cover_path] || '', url: m[r.cover_path] || '#', status: r.status, pages: r.page_count }; });
       });
     });
   }
@@ -119,26 +119,26 @@
 
   /* ---------- look: the website's starry blue and warm yellow ---------- */
   var CSS = '' +
-    '.tsa{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,20,80,.62);backdrop-filter:blur(3px)}' +
+    '.tsa{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(180deg,rgba(12,58,186,.93),rgba(43,104,230,.93));backdrop-filter:blur(3px)}' +
     '.tsa[hidden]{display:none}' +
-    '.tsa .card{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 36px);overflow:auto;padding:26px 22px 22px;border-radius:28px;background:#fffaf0;border:4px solid #ffc93c;box-shadow:0 12px 0 rgba(0,0,0,.18);color:#1a2672;font-family:Nunito,system-ui,sans-serif;text-align:center}' +
+    '.tsa .card{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 36px);overflow:auto;padding:26px 22px 22px;border-radius:28px;background:#fffaf0;border:4px solid #ffc93c;box-shadow:0 12px 0 rgba(0,0,0,.18);color:#1a2672;font-family:TSText,system-ui,sans-serif;text-align:center}' +
     '.tsa .bun{width:96px;height:96px;object-fit:contain;margin:-6px auto 4px;display:block}' +
-    '.tsa h2{margin:0 0 6px;font:900 26px/1.15 Fredoka,Nunito,system-ui,sans-serif;color:#14206b}' +
+    '.tsa h2{margin:0 0 6px;font:900 26px/1.15 TSTitle,TSText,system-ui,sans-serif;color:#14206b}' +
     '.tsa p{margin:6px 0;font-size:16px;line-height:1.45}' +
     '.tsa .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff0c2;color:#14206b;font:900 22px/1 system-ui;cursor:pointer}' +
     '.tsa label.f{display:block;text-align:left;font-weight:800;font-size:15px;margin:12px 0 4px;color:#3b4472}' +
-    '.tsa input[type=email],.tsa input[type=text],.tsa select{width:100%;box-sizing:border-box;min-height:50px;padding:0 14px;border-radius:16px;border:2.5px solid #eadfb6;background:#fff;font:700 17px Nunito,system-ui,sans-serif;color:#1a2672}' +
+    '.tsa input[type=email],.tsa input[type=text],.tsa select{width:100%;box-sizing:border-box;min-height:50px;padding:0 14px;border-radius:16px;border:2.5px solid #eadfb6;background:#fff;font:700 17px TSText,system-ui,sans-serif;color:#1a2672}' +
     '.tsa input:focus,.tsa select:focus{outline:none;border-color:#ffb000;box-shadow:0 0 0 3px rgba(255,176,0,.25)}' +
     '.tsa .row{display:flex;gap:10px}.tsa .row>*{flex:1;min-width:0}' +
     '.tsa .opt{display:flex;gap:8px;margin-top:4px}.tsa .opt label{flex:1;display:flex;align-items:center;gap:8px;padding:10px;border-radius:16px;border:2.5px solid #eadfb6;background:#fff;font-weight:800;font-size:15px;cursor:pointer;text-align:left}' +
     '.tsa .opt label.on{border-color:#ffb000;background:#fff6d6}.tsa .opt input{accent-color:#ff8a00;width:20px;height:20px;flex:none}' +
     '.tsa .agree{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:14px 0 4px;font-size:13.5px;line-height:1.4;font-weight:700}.tsa .agree input{width:22px;height:22px;flex:none;accent-color:#ff8a00;margin-top:1px}' +
-    '.tsa .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:16px;border-radius:999px;border:2px solid #ffd45c;background:linear-gradient(180deg,#ff9a2e,#ff6a00 60%,#ff5a00);color:#fff;font:900 19px Fredoka,Nunito,system-ui,sans-serif;box-shadow:0 5px 0 rgba(214,90,0,.45);cursor:pointer;text-decoration:none}' +
+    '.tsa .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:16px;border-radius:999px;border:2px solid #ffd45c;background:linear-gradient(180deg,#ff9a2e,#ff6a00 60%,#ff5a00);color:#fff;font:900 19px TSTitle,TSText,system-ui,sans-serif;box-shadow:0 5px 0 rgba(214,90,0,.45);cursor:pointer;text-decoration:none}' +
     '.tsa .go:disabled{opacity:.6;cursor:wait}.tsa .go2{background:#fff;color:#1a2672;border:2.5px solid #3a5fd0;box-shadow:0 4px 0 rgba(26,38,114,.2)}' +
     '.tsa .go.red{background:linear-gradient(180deg,#ff6b5a,#e0412e);border-color:#ffb3a8;box-shadow:0 5px 0 rgba(150,30,20,.4)}' +
     '.tsa .msg{min-height:22px;margin-top:10px;font-weight:800;color:#c2410c}' +
     '.tsa .fine{font-size:13px;color:#59618f}.tsa .qr{display:block;margin:12px auto;width:230px;height:230px;padding:10px;background:#fff;border-radius:18px;border:3px solid #ffc93c}' +
-    '.tsa .kid{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:10px 14px;border-radius:18px;border:2.5px solid #eadfb6;background:#fff;font:800 18px Nunito,system-ui,sans-serif;color:#1a2672;cursor:pointer;text-align:left}' +
+    '.tsa .kid{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:10px 14px;border-radius:18px;border:2.5px solid #eadfb6;background:#fff;font:800 18px TSText,system-ui,sans-serif;color:#1a2672;cursor:pointer;text-align:left}' +
     '.tsa .kid img{width:48px;height:48px;border-radius:50%;background:#e6f0ff;object-fit:cover}.tsa .kid:hover{border-color:#ffb000}';
   var box = null;
   function el() {
@@ -244,6 +244,63 @@
       return api('studio_time?select=seconds&child_id=eq.' + CHILD.id).then(function (rows) { return { createSec: (rows || []).reduce(function (a, r) { return a + (r.seconds || 0); }, 0) }; }).catch(function () { return null; });
     },
     switchKid: function (done) { ready.then(function () { if (S) pickKid(done); }); },
+    /* ---------- For Parents page (parents.html, Dec 30, 2026) ----------
+       Every "yes" and every improvement note is a new row in consents; nothing is overwritten, so the family keeps its history.
+       A row with details.creation_id is about one book: granted = approved, not granted = needs changes (details.note). */
+    parent: {
+      email: function () { return (S && S.user && S.user.email) || ''; },
+      load: function () {
+        var fam = 'family_id=eq.' + S.user.id;
+        return Promise.all([
+          api('creations?select=id,child_id,source_id,title,page_count,cover_path,files,status,updated_at&kind=eq.book&' + fam + '&order=updated_at.desc&limit=100'),
+          api('consents?select=child_id,kind,granted,details,wording_version,created_at&' + fam + '&order=created_at.desc&limit=500'),
+          /* Amazon and Lulu addresses; the column comes with tools/supabase/parents_page.sql */
+          api('creations?select=id,store_links&kind=eq.book&' + fam + '&limit=100').then(function (z) { return z || []; }, function () { return []; })
+        ]).then(function (r) { return signed(r[0].map(function (b) { return b.cover_path; }).filter(Boolean)).then(function (m) { r[0].forEach(function (b) { b.img = m[b.cover_path] || ''; b.stores = (r[2].filter(function (z) { return z.id === b.id; })[0] || {}).store_links || {}; }); return { books: r[0], consents: r[1] }; }); });
+      },
+      /* My Kids' Portfolio: every book and drawing of the family, newest first */
+      works: function () {
+        return api('creations?select=id,child_id,kind,title,cover_path,files,created_at,age_at_upload&family_id=eq.' + S.user.id + '&order=created_at.desc&limit=500').then(function (L) {
+          L = L || [];
+          return signed(L.map(function (x) { return x.cover_path; }).filter(Boolean)).then(function (m) { L.forEach(function (x) { x.img = m[x.cover_path] || ''; }); return L; });
+        });
+      },
+      /* one family email, many children: first name + initial (or pen name) and birth year + month */
+      addChild: function (done) { kidStep(done); },
+      /* Scan My Kids' Art: creator-studio-art (the parents' copy of Publish My Drawing), already signed in for this child */
+      scan: function (child) { return api('rpc/studio_link_create', { method: 'POST', body: { p_child: child } }).then(function (code) { return SITE + 'creator-studio-art/?link=' + encodeURIComponent(code); }); },
+      removeArt: function (x) {
+        return api('creations?id=eq.' + x.id + '&kind=eq.drawing', { method: 'DELETE', headers: { Prefer: 'return=minimal' } }).then(function () {
+          var dir = (x.cover_path || '').replace(/[^\/]+$/, ''); if (!dir) return;
+          return fetch(URL0 + '/storage/v1/object/creations', { method: 'DELETE', headers: hdr(), body: JSON.stringify({ prefixes: [x.cover_path].concat((x.files || []).map(function (f) { return dir + f; })) }) }).catch(function () {});
+        });
+      },
+      /* the page link for the family: one secret code for each child, made when the parent presses Share (tools/supabase/page_share.sql) */
+      share: function (child) {
+        var q = 'page_shares?select=code&child_id=eq.' + child, get = function () { return api(q).then(function (r) { return r && r[0] && r[0].code; }); };
+        return get().then(function (c) { return c || api('page_shares', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { child_id: child, family_id: S.user.id } }).then(get); }).then(function (c) { return SITE + 'new-website/family.html?c=' + c; });
+      },
+      unshare: function (child) { return api('page_shares?child_id=eq.' + child, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); },
+      pages: function (b) {
+        var dir = (b.cover_path || '').replace(/[^\/]+$/, ''), L = (Array.isArray(b.files) ? b.files : []).filter(function (f) { return typeof f === 'string'; }).map(function (f) { return dir + f; });
+        return signed(L).then(function (m) { return L.map(function (p) { return m[p]; }).filter(Boolean); });
+      },
+      say: function (kind, child, yes, version, details) {
+        return api('consents', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { family_id: S.user.id, child_id: child, kind: kind, granted: yes, wording_version: version, details: details || {} } });
+      },
+      approve: function (b, v) { return window.TSAcct.parent.say('publish', b.child_id, true, v, { creation_id: b.id, title: b.title, pages: b.page_count }); },
+      /* back to the family: it leaves Tiny Star's waiting list until the child presses Publish again */
+      improve: function (b, note, v) {
+        return api('creations?id=eq.' + b.id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: { status: 'private' } })
+          .then(function () { return window.TSAcct.parent.say('publish', b.child_id, false, v, { creation_id: b.id, title: b.title, note: note }); });
+      },
+      stores: function (b, links) { return api('creations?id=eq.' + b.id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: { store_links: links } }); },
+      notes: function (child) { return api('consents?select=granted,details,created_at&kind=eq.publish&child_id=eq.' + child + '&order=created_at.desc&limit=200'); },
+      video: function (b, file) {
+        var ext = (file.name.match(/\.(mp4|mov|webm)$/i) || ['', 'mp4'])[1].toLowerCase(), path = S.user.id + '/' + b.id + '-' + Date.now() + '.' + ext;
+        return fresh().then(function () { var h = hdr(); h['Content-Type'] = file.type || 'video/mp4'; return fetch(URL0 + '/storage/v1/object/videos/' + path, { method: 'POST', headers: h, body: file }).then(j); }).then(function () { return path; });
+      }
+    },
     studioUrl: studioUrl,
     publishBook: function () {
       /* Joy (Dec 25): the child's own page, then the Studio, already signed in */

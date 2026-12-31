@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Young Creator’s Art Gallery · Tiny Star</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/9345c40db1b815dc81231d9e70b89e78.png">
+<link rel="stylesheet" href="../css/ts-brand.css?v=1231e">
+<!-- The page behind the parent's Share link (Joy, Dec 30, 2026). Reads only through the edge function family-page with the secret code in the address. -->
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;color:#13246e;font:700 17px/1.45 TSText,system-ui,sans-serif;background:#fbe371 url(../assets/crayon-yellow.webp) 0 0/340px}
+main{max-width:940px;margin:0 auto;padding:14px 18px 60px}h1,h2{font-family:TSTitle,TSText,sans-serif;font-weight:900;line-height:1.12;margin:0}h1{font-size:clamp(32px,6vw,46px);margin:8px 0 18px}h2{font-size:24px}
+header img{display:block;width:58px;height:58px}a{color:#1540b8}:focus-visible{outline:4px solid #1d4fd8;outline-offset:3px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin:12px 0 26px}.wall button{padding:8px 8px 10px;border:0;border-radius:16px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 14px rgba(160,95,0,.22)}
+.wall span{display:block;aspect-ratio:1;border-radius:10px;background:#e4f1ff center/contain no-repeat}.wall b{display:block;margin:8px 4px 0;line-height:1.2;overflow-wrap:anywhere}.wall em{display:block;margin:2px 4px 0;font-style:normal;font-size:15px;color:#33407f}
+dialog{width:min(94vw,720px);padding:16px;border:5px solid #fff;border-radius:28px;background:#fff6d2;color:#13246e;text-align:center}dialog::backdrop{background:rgba(19,36,110,.7)}dialog img{display:block;width:100%;max-height:74vh;object-fit:contain;border-radius:14px;background:#fff}dialog button{min-height:48px;margin-top:12px;padding:4px 26px;border:3px solid #fff;border-radius:999px;background:#ffa22e;color:inherit;font:900 18px TSText,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main><header><a href="../index.html" aria-label="Tiny Star home"><img src="../assets/afbc383f5076c382d58bb0a312d05c83.webp" alt=""></a></header><h1 id="h">Opening the page…</h1><div id="w" aria-live="polite"></div></main>
+<dialog id="d"></dialog>
+<script>
+(function(){
+"use strict";
+var U="https://tcapttqgrawicidacnnn.supabase.co/functions/v1/family-page",K="sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl",h=document.getElementById("h"),w=document.getElementById("w"),d=document.getElementById("d"),L=[];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function pic(u){return /^https:\/\//.test(u||"")?u:""}
+function when(x){return (x.kind==="book"?"Book · ":"")+new Date(x.date).toLocaleDateString("en-US",{month:"short"})+(x.age?" · Age\u00a0"+(x.age|0):"")}
+fetch(U,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({code:(location.search.match(/[?&]c=([0-9a-f]{64})\b/)||[])[1]||""})}).then(function(r){return r.json().then(function(b){if(!r.ok)throw r.status;return b})}).then(function(r){
+  L=r.works||[];h.textContent=document.title=r.name+"’s Art Gallery";var Y={};L.forEach(function(x,i){var y=new Date(x.date).getFullYear();(Y[y]=Y[y]||[]).push(i)});
+  w.innerHTML=Object.keys(Y).sort().reverse().map(function(y){return"<h2>"+y+'</h2><div class="wall">'+Y[y].map(function(i){var x=L[i];return'<button type="button" data-i="'+i+'"><span style="background-image:url(&quot;'+esc(pic(x.img))+'&quot;)"></span><b>'+esc(x.title||"My Art")+"</b><em>"+when(x)+"</em></button>"}).join("")+"</div>"}).join("")||"<p>The first page is coming soon.</p>"
+}).catch(function(e){h.textContent=e===404?"This page is not shared any more":"We could not open the page";w.innerHTML=e===404?'<p>Ask the family for a new link. Or <a href="../index.html">read books made by children</a>.</p>':"<p>Please check the internet and try again.</p>"});
+w.onclick=function(e){var b=e.target.closest("[data-i]");if(!b)return;var x=L[b.dataset.i];d.innerHTML='<img src="'+esc(pic(x.big||x.img))+'" alt="'+esc(x.title||"My Art")+'"><button type="button">Close</button>';d.querySelector("button").onclick=function(){d.close()};d.showModal()};
+})();
+</script>
+</body>
+</html>

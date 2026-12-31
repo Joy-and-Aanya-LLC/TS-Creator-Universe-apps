@@ -1,5 +1,19 @@
 <!doctype html><html><head><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#16236B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Creator Studio">
 <style>#app{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}</style>
+<style>/* Joy, Dec 31 2026: the homepage's crayon night behind the app */html body{background:#1a55d3 url(../assets/crayon-night.webp) center bottom/cover fixed no-repeat !important}body::before{background:transparent !important}#sky{display:none !important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="../css/ts-brand.css?v=1231e"><style>/* Joy, Dec 31 2026: the studio pages wear the homepage's clothes: its crayon paper, its letters, its bunnies */
+html:root{--f-logo:TSTitle,TSText,sans-serif;--f-hand:TSTitle,TSText,sans-serif;--f-ui:TSText,system-ui,sans-serif}
+html body .scan.pgc{background-blend-mode:soft-light,normal;background:url(../assets/crayon-grain.webp) 0 0/340px,var(--pg)}
+html body .scan .scan-foot{background:transparent!important}.sc1{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:min(100%,460px);aspect-ratio:1/1;padding:20px;border:7px solid #fff;border-radius:34px;background:#fbe371 url(../assets/crayon-yellow.webp) 0 0/340px;color:#13246e;font:900 clamp(25px,7vw,33px)/1.14 TSTitle,TSText,sans-serif;box-shadow:0 10px 26px rgba(5,20,90,.4);animation:tsBob 2.8s ease-in-out infinite}
+.sc1::before{content:"";position:absolute;inset:13px;border:4px dashed #ff8a1f;border-radius:20px;pointer-events:none}
+.sc1 img{display:block;width:auto;height:48%;max-width:70%;object-fit:contain}
+.sc1b{position:absolute;left:7%;top:-88px;width:104px;display:grid;z-index:3;pointer-events:none}.sc1b img{grid-area:1/1;width:104px;height:auto}
+html body .dropz{border:5px dashed #ff8a1f;background:rgba(255,253,243,.93);font-family:TSTitle,TSText,sans-serif}
+html body .dropz .big{display:block;flex:0 0 46%;height:46%;font-size:0;line-height:0}html body .dropz .big img{display:block;width:auto;height:100%;margin:0 auto;background:none;object-fit:contain}
+.pgsteps span img{display:block;width:84%;height:84%;object-fit:contain;margin:auto}
+.tips3 i svg{display:block;width:40px;height:40px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.sc1{animation:none}}</style>
 </head><body>
 <title>Tiny Star Creator Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -11,9 +25,9 @@
   --gold:#ffc93c;--gold-deep:#f0a018;--orange:#ff8a3d;
   --cream:#fff6e0;--cream-2:#ffeec4;--ink:#1b2152;--ink-soft:#5a5f8a;
   --green:#3dbe6b;--green-deep:#1f8a46;--sky:#dce4ff;--muted:#b6c0f0;--grey-page:#e7e9f2;--line:#e2d8b8;
-  --f-logo:"Gochi Hand","Patrick Hand","Comic Sans MS",cursive;
-  --f-hand:"Patrick Hand","Comic Sans MS",cursive;
-  --f-ui:"Baloo 2",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+  --f-logo:"TSText","TSText","Comic Sans MS",cursive;
+  --f-hand:"TSText","Comic Sans MS",cursive;
+  --f-ui:"TSText",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
   color-scheme:dark;
 }
 html,body{height:100%}
@@ -107,7 +121,7 @@ p{margin:0}
 .bnav{display:flex;align-items:center;gap:14px;justify-content:center}
 .navarrow{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
 /* scanner */
-.scan{position:fixed;inset:0;z-index:60;background:#0a1240;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
+.scan{position:fixed;inset:0;z-index:60;background:#1a55d3 url(../assets/crayon-blue.webp) 0 0/420px;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
 .scan-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .scan-head h2{font-family:var(--f-hand);font-size:26px;line-height:1.1;flex:1;min-width:0}
 .closebtn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
@@ -201,20 +215,20 @@ p{margin:0}
 .waitbox{position:fixed;inset:0;z-index:150;background:rgba(11,20,70,.88);display:flex;align-items:center;justify-content:center;padding:16px}
 .waitcard{position:relative;width:min(100%,400px);background:var(--cream);color:#1b2559;border-radius:28px;border:8px solid #ff5a5f;padding:44px 20px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .waitcard.done{border-color:#3cc46b}.waitcard.oops{border-color:var(--gold-deep)}
-.waitbanner{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:#ff5a5f;color:#fff;font:800 40px/1 "Baloo 2",sans-serif;letter-spacing:.06em;padding:12px 30px 8px;border-radius:999px;box-shadow:0 5px 0 #c9393e;white-space:nowrap}
+.waitbanner{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:#ff5a5f;color:#fff;font:800 40px/1 "TSText",sans-serif;letter-spacing:.06em;padding:12px 30px 8px;border-radius:999px;box-shadow:0 5px 0 #c9393e;white-space:nowrap}
 .done .waitbanner{background:#3cc46b;box-shadow:0 5px 0 #24924c}.oops .waitbanner{background:var(--gold-deep);box-shadow:0 5px 0 #c27a08}
 .waithand{font-size:86px;line-height:1;margin:6px 0 4px}
 .wait .waithand{animation:waithand 1.2s ease-in-out infinite}
 @keyframes waithand{50%{transform:rotate(-12deg) scale(1.08)}}
 .done .waithand{animation:waitpop .6s ease-out}
 @keyframes waitpop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
-.waitbig{font:800 30px/1.15 "Baloo 2",sans-serif;margin:6px 0 4px}
+.waitbig{font:800 30px/1.15 "TSText",sans-serif;margin:6px 0 4px}
 .waitsub{font-size:18px;margin:0 0 12px;color:#4a5070}
 .waittrack{position:relative;height:40px;border-radius:999px;background:#ffe39a;margin:6px 4px 14px;overflow:hidden}
 .waitrocket{position:absolute;top:2px;left:0;font-size:30px;animation:waitfly 3s linear infinite}
 .waitstar{position:absolute;right:8px;top:3px;font-size:28px}
 @keyframes waitfly{from{left:-10%}to{left:85%}}
-.waitpill{display:inline-block;background:#6b3fd4;color:#ffd84a;font:700 18px "Baloo 2",sans-serif;border-radius:999px;padding:6px 18px;margin:0 0 10px}
+.waitpill{display:inline-block;background:#6b3fd4;color:#ffd84a;font:700 18px "TSText",sans-serif;border-radius:999px;padding:6px 18px;margin:0 0 10px}
 .waitsmall{font-size:14px;color:#5a5f8a;margin:0;min-height:1.3em}
 .waitok{width:100%;font-size:22px}
 @media (prefers-reduced-motion:reduce){.wait .waithand,.waitrocket{animation:none}.waitrocket{left:40%}}
@@ -223,8 +237,8 @@ p{margin:0}
 .yay img{position:absolute;top:-80px;animation-name:yayfall;animation-timing-function:ease-in;animation-fill-mode:both}
 @keyframes yayfall{0%{transform:translate(0,0) rotate(var(--r)) scale(.6);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),110vh) rotate(calc(var(--r) * -4)) scale(1);opacity:1}}
 .roadbox{margin-top:18px;text-align:center;background:linear-gradient(#2d7be0,#59b4ff 30%,#8fd66a 31%,#5fbf52);border-radius:24px;border:6px solid #ffd84a;padding:16px 8px 10px}
-.roadttl{margin:0;font:800 30px/1 "Baloo 2",sans-serif;color:#fff;text-shadow:0 3px 0 #6b3fd4}
-.roadsub{display:inline-block;margin:6px 0 8px;background:#6b3fd4;color:#fff;border-radius:999px;padding:4px 18px;font:800 20px "Baloo 2",sans-serif}.roadsub b{color:#ffd84a}
+.roadttl{margin:0;font:800 30px/1 "TSText",sans-serif;color:#fff;text-shadow:0 3px 0 #6b3fd4}
+.roadsub{display:inline-block;margin:6px 0 8px;background:#6b3fd4;color:#fff;border-radius:999px;padding:4px 18px;font:800 20px "TSText",sans-serif}.roadsub b{color:#ffd84a}
 .roadbox svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.yay img{display:none}.yayban,.yaysp{animation:none}}
 
@@ -233,7 +247,7 @@ p{margin:0}
 .yayban::before,.yayban::after{content:"";position:absolute;top:22px;width:34px;height:100%;background:#ffc76a;z-index:-1;border-radius:6px}
 .yayban::before{left:-24px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}
 .yayban::after{right:-24px;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
-.yaytxt{margin:0;text-align:center;white-space:nowrap;font:700 clamp(30px,8.6vw,58px)/1.05 "Baloo 2",sans-serif;letter-spacing:.5px;color:#2f9df4;-webkit-text-stroke:2px #1d6fc0;paint-order:stroke;text-shadow:0 4px 0 #ffb347}
+.yaytxt{margin:0;text-align:center;white-space:nowrap;font:700 clamp(30px,8.6vw,58px)/1.05 "TSText",sans-serif;letter-spacing:.5px;color:#2f9df4;-webkit-text-stroke:2px #1d6fc0;paint-order:stroke;text-shadow:0 4px 0 #ffb347}
 .yaysp{position:absolute;font-style:normal;font-size:clamp(26px,7vw,40px);line-height:1;animation:yaysp 1.2s ease-in-out infinite}
 @keyframes yaysp{50%{transform:scale(.6) rotate(20deg);opacity:.6}}
 @keyframes yaypop{0%{transform:scale(.2) rotate(-6deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}
@@ -248,9 +262,9 @@ p{margin:0}
 .lesbun{width:96px;height:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
 .lesbun.big{width:120px;margin:0 auto;display:block}
 .lesbubble{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.lesbubble p{font:800 24px/1.15 "Baloo 2",sans-serif;color:var(--ink);margin:0}
+.lesbubble p{font:800 24px/1.15 "TSText",sans-serif;color:var(--ink);margin:0}
 .lesbubble p.long{font-size:18px;line-height:1.25}
-.lespill{display:inline-flex;align-items:baseline;gap:4px;background:#2f6fe0;color:#fff;border-radius:999px;padding:4px 16px 2px;font:800 22px/1.2 "Baloo 2",sans-serif;box-shadow:0 3px 0 #1d4fae;font-variant-numeric:tabular-nums}
+.lespill{display:inline-flex;align-items:baseline;gap:4px;background:#2f6fe0;color:#fff;border-radius:999px;padding:4px 16px 2px;font:800 22px/1.2 "TSText",sans-serif;box-shadow:0 3px 0 #1d4fae;font-variant-numeric:tabular-nums}
 .lespill b{color:#ffd84a;font-weight:800}.lespill span{font-size:18px}
 .lesdots{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:3px}
 .lesdots i{height:10px;border-radius:999px;background:rgba(255,255,255,.2)}
@@ -267,7 +281,7 @@ p{margin:0}
 .lesok.sm{width:28px;height:28px;right:3px;top:3px}.lesok.sm .ico{width:16px;height:16px}
 .lesstar{position:absolute;right:0;top:-8px;font-size:28px;animation:lesbob 1.4s ease-in-out infinite}
 @keyframes lesbob{50%{transform:translateY(-4px) rotate(10deg)}}
-.lesgoal{font:700 14px "Baloo 2",sans-serif;color:var(--sky)}
+.lesgoal{font:700 14px "TSText",sans-serif;color:var(--sky)}
 .lestop{display:flex;align-items:center;gap:8px}
 .lesback{background:#fff;color:var(--ink)}
 .lesbig{width:min(60vw,240px);height:auto;margin:0 auto;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
@@ -276,16 +290,16 @@ p{margin:0}
 .lespage{position:relative;width:74px;aspect-ratio:1;border-radius:14px;background:#fff;border:3px dashed var(--c);color:var(--ink);display:grid;place-items:center;overflow:hidden;padding:0;cursor:pointer}
 .lespage.on{border:3px solid var(--c)}
 .lespage img{width:100%;height:100%;object-fit:cover;display:block}
-.lesnum{font:800 30px/1 "Baloo 2",sans-serif;color:var(--c)}
+.lesnum{font:800 30px/1 "TSText",sans-serif;color:var(--c)}
 .lespage.sp .lesnum{font-size:14px;line-height:1.05;padding:0 4px;text-align:center}
-.lestag{position:absolute;left:3px;bottom:3px;min-width:22px;height:22px;border-radius:999px;background:var(--c);color:#fff;font:800 14px/22px "Baloo 2",sans-serif;padding:0 6px}
+.lestag{position:absolute;left:3px;bottom:3px;min-width:22px;height:22px;border-radius:999px;background:var(--c);color:#fff;font:800 14px/22px "TSText",sans-serif;padding:0 6px}
 .lestasks{display:flex;flex-direction:column;gap:10px}
 .lestask{display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 12px 8px 14px;border-radius:22px;background:#fff;color:var(--ink);border:4px solid var(--c);box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;text-align:left;transition:transform .12s}
 .lestask:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .lestask.off{opacity:.55}
 .lestask.done{background:#eafbe9}
 .lesemo{font-size:32px;line-height:1;flex:none}
-.lestxt{flex:1;min-width:0;font:800 22px/1.15 "Baloo 2",sans-serif}
+.lestxt{flex:1;min-width:0;font:800 22px/1.15 "TSText",sans-serif}
 .lescheck{width:36px;height:36px;border-radius:50%;flex:none;border:3px dashed #c9cde3;display:grid;place-items:center}
 .lestask.done .lescheck{border:0;background:var(--green);color:#fff}
 .lestask.done .lescheck .ico{width:22px;height:22px;stroke-width:3}
@@ -294,12 +308,12 @@ p{margin:0}
 .lessheet{position:fixed;inset:0;z-index:70;background:rgba(11,20,70,.86);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 .lessheetin{position:relative;width:min(100%,420px);max-height:100%;overflow:auto;background:var(--cream);color:var(--ink);border:6px solid var(--c,var(--gold));border-radius:28px;padding:18px 16px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .lesx{position:absolute;right:10px;top:10px;background:rgba(27,33,82,.08);color:var(--ink)}
-.lesh{font:800 28px/1.1 "Baloo 2",sans-serif;margin:6px 0 10px}
-.lesbig2{font:800 24px/1.2 "Baloo 2",sans-serif;margin:0 0 8px}
-.lesnote{font:700 18px/1.3 "Baloo 2",sans-serif;margin:0 0 8px;color:var(--ink-soft)}
+.lesh{font:800 28px/1.1 "TSText",sans-serif;margin:6px 0 10px}
+.lesbig2{font:800 24px/1.2 "TSText",sans-serif;margin:0 0 8px}
+.lesnote{font:700 18px/1.3 "TSText",sans-serif;margin:0 0 8px;color:var(--ink-soft)}
 .lesmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 14px}
-.lesmap span{background:#fff;border:3px solid var(--c);border-radius:14px;padding:10px 6px;font:800 16px/1.15 "Baloo 2",sans-serif;display:grid;place-items:center;min-height:52px}
-.leslines{text-align:left;margin:4px 0 14px;padding-left:26px;font:700 18px/1.35 "Baloo 2",sans-serif}
+.lesmap span{background:#fff;border:3px solid var(--c);border-radius:14px;padding:10px 6px;font:800 16px/1.15 "TSText",sans-serif;display:grid;place-items:center;min-height:52px}
+.leslines{text-align:left;margin:4px 0 14px;padding-left:26px;font:700 18px/1.35 "TSText",sans-serif}
 .leslines li{margin:4px 0}
 .lesokbtn{width:100%;font-size:22px}
 @media (prefers-reduced-motion:reduce){.lesbar.now img,.lesstar{animation:none}}
@@ -310,7 +324,7 @@ p{margin:0}
 .lesphstage video.mirror{transform:scaleX(-1)}
 .lesphbun{position:absolute;right:3%;top:2.25%;height:24%;max-width:28%;width:auto;object-fit:contain;object-position:right top;pointer-events:none}
 .lesphguide{position:absolute;left:20%;right:20%;top:50%;bottom:6%;border:4px dashed rgba(255,255,255,.9);border-radius:16px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
-.lesphguide span{margin-top:-15px;background:var(--gold);color:#3b2400;font:800 14px/1 "Baloo 2",sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.lesphguide span{margin-top:-15px;background:var(--gold);color:#3b2400;font:800 14px/1 "TSText",sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap}
 .lesphshot{width:100%;height:100%;object-fit:cover;display:block}
 .lesphnocam{background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
 .lesphctl{display:flex;align-items:center;justify-content:center;gap:28px;padding-bottom:6px}
@@ -338,12 +352,12 @@ body:has(.lesbox) .top .logo-word{color:#202f5a;text-shadow:none}
 .lesphoto .lesphnocam{background:rgba(255,255,255,.45)}
 @media (prefers-reduced-motion:reduce){.lesbox .lesbar.now img{animation:none}}
 /* v6: grown-up sign-up */
-.lesgrown{margin:0;align-self:flex-start;background:#2f6fe0;color:#fff;font:800 14px "Baloo 2",sans-serif;border-radius:999px;padding:4px 12px}
+.lesgrown{margin:0;align-self:flex-start;background:#2f6fe0;color:#fff;font:800 14px "TSText",sans-serif;border-radius:999px;padding:4px 12px}
 .lesagree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;background:#fff6d6;border:2px solid #ffc93c;border-radius:12px;padding:10px;color:#1b2559}
 .lesagree input{width:24px;height:24px;flex:none;margin-top:1px}
 /* Dec 16 (Joy 8:26-8:33): page examples, lesson read-aloud + video in pale yellow, the 5-colour book map */
 .lesex{position:relative;background:#fff;border:4px solid var(--c,var(--gold));border-radius:24px;padding:8px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
-.lesexlab{position:absolute;left:14px;top:14px;z-index:2;background:var(--c,var(--gold));color:#fff;font:800 13px/1 "Baloo 2",sans-serif;padding:6px 10px;border-radius:99px;letter-spacing:.02em}
+.lesexlab{position:absolute;left:14px;top:14px;z-index:2;background:var(--c,var(--gold));color:#fff;font:800 13px/1 "TSText",sans-serif;padding:6px 10px;border-radius:99px;letter-spacing:.02em}
 .lesexwin{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .lesexwin::-webkit-scrollbar{display:none}
 .lesexwin img{flex:0 0 100%;width:100%;max-height:34vh;object-fit:contain;scroll-snap-align:center;background:#fff;cursor:pointer;display:block}
@@ -402,7 +416,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 /* examples side by side: writing left, drawing right, nothing to tap through */
 .lesexgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px}
 .lesexgrid figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-.lesexgrid figcaption{font:800 15px/1.2 "Baloo 2",sans-serif;color:#202f5a;background:#fff6d8;border-radius:999px;padding:2px 12px}
+.lesexgrid figcaption{font:800 15px/1.2 "TSText",sans-serif;color:#202f5a;background:#fff6d8;border-radius:999px;padding:2px 12px}
 .lesexgrid img{width:100%;max-height:30vh;object-fit:contain;display:block;border-radius:12px;background:#fff;border:2px solid #f1ead2}
 .lesexrow{padding-top:30px}.lesexrow.lab{padding-top:8px}
 .tsx .tsex.lesexrow .lesexgrid img{max-height:28vh}
@@ -445,7 +459,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .lescard.lesbigbun .les1rep{position:absolute;right:0;bottom:0}
 @media (max-height:700px){.lescard.lesbigbun .les1bun{height:30vh}.lescard.lesbigbun .les1bun .bun{width:32vh}}
 /* "Listen to your story" screen (Joy, Dec 16 5:49 PM): Audio button, the book map right here, red frame = this lesson's pages */
-.lescard .lesaudio{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;margin:6px auto 0;min-width:190px;height:64px;padding:0 26px;border:0;border-radius:40px;background:#2f9df4;color:#fff;font:800 26px/1 "Baloo 2",sans-serif;box-shadow:0 5px 0 #1d6fc0;cursor:pointer}
+.lescard .lesaudio{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;margin:6px auto 0;min-width:190px;height:64px;padding:0 26px;border:0;border-radius:40px;background:#2f9df4;color:#fff;font:800 26px/1 "TSText",sans-serif;box-shadow:0 5px 0 #1d6fc0;cursor:pointer}
 .lescard .lesaudio span{font-size:30px}
 .lescard .lesaudio:active{transform:translateY(3px);box-shadow:0 2px 0 #1d6fc0}
 .leslisten .lescard.lesbigbun .lesbubble{padding:0 8px}
@@ -463,7 +477,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .bminline .bmgrp .spread.bmred{outline-width:3px;outline-offset:2px}
 /* My Story Map on a page screen (Joy, Dec 16 7:19 PM): stays in view while Star Bunny talks; red frame like the book map */
 .tssmap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px auto 0;max-width:528px;width:calc(100% - 32px);flex:none}
-.tssmap span{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:4px 6px;border-radius:12px;background:#fff;border:3px solid var(--c);font:800 13px/1.05 "Baloo 2",sans-serif;color:#26305a;text-align:center}
+.tssmap span{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:4px 6px;border-radius:12px;background:#fff;border:3px solid var(--c);font:800 13px/1.05 "TSText",sans-serif;color:#26305a;text-align:center}
 .tssmap i{font-style:normal;font-size:17px}
 @media (max-height:700px){.tssmap{gap:4px;margin-top:5px}.tssmap span{min-height:30px;font-size:11.5px;border-width:2px}.tssmap i{font-size:14px}}
 .tssmap span.red{outline:4px solid #e5262e;outline-offset:2px}
@@ -486,13 +500,13 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 /* the big talking screen (Welcome, Story Map): pale yellow, bunny big, one button */
 .tsx,.tsx *{box-sizing:border-box}
 .tsx{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;color:#202f5a;
-  background:radial-gradient(ellipse 60% 38% at 50% 48%,#fffbe6 0,rgba(255,251,230,0) 100%),#fff2ac;font-family:"Baloo 2",sans-serif}
+  background:radial-gradient(ellipse 60% 38% at 50% 48%,#fffbe6 0,rgba(255,251,230,0) 100%),#fff2ac;font-family:"TSText",sans-serif}
 .tstop{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 4px;max-width:560px;width:100%;margin:0 auto}
 .tsxbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(32,47,90,.08);color:#202f5a;display:grid;place-items:center;flex:none;cursor:pointer}
 .tsxbtn .ico,.tsxbtn svg{width:24px;height:24px}
 .tsbar{flex:1;height:16px;border-radius:999px;background:rgba(32,47,90,.12);overflow:hidden}
 .tsbar span{display:block;height:100%;border-radius:999px;background:linear-gradient(#5fb8ff,#2f9df4);transition:width .35s;box-shadow:inset 0 4px 0 rgba(255,255,255,.35)}
-.tscount{font:800 18px/1 "Baloo 2",sans-serif;color:#202f5a;flex:none;font-variant-numeric:tabular-nums}
+.tscount{font:800 18px/1 "TSText",sans-serif;color:#202f5a;flex:none;font-variant-numeric:tabular-nums}
 .tsstage{position:relative;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;max-width:560px;width:100%;margin:0 auto;overflow:hidden;cursor:pointer}
 .tsstage::before{content:"";position:absolute;left:10%;right:10%;bottom:1%;height:16%;border-radius:50%;background:radial-gradient(closest-side,#ffe08a,rgba(255,224,138,0));opacity:.9}
 .tsbun{position:relative;height:100%;max-height:calc(96vw*560/480);aspect-ratio:480/560;max-width:96%}
@@ -504,23 +518,23 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .tstap{position:absolute;right:5%;top:6%;width:92px;height:92px;z-index:2;border-radius:50%;border:6px solid #fff;background:#2f9df4;color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 #1d6fc0,0 0 0 0 rgba(47,157,244,.5);animation:tspulse 1.4s ease-in-out infinite;cursor:pointer}
 .tstap svg{width:46px;height:46px}
 @keyframes tspulse{50%{box-shadow:0 6px 0 #1d6fc0,0 0 0 18px rgba(47,157,244,0)}}
-.tsq{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px auto 0;max-width:528px;width:calc(100% - 32px);background:#fff;border:5px solid var(--c);border-radius:22px;padding:8px 14px 6px;font:800 30px/1.1 "Baloo 2",sans-serif;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.tsq{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px auto 0;max-width:528px;width:calc(100% - 32px);background:#fff;border:5px solid var(--c);border-radius:22px;padding:8px 14px 6px;font:800 30px/1.1 "TSText",sans-serif;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.12)}
 .tsemo{font-size:32px}
 .tswords{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:528px;width:calc(100% - 24px);margin:8px auto 0}
-.tswords span{background:rgba(255,255,255,.75);border:2px solid var(--c);border-radius:999px;padding:3px 12px 1px;font:700 18px/1.25 "Baloo 2",sans-serif;color:#202f5a}
+.tswords span{background:rgba(255,255,255,.75);border:2px solid var(--c);border-radius:999px;padding:3px 12px 1px;font:700 18px/1.25 "TSText",sans-serif;color:#202f5a}
 .tstries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:528px;width:calc(100% - 32px);margin:8px auto 0}
 .tstries span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;border-radius:16px;background:rgba(255,255,255,.5);border:3px solid transparent;opacity:.45;transition:opacity .3s,transform .3s}
-.tstries b{font:800 20px/1 "Baloo 2",sans-serif}.tstries i{font-style:normal;font-size:26px;line-height:1}
+.tstries b{font:800 20px/1 "TSText",sans-serif}.tstries i{font-style:normal;font-size:26px;line-height:1}
 .tstries span.on{opacity:1;background:#fff;border-color:#f7826e;transform:scale(1.04)}
 .tstries span.yes.on{border-color:#3cb371}
-.tscap{min-height:2.5em;margin:8px auto 6px;max-width:528px;width:calc(100% - 32px);text-align:center;font:700 19px/1.25 "Baloo 2",sans-serif;color:#202f5a}
+.tscap{min-height:2.5em;margin:8px auto 6px;max-width:528px;width:calc(100% - 32px);text-align:center;font:700 19px/1.25 "TSText",sans-serif;color:#202f5a}
 .tscap span{border-radius:8px;padding:0 2px}
 .tscap span.on{background:#ffc531}
 .tsfoot{display:flex;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:#202f5a;border-radius:24px 24px 0 0}
 .tsfoot>*{max-width:528px}
 .tsrep{width:64px;height:64px;flex:none;border-radius:18px;border:0;background:#2f9df4;color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #1d6fc0;cursor:pointer}
 .tsrep svg{width:32px;height:32px}
-.tsgo{flex:1;height:64px;border-radius:18px;border:0;background:#ff9330;color:#fff;font:800 28px/1 "Baloo 2",sans-serif;box-shadow:0 5px 0 #d96f12;cursor:pointer;padding-top:4px}
+.tsgo{flex:1;height:64px;border-radius:18px;border:0;background:#ff9330;color:#fff;font:800 28px/1 "TSText",sans-serif;box-shadow:0 5px 0 #d96f12;cursor:pointer;padding-top:4px}
 .tsrep:active,.tsgo:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .tsrep:focus-visible,.tsgo:focus-visible,.tsxbtn:focus-visible,.tstap:focus-visible{outline:4px solid #ffc531;outline-offset:3px}
 @media (min-width:600px){.tsfoot{justify-content:center}.tsgo{max-width:440px}}
@@ -535,12 +549,12 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .lesrep svg{width:26px;height:26px}
 .lesrep:active{transform:translateY(2px);box-shadow:0 2px 0 #1d6fc0}
 .lessteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.lessteps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px 8px;border-radius:16px;background:rgba(255,255,255,.55);color:rgba(32,47,90,.45);font:800 14px/1.05 "Baloo 2",sans-serif;text-align:center;transition:background .3s,color .3s}
+.lessteps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px 8px;border-radius:16px;background:rgba(255,255,255,.55);color:rgba(32,47,90,.45);font:800 14px/1.05 "TSText",sans-serif;text-align:center;transition:background .3s,color .3s}
 .lessteps li .lessteps-e{font-size:28px;line-height:1;filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}
 .lessteps li.on{background:var(--sc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .lessteps li.on .lessteps-e{filter:none;opacity:1}
 .lesstepn{position:absolute;left:5px;top:4px;font-size:12px;opacity:.8}
-.lesskip{align-self:center;border:0;background:rgba(32,47,90,.08);color:#202f5a;font:800 18px "Baloo 2",sans-serif;border-radius:999px;padding:8px 18px 6px;display:flex;align-items:center;gap:4px;cursor:pointer}
+.lesskip{align-self:center;border:0;background:rgba(32,47,90,.08);color:#202f5a;font:800 18px "TSText",sans-serif;border-radius:999px;padding:8px 18px 6px;display:flex;align-items:center;gap:4px;cursor:pointer}
 .lesskip .ico{width:18px;height:18px}
 .lesgrid.lesin{animation:lesin .5s ease-out both}
 @keyframes lesin{from{opacity:0;transform:translateY(16px)}}
@@ -560,8 +574,8 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 
 /* Create in Silence: pick 5, 7 or 10 minutes, then a big quiet timer */
 .tsmins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:528px;width:calc(100% - 32px);margin:10px auto 12px}
-.tsmins button{display:flex;flex-direction:column;align-items:center;justify-content:center;height:84px;border-radius:20px;border:4px solid #2f9df4;background:#fff;color:#202f5a;box-shadow:0 5px 0 #1d6fc0;cursor:pointer;font-family:"Baloo 2",sans-serif;padding-top:4px}
-.tsmins b{font:800 38px/1 "Baloo 2",sans-serif}.tsmins span{font:700 16px/1 "Baloo 2",sans-serif}
+.tsmins button{display:flex;flex-direction:column;align-items:center;justify-content:center;height:84px;border-radius:20px;border:4px solid #2f9df4;background:#fff;color:#202f5a;box-shadow:0 5px 0 #1d6fc0;cursor:pointer;font-family:"TSText",sans-serif;padding-top:4px}
+.tsmins b{font:800 38px/1 "TSText",sans-serif}.tsmins span{font:700 16px/1 "TSText",sans-serif}
 .tsmins button.on{background:#2f9df4;color:#fff;transform:translateY(2px);box-shadow:0 3px 0 #1d6fc0}
 .tsmins button:focus-visible{outline:4px solid #ffc531;outline-offset:3px}
 .tsgo:disabled{background:#c9c3a6;box-shadow:0 5px 0 #a8a284;cursor:default}
@@ -570,7 +584,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .tstimer{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(44vw,170px);aspect-ratio:1;z-index:2;display:grid;place-items:center;background:#fff;border-radius:50%;box-shadow:0 6px 0 rgba(32,47,90,.15)}
 .tstimer svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .tstimer circle{fill:none;stroke-width:11}.tstr0{stroke:#ffe9a8}.tstr1{stroke:#2f9df4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear}
-.tstimer b{position:relative;font:800 clamp(34px,10vw,46px)/1 "Baloo 2",sans-serif;color:#202f5a;font-variant-numeric:tabular-nums;padding-top:6px}
+.tstimer b{position:relative;font:800 clamp(34px,10vw,46px)/1 "TSText",sans-serif;color:#202f5a;font-variant-numeric:tabular-nums;padding-top:6px}
 .tstimer i{position:absolute;bottom:14%;font-style:normal;font-size:26px;line-height:1}
 .tstimer.up{animation:tsup 1s ease-in-out infinite}.tstimer.up .tstr1{stroke:#ff9330}
 @keyframes tsup{50%{transform:translateX(-50%) scale(1.06)}}
@@ -583,7 +597,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 @keyframes tsspark{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}30%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2);opacity:0}}
 @media (max-height:700px){.tsmins button{height:68px}.tsmins b{font-size:30px}}
 @media (prefers-reduced-motion:reduce){.tstimer.up,.tsstar span,.tsstar i{animation-duration:.01s}}
-.tsrules{max-width:528px;width:calc(100% - 32px);margin:8px auto 0;padding:8px 14px 6px 40px;background:rgba(255,255,255,.75);border-radius:16px;font:700 17px/1.25 "Baloo 2",sans-serif;color:#202f5a}
+.tsrules{max-width:528px;width:calc(100% - 32px);margin:8px auto 0;padding:8px 14px 6px 40px;background:rgba(255,255,255,.75);border-radius:16px;font:700 17px/1.25 "TSText",sans-serif;color:#202f5a}
 .tsrules li{margin:2px 0}.tsrules li::marker{font-weight:800;color:#2f9df4}
 @media (max-height:700px){.tsrules{font-size:15px}}
 .tsmagic{position:absolute;left:50%;top:72%;z-index:3;font-style:normal;font-size:38px;line-height:1;pointer-events:none;opacity:0;animation:tsmagic 1.5s ease-out forwards}
@@ -631,11 +645,11 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .tsx.needtap .tspp{animation:tspulse 1.4s ease-in-out infinite}
 @media (max-height:700px){.tsplay .tspp{width:46px;height:46px}}
 /* Game Time (Joy, Dec 16 6:02 PM) */
-.tsgame{flex:none;height:64px;padding:0 16px;border-radius:18px;border:0;background:#2f9df4;color:#fff;font:800 22px/1 "Baloo 2",sans-serif;display:flex;align-items:center;gap:6px;box-shadow:0 5px 0 #1d6fc0;cursor:pointer}
+.tsgame{flex:none;height:64px;padding:0 16px;border-radius:18px;border:0;background:#2f9df4;color:#fff;font:800 22px/1 "TSText",sans-serif;display:flex;align-items:center;gap:6px;box-shadow:0 5px 0 #1d6fc0;cursor:pointer}
 .tsgame span{font-size:28px}
 .gmx{position:fixed;inset:0;z-index:260;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 30%,#fff8d6,#ffe9a8);color:#202f5a;padding:12px 16px calc(16px + env(safe-area-inset-bottom));overflow:auto}
 .gmtop{width:100%;max-width:528px;display:flex;align-items:center;gap:8px}
-.gmttl{flex:1;text-align:center;font:800 30px/1 "Baloo 2",sans-serif;color:#ff9330;letter-spacing:.04em;text-shadow:0 3px 0 #fff}
+.gmttl{flex:1;text-align:center;font:800 30px/1 "TSText",sans-serif;color:#ff9330;letter-spacing:.04em;text-shadow:0 3px 0 #fff}
 .gmsp{width:44px}
 .gmhead{width:100%;max-width:528px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px}
 .gmbun{width:96px;flex:none}
@@ -650,10 +664,10 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 @keyframes gmShake{0%,100%{transform:none}20%{transform:rotate(-22deg) scale(1.2)}40%{transform:rotate(22deg) scale(1.25)}60%{transform:rotate(-14deg) scale(1.2)}80%{transform:rotate(10deg) scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.gmfall,.gmfall img{animation-play-state:paused}}
 .gmbook{flex:1;min-height:0;width:100%;max-width:528px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 12px}
-.gmbookttl{margin:0;font:800 22px/1 "Baloo 2",sans-serif;color:#26305a}
+.gmbookttl{margin:0;font:800 22px/1 "TSText",sans-serif;color:#26305a}
 .gmpage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 .gmpage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.15)}
-.gmturn{display:flex;align-items:center;gap:18px;font:800 22px/1 "Baloo 2",sans-serif;color:#26305a}
+.gmturn{display:flex;align-items:center;gap:18px;font:800 22px/1 "TSText",sans-serif;color:#26305a}
 .gmturn .tsgo{width:72px;height:60px;padding:0;display:flex;align-items:center;justify-content:center}
 .gmturn .tsgo svg{width:30px;height:30px}
 .gmturn .tsgo[disabled]{opacity:.35}
@@ -907,7 +921,7 @@ async function importPdf(file){
 
 let SC=null;
 const CAMT=matchMedia("(pointer:coarse)").matches;
-const PG=[['Front cover','#FFE27A','📕'],['Title page','#B9DDFF','🔤'],['Dedication','#FFD0E4','💛'],['Story','#BDF0D2','🖍️'],['About the author','#FFCB94','🙋'],['Back cover','#FFFFFF','📘']];
+/* each kind of page has its own bunny (Joy, Dec 31) */const PGB=n=>`<img src="../book-img/bun/bunny-${n}.webp" alt="">`,PG=[['Front cover','#FFE27A',PGB('12')],['Title page','#B9DDFF',PGB('13')],['Dedication','#FFD0E4',PGB('11')],['Story','#BDF0D2',PGB('06')],['About the author','#FFCB94',PGB('01')],['Back cover','#FFF3C4',PGB('04')]];
 const pageType=k=>({fc:0,ti:1,de:2,au:4,bc:5})[k]??3;
 const pageTypeDone=t=>{const L=CH.filter(k=>pageType(k)==t);return L.length>0&&L.every(k=>S.pages[k])};
 function openScanner(k){SC={k,step:'shoot',img:null,corners:null,mode:'scan',out:null};drawScanner()}
@@ -927,7 +941,7 @@ function drawScanner(){
     body=`<div class="shootw"><label class="dropz" id="dropz" aria-label="${NAME[k]}: choose a picture">${old?`<img src="${old}" alt="Current scan">`:`<span class="big" aria-hidden="true">${PG[T][2]}</span><span class="pname">${NAME[k]}</span><span class="psay">Scan your page here</span>`}<input id="libIn" type="file" accept="image/*" tabindex="-1"></label>
       <div class="shootr"><div class="pgsteps" role="group" aria-label="Kinds of pages">${PG.map((x,i)=>`<button type="button" data-act="pgtype" data-t="${i}" aria-label="${x[0]}, ${i==3?'18 or more pages':'1 page'}" class="${i==T?'on':pageTypeDone(i)?'ok':''}"><span style="background:${x[1]}">${pageTypeDone(i)&&i!=T?'✅':x[2]}</span><b>${i==3?'18+':'1'}</b></button>`).join('')}</div>
       <label class="btn btn-gold filebtn" for="camIn"><span class="phsay" style="display:contents">${CAMT?I('camera')+' Take a picture':I('image')+' Choose a picture'}</span><input id="camIn" type="file" accept="image/*" ${CAMT?'capture="environment"':''}></label>
-      <div class="tips3"><span><i aria-hidden="true">📄</i>Flat</span><span><i aria-hidden="true">☀️</i>Bright</span><span><i aria-hidden="true">🖼️</i>Whole page</span></div>
+      <div class="tips3"><span><i aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 5h16l7 7v23H9z" fill="#fff" stroke="#13246e" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 17h12M14 23h12M14 29h8" stroke="#4a9cf5" stroke-width="2.6" stroke-linecap="round"/></svg></i>Flat</span><span><i aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="8.500" fill="#ffd21f" stroke="#ff8a1f" stroke-width="2.6"/><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.500 3.500M28.500 28.500 32 32M32 8l-3.500 3.500M11.500 28.500 8 32" stroke="#ff8a1f" stroke-width="2.800" stroke-linecap="round"/></svg></i>Bright</span><span><i aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="7" width="30" height="26" rx="4" fill="#fff" stroke="#13246e" stroke-width="2.6"/><path d="M8 29l8-10 6 7 4-4 6 7z" fill="#7ed08a"/><circle cx="27" cy="14.500" r="3" fill="#ffc21f"/></svg></i>Whole page</span></div>
       ${k=='bc'?'<p class="hint" style="margin:0">Leave the bottom third empty for the barcode.</p>':''}
       ${k=='au'&&EXTRA.length<5?`<button class="btn btn-white btn-sm" data-act="addx">${I('plus')} One more story page</button>`:''}
       ${old?`<button class="btn btn-sm" style="color:#b3261e" data-act="delpage">Remove this scan</button>`:''}</div></div>`}
@@ -2319,8 +2333,8 @@ function road(){const W=320,step=86,H=40+step*10+50;const pts=[];
     <path d="${d}" fill="none" stroke="#7a5a3a" stroke-width="40" stroke-linecap="round"/>
     <path d="${d}" fill="none" stroke="#f3c97a" stroke-width="32" stroke-linecap="round"/>
     <path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>
-    ${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="24" fill="#6b3fd4" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#ffd84a" font-family="'Baloo 2',sans-serif">${i+1}</text>
-      <text x="${i%2?x-34:x+34}" y="${y+6}" text-anchor="${i%2?'end':'start'}" font-size="16" font-weight="700" fill="#fff" stroke="#1b2559" stroke-width="3" paint-order="stroke" font-family="'Baloo 2',sans-serif">${esc(MISSIONS[i])}</text>`).join('')}
+    ${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="24" fill="#6b3fd4" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#ffd84a" font-family="'TSText',sans-serif">${i+1}</text>
+      <text x="${i%2?x-34:x+34}" y="${y+6}" text-anchor="${i%2?'end':'start'}" font-size="16" font-weight="700" fill="#fff" stroke="#1b2559" stroke-width="3" paint-order="stroke" font-family="'TSText',sans-serif">${esc(MISSIONS[i])}</text>`).join('')}
   </svg></div>`}
 
 /* back to other steps from the animation sheet */
@@ -2660,8 +2674,8 @@ function welcomeOpen(){
   setTimeout(()=>{if(S.screen=='lessons')go('map')},0);return
   const old=document.getElementById('tsEntry');if(old)old.remove();
   const box=document.createElement('div');box.id='tsEntry';
-  box.setAttribute('style','position:fixed;inset:0;z-index:9000;background:#1d3a7a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;font-family:Nunito,system-ui,sans-serif');
-  const btn=(label,color,fn)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('style','min-width:260px;min-height:76px;border:0;border-radius:999px;background:'+color+';color:#fff;font:900 26px Grandstander,Nunito,sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.25);cursor:pointer');b.onclick=fn;return b};
+  box.setAttribute('style','position:fixed;inset:0;z-index:9000;background:#1d3a7a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;font-family:TSText,system-ui,sans-serif');
+  const btn=(label,color,fn)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('style','min-width:260px;min-height:76px;border:0;border-radius:999px;background:'+color+';color:#fff;font:900 26px TSTitle,TSText,sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.25);cursor:pointer');b.onclick=fn;return b};
   const close=()=>box.remove();
   const ready=()=>{close();go('home')};
   const help=()=>{
@@ -2670,7 +2684,7 @@ function welcomeOpen(){
     const go2=btn('Start',"#ff9330",()=>{close();go('home')});
     box.append(v,go2);
   };
-  const t=document.createElement('p');t.textContent='Ready?';t.setAttribute('style','color:#fff;font:900 34px Grandstander,Nunito,sans-serif;margin:0');
+  const t=document.createElement('p');t.textContent='Ready?';t.setAttribute('style','color:#fff;font:900 34px TSTitle,TSText,sans-serif;margin:0');
   box.append(t,btn('Ready','#ff9330',ready),btn('Help','#2a8ce8',help));
   document.body.appendChild(box);
 }
