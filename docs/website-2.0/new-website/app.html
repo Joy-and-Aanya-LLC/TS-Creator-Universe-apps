@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiny Star</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/9345c40db1b815dc81231d9e70b89e78.png">
+<link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tiny Star"><meta name="theme-color" content="#fbe371">
+<!-- Joy, Dec 31, 2026: Tiny Star on the parent's Home Screen, without an app store.
+     In the browser this page shows how to add the icon. From the icon it signs in and opens parents.html#app (scan art).
+     iPhone keeps the icon's log-in apart from Safari's, so this page puts a one-time code (studio_link_create: 10 minutes, works once)
+     in its own address; the icon carries it and signs itself in (edge function studio-link). iPhone takes the address of the page only
+     when there is no manifest, so the manifest is added for the other phones only. -->
+<script>
+var UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),APP=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches,PHONE=IOS||/Android/.test(UA),PROMPT=null,KEYCODE=(location.search.match(/[?&]link=([0-9a-f]{36})\b/)||[])[1];
+if(!IOS){var ml=document.createElement("link");ml.rel="manifest";ml.href="app.webmanifest";document.head.appendChild(ml)}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();PROMPT=e;var b=document.getElementById("add");if(b)b.hidden=false});
+</script>
+<link rel="stylesheet" href="../css/ts-brand.css?v=1231e">
+<script src="js/ts-account.js?v=1231m"></script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;background:#fbe371}
+body{margin:0;min-height:100svh;padding:env(safe-area-inset-top) 0 30px;color:#13246e;font:400 19px/1.4 TSText,system-ui,sans-serif;background:#fbe371 url(../assets/crayon-yellow.webp) 0 0/340px}
+main{width:min(100% - 32px,440px);margin:0 auto;padding-top:20px;text-align:center}
+.ic{display:block;width:112px;height:112px;margin:0 auto 14px;border-radius:26px;box-shadow:0 8px 18px rgba(120,70,0,.32)}
+h1{margin:0 0 6px;font:400 clamp(29px,8.4vw,38px)/1.12 TSTitle,sans-serif;text-wrap:balance}
+.lead{margin:0 0 18px}
+ol{list-style:none;margin:0;padding:6px 18px;border:4px solid #fff;border-radius:28px;background:#fffdf3;box-shadow:0 8px 20px rgba(160,95,0,.2);text-align:left}
+li{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;padding:14px 0}li+li{border-top:4px dotted #f6c15a}
+li i{display:grid;place-items:center;width:58px;height:58px;background:url(../assets/crayon-spot-yellow.webp) center/100% 100%}li svg{width:30px;height:30px;fill:none;stroke:#13246e;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}li i img{width:42px;height:42px;border-radius:10px}
+li b{display:block;font:400 22px/1.15 TSTitle,sans-serif}li span{display:block;margin-top:2px;font-size:17px}
+form,.box{display:grid;gap:12px;padding:20px 18px;border:4px solid #fff;border-radius:28px;background:#fffdf3;box-shadow:0 8px 20px rgba(160,95,0,.2);text-align:left}form+form{margin-top:14px}
+label{font:400 20px/1.2 TSTitle,sans-serif}input{width:100%;min-height:56px;padding:0 16px;border:3px solid #ffc94a;border-radius:18px;background:#fff;color:#13246e;font:400 19px TSText,sans-serif}
+.go{min-height:62px;width:100%;color:#13246e;font:400 24px TSButton,sans-serif;cursor:pointer}.go:disabled{opacity:.6}
+.msg{margin:0;text-align:center;color:#a33a00}.msg:empty{display:none}
+.lk{display:inline-block;margin-top:14px;padding:10px;color:#1540b8;font:400 18px TSTitle,sans-serif}
+.qr{display:block;width:230px;height:230px;margin:0 auto;border-radius:12px}
+</style>
+</head>
+<body><main id="m"><img class="ic" src="pwa/icon-192.png" alt=""><h1>Tiny Star</h1><p class="lead">Opening…</p></main>
+<script>
+(function(){
+"use strict";
+var T=window.TSAcct,m=document.getElementById("m"),IC='<img class="ic" src="pwa/icon-192.png" alt="">',$=function(i){return document.getElementById(i)};
+function home(){location.replace("parents.html#app")}
+function svg(p){return '<i aria-hidden="true"><svg viewBox="0 0 24 24">'+p+'</svg></i>'}
+var SHARE='<path d="M12 15V3M8 6.500L12 3l4 3.500M7 10H5v11h14V10h-2"/>',PLUS='<path d="M4 4h16v16H4zM12 8v8M8 12h8"/>',DOTS='<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/>';
+/* ---- opened from the icon ---- */
+function signIn(t){
+  m.innerHTML=IC+'<h1>Log in once</h1><p class="lead">'+(t||"After that, this icon stays logged in.")+'</p><form id="f1" novalidate><label for="em">1. Parent email</label><input id="em" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com"><button class="go" type="submit">Email Me a Link</button><p class="msg" id="m1" role="status"></p></form><form id="f2" novalidate hidden><label for="lk">2. Paste the link here</label><p style="margin:0">In the email, press and hold the log-in link. Tap Copy Link. Then come back here.</p><input id="lk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste"><button class="go" type="submit">Log In</button><p class="msg" id="m2" role="status"></p></form>';
+  $("f1").onsubmit=function(e){e.preventDefault();var em=$("em").value.trim().toLowerCase(),b=this.querySelector(".go");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("m1").textContent="Please check the email address.";return}
+    b.disabled=true;$("m1").textContent="";T.app.email(em).then(function(){$("m1").textContent="Check your email!";$("f2").hidden=false;setTimeout(function(){b.disabled=false},30000)},function(x){b.disabled=false;$("m1").textContent=x.status===429?"Please wait a minute and try again.":/signups not allowed|otp_disabled|not found/i.test(x.message+" "+(x.code||""))?"No account with that email yet. Please sign up on the website first.":"We could not send it. Please try again."})};
+  $("f2").onsubmit=function(e){e.preventDefault();var b=this.querySelector(".go");b.disabled=true;$("m2").textContent="";T.app.paste($("lk").value).then(home,function(){b.disabled=false;$("m2").textContent="That link did not work. Each link works once. Please ask for a new one."})}
+}
+/* ---- opened in the browser ---- */
+var made=0;
+function code(){return T.app.code().then(function(c){made=Date.now();history.replaceState(null,"","app.html?link="+c)})}
+function steps(){
+  if(!PHONE){m.innerHTML=IC+'<h1>Put Tiny Star on your phone</h1><p class="lead">Scan this with your phone’s camera.</p><div class="box"><div id="q"></div></div><a class="lk" href="parents.html">‹ For Parents</a>';
+    var s=document.createElement("script");s.src="js/qrcode.js";s.onload=function(){var q=qrcode(0,"M");q.addData(location.origin+location.pathname);q.make();$("q").innerHTML='<img class="qr" alt="QR code" src="'+q.createDataURL(6,8)+'">'};document.head.appendChild(s);return}
+  if(!T.signedIn()){try{localStorage.setItem("ts.next",JSON.stringify(["#app",Date.now()]))}catch(e){}location.replace("account.html#login");return}
+  var last='<li><i aria-hidden="true"><img src="pwa/icon-192.png" alt=""></i><div><b>Open the new icon now</b><span>It logs you in by itself, in the next 10 minutes.</span></div></li>';
+  T.ready.then(function(){if(!T.signedIn()){location.reload();return}
+    m.innerHTML=IC+'<h1>Tiny Star on your phone</h1><p class="lead">One tap to scan your kids’ art.</p><ol>'+(IOS?'<li>'+svg(SHARE)+'<div><b>Tap Share</b><span>In Safari. No Share button? Tap ••• first.</span></div></li><li>'+svg(PLUS)+'<div><b>Add to Home Screen</b><span>Scroll down to find it. Then tap Add.</span></div></li>'+last:'<li>'+svg(DOTS)+'<div><b>Tap the menu</b><span>The three dots in Chrome.</span></div></li><li>'+svg(PLUS)+'<div><b>Add to Home screen</b><span>Then tap Install.</span></div></li>')+'</ol><p style="margin:16px 0 0"><button class="go" id="add" type="button"'+(PROMPT?'':' hidden')+'>Add Tiny Star</button></p><p class="msg" id="mm" role="status"></p><a class="lk" href="parents.html">‹ For Parents</a>';
+    $("add").onclick=function(){if(PROMPT){PROMPT.prompt();PROMPT=null;this.hidden=true}};
+    if(IOS){var mk=function(){code().then(function(){$("mm").textContent=""},function(){$("mm").textContent="Please check the internet and open this page again."})};mk();
+      setInterval(function(){if(!document.hidden&&Date.now()-made>480000)mk()},20000);document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-made>480000)mk()})}
+  })}
+if(!T)return;
+if(APP){if(T.signedIn())home();else if(KEYCODE)T.app.key(KEYCODE).then(home,function(e){signIn(e.status===410?"The 10 minutes are over. Please log in here once.":"")});else signIn()}
+else steps();
+})();
+</script>
+</body>
+</html>

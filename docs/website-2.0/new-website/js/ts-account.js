@@ -301,6 +301,21 @@
         return fresh().then(function () { var h = hdr(); h['Content-Type'] = file.type || 'video/mp4'; return fetch(URL0 + '/storage/v1/object/videos/' + path, { method: 'POST', headers: h, body: file }).then(j); }).then(function () { return path; });
       }
     },
+    /* ---------- the icon on the parent's Home Screen (app.html, Dec 31, 2026) ---------- */
+    app: {
+      code: function () { return api('rpc/studio_link_create', { method: 'POST', body: { p_child: null } }); },
+      key: function (code) {
+        return fetch(URL0 + '/functions/v1/studio-link', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) }).then(j).then(function (r) { return verify('magiclink', r.token_hash); });
+      },
+      email: function (em) { return fetch(URL0 + '/auth/v1/otp?redirect_to=' + encodeURIComponent(new URL('account.html', location.href).href), { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, create_user: false }) }).then(j); },
+      /* the link from the email, copied: read its token, never open the address */
+      paste: function (t) {
+        var u; try { u = new URL(String(t).trim()); } catch (e) { return Promise.reject(new Error('not a link')); }
+        var h = u.searchParams.get('token_hash') || u.searchParams.get('token'), k = u.searchParams.get('type') || 'magiclink';
+        if (u.origin !== URL0 || !h || !/^(magiclink|signup|email)$/.test(k)) return Promise.reject(new Error('not our link'));
+        return verify(k, h);
+      }
+    },
     studioUrl: studioUrl,
     publishBook: function () {
       /* Joy (Dec 25): the child's own page, then the Studio, already signed in */
@@ -323,5 +338,6 @@
       });
     }
   };
+  function verify(type, hash) { return fetch(URL0 + '/auth/v1/verify', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ type: type, token_hash: hash }) }).then(j).then(function (t) { if (!t.access_token) throw new Error('no session'); S = null; keep(t); }); }
   function clearLocal() { S = null; CHILD = null; KIDS = []; lsSet(SK, null); lsSet(CK, null); ['tsAvatar', 'tsCreations', 'tsReading', 'tsSavedBooks'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
 })();

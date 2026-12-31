@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/9345c40db1b815dc81231d9e70b89e78.png">
 <link rel="stylesheet" href="../css/ts-brand.css?v=1231e">
-<script src="js/ts-account.js?v=1231k"></script>
+<script src="js/ts-account.js?v=1231m"></script>
 <!-- Joy, Dec 25, 2026: a clean log-in page, made for phones first (most people arrive by scanning the QR code).
      Only the logo, Log in, a small line to sign up, and the three-row gallery from the old Create page. No menu. -->
 <style>
@@ -69,7 +69,7 @@ footer{padding:16px 0 0;text-align:center;font-size:13px;color:#dfe7ff}footer a{
 (function(){
 var T=window.TSAcct,$=function(i){return document.getElementById(i)};
 /* signed in: go to the child's own page. First time, a grown-up adds the young author here. */
-function inside(){T.needChild(function(){var n=null;try{n=JSON.parse(localStorage.getItem("ts.next")||"null")}catch(e){}var F=n&&Date.now()-n[1]<3600000;if(n&&n[0]==="#kids"){try{localStorage.removeItem("ts.next")}catch(e){}F=false}location.replace(F&&n[0]==="#parents"?"parents.html":F?"my-page.html":"../index.html#panel")})}
+function inside(){T.needChild(function(){var n=null;try{n=JSON.parse(localStorage.getItem("ts.next")||"null")}catch(e){}var F=n&&Date.now()-n[1]<3600000;if(n&&n[0]==="#kids"){try{localStorage.removeItem("ts.next")}catch(e){}F=false}location.replace(F&&n[0]==="#parents"?"parents.html":F&&n[0]==="#app"?"app.html":F?"my-page.html":"../index.html#panel")})}
 function join(){if(location.hash==="#signup"&&T)T.open("register")}
 if(T){inside();if(T.linkError())T.open("login");else join()}
 addEventListener("hashchange",join);
