@@ -258,10 +258,10 @@ const TZ = 'America/New_York';
 const PAGES = [
   ['index.html', '首页 / 看书 Explore'], ['programs.html', '课程 Programs'], ['school-program.html', '学校课程 School Program'],
   ['home-program.html', '在家课程 Home Program'], ['online-program.html', '网课 Online Program'], ['creator-studio.html', 'Creator Studio'],
-  ['plans.html', '方案 Plans'], ['about.html', '关于 About'], ['meet-young-creators.html', '小作者 Meet Young Creators'],
+  ['about.html', '关于 About'], ['meet-young-creators.html', '小作者 Meet Young Creators'],
   ['author-vera.html', '作者页 Vera M.'], ['author-kiaan.html', '作者页 Kiaan K.'], ['account.html', '家长登录 Parent Account'],
   ['school-program-register.html', '报名：学校课程'], ['home-program-register.html', '报名：在家课程'], ['online-program-register.html', '报名：网课'],
-  ['creator-studio-register.html', '报名：Creator Studio'], ['plans-register.html', '报名：方案 Start to Create'],
+  ['creator-studio-register.html', '报名：Creator Studio'],
   ['parent-permissions.html', '家长许可 Parent Permissions'], ['publishing-agreement.html', '出版协议 Publishing Agreement'],
   ['privacy-policy.html', '隐私政策 Privacy Policy'], ['parents-privacy-notice.html', '家长隐私说明']
 ];
@@ -320,7 +320,7 @@ function demoDb() {
   const refs = ['', '', '', 'google.com', 'facebook.com', 'instagram.com', 'wayland.k12.ma.us'];
   for (let i = 0; i < 90; i++) {
     const day = addDays(t, -i);
-    [['index.html', 40], ['programs.html', 16], ['school-program.html', 10], ['creator-studio.html', 9], ['about.html', 6], ['plans.html', 5], ['home-program.html', 4]].forEach(([p, base], k) => {
+    [['index.html', 40], ['programs.html', 16], ['school-program.html', 10], ['creator-studio.html', 9], ['about.html', 6], ['home-program.html', 4]].forEach(([p, base], k) => {
       ['phone', 'computer', 'tablet'].forEach((dev, j) => {
         const v = Math.max(0, Math.round(base * [0.55, 0.38, 0.07][j] * (0.6 + ((i * 7 + k * 3 + j) % 9) / 10) * (i % 7 === 0 ? 1.4 : 1)));
         if (v) views.push({ day, path: p, referrer: refs[(i + k + j) % refs.length], device: dev, views: v, visitors: Math.ceil(v * 0.6) });
