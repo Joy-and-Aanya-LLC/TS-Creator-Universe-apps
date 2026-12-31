@@ -37,12 +37,12 @@ footer{padding:16px 0 0;text-align:center;font-size:13px;color:#dfe7ff}footer a{
 .kids body{background:#1a55d3 url(../assets/crayon-blue.webp) 0 0/340px}.kids h1{color:#ffe27a}.kids .slo,.kids .new{color:#fff8e0}.kids .new a{color:#ffe27a}
 .kids .show{background:#fbe371 url(../assets/crayon-yellow.webp) 0 0/340px}.kids footer{color:#13246e}.kids .w path{stroke:#8fb4ff}
 </style>
-<script>function face(){var k=location.hash==="#kids"||(location.hash!=="#login"&&document.documentElement.classList.contains("kids"));document.documentElement.classList.toggle("kids",k);var t=function(i,s){var e=document.getElementById(i);if(e)e.textContent=s};t("hi",k?"Hi, Young Creator!":"Welcome, Parents!");t("lb",k?"Ask a grown-up for their email":"Parent email");t("su",k?"Ask a Grown-Up to Sign Up":"Parent Sign Up")}face()</script>
+<script>function face(){var k=location.hash==="#kids"||(location.hash!=="#login"&&document.documentElement.classList.contains("kids"));document.documentElement.classList.toggle("kids",k);var t=function(i,s){var e=document.getElementById(i);if(e)e.textContent=s};t("hi",k?"Hi, Young Creator!":"Welcome, Parents!");t("sl",k?"Create My Book":"Collect My Kids’ Art");t("lb",k?"Ask a grown-up for their email":"Parent email");t("su",k?"Ask a Grown-Up to Sign Up":"Parent Sign Up")}face()</script>
 </head>
 <body>
 <header class="top"><a href="../index.html" aria-label="Tiny Star home"><img src="../assets/afbc383f5076c382d58bb0a312d05c83.webp" alt=""><img src="../book-img/logo-bunny.webp" alt=""></a></header>
 <main>
-  <p class="slo">Kids’ Stories Light Up the World</p>
+  <p class="slo" id="sl">Collect My Kids’ Art</p>
   <h1 id="hi">Welcome, Parents!</h1>
   <form id="li" novalidate>
     <label for="em" id="lb">Parent email</label>
