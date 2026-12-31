@@ -211,11 +211,11 @@
   var T=window.TSAcct;
   /* only a signed-in family sees this page */
   /* came for the Studio but not signed in yet: go there right after the log-in email */
-  var H=location.hash; if(/^#(book|draw|new)$/.test(H)&&T&&!T.signedIn()){ try{ localStorage.setItem('ts.next',JSON.stringify([H,Date.now()])) }catch(e){} }
+  var H=location.hash; if(T&&!T.signedIn()){ try{ localStorage.setItem('ts.next',JSON.stringify([/^#(book|draw|new)$/.test(H)?H:'#kids',Date.now()])) }catch(e){} }
   function nav(u){ u=new URL(u,location.href).href; if(PANEL) top.location.href=u; else location.href=u }
-  if(!T||!T.signedIn()){ if(PANEL) nav('account.html#login'); else location.replace('account.html#login'); return }
-  try{ var N=JSON.parse(localStorage.getItem('ts.next')||'null'); localStorage.removeItem('ts.next'); if(!H&&N&&Date.now()-N[1]<3600000) H=N[0] }catch(e){}
-  T.ready.then(function(){ if(!T.signedIn()) nav('account.html#login'); else if(!PANEL&&!H) location.replace('../index.html#panel'); else T.needChild(start) });
+  if(!T||!T.signedIn()){ if(PANEL) nav('account.html#kids'); else location.replace('account.html#kids'); return }
+  try{ var N=JSON.parse(localStorage.getItem('ts.next')||'null'); localStorage.removeItem('ts.next'); if(!H&&N&&N[0]!=='#kids'&&Date.now()-N[1]<3600000) H=N[0] }catch(e){}
+  T.ready.then(function(){ if(!T.signedIn()) nav('account.html#kids'); else if(!PANEL&&!H) location.replace('../index.html#panel'); else T.needChild(start) });
   function shutPanel(){ parent.postMessage('tsMeClose',location.origin) }
   if(PANEL){ document.getElementById('pClose').onclick=shutPanel;
     document.addEventListener('click',function(e){ if(e.target===document.body||e.target===document.documentElement) shutPanel() });
