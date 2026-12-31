@@ -1229,7 +1229,7 @@ function render(scroll=true){S.screen='home'; // one-page app: the only screen i
 app.innerHTML=({home,map,read,books,audio,anim})[S.screen]();tab.innerHTML=`<div class="in">${NAV.map(n=>`<button data-go="${n[0]}" ${(S.screen==='read'?'map':S.screen)==n[0]?'aria-current="page"':''}>${I(n[2])}${n[1]}</button>`).join('')}</div>`;if(scroll)scrollTo({top:0});kgFill()}
 /* under the scan page: the newest drawings; a tap opens the child's Art Gallery in For Parents (Joy, Dec 31, 2026) */
 let KG=null,KGN=-1;
-function kgDraw(){const e=document.getElementById('kg');if(!e||!KG||!KG.length)return;const n=KG.length>6?6:KG.length>3&&KG.length<6?3:KG.length;e.href='../new-website/parents.html#kid-'+encodeURIComponent(ACCT.child.id);e.innerHTML=`<b>${kidName()}’s Art Gallery</b><span class="kgg">${KG.slice(0,n).map(x=>`<span><img src="${esc(x.img)}" alt=""></span>`).join('')}</span><em>See all</em>`;e.hidden=false}
+function kgDraw(){const e=document.getElementById('kg');if(!e||!KG||!KG.length)return;const n=Math.min(3,KG.length);e.href='../new-website/parents.html#kid-'+encodeURIComponent(ACCT.child.id);e.innerHTML=`<b>${kidName()}’s Art Gallery</b><span class="kgg">${KG.slice(0,n).map(x=>`<span><img src="${esc(x.img)}" alt=""></span>`).join('')}</span><em>More</em>`;e.hidden=false}
 function kgFill(){if(!window.acctNewest||!ACCT.on||!ACCT.child)return;kgDraw();const k=ACCT.child.id+':'+ARTN;if(KGN===k)return;KGN=k;acctNewest().then(L=>{KG=L;kgDraw()},()=>{KGN=-1})}
 function go(s){if(s=='adventure'){location.href='../adventure/';return}if(s=='read')setProg('read');if(S._prev&&!S.name){S.name=S._prev.nm;S.title=S._prev.tl}S._prev=null;S.screen=s;render()}
 
@@ -2188,7 +2188,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)flushTime(t
 window.acctOpenArt=async id=>{const x=((await api('creations?select=id,source_id,cover_path,files&kind=eq.drawing&child_id=eq.'+ACCT.child.id+'&id=eq.'+encodeURIComponent(id)))||[])[0];if(!x||!x.source_id||!x.files||x.files.length!=1)throw new Error('none');
   const b=await fetch(CFG.url+'/storage/v1/object/authenticated/creations/'+x.cover_path.replace(/[^\/]+$/,'')+x.files[0],{cache:'no-store',headers:{apikey:CFG.key,Authorization:'Bearer '+A.access_token}});if(!b.ok)throw new Error('file');const blob=await b.blob();
   const im=await createImageBitmap(blob),size=Math.max(im.width,im.height);return{id:x.id,source:x.source_id,low:x.files[0]=='01-gallery.jpg',size,blob}};
-window.acctNewest=async()=>{const L=((await api('creations?select=id,cover_path&kind=eq.drawing&child_id=eq.'+ACCT.child.id+'&order=created_at.desc&limit=6'))||[]).filter(x=>x.cover_path);if(!L.length)return[];
+window.acctNewest=async()=>{const L=((await api('creations?select=id,cover_path&kind=eq.drawing&child_id=eq.'+ACCT.child.id+'&order=created_at.desc&limit=3'))||[]).filter(x=>x.cover_path);if(!L.length)return[];
   const q=await fetch(CFG.url+'/storage/v1/object/sign/creations',{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+A.access_token,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600,paths:L.map(x=>x.cover_path)})});if(!q.ok)throw new Error('sign');
   const m={};(await q.json()).forEach(x=>{if(x.signedURL)m[x.path]=CFG.url+'/storage/v1'+x.signedURL});return L.map(x=>({img:m[x.cover_path]})).filter(x=>x.img)};
 /* the parent changes the day by hand */
