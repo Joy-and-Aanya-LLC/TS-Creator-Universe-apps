@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#fbe371">
 <link rel="icon" href="assets/9345c40db1b815dc81231d9e70b89e78.png">
 <link rel="stylesheet" href="../css/ts-brand.css?v=1231e">
-<script src="js/ts-account.js?v=1231n"></script><script src="js/ts-share.js?v=1231k"></script>
+<script src="js/ts-account.js?v=1231p"></script><script src="js/ts-share.js?v=1231k"></script>
 <!-- Joy, Dec 30, 2026: the grown-ups' office. Four big buttons, one job each:
      scan the kids' art (one page for each child), books to approve (the one signature is asked on the first Approve), printed books, the child's book video. Same look as the log-in page. -->
 <style>
@@ -105,7 +105,7 @@ var DOC="agreement-draft-0.2", MAIL="joy@thetinystar.com";
 var T=window.TSAcct,P=T&&T.parent,app=document.getElementById("app"),dlg=document.getElementById("dlg"),KIDS=[],BOOKS=[],CONS=[],WORKS=null,WHO="";
 function login(){try{localStorage.setItem("ts.next",JSON.stringify(["#parents",Date.now()]))}catch(e){}location.replace("account.html#login")}
 if(!T||!T.signedIn()){if(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches)location.replace("app.html");else login();return}
-try{localStorage.removeItem("ts.next")}catch(e){}
+try{var nx=JSON.parse(localStorage.getItem("ts.next")||"null");localStorage.removeItem("ts.next");if(T.justSignedIn&&T.justSignedIn()&&nx&&nx[0]==="#app"&&Date.now()-nx[1]<3600000){location.replace("app.html");return}}catch(e){}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function $(s){return app.querySelector(s)}
 function kid(id){return KIDS.filter(function(k){return k.id===id})[0]||{}}

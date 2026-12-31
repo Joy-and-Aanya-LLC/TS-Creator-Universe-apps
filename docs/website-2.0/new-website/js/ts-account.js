@@ -34,8 +34,12 @@
       S = { access_token: p.access_token, refresh_token: p.refresh_token, expires_at: Date.now() + (Number(p.expires_in) || 3600) * 1000 };
       lsSet(SK, S); JUST_IN = true;
     } else if (p.error_description) LINK_ERR = /expired|invalid/i.test(p.error_description) ? 'That sign-in link has run out. Please ask for a new one.' : 'That sign-in link did not work. Please ask for a new one.';
+    /* a link that has run out may land on parents.html: the log-in page shows the message */
+    if (LINK_ERR) { try { sessionStorage.setItem('ts.linkErr', LINK_ERR); } catch (e) {} }
     history.replaceState(null, '', location.pathname + location.search + (JUST_IN ? '#me' : ''));
   })();
+
+  if (/\/account\.html$/.test(location.pathname)) { try { LINK_ERR = LINK_ERR || sessionStorage.getItem('ts.linkErr') || ''; sessionStorage.removeItem('ts.linkErr'); } catch (e) {} }
 
   /* ---------- Supabase over plain fetch ---------- */
   function j(r) { return r.json().catch(function () { return {}; }).then(function (b) { if (!r.ok) { var e = new Error(b.error || b.msg || b.message || ('HTTP ' + r.status)); e.status = r.status; e.code = b.code || b.error_code; throw e; } return b; }); }
@@ -155,6 +159,14 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
 
+  /* The link in the email carries its own door, because it may open in another browser (Joy, Dec 31, 2026):
+     the parents' door comes back to parents.html, the kids' door to account.html, which opens the child's page.
+     Supabase only accepts plain page addresses here (no ?...). */
+  function backTo() {
+    var acc = /\/account\.html$/.test(location.pathname), kids = document.documentElement.classList.contains('kids');
+    return acc && !kids ? new URL('parents.html', location.href).href : location.origin + location.pathname;
+  }
+
   /* ---------- screens ---------- */
   function emailStep(mode) {
     var reg = mode !== 'login';
@@ -168,7 +180,7 @@
           e.preventDefault(); var em = $('tsaE').value.trim().toLowerCase(), m = $('tsaM'), b = e.target.querySelector('.go');
           if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { m.textContent = 'Please check the email address.'; $('tsaE').focus(); return; }
           b.disabled = true; m.textContent = '';
-          fetch(URL0 + '/auth/v1/otp?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, create_user: reg }) })
+          fetch(URL0 + '/auth/v1/otp?redirect_to=' + encodeURIComponent(backTo()), { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, create_user: reg }) })
             .then(j).then(function () {
               show('<h2>Check your email!</h2><p>We sent a link to <b>' + esc(em) + '</b>. Open it on this device to finish.</p><p class="fine">It can take a minute. Look in Spam too.</p><button class="go go2" type="button" data-x>OK</button>');
             }, function (er) {
@@ -230,6 +242,7 @@
     kids: function () { return KIDS.slice(); },
     authorName: authorName,
     on: function (name, fn) { hooks[name] = fn; },
+    backTo: backTo,
     open: function (mode) { if (LINK_ERR) mode = mode || 'login'; emailStep(mode); },
     linkError: function () { return LINK_ERR; },
     /* after sign-in: make sure a young author is chosen; done(child) */

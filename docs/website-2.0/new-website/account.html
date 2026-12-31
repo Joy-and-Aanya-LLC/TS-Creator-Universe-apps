@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/9345c40db1b815dc81231d9e70b89e78.png">
 <link rel="stylesheet" href="../css/ts-brand.css?v=1231e">
-<script src="js/ts-account.js?v=1231n"></script>
+<script src="js/ts-account.js?v=1231p"></script>
 <!-- Joy, Dec 25, 2026: a clean log-in page, made for phones first (most people arrive by scanning the QR code).
      Only the logo, Log in, a small line to sign up, and the three-row gallery from the old Create page. No menu. -->
 <style>
@@ -69,7 +69,7 @@ footer{padding:16px 0 0;text-align:center;font-size:13px;color:#dfe7ff}footer a{
 (function(){
 var T=window.TSAcct,$=function(i){return document.getElementById(i)};
 /* signed in: go to the child's own page. First time, a grown-up adds the young author here. */
-function inside(){T.needChild(function(){var n=null;try{n=JSON.parse(localStorage.getItem("ts.next")||"null")}catch(e){}var F=n&&Date.now()-n[1]<3600000;if(n&&n[0]==="#kids"){try{localStorage.removeItem("ts.next")}catch(e){}F=false}location.replace(F&&n[0]==="#parents"?"parents.html":F&&n[0]==="#app"?"app.html":F?"my-page.html":"../index.html#panel")})}
+function inside(){if(T.signedIn()&&location.hash==="#login"&&!T.linkError()){location.replace("parents.html");return}T.needChild(function(){var n=null;try{n=JSON.parse(localStorage.getItem("ts.next")||"null")}catch(e){}var F=n&&Date.now()-n[1]<3600000;if(n&&n[0]==="#kids"){try{localStorage.removeItem("ts.next")}catch(e){}F=false}location.replace(F&&n[0]==="#parents"?"parents.html":F&&n[0]==="#app"?"app.html":F?"my-page.html":!n&&location.hash==="#login"?"parents.html":"../index.html#panel")})}
 function join(){if(location.hash==="#signup"&&T)T.open("register")}
 if(T){inside();if(T.linkError())T.open("login");else join()}
 addEventListener("hashchange",join);
@@ -77,7 +77,7 @@ $("su").onclick=function(e){e.preventDefault();if(T)T.open("register")};
 $("li").onsubmit=function(e){e.preventDefault();var em=$("em").value.trim().toLowerCase(),m=$("ms"),b=e.target.querySelector(".go");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent="Please check the email address.";$("em").focus();return}
   b.disabled=true;m.textContent="";
-  fetch("https://tcapttqgrawicidacnnn.supabase.co/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",headers:{apikey:"sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl","Content-Type":"application/json"},body:JSON.stringify({email:em,create_user:false})})
+  fetch("https://tcapttqgrawicidacnnn.supabase.co/auth/v1/otp?redirect_to="+encodeURIComponent(T.backTo()),{method:"POST",headers:{apikey:"sb_publishable_OocJHcxJFy6SRFe1tCOzqQ_IGJRO3Vl","Content-Type":"application/json"},body:JSON.stringify({email:em,create_user:false})})
   .then(function(r){if(r.ok){m.textContent="Check your email! We sent you a link to log in.";setTimeout(function(){b.disabled=false},30000);return}
     b.disabled=false;return r.json().catch(function(){return{}}).then(function(j){m.textContent=r.status===429?"Please wait a minute and try again.":/signups not allowed|otp_disabled|not found/i.test(JSON.stringify(j))?"No account with that email yet. Tap Sign Up below.":"Something went wrong. Please try again."})})
   .catch(function(){b.disabled=false;m.textContent="No internet? Please try again."})};

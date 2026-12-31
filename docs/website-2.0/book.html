@@ -712,7 +712,7 @@ $('find').onclick = () => {
 function acct(on) { const p = $('acctp'); p.classList.toggle('on', on); p.setAttribute('aria-hidden', String(!on));  if (on) { $('loginsoon').textContent = ''; $('av0').hidden = false; $('av1').hidden = true; $('av2').hidden = true; p.querySelector('.x').focus(); } else $('acct').focus(); }
 const isIn = () => { try { return !!JSON.parse(localStorage.getItem('ts.family.session') || 'null'); } catch (e) { return false; } };
 // signed in: your bunny opens your page. Not signed in: a pencil that leads to sign up and log in. Never both (Joy, Dec 25)
-$('acct').onclick = () => { if (isIn()) location.hash = 'me'; else location.href = 'new-website/account.html#login'; };
+$('acct').onclick = () => { if (isIn()) location.hash = 'me'; else location.href = 'new-website/account.html#kids'; };
 $('newb').onclick = () => { if (!cur) location.hash = ''; setTimeout(() => { if (!cur) return; cat = 'new'; book(cur); $('shelf').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }, 30); };
 $('pop').onclick = () => { if (!cur) { location.hash = ''; } setTimeout(() => { if (!cur) return; cat = 'picks'; book(cur); $('shelf').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }, 30); };
 $('acctp').addEventListener('click', e => { if (e.target.closest('[data-close]')) acct(false); });
@@ -905,9 +905,9 @@ function profile() {
     </div>
     ${picking ? `<div class="me2card pickc"><div class="pick" role="group" aria-label="Pick a bunny">${Array.from({ length: AVN }, (_, i) => `<button type="button" data-bun="${i + 1}" aria-pressed="${i + 1 === av.b}" aria-label="Bunny ${i + 1}"><img src="${avSrc(i + 1, false)}" alt="" loading="lazy"></button>`).join('')}</div></div>` : ''}
     <p class="memsg" id="memsg" role="status">${esc(meMsg)}</p>
-    <a class="melogin" href="new-website/account.html#login" target="_top">Log in to save my page</a>
+    <a class="melogin" href="new-website/account.html#kids" target="_top">Log in to save my page</a>
     <h2 class="me2h">My Creator Studio</h2>
-    <div class="mecards"><a class="mec d" href="new-website/my-page.html#draw" target="_top"><img src="book-img/logo-bunny.webp" alt=""><b>Publish my drawing</b><small>1 page</small></a><a class="mec k" href="new-website/my-page.html#book" target="_top"><img src="game/img/book.webp" alt=""><b>Publish my book</b><small>23+ pages</small></a></div>
+    <div class="mecards"><a class="mec k" href="new-website/my-page.html#book" target="_top"><img src="game/img/book.webp" alt=""><b>Publish my book</b><small>23+ pages</small></a></div>
     ${crea.length ? `<h2 class="me2h">My creations</h2><div class="me2row">${crea.slice(0, 6).map(c => `<a class="me2bk" href="${esc(c.url || '#')}" target="_blank" rel="noopener"><span class="me2im"><img src="${esc(c.img || '')}" alt="" loading="lazy"></span><b>${esc(c.title || '')}</b></a>`).join('')}</div>` : ''}
     <h2 class="me2h">${list.length ? 'Ready for another book?' : 'Ready for your first book?'}</h2>
     <div class="me2row">${items.map(o => `<button type="button" class="me2bk" data-go="${o.b.h}" aria-label="Read ${esc(o.b.t)}"><span class="me2im"><img src="${img(o.b.c)}" alt="" loading="lazy">${o.tag ? `<span class="re">${REDOI}</span><span class="tag">${CLOCKI}${o.tag}</span>` : ''}</span><b>${esc(o.b.t)}</b></button>`).join('')}</div>
@@ -1067,7 +1067,7 @@ html.meonly,html.meonly body{background:transparent!important;overflow:hidden!im
 .me5 i{display:flex;align-items:center;justify-content:center;height:42px;font-style:normal;font-size:30px}.me5 i img{height:40px;width:auto;max-width:100%}
 .me5 b{font:900 24px/1.15 TSTitle,sans-serif;color:#13246e}.me5 small{font-weight:800;font-size:13px;line-height:1.15;color:#4a5590}
 .me2h{margin:26px 0 14px;font-size:30px}.mep .memsg:empty{display:none}
-.mecards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mecards{display:grid;grid-template-columns:minmax(0,420px);justify-content:center;gap:18px}
 .mec{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 14px;border:5px solid #fff;border-radius:28px;text-decoration:none;color:#13246e;box-shadow:inset 0 5px 0 rgba(255,255,255,.65),0 9px 20px rgba(160,95,0,.24);transition:transform .15s}.mec:hover{transform:translateY(-5px) rotate(-.6deg)}
 .mec.d{background:linear-gradient(180deg,#ffd0e4,#ffa3c8)}.mec.k{background:linear-gradient(180deg,#ffc27d,#ff9f3d)}
 .mec img{height:132px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(120,50,0,.25))}

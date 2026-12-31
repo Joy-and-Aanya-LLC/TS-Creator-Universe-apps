@@ -125,6 +125,8 @@
   @media (max-width:480px){.stats .mk{padding:8px;gap:7px}.stats .mk .stat{font-size:12px;padding:8px 3px}.job em{white-space:nowrap}.job.job b:has(s)+em{font-size:14px}.job.job b:has(s){font-size:13.5px;white-space:nowrap;letter-spacing:-.2px}.job b s{margin:0 .35em}}
   /* the grown-up's improvement note, stuck on the book (parents.html) */
   .pnote{margin:0 0 14px;padding:14px 16px;border-radius:6px 18px 18px 18px;background:#fff;border-left:8px solid var(--orange);color:#14206b;font-weight:800;font-size:17px;line-height:1.4;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 4px 10px rgba(160,95,0,.2)}.pnote b{display:block;font:900 18px 'TSTitle','TSText',sans-serif;color:#b84300}
+/* one job here: the child's book. Drawings are scanned by parents (Joy, Dec 31, 2026) */
+.grid:has(>.tile.book:only-child){grid-template-columns:minmax(0,420px);justify-content:center}
 </style>
 </head>
 <body class="wait">
@@ -175,10 +177,6 @@
   <div class="card">
     <h2>My Creator Studio</h2>
     <div class="grid">
-      <div class="tile drawing">
-        <img src="mypage/bunny.webp" alt="">
-        <a class="btn" id="pubDraw" style="text-decoration:none" href="../creator-studio-draw/">Publish my drawing</a><span class="tag">1 page</span>
-      </div>
       <div class="tile book">
         <img src="mypage/book.webp" alt="">
         <button class="btn" id="pubBook" type="button">Publish my book</button><span class="tag">23+ pages</span>
@@ -211,7 +209,7 @@
   var T=window.TSAcct;
   /* only a signed-in family sees this page */
   /* came for the Studio but not signed in yet: go there right after the log-in email */
-  var H=location.hash; if(T&&!T.signedIn()){ try{ localStorage.setItem('ts.next',JSON.stringify([/^#(book|draw|new)$/.test(H)?H:'#kids',Date.now()])) }catch(e){} }
+  var H=location.hash; if(H==='#draw'||H==='#me') H=''; if(T&&!T.signedIn()){ try{ localStorage.setItem('ts.next',JSON.stringify([/^#(book|new)$/.test(H)?H:'#kids',Date.now()])) }catch(e){} }
   function nav(u){ u=new URL(u,location.href).href; if(PANEL) top.location.href=u; else location.href=u }
   if(!T||!T.signedIn()){ if(PANEL) nav('account.html#kids'); else location.replace('account.html#kids'); return }
   try{ var N=JSON.parse(localStorage.getItem('ts.next')||'null'); localStorage.removeItem('ts.next'); if(!H&&N&&N[0]!=='#kids'&&Date.now()-N[1]<3600000) H=N[0] }catch(e){}
@@ -258,7 +256,7 @@
   dots.onclick=toggleAv;
   var mainPage=document.getElementById('mainPage'), bookPage=document.getElementById('bookPage');
   if(H==='#book'||H==='#new') setTimeout(function(){ if(H==='#new') WHICH='new'; showBook(true) },0);
-  if(H==='#draw') setTimeout(function(){ document.getElementById('pubDraw').click() },0);
+  
   var vid=document.getElementById('helpVideo');
   function goLabel(done){ document.getElementById('goTxt').textContent=done?'Scan my book!':'Skip'; document.getElementById('goIco').textContent=done?'📷':'⏭️'; document.getElementById('goStudio').classList.toggle('now',done) }
   vid.onended=function(){ goLabel(true) };
@@ -283,7 +281,6 @@
     T.studioUrl(base).then(function(u){ nav(u+(q?(u.indexOf('?')<0?'?':'&')+q:'')) },function(){ nav(base+(q?'?'+q:'')) }) }
   addEventListener('pageshow',function(){ document.querySelectorAll('[data-busy]').forEach(function(b){ delete b.dataset.busy; b.style.opacity='' }); if(BOOKS.length||MADE) shelf() });
   document.getElementById('goStudio').onclick=function(){ enter(this,STU,WHICH||null) };
-  document.getElementById('pubDraw').onclick=function(e){ e.preventDefault(); enter(this,'../creator-studio-draw/') };
   document.getElementById('logOut').onclick=function(){ if(PANEL) parent.postMessage('tsMeOut',location.origin); T.logOut(PANEL?'about:blank':'../index.html') };
   var sw=document.getElementById('swKid'); sw.hidden=T.kids().length<2; sw.onclick=function(){ T.switchKid(function(){ location.reload() }) };
   function tm(sec){ var m=Math.round((sec||0)/60); return m<60 ? m+'m' : Math.floor(m/60)+'h '+(m%60)+'m' }
