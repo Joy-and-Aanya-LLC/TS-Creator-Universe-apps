@@ -28,6 +28,7 @@ html body .dropz{border:5px dashed #ff8a1f;background:rgba(255,253,243,.93);font
 .tips3 i svg{display:block;width:40px;height:40px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.sc1{animation:none}}</style>
 <style>/* Choose from Photos, the four rules, the photo check */
+.day{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:-8px 0 0;color:#fff;font:400 19px TSText,sans-serif;cursor:pointer}.day b{font:400 17px TSTitle,sans-serif;color:#ffe27a;text-decoration:underline;text-underline-offset:4px}.day input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.day input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
 .phb{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%!important;max-width:none!important;min-height:70px;margin:14px 0 0!important;font-size:23px;cursor:pointer}.phb input{position:absolute;inset:0;width:100%;opacity:0;font-size:60px;cursor:pointer}.phb svg{width:28px;height:28px}
 .sc1{position:relative;aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding-top:30px!important;padding-bottom:30px!important}.sc1>img{height:auto!important;max-height:min(24vh,190px)!important;width:auto!important}.sc1 .cam{position:absolute;right:26px;top:26px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fffdf3;color:#13246e}.sc1 .cam svg{width:30px;height:30px}
 .rules{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;box-sizing:border-box;margin:16px 0 0;padding:12px 8px 10px;border-radius:22px;background:#fffdf3;color:#13246e}.rules li{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center}.rules svg{width:38px;height:38px;fill:none;stroke:#13246e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.rules b{font:400 15px/1.15 TSText,sans-serif}
@@ -490,8 +491,14 @@ const WHY={size:['The photo is too small','Use the first, original photo. A scre
 /* photos chosen from the album: one after the other */
 let ALB=[],ALN=0;
 function album(files){ALB=Array.from(files||[]).filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)).slice(0,24);ALN=ALB.length;if(ALN)albNext()}
-function albNext(){const f=ALB.shift();if(!f)return;delete S.pages[ONE_KEY()];openScanner(ONE_KEY());SC.alb=ALN-ALB.length;loadFile(f)}
-function keepPage(low){window.ART_LOW=!!low;const k=SC.k,url=SC.outScan;S.pages[k]=url;S.uid=newBookId();SC.art=url;SC.ok=null;SC.step='art';drawScanner();render(false);artSave()}
+function albNext(){const f=ALB.shift();if(!f)return;delete S.pages[ONE_KEY()];openScanner(ONE_KEY());SC.alb=ALN-ALB.length;const me=SC;photoDay(f).then(d=>{me.day=d});loadFile(f)}
+/* the day the photo was taken is written inside the photo; parents type nothing (Joy, Dec 31, 2026). No date inside (a screenshot): the file's own day, else today */
+const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+async function photoDay(f){const now=isoDay(new Date());try{const t=new TextDecoder('latin1').decode(await f.slice(0,1048576).arrayBuffer());const L=[...t.matchAll(/\b(20\d\d):(0[1-9]|1[0-2]):(0[1-9]|[12]\d|3[01]) [0-2]\d:[0-5]\d:[0-5]\d/g)].map(m=>m[1]+'-'+m[2]+'-'+m[3]).filter(d=>d<=now).sort();if(L.length)return L[0]}catch(_){}
+  const m=f.lastModified&&isoDay(new Date(f.lastModified));return m&&m<now&&m>'2000-01-01'?m:now}
+const dayText=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const dayPill=()=>{const d=SC.day||isoDay(new Date());return `<label class="day"><span>${dayText(d)}</span><b>Change</b><input id="madeOn" type="date" value="${d}" min="2005-01-01" max="${isoDay(new Date())}" aria-label="The day it was made"></label>`};
+function keepPage(low){window.ART_LOW=!!low;window.ART_DAY=SC.day||null;const k=SC.k,url=SC.outScan;S.pages[k]=url;S.uid=newBookId();SC.art=url;SC.ok=null;SC.step='art';drawScanner();render(false);artSave()}
 function drawScanner(){
   let el=layer.querySelector('.scan');if(!el){el=document.createElement('div');el.className='scan';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');layer.appendChild(el)}
   document.body.style.overflow='hidden';
@@ -528,7 +535,7 @@ function drawScanner(){
   if(SC.step=='busy')body=`<div class="busy"><div class="spin"></div><p>${esc(SC.msg||'Scanning...')}</p></div>`;
   if(SC.step=='art'){const L='min-width:240px;min-height:52px;font-size:18px';
     body=`<div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%"><img src="${SC.art}" alt="The page you scanned" style="max-width:min(92%,460px);max-height:48vh;border-radius:10px;border:6px solid #fff;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.45)"><p role="status" style="margin:0;font-size:20px;font-weight:800;color:#fff;text-align:center">${SC.ok==null?'Saving…':SC.ok?`✓ Saved to ${kidName()}’s page${ARTN>1?`<br><span style="font-size:16px;color:#ffe27a">${ARTN} pages today</span>`:''}`:'We could not save it just now.'}</p>
-    ${SC.ok==null?'':SC.ok?`${ALB.length?`<button class="btn btn-gold" data-act="albnext" style="${L}">Next photo (${ALN-ALB.length+1} of ${ALN})</button>`:`<button class="btn btn-gold" data-act="nextart" style="${L}">Scan the next one</button><label class="btn btn-gold filebtn" for="albIn2" style="${L}">${I('image')} Choose from Your Photos<input id="albIn2" type="file" accept="image/*" multiple></label>`}<a class="btn btn-white" href="../new-website/parents.html#kid-${esc(ACCT.child&&ACCT.child.id||'')}" style="${L};text-decoration:none">See ${kidName()}’s page</a>`:`<button class="btn btn-gold" data-act="artretry" style="${L}">Try again</button>`}</div>`}
+    ${SC.ok?dayPill():''}${SC.ok==null?'':SC.ok?`${ALB.length?`<button class="btn btn-gold" data-act="albnext" style="${L}">Next photo (${ALN-ALB.length+1} of ${ALN})</button>`:`<button class="btn btn-gold" data-act="nextart" style="${L}">Scan the next one</button><label class="btn btn-gold filebtn" for="albIn2" style="${L}">${I('image')} Choose from Your Photos<input id="albIn2" type="file" accept="image/*" multiple></label>`}<a class="btn btn-white" href="../new-website/parents.html#kid-${esc(ACCT.child&&ACCT.child.id||'')}" style="${L};text-decoration:none">See ${kidName()}’s page</a>`:`<button class="btn btn-gold" data-act="artretry" style="${L}">Try again</button>`}</div>`}
   if(SC.step=='check'){const L='min-width:250px;min-height:54px;font-size:18px';
     body=`<div class="chk"><img src="${SC.outScan}" alt="The page"><div class="chkc" role="status">${SC.chk.bad.map(b=>`<h2>${WHY[b][0]}</h2><p>${WHY[b][1]}</p>`).join('')}</div>
     <label class="btn btn-gold filebtn" for="libIn" style="${L}">${I('image')} Choose another photo<input id="libIn" type="file" accept="image/*"></label><button class="btn btn-white" data-act="retake2" style="${L}">${I('camera')} Take it again</button><input id="camIn" type="file" accept="image/*" capture="environment" style="display:none">
@@ -1182,6 +1189,7 @@ document.addEventListener('click',e=>{
   if(act=='kdplogo'){S.kdp.logo=a.dataset.p;put('kdp',S.kdp);document.querySelectorAll('[data-act="kdplogo"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==S.kdp.logo));kdpPreviews()}
   if(act=='edit'){S.editing=true;const keep={nm:S.name,tl:S.title};const v={nm:S.name,ln:S.last,ag:S.age,tl:S.title,ct:S.city,stt:S.state,cty:S.country||'USA',fav:S.fav,pem:S.pemail,pph:S.pphone};S.name='';render(false);for(const id in v){const f=document.getElementById(id);if(f)f.value=v[id]||''}{const c=document.getElementById('psms');if(c)c.checked=!!S.psms}setTownSchool(S.city,S.school);document.getElementById('nm')?.focus();S._prev=keep}
 });
+document.addEventListener('change',e=>{if(e.target.id=='madeOn'&&SC&&e.target.value){const me=SC,old=SC.day,v=e.target.value;SC.day=v;drawScanner();acctMadeOn(v).catch(()=>{me.day=old;if(SC===me)drawScanner();toast('We could not save the date. Please try again.')})}});
 document.addEventListener('change',e=>{if(e.target.id=='albIn'||e.target.id=='albIn2'){const F=Array.from(e.target.files||[]);e.target.value='';album(F)}});
 document.addEventListener('change',e=>{if(!SC)return;if(e.target.id=='camIn'||e.target.id=='libIn')loadFile(e.target.files&&e.target.files[0]);if(e.target.id=='pdfIn'){SC.err='';importPdf(e.target.files&&e.target.files[0])}});
 /* ---------- Town and school dropdowns ---------- */
@@ -2072,12 +2080,14 @@ addEventListener('pagehide',()=>flushTime(true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushTime(true)});
 
 
+/* the parent changes the day by hand */
+window.acctMadeOn=async d=>api('creations?source_id=eq.'+encodeURIComponent(bookId())+'&child_id=eq.'+ACCT.child.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:{made_on:d}});
 /* one drawing: it shows up on the child's own page as soon as it is scanned (Joy, Dec 25) */
 const DONE={};let NOW=null;
 window.acctSaveDrawing=function(){if(!ACCT.on)return Promise.resolve(false);if(NOW)return NOW;NOW=(async()=>{const url=S.pages[ONE_KEY()],id=bookId();if(!url)return false;if(DONE[id])return true;
   const bar=document.createElement('div');bar.className='acctbar';bar.setAttribute('role','status');bar.textContent='Saving…';document.body.appendChild(bar);
   try{const dir=A.uid+'/'+id+'/';const pic=window.ART_LOW?'01-gallery.jpg':'01-drawing.jpg';await up(dir+pic,await jpeg(url,2400));await up(dir+'cover.jpg',await jpeg(url,600));
-    const row={title:'My Art',page_count:1,cover_path:dir+'cover.jpg',files:[pic],status:'private'};
+    const row={title:'My Art',page_count:1,cover_path:dir+'cover.jpg',files:[pic],status:'private'};if(window.ART_DAY)row.made_on=window.ART_DAY;
     const old=await api('creations?select=id&source_id=eq.'+encodeURIComponent(id));
     if(old&&old.length)await api('creations?id=eq.'+old[0].id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:row});
     else await api('creations',{method:'POST',headers:{Prefer:'return=minimal'},body:Object.assign({family_id:A.uid,child_id:ACCT.child.id,kind:'drawing',source_id:id},row)});

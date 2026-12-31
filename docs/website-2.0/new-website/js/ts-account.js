@@ -273,7 +273,7 @@
       },
       /* My Kids' Portfolio: every book and drawing of the family, newest first */
       works: function () {
-        return api('creations?select=id,child_id,kind,title,cover_path,files,created_at,age_at_upload&family_id=eq.' + S.user.id + '&order=created_at.desc&limit=500').then(function (L) {
+        return api('creations?select=id,child_id,kind,title,cover_path,files,created_at,made_on,age_at_upload&family_id=eq.' + S.user.id + '&order=created_at.desc&limit=500').then(function (L) {
           L = L || [];
           return signed(L.map(function (x) { return x.cover_path; }).filter(Boolean)).then(function (m) { L.forEach(function (x) { x.img = m[x.cover_path] || ''; }); return L; });
         });
@@ -282,6 +282,7 @@
       addChild: function (done) { kidStep(done); },
       /* Scan My Kids' Art: creator-studio-art (the parents' copy of Publish My Drawing), already signed in for this child */
       scan: function (child) { return api('rpc/studio_link_create', { method: 'POST', body: { p_child: child } }).then(function (code) { return SITE + 'creator-studio-art/?link=' + encodeURIComponent(code); }); },
+      madeOn: function (x, day) { return api('creations?id=eq.' + x.id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: { made_on: day } }); },
       removeArt: function (x) {
         return api('creations?id=eq.' + x.id + '&kind=eq.drawing', { method: 'DELETE', headers: { Prefer: 'return=minimal' } }).then(function () {
           var dir = (x.cover_path || '').replace(/[^\/]+$/, ''); if (!dir) return;
