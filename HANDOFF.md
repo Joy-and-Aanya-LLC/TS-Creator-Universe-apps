@@ -55,4 +55,5 @@ Nobody types the parent's details again: a one-time code from the website signs 
 - Also here: the author's age counts the birth month; the review buttons stay in view; the town and school kept with the book are not overwritten.
 - Needs, after Joy's yes: `supabase/009_book_review.sql` (first compare `admin_members()` with the live one), function `book-submitted`, secrets CLAUDE_FIRE_URL and CLAUDE_FIRE_TOKEN.
 - Tested on a stand-in backend (the repo's SQL in a local Postgres) at 390 and 1288 px. Not tested: real email link, phone camera, real Drive, live database.
-- Open: Clean scan can turn large grey or very pale colouring white, and the print PDF always cleans inside pages, even when Original was chosen; copyright page still has the old golden bunny, "2026" and an empty ISBN line; Send back has no note and sends no email.
+- Clean scan (Jan 1, 2027): keeps grey, pale and large colouring, paper pure white; a page is cleaned once only and Original prints as it is. Tested on 12 made-up photos, not yet on real phone photos. Books already made are not changed.
+- Open: copyright page still has the old golden bunny, "2026" and an empty ISBN line; Send back has no note and sends no email.
