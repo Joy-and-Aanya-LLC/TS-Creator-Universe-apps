@@ -93,6 +93,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .demo{background:var(--orange);color:#fff;text-align:center;font-weight:900;padding:6px}
 @media (max-width:900px){.editor{grid-template-columns:1fr}.side{position:static}header{flex-wrap:wrap}header .who{width:100%;margin-left:0}.panel{padding:14px;border-radius:0 16px 16px 16px}.frame-wrap iframe{height:60vh}}
 </style>
+<style>.bookdlg{width:min(900px,94vw);max-height:90vh;border:4px solid #ffc93c;border-radius:24px;padding:20px;color:#1b2152}.bookpages{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}.bookpages img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid #e2d8b8;border-radius:8px}.bookbtns{display:flex;gap:10px;flex-wrap:wrap}</style>
 </head>
 <body>
 <div id="demoBar" class="demo hidden">示例模式：这里全是测试数据，改动不会保存，也不会影响网站</div>
@@ -300,6 +301,11 @@ async function liveDb() {
     deleteEdit: async id => must(await sb.from('site_overrides').delete().eq('id', id)),
     views: async since => must(await sb.from('page_view_daily').select('day,path,referrer,device,views,visitors').gte('day', since).limit(20000)),
     members: async () => must(await sb.rpc('admin_members')),
+    decideBook: async (id, status) => must(await sb.from('creations').update({ status }).eq('id', id).select('id')),
+    bookPages: async b => {
+      const dir = b.cover_path.replace(/[^/]*$/, '');
+      return must(await sb.storage.from('creations').createSignedUrls((b.files || []).map(f => dir + f), 3600)).map(x => x.signedUrl).filter(Boolean);
+    },
     upload: async (blob, folder) => {
       const ext = blob.type === 'image/webp' ? 'webp' : blob.type === 'image/png' ? 'png' : 'jpg';
       const path = `${folder}/${crypto.randomUUID()}.${ext}`;
@@ -336,11 +342,13 @@ function demoDb() {
     daily, families: fam, children: kids,
     newsletter: Array.from({ length: 8 }, (_, i) => ({ email: `reader${i + 1}@example.com`, created_at: new Date(Date.now() - i * 1.5e8).toISOString() })),
     books: [['The Moon Bakery', 'submitted', 'Ava'], ['Dragon School', 'approved', 'Leo'], ['My Cat Pickle', 'approved', 'Mia'], ['Rainbow Rescue', 'submitted', 'Zoe'], ['Space Pancakes', 'draft', 'Eli']]
-      .map(([title, status, n], i) => ({ title, status, first_name: n, last_initial: 'S', created_at: new Date(Date.now() - i * 3e8).toISOString() }))
+      .map(([title, status, n], i) => ({ id: 'b' + i, kind: 'book', page_count: 23, title, status, first_name: n, last_initial: 'S', created_at: new Date(Date.now() - i * 3e8).toISOString() }))
   };
   const wait = v => new Promise(r => setTimeout(() => r(JSON.parse(JSON.stringify(v))), 120));
   return {
     banners: () => wait(banners),
+    decideBook: async (id, status) => { members.books.find(b => b.id === id).status = status; return wait([{ id }]); },
+    bookPages: () => wait([]),
     saveBanner: async b => { if (b.id) banners = banners.map(x => x.id === b.id ? { ...x, ...b } : x); else banners.unshift({ ...b, id: 'd' + Date.now(), created_at: new Date().toISOString() }); return wait([b]); },
     deleteBanner: async id => { banners = banners.filter(x => x.id !== id); return wait(null); },
     edits: page => wait(edits.filter(e => e.page === page || e.page === '*')),
@@ -468,6 +476,25 @@ function limited(el, head, rows, render, empty) {
   draw();
 }
 const yes = v => v === true ? '<span class="pill on">同意</span>' : v === false ? '<span class="pill end">不同意</span>' : '<span class="pill off">未答</span>';
+let BOOKS = [];
+/* look through one submitted book, then approve it or send it back */
+async function openBook(id) {
+  const b = BOOKS.find(x => x.id === id); if (!b) return;
+  const d = document.createElement('dialog'); d.className = 'bookdlg';
+  d.innerHTML = `<h3>${esc(b.title)}</h3><p>${esc(b.first_name)} ${esc(b.last_initial)}. · ${b.page_count} 页</p><div class="bookpages">正在打开…</div><p class="bookmsg" role="status"></p>
+    <div class="bookbtns"><button class="btn" type="button" data-to="approved">通过</button><button class="btn ghost" type="button" data-to="rejected">退回</button><button class="btn ghost" type="button" data-to="">关闭</button></div>`;
+  document.body.appendChild(d); d.showModal(); d.addEventListener('close', () => d.remove());
+  d.addEventListener('click', async e => {
+    const k = e.target.closest('[data-to]'); if (!k) return;
+    if (!k.dataset.to) return d.close();
+    k.disabled = true;
+    try { const r = await db.decideBook(id, k.dataset.to); if (!r || !r.length) throw new Error('没有保存'); d.close(); loadMembers(); }
+    catch (err) { k.disabled = false; d.querySelector('.bookmsg').textContent = '没保存：' + err.message; }
+  });
+  try { const u = await db.bookPages(b); d.querySelector('.bookpages').innerHTML = u.map((x, i) => `<img src="${esc(x)}" alt="第 ${i + 1} 页" loading="lazy">`).join('') || '没有页面图片'; }
+  catch (err) { d.querySelector('.bookpages').textContent = '打不开页面：' + err.message; }
+}
+document.addEventListener('click', e => { const k = e.target.closest('[data-book]'); if (k) openBook(k.dataset.book); });
 async function loadMembers() {
   try {
     const m = await db.members(), T = m.totals;
@@ -483,8 +510,9 @@ async function loadMembers() {
     limited($('#memChildren'), '<th>名字</th><th class="num">年龄</th><th>发表同意</th><th class="num">书</th><th>加入</th>', m.children,
       c => `<tr><td>${esc(c.display_name || (c.first_name + (c.last_initial ? ' ' + c.last_initial + '.' : '')))}${c.passport_public ? ' <span class="pill wait">作者页公开</span>' : ''}</td><td class="num">${c.age ?? ''}</td><td>${yes(c.publish_ok)}</td><td class="num">${c.books}</td><td>${dateZh(c.created_at)}</td></tr>`, '还没有小作者');
     const st = { draft: ['off', '草稿'], submitted: ['wait', '等审核'], approved: ['on', '已通过'], rejected: ['end', '退回'] };
-    limited($('#memBooks'), '<th>书名</th><th>作者</th><th>状态</th><th>日期</th>', m.books,
-      b => `<tr><td>${esc(b.title)}</td><td>${esc(b.first_name)} ${esc(b.last_initial)}.</td><td><span class="pill ${st[b.status]?.[0] || 'off'}">${st[b.status]?.[1] || esc(b.status)}</span></td><td>${dateZh(b.created_at)}</td></tr>`, '还没有书提交到会员系统');
+    BOOKS = m.books;
+    limited($('#memBooks'), '<th>书名</th><th>作者</th><th>状态</th><th>日期</th><th></th>', m.books,
+      b => `<tr><td>${esc(b.title)}</td><td>${esc(b.first_name)} ${esc(b.last_initial)}.</td><td><span class="pill ${st[b.status]?.[0] || 'off'}">${st[b.status]?.[1] || esc(b.status)}</span></td><td>${dateZh(b.created_at)}</td><td>${b.id && b.kind ? `<button class="btn ghost small" type="button" data-book="${esc(b.id)}">看一看</button>` : ''}</td></tr>`, '还没有书提交');
     limited($('#memNews'), '<th>邮箱</th><th>订阅日期</th>', m.newsletter, n => `<tr><td>${esc(n.email)}</td><td>${dateZh(n.created_at)}</td></tr>`, '还没有人订阅');
   } catch (e) { $('#memStats').innerHTML = `<div class="empty">读取会员数据出错：${esc(e.message)}</div>`; }
 }

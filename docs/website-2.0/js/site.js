@@ -8,6 +8,7 @@
   var ORN = ['1-a', '2-b', '3-a', '4-b', '5-a', '1-b', '2-a', '3-b', '4-a', '5-b'];
   var row = null, lastW = 0;
   function build(foot) {
+    if (foot.querySelector('.ft-rest')) return; // the homepage has its own row (ts-foot.js)
     if (!row) {
       row = document.createElement('div');
       row.className = 'ts-ftrow';

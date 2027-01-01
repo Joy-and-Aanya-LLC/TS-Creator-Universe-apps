@@ -265,7 +265,7 @@ p{margin:0}
 .waitrocket{position:absolute;top:2px;left:0;font-size:30px;animation:waitfly 3s linear infinite}
 .waitstar{position:absolute;right:8px;top:3px;font-size:28px}
 @keyframes waitfly{from{left:-10%}to{left:85%}}
-.waitpill{display:inline-block;background:#6b3fd4;color:#ffd84a;font:700 18px "TSText",sans-serif;border-radius:999px;padding:6px 18px;margin:0 0 10px}
+.waitpill{display:inline-block;background:#2f6fe0;color:#ffd84a;font:700 18px "TSText",sans-serif;border-radius:999px;padding:6px 18px;margin:0 0 10px}
 .waitsmall{font-size:14px;color:#5a5f8a;margin:0;min-height:1.3em}
 .waitok{width:100%;font-size:22px}
 @media (prefers-reduced-motion:reduce){.wait .waithand,.waitrocket,.covergo{animation:none}.waitrocket{left:40%}}
@@ -276,8 +276,8 @@ p{margin:0}
 .yay img{position:absolute;top:-80px;animation-name:yayfall;animation-timing-function:ease-in;animation-fill-mode:both}
 @keyframes yayfall{0%{transform:translate(0,0) rotate(var(--r)) scale(.6);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),110vh) rotate(calc(var(--r) * -4)) scale(1);opacity:1}}
 .roadbox{margin-top:18px;text-align:center;background:linear-gradient(#2d7be0,#59b4ff 30%,#8fd66a 31%,#5fbf52);border-radius:24px;border:6px solid #ffd84a;padding:16px 8px 10px}
-.roadttl{margin:0;font:800 30px/1 "TSText",sans-serif;color:#fff;text-shadow:0 3px 0 #6b3fd4}
-.roadsub{display:inline-block;margin:6px 0 8px;background:#6b3fd4;color:#fff;border-radius:999px;padding:4px 18px;font:800 20px "TSText",sans-serif}.roadsub b{color:#ffd84a}
+.roadttl{margin:0;font:800 30px/1 "TSText",sans-serif;color:#fff;text-shadow:0 3px 0 #2f6fe0}
+.roadsub{display:inline-block;margin:6px 0 8px;background:#2f6fe0;color:#fff;border-radius:999px;padding:4px 18px;font:800 20px "TSText",sans-serif}.roadsub b{color:#ffd84a}
 .roadbox svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.yay img{display:none}.yaytxt{animation:none}}
 .kdpbody{display:flex;flex-direction:column;gap:14px;max-width:760px;width:100%;margin:8px auto 0}
@@ -300,6 +300,15 @@ p{margin:0}
 #stars{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}#stars i{position:absolute;width:14px;height:14px;background:#fff176;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tsTw 1.8s ease-in-out infinite}@keyframes tsTw{0%,100%{opacity:0;transform:scale(.2) rotate(0deg)}45%,55%{opacity:1;transform:scale(1.8) rotate(45deg)}}@keyframes tsHopA{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes tsHopB{0%,49%{opacity:0}50%,100%{opacity:1}}@keyframes tsGlow{0%,100%{filter:drop-shadow(0 0 2px #fff3a0)}50%{filter:drop-shadow(0 0 5px #fff3a0) drop-shadow(0 0 9px #ffcf3a)}}@keyframes tsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(circle at 12% 18%,rgba(255,224,138,.45),transparent 38%),radial-gradient(circle at 88% 72%,rgba(160,182,255,.4),transparent 42%),radial-gradient(circle at 80% 14%,rgba(255,200,220,.3),transparent 30%)}@keyframes tsFlipBob{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-7px)}}</style>
 
 <canvas id="sky" aria-hidden="true"></canvas>
+<style id="ts-look">
+/* small layout repairs for phones (Dec 30, 2026); letters and buttons come from css/ts-brand.css */
+.top .logo-word{font-size:clamp(20px,6vw,30px);white-space:nowrap}.top .chip,.pgnum{white-space:nowrap}
+.waitcard{border-color:#ffc93c}.waitbanner{background:linear-gradient(180deg,#ff9a2e,#ff5a00);box-shadow:0 5px 0 #c94700}
+.scan-head h2{font-size:22px}.scan .btn{padding:0 18px}.scan .hint{margin:8px 0 0}
+.scan{overflow-x:hidden}.shootw,.shootr,.tips3{max-width:100%;min-width:0}.tips3 span{min-width:0}
+@media (min-width:900px){.scan-head h2{font-size:34px}}
+#layer:has(.scan) .toast{bottom:auto;top:calc(74px + env(safe-area-inset-top,0px));width:max-content}
+</style>
 <main class="app" id="app"></main>
 <nav class="tabbar" id="tabbar" aria-label="Main" style="display:none"></nav>
 <div id="layer"></div>
@@ -1372,11 +1381,11 @@ function endCard(g,t,AW,AH){const BN=BUNNY||{};const gr=g.createRadialGradient(A
   const P=AH>AW;g.globalAlpha=Math.min(1,t/.8);g.textAlign='center';g.textBaseline='alphabetic';
   // big bunny with the Tiny Star sign at the top
   if(BN.sign){const h=P?330:190,bob=Math.abs(Math.sin(t*2.6))*8,x=AW/2,y=(P?AH*.29:AH*.3)-bob;drawSprite(g,BN.sign,x,y,h,.03*Math.sin(t*2.2),1,Math.min(1,t/.6));
-    const w=h*BN.sign.width/BN.sign.height;g.save();g.translate(x,y);g.rotate(.03*Math.sin(t*2.2));g.globalAlpha=Math.min(1,t/.6);g.fillStyle='#5a3d2b';g.font='bold '+Math.round(h*.153)+'px "Patrick Hand","Comic Sans MS",cursive';g.textAlign='center';g.textBaseline='middle';g.fillText('Tiny Star',(.51-.5)*w,-h*(1-.83));g.restore()}
+    const w=h*BN.sign.width/BN.sign.height;g.save();g.translate(x,y);g.rotate(.03*Math.sin(t*2.2));g.globalAlpha=Math.min(1,t/.6);g.fillStyle='#5a3d2b';g.font='bold '+Math.round(h*.153)+'px TSTitle,TSText,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Tiny Star',(.51-.5)*w,-h*(1-.83));g.restore()}
   g.textAlign='center';g.textBaseline='alphabetic';g.globalAlpha=Math.min(1,t/.8);
-  g.fillStyle='#ffc93c';g.font=(P?54:34)+'px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.fillText('Kids’ Stories Light Up the World',AW/2,P?AH*.36:AH*.4);
-  g.fillStyle='#fff';g.font=(P?40:26)+'px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';wrapText(g,"Bring your child's drawing and writing to life",AW/2,P?AH*.41:AH*.47,AW-80,P?46:30);
-  g.fillStyle='#ffc93c';g.font=(P?46:30)+'px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.fillText('Try it free!',AW/2,P?AH*.49:AH*.56);
+  g.fillStyle='#ffc93c';g.font=(P?54:34)+'px TSTitle,TSText,sans-serif';g.fillText('Kids’ Stories Light Up the World',AW/2,P?AH*.36:AH*.4);
+  g.fillStyle='#fff';g.font=(P?40:26)+'px TSTitle,TSText,sans-serif';wrapText(g,"Bring your child's drawing and writing to life",AW/2,P?AH*.41:AH*.47,AW-80,P?46:30);
+  g.fillStyle='#ffc93c';g.font=(P?46:30)+'px TSTitle,TSText,sans-serif';g.fillText('Try it free!',AW/2,P?AH*.49:AH*.56);
   {const q=P?360:170,qy=P?AH*.515:AH*.59;drawQR(g,AW/2-q/2,qy,q);
     g.fillStyle='#ffc93c';g.font='bold '+(P?42:26)+'px "Baloo 2",Arial,sans-serif';g.fillText('TheTinyStar.com',AW/2,qy+q+(P?66:40))}
   g.globalAlpha=1;
@@ -1389,12 +1398,12 @@ function phoneBg(){const c=document.createElement('canvas');c.width=VW;c.height=
   g.fillStyle='#ffc93c';[[56,80,20],[656,114,12],[662,1056,20],[90,1220,9],[630,1236,7]].forEach(a=>star5(g,...a));
   g.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<26;i++){const x=(i*263)%VW,y=(i*157)%VH;if(y>PY-20&&y<PY+PS+20)continue;g.beginPath();g.arc(x,y,1.2+(i%3)*.6,0,7);g.fill()}
   const title=titleText();g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#ffc93c';g.shadowColor='rgba(255,201,60,.35)';g.shadowBlur=14;
-  const face='#px "Gochi Hand","Patrick Hand","Comic Sans MS",cursive';g.font=face.replace('#',80);
+  const face='#px TSTitle,TSText,sans-serif';g.font=face.replace('#',80);
   if(g.measureText(title).width<=VW-80)g.fillText(title,VW/2,160);
   else{const z=fitFont(g,title,(VW-80)*2,52,face);g.font=face.replace('#',Math.min(z,62));wrapText(g,title,VW/2,120,VW-80,50)}
   g.shadowBlur=0;
   const who=(kdpField('author')||((S.name||'')+' '+(S.last||'')).trim()),age=(S.kdp&&S.kdp.age)||S.age||'';
-  if(who){g.fillStyle='#dce4ff';g.font='40px "Patrick Hand","Comic Sans MS",cursive';g.fillText('by '+who+(age?'  ·  age '+age:''),VW/2,222)}
+  if(who){g.fillStyle='#dce4ff';g.font='40px TSTitle,TSText,sans-serif';g.fillText('by '+who+(age?'  ·  age '+age:''),VW/2,222)}
   g.fillStyle='rgba(0,0,0,.35)';rrect(g,PX-12,PY-12+8,PS+24,PS+24,30);g.fill();
   g.fillStyle='#9b7e45';rrect(g,PX-12,PY-12,PS+24,PS+24,30);g.fill();
   g.textAlign='left';g.fillStyle='#ffc93c';g.font='bold 40px "Baloo 2",Arial,sans-serif';g.fillText('Tiny Star',236,1090);
@@ -1968,7 +1977,7 @@ function road(){const W=320,step=86,H=40+step*10+50;const pts=[];
     <path d="${d}" fill="none" stroke="#7a5a3a" stroke-width="40" stroke-linecap="round"/>
     <path d="${d}" fill="none" stroke="#f3c97a" stroke-width="32" stroke-linecap="round"/>
     <path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>
-    ${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="24" fill="#6b3fd4" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#ffd84a" font-family="'TSText',sans-serif">${i+1}</text>
+    ${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="24" fill="#2f6fe0" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#ffd84a" font-family="'TSText',sans-serif">${i+1}</text>
       <text x="${i%2?x-34:x+34}" y="${y+6}" text-anchor="${i%2?'end':'start'}" font-size="16" font-weight="700" fill="#fff" stroke="#1b2559" stroke-width="3" paint-order="stroke" font-family="'TSText',sans-serif">${esc(MISSIONS[i])}</text>`).join('')}
   </svg></div>`}
 
