@@ -750,7 +750,7 @@ button.lesfoot{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;pos
 .top .logo-word{font-size:clamp(20px,6vw,30px);white-space:nowrap}.top .chip,.pgnum{white-space:nowrap}
 .waitcard{border-color:#ffc93c}.waitbanner{background:linear-gradient(180deg,#ff9a2e,#ff5a00);box-shadow:0 5px 0 #c94700}
 .scan-head h2{font-size:22px}.scan .btn{padding:0 18px}.scan .hint{margin:8px 0 0}
-.scan{overflow-x:hidden}.shootw,.shootr,.tips3{max-width:100%;min-width:0}.tips3 span{min-width:0}
+.nexttime{box-sizing:border-box;max-width:100%}.scan{overflow-x:hidden}.shootw,.shootr,.tips3{max-width:100%;min-width:0}.tips3 span{min-width:0}
 @media (min-width:900px){.scan-head h2{font-size:34px}}
 #layer:has(.scan) .toast{bottom:auto;top:calc(74px + env(safe-area-inset-top,0px));width:max-content}
 </style>
@@ -3221,7 +3221,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)flushTime(t
 
 /* the account already knows the child's name, birth year and the grown-up's email: never ask again (Joy, Dec 25) */
 window.acctFill=function(){const c=ACCT.child;if(!c)return;S.cid=c.id;S.name=(c.display_name||c.first_name||'').slice(0,30);S.last=c.display_name?'':(c.last_name||'').slice(0,1);
-  if(c.birth_year){S.byear=String(c.birth_year);S.age=String(new Date().getFullYear()-c.birth_year)}
+  if(c.birth_year){S.byear=String(c.birth_year);const t=new Date();S.age=String(t.getFullYear()-c.birth_year-(c.birth_month&&t.getMonth()+1<c.birth_month?1:0))}
   S.pemail=ACCT.email||'';S.kdp=S.kdp||{};const full=S.name+(S.last?' '+S.last+'.':'');if(!S.kdp.author||S.kdp.author==S.kdp._autoAuthor){S.kdp.author=full;S.kdp._autoAuthor=full}if(S.age)S.kdp.age=S.age;
   put('kdp',S.kdp);keepBook()};
 /* open this child's own book: the one on screen if nobody owns it yet, else their saved one, else a new one */

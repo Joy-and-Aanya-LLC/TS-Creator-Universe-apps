@@ -47,3 +47,12 @@ Nobody types the parent's details again: a one-time code from the website signs 
 - Audiobook and animated book stay locked until every page is scanned. The animated bar counts pages with a moving character, and is full once the film is made.
 - `docs/creator-studio-v9-ready/index.html` is now edited directly (no generator script).
 - The private homepage preview's panel does not have this card yet.
+
+
+## Publish -> Drive -> Claude on Website 2.0 (branch publish-fix-2027-01-01, NOT LIVE)
+- Ported from `thetinystarnewwebsite`, branch `publish-to-claude-2026-12-30`, onto the Dec 31 site. The Dec 31 letters, buttons and backgrounds were kept.
+- Publish: 1) cover and inside PDFs, information sheet and a log row go to Joy's Drive; 2) the book is saved to the child's page as submitted; 3) `book-submitted` is called. If Drive fails, nothing is marked submitted and the child gets Try again.
+- Also here: the author's age counts the birth month; the review buttons stay in view; the town and school kept with the book are not overwritten.
+- Needs, after Joy's yes: `supabase/009_book_review.sql` (first compare `admin_members()` with the live one), function `book-submitted`, secrets CLAUDE_FIRE_URL and CLAUDE_FIRE_TOKEN.
+- Tested on a stand-in backend (the repo's SQL in a local Postgres) at 390 and 1288 px. Not tested: real email link, phone camera, real Drive, live database.
+- Open: Clean scan can turn large grey or very pale colouring white, and the print PDF always cleans inside pages, even when Original was chosen; copyright page still has the old golden bunny, "2026" and an empty ISBN line; Send back has no note and sends no email.
