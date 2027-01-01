@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Star — School Program: Write It, Draw It, Publish It</title>
+<link rel="icon" href="assets/9345c40db1b815dc81231d9e70b89e78.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">
+<meta name="theme-color" content="#1d3fae">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tiny Star">
+<link rel="stylesheet" href="../css/ts-brand.css?v=1231e">
+<style>
+body{margin:0;background:#001c9a}
+a{color:#1f4fd1}a:hover{color:#14348f}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff7a1a;outline-offset:3px}
+.serif{font-family:'TSTitle',Georgia,serif;font-variation-settings:'SOFT' 100}
+.ts-outer{position:relative;overflow:hidden;background:#001c9a}
+.ts-outer::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.6px 1.6px at 40px 60px,#fff,transparent),radial-gradient(1.2px 1.2px at 150px 20px,#ffe9a8,transparent),radial-gradient(2.2px 2.2px at 90px 150px,#ffd25e,transparent),radial-gradient(1px 1px at 190px 110px,#cfe3ff,transparent);background-size:220px 200px;animation:tsDrift 70s linear infinite}
+@keyframes tsDrift{from{background-position:0 0}to{background-position:220px -1200px}}
+.ts-wrap{position:relative;z-index:1;width:84%;max-width:1440px;margin:0 auto;box-sizing:border-box}
+.ts-yellow{background-color:#fff6d8;background-image:radial-gradient(1.6px 1.6px at 30px 40px,#ffc83d,transparent),radial-gradient(1.1px 1.1px at 130px 95px,#ffb300,transparent),radial-gradient(2px 2px at 205px 170px,#ffd25e,transparent),linear-gradient(180deg,#fffbea 0%,#fff3cc 50%,#ffeebd 100%);background-size:250px 230px,250px 230px,250px 230px,100% 100%}
+.ts-ribbon{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:88px;padding:0 16px 8px;font-size:clamp(26px,2.8vw,40px);border-style:solid;border-width:0 90px;border-image:url(assets/681d9a5993a233bfb9c1dc5d93512aac.webp) 0 300 fill / 0 90px stretch;color:#fff;text-shadow:0 2px 2px rgba(140,40,0,.55)}
+.ts-card{background:#fff;border-radius:26px;box-shadow:0 0 0 2px #ffe3a0,0 10px 26px rgba(220,160,60,.18)}
+.ts-btn{transition:transform .2s}.ts-btn:hover{transform:translateY(-3px)}
+.ts-div{display:flex;align-items:center;justify-content:center;gap:8px;max-width:560px;margin:10px auto}.ts-div i{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(233,180,58,0),#e9b43a)}
+.ts-earth{display:block;position:relative;width:100vw;max-width:none;margin:-7.4vw 0 0 calc(50% - 50vw);height:auto;pointer-events:none}
+.ts-field{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:15px;color:#16236b}
+.ts-field input,.ts-field select,.ts-field textarea{font:700 16px 'TSText',sans-serif;color:#16236b;min-height:48px;padding:10px 14px;border:2px solid #f3cf6a;border-radius:14px;background:#fff;box-sizing:border-box}
+.ts-cmp td,.ts-cmp th{padding:14px 16px;border-bottom:2px solid #fde9b4;text-align:left;vertical-align:top}
+@media (max-width:900px){.ts-wrap{width:100%}.ts-outer{padding-left:6.5%!important;padding-right:6.5%!important}.ts-inner{padding:0 8px 0!important}.ts-ribbon{font-size:19px;white-space:nowrap;border-width:0 34px;border-image-width:0 34px;min-height:48px;padding:0 2px 4px}.ts-sec{padding:22px 14px!important}footer{margin:14px -8px 0!important}}
+@media (max-width:600px){.ts-head{border-radius:22px!important;padding:8px 10px!important;gap:6px 8px!important}.ts-head>a:first-child img{width:36px!important}.ts-head>a:first-child>span>span:first-child{font-size:21px!important}.ts-head>a:first-child>span>span:last-child{font-size:10.5px!important}.ts-acct{order:2;gap:6px!important}.ts-acct a{min-height:38px!important;padding:0 12px!important;font-size:14px!important}.ts-nav{order:3;width:100%;justify-content:space-around;font-size:16px!important;gap:2px 8px!important;padding-top:4px;border-top:1.5px solid #fde9b4}.ts-ctas{flex-wrap:nowrap!important;gap:10px!important}.ts-ctas a{flex:1 1 0;min-width:0;min-height:50px!important;padding:0 8px!important;font-size:17px!important;white-space:nowrap}.ts-div{margin:0 auto!important}.ts-ribbon{max-width:100%!important;white-space:normal!important;text-align:center;line-height:1.08;font-size:clamp(15px,4.5vw,18px)!important;padding:8px 4px 16px!important;min-height:58px!important}}
+@media (prefers-reduced-motion:reduce){.ts-outer::before{animation:none}.ts-btn{transition:none}}
+footer,footer nav a{color:#000}footer nav a{text-decoration:none}footer nav a:hover{text-decoration:underline}
+
+body{margin:0;background:#fdf3dc}
+a{color:#1d3fae}a:hover{color:#122a7c}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff7a1a;outline-offset:3px}
+.hd{font-family:'TSTitle','TSText',system-ui,sans-serif}
+.hd-page{min-height:100vh;font-family:'TSText',system-ui,sans-serif;color:#1a2a6c;background:#fdf3dc url(assets/0f2e794f0a98625cd62491f99ecd5850.webp) center top/900px auto repeat}
+.hd-ob,.hd-nb,.hd-cb{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:50px;padding:0 6px 2px;border-style:solid;border-width:0 25px;background:none;cursor:pointer;text-decoration:none;font-family:'TSTitle','TSText',sans-serif;font-weight:800;font-size:19px;line-height:1.1;white-space:nowrap;transition:transform .18s}
+.hd-ob{border-image:url(assets/69f0cad02ce89964923b1c93b98be42e.webp) 0 111 fill / 0 25px stretch;background:#f47a1c;background-clip:padding-box;color:#fff;text-shadow:0 1px 2px rgba(150,55,0,.55)}
+.hd-nb{border-image:url(assets/e63e27ad1d503dbbd9a5ecc1faa8a384.webp) 0 95 fill / 0 25px stretch;background:#1c2f86;background-clip:padding-box;color:#fff}
+.hd-cb{border-image:url(assets/f550a56d3e44a227ca31e82db830cf7b.webp) 0 110 fill / 0 25px stretch;color:#16236b}
+.hd-ob:hover,.hd-nb:hover,.hd-cb:hover{transform:translateY(-3px)}
+.hd-ob.sm,.hd-nb.sm,.hd-cb.sm{min-height:42px;border-width:0 21px;border-image-width:0 21px;font-size:16px}
+.hd-ob.lg,.hd-cb.lg{min-height:60px;border-width:0 30px;border-image-width:0 30px;font-size:22px}
+.hd-ribbon{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:74px;padding:0 18px 10px;border-style:solid;border-width:0 74px;border-image:url(assets/c095078fe12c386b7a9c02d8b79118f8.webp) 0 170 fill / 0 74px stretch;font-family:'TSTitle','TSText',sans-serif;font-weight:900;font-size:clamp(22px,2.4vw,32px);color:#16236b;line-height:1.1;text-align:center}
+.hd-h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-family:'TSTitle','TSText',sans-serif;font-weight:900;font-size:clamp(22px,2.3vw,30px);color:#16236b}
+.hd-h2 img{width:30px;height:auto}
+.hd-card{background:#fffaf0;border:2.5px solid #f6c15a;border-radius:22px;box-shadow:0 3px 0 #f0d79a}
+.hd-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:8px 22px;background:#fffaf0;border-bottom:3px solid #f6c15a;position:relative;z-index:3}
+.hd-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#16236b}
+.hd-brand img{width:64px;height:auto}
+.hd-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;font-family:'TSTitle','TSText',sans-serif;font-weight:800;font-size:19px}
+.hd-nav a{color:#16236b;text-decoration:none;padding:6px 0}
+.hd-nav a[aria-current]{color:#e0520a;text-decoration:underline;text-decoration-color:#f6c15a;text-decoration-thickness:3px;text-underline-offset:6px}
+.hd-acct{display:flex;gap:8px}
+.hd-foot{position:relative;color:#fff;background:#13246e url(assets/4ac91e89324a964378b2af62a51a74c1.webp) center/cover no-repeat}
+.hd-foot a{color:#fff;text-decoration:none}.hd-foot a:hover{text-decoration:underline}
+.hd-trust{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;padding:18px 20px 22px;text-align:center;background:#13246e url(assets/50c0da28fe85f7b02257edcca7863ebf.webp) center/cover no-repeat;color:#fff}
+.hd-input{font:700 16px 'TSText',sans-serif;color:#16236b;min-height:46px;padding:8px 16px;border:2.5px solid #f6c15a;border-radius:999px;background:#fffaf0;box-sizing:border-box;min-width:0}
+@media (max-width:760px){.hd-head{padding:8px 12px}.hd-brand img{width:46px}.hd-brand b{font-size:19px!important}.hd-nav{order:3;width:100%;justify-content:space-around;gap:2px 10px;font-size:17px;border-top:2px solid #f9dfa3;padding-top:2px}.hd-acct .hd-cb,.hd-acct .hd-ob{min-height:40px;border-width:0 20px;border-image-width:0 20px;font-size:15px}.hd-ribbon{min-height:56px;border-width:0 48px;border-image-width:0 48px;font-size:19px;padding:0 4px 8px}}
+@media (prefers-reduced-motion:reduce){.hd-ob,.hd-nb,.hd-cb{transition:none}}
+
+.ts-outer{background:#fdf3dc url(assets/0f2e794f0a98625cd62491f99ecd5850.webp) center top/900px auto repeat!important;padding:0!important;overflow:visible!important}
+.ts-outer::before,.ts-outer::after{display:none!important}
+.ts-wrap{width:92%!important;max-width:1240px!important;background:none!important;box-shadow:none!important;padding:6px 0 26px!important}
+.serif{font-family:'TSTitle','TSText',sans-serif!important;font-variation-settings:normal!important}
+.ts-ribbon{min-height:74px!important;padding:0 18px 10px!important;border-width:0 74px!important;border-image:url(assets/c095078fe12c386b7a9c02d8b79118f8.webp) 0 170 fill / 0 74px stretch!important;color:#16236b!important;text-shadow:none!important;font-family:'TSTitle','TSText',sans-serif!important;font-size:clamp(22px,2.4vw,32px)!important}
+.ts-card{background:#fffaf0!important;box-shadow:0 0 0 2.5px #f6c15a,0 4px 0 #f0d79a!important}
+.ts-div i{background:linear-gradient(90deg,rgba(246,193,90,0),#f6c15a)!important}
+.hd-xo{border-style:solid!important;border-width:0 26px!important;border-image:url(assets/69f0cad02ce89964923b1c93b98be42e.webp) 0 111 fill / 0 26px stretch!important;background:#f47a1c!important;background-clip:padding-box!important;border-radius:0!important;box-shadow:none!important;font-family:'TSTitle','TSText',sans-serif!important;padding-left:8px!important;padding-right:8px!important;text-shadow:0 1px 2px rgba(150,55,0,.55)}
+.hd-xc{border-style:solid!important;border-width:0 26px!important;border-image:url(assets/f550a56d3e44a227ca31e82db830cf7b.webp) 0 110 fill / 0 26px stretch!important;background:#fff7e4!important;background-clip:padding-box!important;border-radius:0!important;font-family:'TSTitle','TSText',sans-serif!important;padding-left:8px!important;padding-right:8px!important;color:#16236b!important}
+@media (max-width:900px){.ts-wrap{width:100%!important;padding:4px 10px 20px!important}.ts-ribbon{min-height:56px!important;border-width:0 48px!important;border-image-width:0 48px!important;font-size:19px!important;padding:0 4px 8px!important;white-space:normal!important}}
+/* School Program phone hero: picture under the title, then the intro and awards, then How It Works only */
+@media (max-width:760px){.sp-hero{display:flex!important;flex-direction:column!important;gap:14px!important}.sp-text{display:contents}.sp-title{order:1}.sp-pics{order:2;flex:none!important;width:100%!important}.sp-desc{order:3;margin:0!important}.sp-awards{order:4;margin:0!important}.ts-ctas{order:5;margin-top:0!important}.sp-start{display:none!important}}
+/* Register Now: orange pill with gold edge and white lettering, as in the reference button */
+.sp-register{border-radius:999px!important;border-image:none!important;display:inline-flex!important;justify-content:center;min-height:60px!important;padding:0 40px!important;border:3px solid #f7c24a!important;background:linear-gradient(180deg,#ff8c42 0%,#ee6322 60%,#e35418 100%)!important;color:#fff!important;font-family:"TSTitle","TSText",sans-serif!important;font-weight:800!important;font-size:24px!important;text-shadow:0 2px 0 #b8430f;box-shadow:0 4px 0 #b8430f,0 8px 16px rgba(227,84,24,.35)!important;letter-spacing:.01em}.ts-ctas a.sp-register{font-size:24px!important;min-height:60px!important;padding:0 40px!important;flex:none!important;white-space:nowrap}@media (max-width:600px){.sp-hero .ts-ctas{justify-content:center!important}}
+/* Schedule Register buttons: same orange pill as the reference, sized for the table */
+#schedule .sp-reg-row{min-height:44px!important;padding:0 18px!important;font-size:18px!important;border-width:2px!important;box-shadow:0 3px 0 #b8430f!important}
+@media (max-width:760px){.pg-create-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}.pg-create-grid .ts-card{padding:12px 8px!important}.pg-create-grid .ts-card img{width:80px!important;height:64px!important}.pg-create-grid .ts-card h3{font-size:16px!important;margin:6px 0 4px!important}.pg-create-grid .ts-card p{font-size:13px!important;line-height:1.3}.pg-create-grid>.ts-card:last-child{grid-column:1/-1}}
+.pg-sw{margin:0 0 14px}.pg-sw nav{display:flex;flex-wrap:wrap;gap:8px}.pg-sw nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:96px;padding:0 18px;border-radius:999px;background:#fffaf0;border:2px solid #f6c15a;font-family:"TSTitle","TSText",sans-serif;font-weight:800;font-size:17px;color:#0f2a96;text-decoration:none}.pg-sw nav a[aria-current="page"]{background:linear-gradient(180deg,#ff8c42 0%,#ee6322 60%,#e35418 100%);border-color:#f7c24a;color:#fff;text-shadow:0 2px 0 #b8430f}@media (max-width:760px){.sp-kick,.cp-kick{order:1}.pg-sw nav{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important}.pg-sw nav a{min-height:34px!important;min-width:0!important;padding:0 2px!important;font-size:14px!important;border-width:1.5px!important;white-space:nowrap}}
+.zi{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.zl{display:block;cursor:zoom-in}.zcap{display:block;margin:0 0 6px;font-weight:800;font-size:15px;color:#e0520a;text-align:center}.zbtn{display:block;width:max-content;margin:4px auto 12px;background:#e0520a;color:#fff;font-family:"TSTitle","TSText",sans-serif;font-weight:800;font-size:16px;padding:9px 20px;border-radius:999px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.2);white-space:nowrap}.zov{display:none;position:fixed;inset:0;z-index:9999;background:rgba(20,25,60,.94);overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain;padding:0 10px 24px;box-sizing:border-box}.zo:checked ~ .zov{display:block}.zbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0 12px;background:rgba(20,25,60,.94)}.zov .zbtn{margin:0;background:#fff;color:#16236b}.zx{display:inline-block;cursor:pointer;background:#fff;color:#16236b;font-family:"TSTitle","TSText",sans-serif;font-weight:800;font-size:16px;padding:9px 20px;border-radius:999px;white-space:nowrap}.zbig{display:block;width:100%;height:auto;max-width:none;background:#fff;border-radius:12px}.zm:checked ~ .zov .zbig{width:220%!important;max-width:none}
+/* no sideways page scroll on phones; register table scrolls inside its card */.ts-card{max-width:100%!important;min-width:0;box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}html,body{overflow-x:clip}.ts-outer,.ts-wrap,.ts-sec{max-width:100%;min-width:0}.zout{display:none}.zm:checked ~ .zov .zin{display:none}.zm:checked ~ .zov .zout{display:inline}.lt4c-wrap{width:100%;max-width:620px;margin:0 auto;container-type:inline-size}.lt4c{margin:0;text-align:center;font-family:TSTitle,TSTitle,"TSText",sans-serif;font-weight:700;font-size:32px;line-height:1.1;color:#16236b;padding:4px 0 10px}@supports (font-size:1cqw){.lt4c{font-size:5.2cqw}}@media (max-width:600px){.pd-card{padding:14px 12px 12px!important;margin-bottom:12px!important}.pd-price{font-size:32px!important}.pd-inc{margin:8px 0 6px!important;font-size:13px!important}.pd-grid{grid-template-columns:1fr!important;gap:8px!important;max-width:none!important}.pd-item{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:10px!important}.pd-item>img{width:84px!important;max-width:84px!important;height:72px!important;flex:none!important}.pd-txt{min-width:0;flex:1}.pd-txt>span{margin-top:0!important}.pd-txt>span.serif:first-child{font-size:17px!important}.pd-txt>span:nth-child(2){font-size:18px!important}.pd-txt>span:nth-child(3){font-size:13px!important;line-height:1.3}}.tsr-rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40}.tsr-b{position:absolute;top:-160px;pointer-events:none}.tsr-b img{display:block;width:100%;height:auto}@keyframes tsrDrop{from{top:-160px}to{top:calc(100vh + 20px)}}@keyframes tsrSway{0%,100%{transform:translateX(0) rotate(-8deg)}50%{transform:translateX(16px) rotate(8deg)}}@media (max-width:700px){.tsr-b{transform:scale(.7)}}@media (prefers-reduced-motion:reduce){.tsr-rain{display:none}}
+</style>
+</head>
+<body>
+<div id="dc-app"></div>
+<template id="dc-template">
+
+<div class="ts-outer" style="min-height: 100vh; font-family: 'TSText', system-ui, sans-serif; color: #1b2a6b; padding: 0 14px; box-sizing: border-box"><div class="tsr-rain" aria-hidden="true"><div class="tsr-b" style="left:49.0%;width:90px;animation:tsrDrop 16.1s linear 0.30s 1 both,tsrSway 3.2s ease-in-out infinite"><img alt="" src="assets/84ee1e6a41fe00be0e290f32cf8fb579.png"></div><div class="tsr-b" style="left:81.1%;width:92px;animation:tsrDrop 17.9s linear 1.93s 1 both,tsrSway 2.9s ease-in-out infinite"><img alt="" src="assets/2201285789578da2f6cb0d2bb68c6d5b.png"></div><div class="tsr-b" style="left:30.5%;width:97px;animation:tsrDrop 12.4s linear 2.28s 1 both,tsrSway 4.1s ease-in-out infinite"><img alt="" src="assets/ed6fd3bfc2f6a97b8d82e83597d9ad6c.png"></div><div class="tsr-b" style="left:69.5%;width:70px;animation:tsrDrop 12.2s linear 2.60s 1 both,tsrSway 2.9s ease-in-out infinite"><img alt="" src="assets/84ee1e6a41fe00be0e290f32cf8fb579.png"></div><div class="tsr-b" style="left:33.4%;width:73px;animation:tsrDrop 13.5s linear 2.70s 1 both,tsrSway 3.5s ease-in-out infinite"><img alt="" src="assets/dcf1c5ee55d93cef2e796c9356f0d818.png"></div><div class="tsr-b" style="left:60.7%;width:84px;animation:tsrDrop 17.3s linear 3.26s 1 both,tsrSway 4.1s ease-in-out infinite"><img alt="" src="assets/84ee1e6a41fe00be0e290f32cf8fb579.png"></div><div class="tsr-b" style="left:2.1%;width:94px;animation:tsrDrop 17.0s linear 3.48s 1 both,tsrSway 4.0s ease-in-out infinite"><img alt="" src="assets/acc617903250cc2c6786895f6acb69bb.png"></div><div class="tsr-b" style="left:88.6%;width:100px;animation:tsrDrop 14.5s linear 5.49s 1 both,tsrSway 3.6s ease-in-out infinite"><img alt="" src="assets/c8149c13bb14c23a1a5db77e89eab56a.png"></div><div class="tsr-b" style="left:6.7%;width:86px;animation:tsrDrop 17.5s linear 6.60s 1 both,tsrSway 2.9s ease-in-out infinite"><img alt="" src="assets/ed6fd3bfc2f6a97b8d82e83597d9ad6c.png"></div><div class="tsr-b" style="left:28.3%;width:66px;animation:tsrDrop 13.3s linear 7.36s 1 both,tsrSway 3.1s ease-in-out infinite"><img alt="" src="assets/2201285789578da2f6cb0d2bb68c6d5b.png"></div></div>
+  <header class="hd-head">
+    <a href="index.html" class="hd-brand" aria-label="Tiny Star home">
+      <img src="assets/afbc383f5076c382d58bb0a312d05c83.webp" alt="" style="filter: drop-shadow(0 0 6px rgba(255,196,40,.75))">
+      <span><b class="hd" style="display: block; font-weight: 900; font-size: 23px; line-height: 1.05">Tiny Star</b><span style="display:block;margin:0;font-family:'TSButton',cursive;font-weight:400;font-size:clamp(14.5px,1.8vw,22px);line-height:1.1;letter-spacing:0;color:#e0a526;-webkit-text-fill-color:#e0a526;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-stroke:0;text-shadow:none;filter:none;opacity:1">Kids’ Stories Light Up the World</span></span>
+    </a>
+    <nav aria-label="Main" class="hd-nav">
+      <a href="index.html">Books</a><a href="programs.html" aria-current="page">Create</a><a href="about.html">About</a>
+    </nav>
+    <div class="hd-acct">
+      <a href="account.html#login" class="hd-cb sm">Log In</a>
+      <a href="account.html#signup" class="hd-ob sm">Parent Sign Up</a>
+    </div>
+  </header>
+<input type="radio" name="zg" id="zn" class="zi" checked><div class="ts-wrap ts-yellow ts-inner" style="padding: 0 16px; box-shadow: 0 0 60px rgba(150,200,255,.35)">
+
+
+  <!-- HERO -->
+  <section class="ts-sec" style="padding: 26px 24px 18px">
+    <div class="pg-sw"><nav aria-label="Programs"><a href="creator-studio.html">Studio</a><a href="school-program.html" aria-current="page">School</a><a href="home-program.html">Home</a><a href="online-program.html">Online</a></nav></div>
+    <div class="sp-hero" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px">
+      <div class="sp-text" style="flex: 1 1 420px; min-width: 0">
+        <h1 class="serif sp-title" style="margin: 0; font-weight: 900; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.08; color: #16236b">School Program<span style="display: block; margin-top: 8px; font-size: 0.6em; line-height: 1.15; color: #e0520a">Write It, Draw It, Publish It</span><span style="display: block; margin-top: 8px; font-size: 0.6em; line-height: 1.15; color: #e0520a">Tiny Star Young Author Lab</span></h1><p class="sp-kick" style="margin: 10px 0 0; font-weight: 800; font-size: 17px; color: #e0520a">at your child’s school, <span style="white-space: nowrap">Age 6–10</span></p>
+        <p class="sp-desc" style="margin: 14px 0 0; font-weight: 700; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: #2c3a85">An award-winning, eight-lesson after-school program led by Tiny Star Certified Teachers, transforming children’s imagination, original handwritten stories, and hand-drawn illustrations into professionally published paperback books and animated storybooks—right at their own schools!</p>
+        <div class="ts-ctas" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px">
+          <style>
+/* Start to Create Now: same pulse and glow as the home page button (animates the link itself) */
+.ts-start-cta{animation:tsCtaHi 1.6s ease-in-out infinite!important}
+.ts-start-cta img{animation:none!important}
+@keyframes tsCtaHi{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,200,60,0)) brightness(1)}50%{transform:scale(1.06);filter:drop-shadow(0 0 18px rgba(255,200,60,.95)) brightness(1.12)}}
+@media (prefers-reduced-motion:reduce){.ts-start-cta{animation:none!important}}
+</style>
+<a href="school-program-register.html" class="ts-start-cta sp-start" aria-label="Start to Create Now"><img src="assets/40b432c842fd3ee2f3e3c1555dac2ae2.webp" alt="Start to Create Now" style="display:inline-block;width:320px;max-width:100%;height:auto;vertical-align:middle"></a>
+<style>@media (max-width:760px){.sp-reg-desk{display:none!important}}@media (min-width:761px){.sp-reg-mob{display:none!important}}</style>
+          <a href="school-program-register.html" class="hd-xo ts-btn serif sp-register sp-reg-desk" style="display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; text-decoration: none; font-weight: 900">Register Now</a>
+          <a href="#schedule" class="hd-xc ts-btn serif sp-register sp-reg-mob" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #fff; border: 2px solid #3a5fd0; color: #1a2672; font-weight: 800; font-size: 20px; text-decoration: none">Register Now</a>
+        </div>
+        <ul class="sp-awards" aria-label="Awards" style="list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 14px; color: #1a2672"><li style="display: flex; gap: 8px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="#f2b300" stroke="#a86b00" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 3 2 5 4.5 5M17 5h4c0 3-2 5-4.5 5M10 14h4v3h-4zM7 21h10l-1-4H8z"></path></svg><span><strong class="serif" style="font-weight: 900; color: #0f2a96">Empowered by</strong> the <strong style="color: #e0520a; font-weight: 900">Tiny Star 4C Method™</strong>: Creativity, Communication, Confidence and Creator Identity.</span></li><li style="display: flex; gap: 8px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="#f2b300" stroke="#a86b00" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 3 2 5 4.5 5M17 5h4c0 3-2 5-4.5 5M10 14h4v3h-4zM7 21h10l-1-4H8z"></path></svg><span><strong class="serif" style="font-weight: 900; color: #0f2a96">Proven Impact:</strong> <strong style="color: #e0520a; font-weight: 900">350+</strong> published young authors.</span></li>
+          <li style="display: flex; gap: 8px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="#f2b300" stroke="#a86b00" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 3 2 5 4.5 5M17 5h4c0 3-2 5-4.5 5M10 14h4v3h-4zM7 21h10l-1-4H8z"></path></svg><span><strong class="serif" style="font-weight: 900; color: #0f2a96">Award-Winning Program:</strong> 2026 Babson College B.E.T.A. Challenge — <strong style="color: #e0520a; font-weight: 900">Grand Prize Winner</strong></span></li>
+          <li style="display: flex; gap: 8px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="#f2b300" stroke="#a86b00" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 3 2 5 4.5 5M17 5h4c0 3-2 5-4.5 5M10 14h4v3h-4zM7 21h10l-1-4H8z"></path></svg><span><strong class="serif" style="font-weight: 900; color: #0f2a96">National Champion:</strong> 2026 CAST Global Youth STEM Innovation &amp; Entrepreneurship National Championship</span></li>
+        </ul>
+      </div>
+      <div class="sp-pics" style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center; align-items: flex-end">
+        <img src="assets/84dddae0ae05525875b9f53c4103eba4.webp" alt="A Tiny Star Certified Teacher holding a book, ready to guide the class" style="flex: 0 1 34%; width: 34%; max-width: 200px; height: auto; margin-right: -4%; position: relative; z-index: 1">
+        <img src="assets/1d2711d7883bb390265d90d5585739a1.webp" alt="A hand-drawn school with a flag, a clock and a School sign" style="flex: 0 1 70%; width: 70%; max-width: 440px; height: auto"><a href="school-program-register.html" class="hd-xo ts-btn serif sp-register sp-reg-pic" style="text-decoration: none; font-weight: 900">Register Now</a><a href="#schedule" class="hd-xc ts-btn serif sp-reg-loc" style="text-decoration: none; font-weight: 800; font-size: 20px; color: #1a2672; background: #fff; border: 2px solid #3a5fd0; border-radius: 999px; min-height: 56px; padding: 0 28px; align-items: center; justify-content: center">Schools and Locations</a><style>.sp-hero .sp-pics .sp-reg-loc{display:none!important}@media (min-width:761px){.sp-hero .sp-pics .sp-reg-loc{display:inline-flex!important;flex-basis:100%!important;margin:0 auto!important}}@media (max-width:760px){.sp-hero .sp-pics .sp-reg-loc{display:none!important}}</style><style>.sp-start{display:none!important}@media (min-width:761px){.sp-awards{font-size:clamp(17px,1.5vw,20px)!important}.sp-awards svg{width:22px!important;height:22px!important}.sp-hero .ts-ctas>a.sp-reg-desk{display:none!important}.sp-hero .sp-pics{flex-wrap:wrap!important;row-gap:18px!important}.sp-hero .sp-pics .sp-reg-pic{display:inline-flex!important;flex-basis:100%!important;justify-content:center!important;align-items:center!important;margin:0 auto!important;padding:0 40px!important}}@media (max-width:760px){.sp-hero .sp-pics .sp-reg-pic{display:none!important}}</style>
+      </div>
+    </div>
+  </section>
+
+  <div id="story" style="padding: 22px 24px">
+    <style>.ab-vd,.ab-vm{position:absolute;left:0;top:-25%;width:100%;height:auto;transform:none}.ab-vcard{position:relative;box-shadow:0 0 0 4px rgba(255,201,40,.28),0 0 44px rgba(255,201,40,.38)}.ab-sp{position:absolute;width:44px;height:44px;pointer-events:none;z-index:2;animation:abTw 2.4s ease-in-out infinite}.ab-sp1{left:-20px;top:-18px}.ab-sp2{right:-16px;top:38%;width:34px;height:34px;animation-delay:.8s}.ab-sp3{left:9%;bottom:-18px;width:28px;height:28px;animation-delay:1.5s}@keyframes abTw{0%,100%{transform:scale(.8) rotate(0deg);opacity:.7}50%{transform:scale(1.15) rotate(22deg);opacity:1}}@media (max-width:760px){.ab-vd{display:none!important}.ab-vm{display:block!important}}@media (max-width:760px){#story .ab-vwin{aspect-ratio:auto!important}#story .ab-vm{position:static!important;top:auto!important;height:auto!important}}@media (max-width:700px){#story{padding:18px 0!important}#story .ab-vcard{padding:0!important;border-radius:16px!important;overflow:hidden;margin-bottom:18px!important}#story .ab-vm{border-radius:0!important;aspect-ratio:790/444!important;background:#fff6e5!important}}</style>
+    <div class="ts-card ab-vcard" style="max-width: 1040px; margin: 0 auto 22px; padding: 10px; border-radius: 26px">
+      <div class="ab-vwin" style="position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 16 / 7.2">
+      <video class="ab-vd" controls playsinline preload="metadata" poster="assets/e9de9b08ba03584b72f3177fa6a616fc.webp" style="display: block; width: 100%; aspect-ratio: 16/9; border-radius: 18px; background: #13246e"><source src="assets/02f44407e8e8afa87b4236be523dfa63.mp4" type="video/mp4"></video>
+      <video class="ab-vm" controls playsinline preload="none" poster="assets/296b35e17e7d688230dc026c6c31005c.webp" style="display: none; width: 100%; aspect-ratio: 790/444; border-radius: 18px; background: #13246e"><source src="assets/1d7290e78496e38ce8eafe750e3da207.mp4" type="video/mp4"></video>
+      </div>
+      <svg class="ab-sp ab-sp1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#ffc928" stroke="#e39b00" stroke-width="1" stroke-linejoin="round"/></svg>
+      <svg class="ab-sp ab-sp2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#7ec8ff" stroke="#2f7fd1" stroke-width="1" stroke-linejoin="round"/></svg>
+      <svg class="ab-sp ab-sp3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#ffc928" stroke="#e39b00" stroke-width="1" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"></path></svg><i style="transform: scaleX(-1)"></i></div>
+
+  <!-- SCHEDULE -->
+  <section id="schedule" class="ts-sec" style="padding: 22px 24px">
+    <div style="text-align: center; margin-bottom: 22px"><h2 class="serif ts-ribbon" style="margin: 0; font-weight: 900">Schedule &amp; Locations</h2>
+      <p style="display: inline-block; margin: 14px 0 0; padding: 8px 16px; border-radius: 999px; background: #fff3c4; border: 1.5px solid #f3cf6a; font-weight: 800; font-size: 16px; color: #16236b">Registration opens soon!</p></div>
+    <div class="ts-card" style="overflow-x: auto; padding: 6px">
+      <table class="ts-cmp" style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 16px">
+        <thead><tr><th scope="col">Town</th><th scope="col">School</th><th scope="col">Days &amp; dates</th><th scope="col">Time</th><th scope="col">Location</th><th scope="col"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Registration</span></th></tr></thead>
+        <tbody>
+          <template data-for="sessions" data-as="r">
+          <tr style="{{r.rowStyle}}"><th scope="row" style="font-weight: 800; color: #16236b">{{r.town}}</th>
+            <td style="font-weight: 800"><template data-if="r.open"><a href="school-program-register.html" onClick="{{r.pick}}" style="color: #d9480a; text-decoration: underline; text-decoration-color: #ffb020; text-decoration-thickness: 2px; text-underline-offset: 4px">{{r.school}}</a></template><template data-if="r.closed"><span style="color: #16236b">{{r.school}}</span></template></td>
+            <td style="font-weight: 700">{{r.days}}</td><td style="font-weight: 700">{{r.time}}</td><td style="font-weight: 700">{{r.where}}</td>
+            <td style="white-space: nowrap"><template data-if="r.open"><a href="school-program-register.html" onClick="{{r.pick}}" class="hd-xo ts-btn sp-register sp-reg-row" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: linear-gradient(180deg, #ff9a2e, #f05300); border: 1.5px solid #ffd45c; color: #fff; font-weight: 800; text-decoration: none">Register</a></template><template data-if="r.closed"><span style="font-weight: 700; font-size: 14px; color: #6b7299">Opens later</span></template></td></tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"></path></svg><i style="transform: scaleX(-1)"></i></div>
+
+  <!-- WHAT EVERY STUDENT GETS -->
+  <section class="ts-sec" style="padding: 22px 24px">
+    <h2 style="margin: 0 0 4px; text-align: center"><img src="assets/917318448b0d008744118ae5d019d5a3.webp" alt="What Will Your Child Create?" style="display: inline-block; width: 100%; max-width: 620px; height: auto"></h2>
+    <div class="pg-create-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+      <div class="ts-card" style="padding: 20px; text-align: center">
+        <img src="assets/f8ecfd94ef23e339592bbccfd19eb7f6.webp" alt="" style="width: 120px; height: 90px; object-fit: contain">
+        <h3 class="serif" style="margin: 8px 0 6px; font-size: 22px; color: #16236b">Manuscript</h3>
+        <p style="margin: 0; font-weight: 700; color: #3a4785">Your child handwrites and hand-draws their original story on paper!</p>
+      </div>
+      <div class="ts-card" style="padding: 20px; text-align: center">
+        <img src="assets/b3649d68af3c01cb3dc0a5d722517a8c.webp" alt="" style="width: 120px; height: 90px; object-fit: contain">
+        <h3 class="serif" style="margin: 8px 0 6px; font-size: 22px; color: #16236b">Published Paperback</h3>
+        <p style="margin: 0; font-weight: 700; color: #3a4785">Their own handwriting and drawings, printed as a real book.</p>
+      </div>
+      <div class="ts-card" style="padding: 20px; text-align: center">
+        <img src="assets/b769b1c19761f2c97b69e5fb4b9c25b5.webp" alt="" style="width: 120px; height: 90px; object-fit: contain">
+        <h3 class="serif" style="margin: 8px 0 6px; font-size: 22px; color: #16236b">Audiobook</h3>
+        <p style="margin: 0; font-weight: 700; color: #3a4785">Your child reads their story aloud to create their own audiobook!</p>
+      </div>
+      <div class="ts-card" style="padding: 20px; text-align: center">
+        <img src="assets/792a0ac34c5ef27f47fd4d4dc2ffae41.webp" alt="" style="width: 120px; height: 90px; object-fit: contain">
+        <h3 class="serif" style="margin: 8px 0 6px; font-size: 22px; color: #16236b">Animated Storybook</h3>
+        <p style="margin: 0; font-weight: 700; color: #3a4785">The story comes to life as an animated book.</p>
+      </div>
+      <div class="ts-card" style="padding: 20px; text-align: center">
+        <img src="assets/f7a120d40e4e09e9e406c3f382734928.webp" alt="" style="width: 120px; height: 90px; object-fit: contain">
+        <h3 class="serif" style="margin: 8px 0 6px; font-size: 22px; color: #16236b">Share With the World</h3>
+        <p style="margin: 0; font-weight: 700; color: #3a4785">Through Tiny Star, Amazon, Google Play Books, local libraries, partner bookstores and the Tiny Star Young Author Book Show.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"></path></svg><i style="transform: scaleX(-1)"></i></div>
+  <!-- WHAT WILL YOUR CHILD LEARN -->
+  <section id="method" class="ts-sec" style="padding: 22px 24px">
+    <h2 style="margin: 0; text-align: center"><img src="assets/3b03866bc05031016de467fcf7bf769b.webp" alt="What Will Your Child Learn?" style="display: inline-block; width: 100%; max-width: 620px; height: auto"></h2><div class="lt4c-wrap"><p class="lt4c">Tiny Star 4C Method™</p></div>
+    <input type="radio" name="zg" id="zo-4c" class="zi zo"><input type="checkbox" id="zm-4c" class="zi zm"><label for="zo-4c" class="zl"><img src="assets/43e15b2e06f0f46af9c84c7b834db51b.webp" alt="The Tiny Star 4C Method. Psychologist Erik Erikson described ages 6–12 (Industry vs. Inferiority) as the time children ask: Am I capable? Do my ideas matter? Children answer those questions by creating and completing real work they value. The 4C Method is a structured creative authorship system built for exactly that. 4 lifelong competencies: Creativity (My ideas matter), Communication (My voice matters), Confidence (I can do it), Creator Identity (I am a creator). 9 future-ready skills: visualization, storytelling, writing and drawing, sharing ideas, giving feedback, active listening, curiosity to others' creations, public speaking, project completion." loading="lazy" style="display: block; width: 100%; max-width: 1200px; height: auto; margin: 0 auto"></label><label for="zo-4c" class="zbtn">Zoom in / out</label><div class="zov"><div class="zbar"><label for="zm-4c" class="zbtn">Zoom in / out</label><label for="zn" class="zx" aria-label="Close">Close ×</label></div><img class="zbig" src="assets/43e15b2e06f0f46af9c84c7b834db51b.webp" alt="The Tiny Star 4C Method. Psychologist Erik Erikson described ages 6–12 (Industry vs. Inferiority) as the time children ask: Am I capable? Do my ideas matter? Children answer those questions by creating and completing real work they value. The 4C Method is a structured creative authorship system built for exactly that. 4 lifelong competencies: Creativity (My ideas matter), Communication (My voice matters), Confidence (I can do it), Creator Identity (I am a creator). 9 future-ready skills: visualization, storytelling, writing and drawing, sharing ideas, giving feedback, active listening, curiosity to others' creations, public speaking, project completion." loading="lazy" style="display: block; width: 100%; max-width: 1200px; height: auto; margin: 0 auto"></div>
+  </section>
+
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"></path></svg><i style="transform: scaleX(-1)"></i></div>
+
+  <!-- WHAT WILL YOUR CHILD ACCOMPLISH (11 missions, 58 badges) -->
+  <section id="adventure" class="ts-sec" style="padding: 22px 24px">
+    <h2 style="margin: 0 0 4px; text-align: center"><img src="assets/9c77870ca7d97942d6b5dbfa44d130a1.webp" alt="What Will Your Child Accomplish?" style="display: inline-block; width: 100%; max-width: 620px; height: auto"></h2>
+    <input type="radio" name="zg" id="zo-5" class="zi zo"><input type="checkbox" id="zm-5" class="zi zm"><label for="zo-5" class="zl"><img src="assets/missions-55.webp" alt="11 Young Author missions with 58 badges: 1 Story Spark, 2 Create and Publish, 3 Find Your Book, 4 Author Copies, 5 Author Party, 6 Meet Your Readers, 7 Tiny Star Book Show, 8 School Visit, 9 Library Visit, 10 Tell Your Story, 11 My Next Book. On the Creator Passport: each achievement is saved to your child's account and shown on their passport. Grown-ups confirm: steps out in the world are confirmed by a parent. Earn in My Studio: books sold on Tiny Star earn 55% of the profit." loading="lazy" style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto"></label><label for="zo-5" class="zbtn">Zoom in / out</label><div class="zov"><div class="zbar"><label for="zm-5" class="zbtn">Zoom in / out</label><label for="zn" class="zx" aria-label="Close">Close ×</label></div><img class="zbig" src="assets/missions-55.webp" alt="11 Young Author missions with 58 badges: 1 Story Spark, 2 Create and Publish, 3 Find Your Book, 4 Author Copies, 5 Author Party, 6 Meet Your Readers, 7 Tiny Star Book Show, 8 School Visit, 9 Library Visit, 10 Tell Your Story, 11 My Next Book. On the Creator Passport: each achievement is saved to your child's account and shown on their passport. Grown-ups confirm: steps out in the world are confirmed by a parent. Earn in My Studio: books sold on Tiny Star earn 55% of the profit." loading="lazy" style=""></div>
+  </section>
+
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"></path></svg><i style="transform: scaleX(-1)"></i></div>
+
+  <!-- WHAT MAKES TINY STAR DIFFERENT -->
+  <section class="ts-sec" style="padding: 10px 24px 6px">
+    <h2 style="margin: 0 0 6px; text-align: center"><img src="assets/7b6261e9fbc239fa2fa9de929666bafa.webp" alt="What Makes Tiny Star Different?" style="display: inline-block; width: 100%; max-width: 620px; height: auto"></h2>
+    <input type="radio" name="zg" id="zo-diff" class="zi zo"><input type="checkbox" id="zm-diff" class="zi zm"><label for="zo-diff" class="zl"><img src="assets/71c92679658892b054cdbc0cda092ac0.webp" alt="What makes Tiny Star different. Traditional writing programs focus on writing practice; Tiny Star Young Author Program offers a complete creative authorship journey. Traditional: stories often remain classroom projects; Tiny Star: one manuscript, four published book formats. Traditional: mainly writing and literacy skills; Tiny Star: 4 lifelong competencies plus 9 future-ready skills. Traditional: classroom-based sharing; Tiny Star: opportunities to reach real-world readers. Traditional: completion of writing assignments; Tiny Star: 4 published books, lasting keepsakes and creator identity. One manuscript, four book formats, real readers, confident creator." loading="lazy" style="display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto"></label><label for="zo-diff" class="zbtn">Zoom in / out</label><div class="zov"><div class="zbar"><label for="zm-diff" class="zbtn">Zoom in / out</label><label for="zn" class="zx" aria-label="Close">Close ×</label></div><img class="zbig" src="assets/71c92679658892b054cdbc0cda092ac0.webp" alt="What makes Tiny Star different. Traditional writing programs focus on writing practice; Tiny Star Young Author Program offers a complete creative authorship journey. Traditional: stories often remain classroom projects; Tiny Star: one manuscript, four published book formats. Traditional: mainly writing and literacy skills; Tiny Star: 4 lifelong competencies plus 9 future-ready skills. Traditional: classroom-based sharing; Tiny Star: opportunities to reach real-world readers. Traditional: completion of writing assignments; Tiny Star: 4 published books, lasting keepsakes and creator identity. One manuscript, four book formats, real readers, confident creator." loading="lazy"></div>
+  </section>
+
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"></path></svg><i style="transform: scaleX(-1)"></i></div>
+
+  <!-- REGISTER -->
+  <!-- PROGRAM DETAILS -->
+  <section id="details" class="ts-sec" style="padding: 22px 24px">
+    <h2 style="margin: 0 0 4px; text-align: center"><img src="assets/eeec6932268654836774c5dac882210c.webp" alt="Program Details" style="display: inline-block; width: 100%; max-width: 620px; height: auto"></h2>
+    <div class="ts-card pd-card" style="padding: 20px 22px 24px; margin-bottom: 16px; text-align: center">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 16px"><span class="serif pd-price" style="font-weight: 900; font-size: 40px; color: #e0520a">$499</span><span style="font-weight: 800; font-size: 18px; color: #16236b">8 weeks</span></div>
+      <p class="pd-inc" style="margin: 14px 0 12px; font-weight: 900; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #8a6200">Included</p>
+      <div class="pd-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px 16px; max-width: 980px; margin: 0 auto">
+        <div class="pd-item" style="display: flex; flex-direction: column; align-items: center; text-align: center"><img src="assets/a2b3ce06a299cecfadbfc34e20b09a25.webp" alt="A Tiny Star Author Kit box" style="width: 100%; max-width: 180px; height: 130px; object-fit: contain"><div class="pd-txt"><span class="serif" style="display: block; margin-top: 8px; font-weight: 900; font-size: 19px; color: #16236b">Author Kit</span><span class="serif" style="display: block; margin-top: 2px; font-weight: 900; font-size: 22px; color: #e0520a">$39</span><span style="display: block; font-weight: 700; font-size: 14px; color: #4a5590">Creating materials, publishing tools, executive function forms, challenge map, and awards.</span></div></div>
+        <div class="pd-item" style="display: flex; flex-direction: column; align-items: center; text-align: center"><img src="assets/d92f4711ae5decde0d589827c36481e5.webp" alt="A book connected to Tiny Star, Amazon, Apple Books, Google Play Books, Walmart.com and Barnes &amp; Noble" style="width: 100%; max-width: 180px; height: 130px; object-fit: contain"><div class="pd-txt"><span class="serif" style="display: block; margin-top: 8px; font-weight: 900; font-size: 19px; color: #16236b">Publish</span><span class="serif" style="display: block; margin-top: 2px; font-weight: 900; font-size: 22px; color: #e0520a">$199</span><span style="display: block; font-weight: 700; font-size: 14px; color: #4a5590">Tiny Star, Amazon, Apple Books, Google Play Books, Walmart.com, Barnes &amp; Noble</span></div></div>
+        <div class="pd-item" style="display: flex; flex-direction: column; align-items: center; text-align: center"><img src="assets/84dddae0ae05525875b9f53c4103eba4.webp" alt="A Tiny Star teacher holding a book" style="width: 100%; max-width: 180px; height: 130px; object-fit: contain"><div class="pd-txt"><span class="serif" style="display: block; margin-top: 8px; font-weight: 900; font-size: 19px; color: #16236b">Teaching</span><span class="serif" style="display: block; margin-top: 2px; font-weight: 900; font-size: 22px; color: #e0520a">$261</span><span style="display: block; font-weight: 700; font-size: 14px; color: #4a5590">8 weeks · $21.75/hour</span></div></div>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+      <div class="ts-card" style="padding: 18px 20px">
+        <h3 class="serif" style="margin: 0 0 6px; font-size: 20px; color: #16236b">Who it’s for</h3>
+        <p style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.5; color: #3a4785">Children ages 6–10 at participating schools and recreation centers in Wayland, Wellesley and Weston.</p>
+      </div>
+      <div class="ts-card" style="padding: 18px 20px">
+        <h3 class="serif" style="margin: 0 0 6px; font-size: 20px; color: #16236b">What’s included</h3>
+        <p style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.5; color: #3a4785">After-school lessons with a Tiny Star certified teacher, guided by the Tiny Star 4C Method™, ending with a published book. Publishing is included in tuition, with no separate Creator Studio charge.</p>
+      </div>
+      <div class="ts-card" style="padding: 18px 20px">
+        <h3 class="serif" style="margin: 0 0 6px; font-size: 20px; color: #16236b">Duration & schedule</h3>
+        <p style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.5; color: #3a4785">8 weeks. Days, times and dates for each school are in the schedule above.</p>
+      </div>
+      <div class="ts-card" style="padding: 18px 20px">
+        <h3 class="serif" style="margin: 0 0 6px; font-size: 20px; color: #16236b">Where</h3>
+        <p style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.5; color: #3a4785">At your child’s school or local recreation center (addresses above).</p>
+      </div>
+      <div class="ts-card" style="padding: 18px 20px">
+        <h3 class="serif" style="margin: 0 0 6px; font-size: 20px; color: #16236b">Publishing formats & printed copies</h3>
+        <p style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.5; color: #3a4785">A professionally published paperback and an animated storybook. No printed copies are included.</p>
+      </div>
+      <div class="ts-card" style="padding: 18px 20px">
+        <h3 class="serif" style="margin: 0 0 6px; font-size: 20px; color: #16236b">What families provide</h3>
+        <p style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.5; color: #3a4785">A parent’s companionship and encouragement as your child creates.</p>
+      </div>
+      <div class="ts-card" style="padding: 18px 20px">
+        <h3 class="serif" style="margin: 0 0 6px; font-size: 20px; color: #16236b">Optional services & extra charges</h3>
+        <p style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.5; color: #3a4785">None required. After publication, you can order printed copies of the book from Tiny Star at the author price.</p>
+      </div>
+      <div class="ts-card" style="padding: 18px 20px">
+        <h3 class="serif" style="margin: 0 0 6px; font-size: 20px; color: #16236b">Payment & refunds</h3>
+        <ul style="margin: 0; padding-left: 20px; font-weight: 700; font-size: 16px; line-height: 1.5; color: #3a4785"><li>Your child’s spot is reserved once you submit registration.</li><li>Full refund 14 or more days before the first class.</li><li>80% refund after the first week of the program.</li><li>No refunds after the third week of the program.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="ts-div" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" style="width: 30px; height: 30px; flex: none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc928" stroke="#e39b00" stroke-width="1.2" stroke-linejoin="round"/></svg><i style="transform: scaleX(-1)"></i></div>
+  <section id="register" class="ts-sec" style="padding: 22px 24px 30px">
+    <div style="text-align: center"><a href="school-program-register.html" class="hd-xo ts-btn serif sp-register" style="display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; text-decoration: none; font-weight: 900">Register Now</a></div>
+    <p style="margin: 22px 0 0; text-align: center; font-weight: 800; font-size: 17px; color: #16236b">Questions? <span>joy@thetinystar.com</span> · <span style="white-space: nowrap">857-832-8338</span> · <a href="programs.html">See all programs</a></p>
+  </section>
+
+</div>
+  <style></style><footer class="hd-foot">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 26px 24px 22px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 22px 40px">
+      <a href="index.html" class="hd-brand" style="color: #fff">
+        <img src="assets/afbc383f5076c382d58bb0a312d05c83.webp" alt="" style="width: 60px; filter: drop-shadow(0 0 8px rgba(255,210,80,.8))">
+        <span><b class="hd" style="display: block; font-weight: 900; font-size: 21px; line-height: 1.1">Tiny Star</b><span style="display:block;margin:0;font-family:'TSButton',cursive;font-weight:400;font-size:clamp(14.5px,1.8vw,22px);line-height:1.1;letter-spacing:0;color:#e0a526;-webkit-text-fill-color:#e0a526;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-stroke:0;text-shadow:none;filter:none;opacity:1">Kids’ Stories Light Up the World</span></span>
+      </a>
+      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 800; font-size: 15px; max-width: 520px; padding-top: 8px">
+        <a href="index.html">Books</a><a href="programs.html">Create</a><a href="about.html">About</a><span style="flex-basis:100%;height:0"></span><a href="privacy-policy.html">Privacy Policy</a><a href="parents-privacy-notice.html">Parents’ Privacy Notice</a>
+      </nav>
+      <div style="flex: 0 1 380px; display: flex; flex-direction: column; gap: 8px">
+        <p style="margin: 0; font-weight: 800; font-size: 15px">Contact us: <a href="mailto:joy@thetinystar.com">joy@thetinystar.com</a> | <a href="tel:+18578328338">857-832-8338</a></p>
+        <p style="margin: 0; font-weight: 800; font-size: 15px">Get creative updates and new book picks:</p>
+        <form onSubmit="{{nlSub}}" style="display: flex; gap: 8px; flex-wrap: wrap"><label style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)" for="ftEmail">Email address</label><input id="ftEmail" class="hd-input" type="email" name="email" required placeholder="Enter your email address" style="flex: 1 1 200px"><button type="submit" class="hd-ob sm">Subscribe</button></form>
+        <template data-if="nlDone"><p role="status" style="margin: 0; font-weight: 800; color: #ffe08a">Thank you! (Preview only: sign-up is not connected yet.)</p></template>
+      </div>
+    </div>
+    <p style="margin: 0; padding: 0 24px 18px; text-align: center; font-weight: 700; font-size: 13px; color: #cdd6ff">© 2026 Joy and Aanya (Tiny Star)</p>
+  </footer>
+</div>
+</template>
+<script id="dc-logic" type="text/x-dc" data-props='{"$preview":{"width":1440,"height":4300}}'>
+const SESSIONS = [{"town": "Wayland", "school": "Happy Hollow Elementary", "days": "8 Tuesdays, Jan 5 – Mar 9, 2027", "time": "2:30 – 4:00 PM (90 min)", "where": "63 Pequot Rd, Wayland, MA 01778", "open": true}, {"town": "Wayland", "school": "Loker Elementary", "days": "8 Mondays, Jan 4 – Mar 8, 2027", "time": "2:30 – 4:00 PM (90 min)", "where": "47 Loker St, Wayland, MA 01778", "open": true}, {"town": "Wayland", "school": "Claypit Hill Elementary", "days": "8 Tuesdays, Jan 6 – Mar 10, 2027", "time": "1:30 – 3:00 PM (90 min)", "where": "40 Adams Ln, Wayland, MA 01778", "open": true}, {"town": "Wayland", "school": "Wayland Recreation Center", "days": "Dates to be announced", "time": "10:30 AM – 12:00 PM (90 min)", "where": "Town Building, 41 Cochituate Rd, Wayland, MA 01778", "open": false}, {"town": "Wellesley", "school": "Wellesley Recreation Center", "days": "8 Tuesdays, Jan 5 – Mar 2, 2027", "time": "4:30 – 6:00 PM", "where": "90 Washington St, Wellesley, MA 02481", "open": true}, {"town": "Wellesley", "school": "Sprague Elementary", "days": "8 Fridays, Jan 8 – Mar 5, 2027", "time": "3:10 – 4:10 PM", "where": "401 School St, Wellesley, MA 02482", "open": true}, {"town": "Wellesley", "school": "Fiske Elementary", "days": "8 Fridays, Mar 19 – May 14, 2027", "time": "3:10 – 4:10 PM", "where": "45 Hastings St, Wellesley, MA 02481", "open": false}, {"town": "Wellesley", "school": "John D. Hardy Elementary", "days": "8 Thursdays, Mar 25 – May 20, 2027", "time": "3:10 – 4:10 PM", "where": "293 Weston Rd, Wellesley, MA 02482", "open": false}, {"town": "Wellesley", "school": "Hunnewell Elementary", "days": "8 Tuesdays, Jan 5 – Mar 2, 2027", "time": "3:10 – 4:10 PM", "where": "28 Cameron St, Wellesley, MA 02482", "open": true}, {"town": "Wellesley", "school": "Schofield Elementary", "days": "8 Thursdays, Jan 7 – Mar 4, 2027", "time": "3:10 – 4:10 PM", "where": "27 Cedar St, Wellesley, MA 02481", "open": true}, {"town": "Wellesley", "school": "Katharine Lee Bates Elementary", "days": "8 Mondays, Mar 22 – May 17, 2027", "time": "3:10 – 4:10 PM", "where": "116 Elmwood Rd, Wellesley, MA 02481", "open": false}, {"town": "Weston", "school": "Weston Recreation Center", "days": "8 Mondays, Jan 11 – Mar 15, 2027", "time": "2:45 – 4:15 PM", "where": "20 Alphabet Ln, Weston, MA 02493", "open": true}];
+class Component extends DCLogic {
+  nlSub(e) { if (e && e.preventDefault) e.preventDefault(); this.setState({ nlDone: true }); }
+  renderVals() { return Object.assign({}, this._rv0(), { nlSub: (e) => this.nlSub(e), nlDone: !!(this.state && this.state.nlDone) }); }
+  _rv0() {
+    return {
+      sessions: SESSIONS.map((x) => ({ ...x, closed: !x.open, rowStyle: x.open ? "" : "opacity:.72",
+        pick: () => { try { localStorage.setItem("tsSchoolPick", JSON.stringify({ town: x.town, school: x.school })); } catch (err) {} } })),
+
+      competencies: [['C', 'Creativity'], ['C', 'Communication'], ['C', 'Confidence'], ['C', 'Creator Identity']].map(([letter, name]) => ({ letter, name })),
+      skills: ['Storytelling', 'Writing', 'Visual Expression', 'Sharing Ideas', 'Giving Feedback', 'Active Listening', 'Curiosity', 'Public Speaking', 'Project Completion'],
+      compare: [
+        ['Writing only', 'A complete authorship journey'],
+        ['A classroom assignment', 'One Original Manuscript. Four Professionally Published Book Formats. Endless Possibilities! Digital Flipbook · Paperback Book · Audiobook · Animated Storybook.'],
+        ['Ends in the classroom', 'Multiple real-world products, impact and lifelong keepsakes'],
+        ['Focus on writing skills', '4 competencies and 9 future-ready skills'],
+        ['Practice activities', 'Authentic accomplishment']
+      ].map(([a, b]) => ({ a, b }))
+    };
+  }
+}
+</script>
+<script>window.DC_BLOBS={};window.__A=function(id){return "assets/"+(window.DC_BLOBS[id]||id)};</script>
+<script src="dc-lite.js"></script>
+<script src="ts-live.js?v=1231k"></script>
+<style>
+.tsr-b{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
+.tsr-b.tsr-hop img{animation:tsrShake .9s ease-in-out}
+@keyframes tsrShake{0%,100%{transform:none}10%{transform:translateX(-12px) rotate(-22deg) scale(1.15)}20%{transform:translateX(12px) rotate(22deg) scale(1.2)}30%{transform:translateX(-12px) rotate(-22deg) scale(1.2)}40%{transform:translateX(12px) rotate(22deg) scale(1.2)}50%{transform:translateY(-14px) rotate(-12deg) scale(1.25)}65%{transform:translateY(6px) rotate(10deg) scale(1.15)}80%{transform:translateX(-6px) rotate(-6deg)}}
+</style>
+<script>
+/* Joy (Dec 16): tap a falling bunny -> it shakes hard and carries you down the page (never opens a link underneath) */
+(function(){function hop(e){var b=e.target.closest&&e.target.closest('.tsr-b');if(!b)return;e.preventDefault();e.stopPropagation();
+if(b.dataset.busy)return;b.dataset.busy='1';b.classList.remove('tsr-hop');void b.offsetWidth;b.classList.add('tsr-hop');
+setTimeout(function(){window.scrollBy({top:Math.round(window.innerHeight*0.8),behavior:'smooth'})},350);
+setTimeout(function(){b.classList.remove('tsr-hop');delete b.dataset.busy},950)}
+document.addEventListener('click',hop,true)})();
+</script>
+</body>
+</html>

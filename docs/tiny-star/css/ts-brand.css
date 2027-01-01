@@ -1,0 +1,15 @@
+/* Tiny Star brand kit (chosen by Joy, Dec 31, 2026): three fonts and one kind of button for the whole website.
+   "TSTitle" titles and strong words · "TSButton" buttons · "TSText" everything to read. Fonts are made by tools/make_fonts.py, buttons by tools/pictures/crayon_buttons.py */
+@font-face{font-family:"TSTitle";src:url(../assets/fonts/title.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:93%;ascent-override:104%;descent-override:32%;line-gap-override:0%}
+@font-face{font-family:"TSButton";src:url(../assets/fonts/button.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:122%;ascent-override:78%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"TSText";src:url(../assets/fonts/text.woff2) format("woff2");font-weight:100 799;font-display:swap;size-adjust:118%;ascent-override:86%;descent-override:28%;line-gap-override:0%}
+@font-face{font-family:"TSText";src:url(../assets/fonts/title.woff2) format("woff2");font-weight:800 900;font-display:swap;size-adjust:93%;ascent-override:104%;descent-override:32%;line-gap-override:0%}
+/* any word without a font of its own */
+:where(body){font-family:TSText,system-ui,sans-serif}:where(button,input,select,textarea){font-family:inherit}
+/* crayon buttons */
+html body :is(.btn,.hd-ob,.hd-nb,.hd-cb,.hd-xo,.hd-xc,.go,.goBig,.ab-go,.shb,.tabs>button,.melogin,.mesb.mecr,.mkown i,.mgo,.tsread,.ftb-read,.kc-read,.h2-create,.tsb-go,[id=shr] .l button,.mec b,.mscrib,.bk-save,.medel,[id=studio],[id=sIntro] .big,[id=sEnd] .big):not(.btn-ghost){border:1px solid transparent!important;border-image:url(../assets/crayon-pill-orange.webp) 0 100 fill/0 25px/0 stretch!important;background:none!important;box-shadow:none!important;border-radius:0!important;color:#13246e!important;text-shadow:none!important;text-decoration:none!important;font-family:"TSButton","TSTitle",cursive!important;font-weight:400!important;letter-spacing:.2px;padding-bottom:5px}
+html body :is(.hd-nb,.btn-green,.ab-go:not(.kid),.tabs>[aria-pressed=true]):not(.btn-ghost):not(.x):not(.y){border-image-source:url(../assets/crayon-pill-yellow.webp)!important}
+html body :is(.hd-cb,.hd-xc,.btn-white,.btn.white,.btn.w,.btn.alt,.btn.ghost,.btn.light,.btn.danger,.shb,.mec b,.mscrib,.bk-save,.medel,.tabs>button:not([aria-pressed=true])):not(.btn-ghost):not(.x):not(.y){border-image-source:url(../assets/crayon-pill-cream.webp)!important}
+html body :is(.goBig,.go,[id=sIntro] .big,[id=sEnd] .big,.hd-ob.lg,.hd-cb.lg):not(.btn-ghost):not(.x):not(.y){border-image-width:0 36px!important}
+html body :is(.btn-sm,.btn.small,.hd-ob.sm,.hd-nb.sm,.hd-cb.sm):not(.btn-ghost):not(.x):not(.y){border-image-width:0 20px!important}
+html body :is(.btn-red,.btn.danger,.medel):not(.btn-ghost):not(.x):not(.y){color:#a8321c!important}
